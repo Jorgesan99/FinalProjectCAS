@@ -1,0 +1,37 @@
+{
+  "refine_v2": {
+    "ok": true,
+    "parsed": {
+      "definitions": [
+        {
+          "definition": "Use when the ticket involves backups or recovery: restoring lost, corrupted or inconsistent data or systems, backup setup or failures, and recovery after a problem such as an upgrade or integration fault. Typical requests are to restore data, reconcile or repair data after an incident, or confirm backups exist. Generic calls for help or troubleshooting belong to general_support, and server, caching or performance tuning belongs to infrastructure_performance.",
+          "tag_id": "data_recovery"
+        },
+        {
+          "definition": "Use when the customer simply asks support for assistance, guidance, technical help or troubleshooting, often as a generic request on top of a more specific topic such as product details, billing or integration instructions. Typical wording is 'please assist', 'seeking guidance' or 'need technical support'. Reports that a service is down or disrupted belong to service_outage, and restoring lost data belongs to data_recovery.",
+          "tag_id": "general_support"
+        },
+        {
+          "definition": "Use for tickets where the customer gives or invites feedback, opinions, comments or reviews, or sends a general inquiry that annotators treated as feedback about the company's offerings. Typical examples are comments on a service or an information request about services. Marketing, brand or growth strategy topics belong to business_strategy, and technical problems connecting systems belong to integration_compatibility.",
+          "tag_id": "customer_feedback"
+        },
+        {
+          "definition": "Use for questions and issues about data analytics, reporting, data insights, data accuracy and algorithms, such as inaccurate investment insights, data discrepancies or upgrading analytics tools. Typical requests concern how analytics work or why analytical output is wrong. General inquiries or opinions about services, which fit customer_feedback, do not belong here unless the analytics itself is the subject.",
+          "tag_id": "analytics_data"
+        },
+        {
+          "definition": "Use for servers, databases, caching, system configuration, scalability and performance optimization, including slowness or delays, and best-practice setup of search or data stores. Typical requests are tuning performance, configuring a system or planning capacity. Services being fully down or unavailable belong to service_outage, and restoring lost data or backups belongs to data_recovery.",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "definition": "Use for general questions about what a product, software, SaaS, cloud platform or technology service is, does or requires, such as options, system requirements and performance guidance for a named product. Opinions, comments or reviews belong to customer_feedback, and asking for new or improved functionality belongs to feature_requests.",
+          "tag_id": "product_information"
+        },
+        {
+          "definition": "Use for account management, login problems and access permissions, including requests to review, adjust or change a customer's account. Typical requests are password or login trouble, permission changes and account updates. It is often paired with billing_invoices when the account is mentioned in a billing matter, but the billing question itself belongs to billing_invoices.",
+          "tag_id": "account_access"
+        }
+      ]
+    }
+  }
+}

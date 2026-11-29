@@ -1,0 +1,649 @@
+{
+  "T000179": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-10",
+        "TD-09",
+        "TD-04"
+      ]
+    }
+  },
+  "T000419": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-10",
+        "TD-11",
+        "TD-05",
+        "TD-04"
+      ]
+    }
+  },
+  "T000893": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-02",
+        "TD-03"
+      ]
+    }
+  },
+  "T001392": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-15",
+        "TD-03",
+        "TD-02",
+        "TD-01",
+        "TD-04"
+      ]
+    }
+  },
+  "T001621": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-04",
+        "TD-02",
+        "TD-09"
+      ]
+    }
+  },
+  "T001662": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-02",
+        "TD-14",
+        "TD-03"
+      ]
+    }
+  },
+  "T001761": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-09",
+        "TD-15",
+        "TD-04",
+        "TD-05"
+      ]
+    }
+  },
+  "T003191": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-15",
+        "TD-01",
+        "TD-03",
+        "TD-09"
+      ]
+    }
+  },
+  "T003594": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-15",
+        "TD-03",
+        "TD-02",
+        "TD-01",
+        "TD-09"
+      ]
+    }
+  },
+  "T003723": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-09",
+        "TD-15",
+        "TD-10",
+        "TD-11",
+        "TD-05"
+      ]
+    }
+  },
+  "T004079": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-14",
+        "TD-12",
+        "TD-09",
+        "TD-02",
+        "TD-13"
+      ]
+    }
+  },
+  "T004724": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-08",
+        "TD-10",
+        "TD-11",
+        "TD-05"
+      ]
+    }
+  },
+  "T004963": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-09",
+        "TD-15",
+        "TD-04",
+        "TD-02",
+        "TD-05"
+      ]
+    }
+  },
+  "T005276": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-09",
+        "TD-11",
+        "TD-05",
+        "TD-15",
+        "TD-10"
+      ]
+    }
+  },
+  "T005518": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-12",
+        "TD-14",
+        "TD-05",
+        "TD-08"
+      ]
+    }
+  },
+  "T005574": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-09",
+        "TD-15",
+        "TD-10"
+      ]
+    }
+  },
+  "T005801": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-10",
+        "TD-09",
+        "TD-15",
+        "TD-05"
+      ]
+    }
+  },
+  "T005813": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-09",
+        "TD-10",
+        "TD-15",
+        "TD-05"
+      ]
+    }
+  },
+  "T006295": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-10",
+        "TD-09",
+        "TD-05",
+        "TD-11"
+      ]
+    }
+  },
+  "T007490": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-09",
+        "TD-15",
+        "TD-11",
+        "TD-05"
+      ]
+    }
+  },
+  "T007602": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-12",
+        "TD-14",
+        "TD-05",
+        "TD-08",
+        "TD-13"
+      ]
+    }
+  },
+  "T007943": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-03",
+        "TD-02",
+        "TD-15"
+      ]
+    }
+  },
+  "T008423": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-02",
+        "TD-04",
+        "TD-09",
+        "TD-03"
+      ]
+    }
+  },
+  "T008674": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-02",
+        "TD-03",
+        "TD-15"
+      ]
+    }
+  },
+  "T008843": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-15",
+        "TD-09",
+        "TD-13",
+        "TD-05"
+      ]
+    }
+  },
+  "T010552": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-12",
+        "TD-05",
+        "TD-14",
+        "TD-08"
+      ]
+    }
+  },
+  "T010970": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-15",
+        "TD-09",
+        "TD-11",
+        "TD-13",
+        "TD-05"
+      ]
+    }
+  },
+  "T012751": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-09",
+        "TD-08",
+        "TD-11",
+        "TD-05",
+        "TD-10"
+      ]
+    }
+  },
+  "T012970": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-15",
+        "TD-03",
+        "TD-01"
+      ]
+    }
+  },
+  "T013112": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-10",
+        "TD-05",
+        "TD-11",
+        "TD-09"
+      ]
+    }
+  },
+  "T013271": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-15",
+        "TD-03",
+        "TD-01",
+        "TD-02"
+      ]
+    }
+  },
+  "T013640": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-15",
+        "TD-03",
+        "TD-01"
+      ]
+    }
+  },
+  "T014717": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-15",
+        "TD-03",
+        "TD-01"
+      ]
+    }
+  },
+  "T015142": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-02",
+        "TD-04",
+        "TD-09"
+      ]
+    }
+  },
+  "T015458": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-09",
+        "TD-04",
+        "TD-10",
+        "TD-02"
+      ]
+    }
+  },
+  "T016398": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-02",
+        "TD-09"
+      ]
+    }
+  },
+  "T017749": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-14",
+        "TD-12",
+        "TD-02",
+        "TD-09"
+      ]
+    }
+  },
+  "T017899": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-14",
+        "TD-12",
+        "TD-09",
+        "TD-02"
+      ]
+    }
+  },
+  "T018865": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-09",
+        "TD-15",
+        "TD-11",
+        "TD-05"
+      ]
+    }
+  },
+  "T019422": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-09",
+        "TD-11",
+        "TD-05",
+        "TD-13",
+        "TD-08",
+        "TD-10"
+      ]
+    }
+  },
+  "T020605": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-14",
+        "TD-02",
+        "TD-12",
+        "TD-09"
+      ]
+    }
+  },
+  "T021192": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-09",
+        "TD-15",
+        "TD-04",
+        "TD-01"
+      ]
+    }
+  },
+  "T021310": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-12",
+        "TD-05",
+        "TD-14",
+        "TD-13",
+        "TD-04"
+      ]
+    }
+  },
+  "T021733": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-12",
+        "TD-05",
+        "TD-14",
+        "TD-08"
+      ]
+    }
+  },
+  "T022568": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-02",
+        "TD-04",
+        "TD-09"
+      ]
+    }
+  },
+  "T022667": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-15",
+        "TD-02",
+        "TD-04",
+        "TD-03"
+      ]
+    }
+  },
+  "T022817": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-11",
+        "TD-05",
+        "TD-10",
+        "TD-09"
+      ]
+    }
+  },
+  "T024524": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-15",
+        "TD-09",
+        "TD-05",
+        "TD-04"
+      ]
+    }
+  },
+  "T025069": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-03",
+        "TD-15",
+        "TD-02",
+        "TD-01"
+      ]
+    }
+  },
+  "T026635": {
+    "ok": true,
+    "parsed": {
+      "has_relevant_section": true,
+      "missing_topic": "",
+      "relevant_sections": [
+        "TD-02",
+        "TD-04",
+        "TD-09",
+        "TD-03"
+      ]
+    }
+  }
+}

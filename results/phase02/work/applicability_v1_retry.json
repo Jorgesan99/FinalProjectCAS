@@ -1,0 +1,59 @@
+{
+  "T018132": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-04",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-DOCS-02",
+        "QA-FEAT-03"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The email asks to strengthen security for medical data (encryption, access controls, monitoring, audits). QA-DOCS-02 covers best practices for securing patient data, including encryption. QA-FEAT-03 applies because the email is an improvement request that should be logged as product feedback. General guidelines apply: GL-01 to GL-04 and GL-07 (multi-topic email, one ticket), plus GL-08. GL-05 (credentials/payment) and GL-06 (escalation; no incident or breach is reported) do not apply. All form items apply. QA-SECTHR-04 is not selected because no compliance confirmation is requested; QA-SECTHR-01 and -02 do not apply since no incident is reported; the integration, pricing and crash entries do not match."
+    }
+  },
+  "T020771": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-07",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-DOCS-03"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The email asks about analytics tools and services, implementation, support and training. QA-DOCS-03 covers training and tutorials on analytics, so it applies. The unconditional guidelines and form items apply: GL-01, GL-02 (the product and topic are unspecified), GL-03 (no promises beyond documentation), GL-07 (a multi-topic request gets one ticket), and FM-01 to FM-04. The other items do not fit: there is no account, credential, security or outage issue, no marketing question, no integration or feature request, and no complaint."
+    }
+  },
+  "T027821": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-04",
+        "GL-07",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04"
+      ],
+      "has_applicable_qa": false,
+      "reason": "The email asks for general best practices on securing hospital medical data and for technology trends. It reports no breach, no persistent problem, no compliance request, no campaign issue, no feedback suggestion and no complaint, so no Q&A entry applies. The general guidelines on answering every request, asking for missing information, not promising beyond documentation, protecting data, and routing apply, along with all the form items. The guidelines on credentials and payment, escalation, the web portal and complaints are not triggered."
+    }
+  }
+}

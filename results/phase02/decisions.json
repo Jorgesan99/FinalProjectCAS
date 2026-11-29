@@ -1,0 +1,11 @@
+{
+  "decisions": [
+    "company: Quillmere Digital Solutions",
+    "technical document: 15 sections, 14742 tokens; regenerated sections: TD-01, TD-02, TD-03, TD-04, TD-05, TD-06, TD-07, TD-08, TD-09, TD-10, TD-11, TD-12, TD-13, TD-14, TD-15",
+    "coverage of 50 dev-A emails: 1.000",
+    "layer v1: 91 items, 7089 tokens (v1 limit 8175)",
+    "items removed after the fix loops: 10",
+    "applicability prompt selected: applicability_v1 (pass)"
+  ],
+  "phase": 2
+}

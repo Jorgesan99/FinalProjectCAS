@@ -1,0 +1,37 @@
+{
+  "constant_labels": [
+    "aggressive_tone"
+  ],
+  "cv_macro_f1": 0.6646096094693618,
+  "cv_micro_f1": 0.7336300063572792,
+  "features": 52652,
+  "folds": 5,
+  "pool": 10530,
+  "thresholds": {
+    "account_access": 0.8,
+    "aggressive_tone": 0.05,
+    "analytics_data": 0.7,
+    "billing_invoices": 0.45,
+    "bug_reports": 0.65,
+    "business_strategy": 0.75,
+    "customer_feedback": 0.55,
+    "data_recovery": 0.65,
+    "documentation_training": 0.6,
+    "feature_requests": 0.6,
+    "general_support": 0.6,
+    "hardware_issues": 0.7,
+    "infrastructure_performance": 0.55,
+    "integration_compatibility": 0.65,
+    "marketing_campaigns": 0.8,
+    "network_connectivity": 0.6,
+    "other_department": 0.55,
+    "privacy_compliance": 0.8,
+    "product_information": 0.55,
+    "sales_inquiries": 0.65,
+    "security_incidents": 0.65,
+    "security_threats": 0.55,
+    "service_outage": 0.55,
+    "updates_maintenance": 0.7,
+    "urgent": 0.6
+  }
+}

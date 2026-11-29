@@ -1,0 +1,908 @@
+{
+  "situation:other_department": {
+    "ok": true,
+    "parsed": {
+      "missing_information": [
+        "Which department or service the customer actually wants to reach",
+        "Customer's company, industry and role",
+        "Details of the current infrastructure, systems or software versions involved",
+        "Scope, timing and evidence of any security incident or technical failure",
+        "Specific goals, budget or deadline for the service or solution requested",
+        "Preferred contact method and availability for a follow-up"
+      ],
+      "products_mentioned": [
+        "Project management SaaS platform",
+        "Data analytics platform",
+        "Digital marketing and SEO services",
+        "Medical data security solutions for hospital IT systems",
+        "Smart security camera IoT devices",
+        "Office 365 and Microsoft Surface laptops",
+        "Redis cache",
+        "Django web framework",
+        "Third-party collaboration and business tools (Monday.com, Trello, Slack, Google Drive, Airtable, QuickBooks, Bitbucket)",
+        "E-commerce and streaming software (WooCommerce, OBS Studio)",
+        "Company website pricing pages",
+        "Voice-to-text documentation"
+      ],
+      "summary": "Customers send requests to the support desk that belong to other departments, mainly sales, consulting, marketing services, security/incident response, compliance, and web or product teams. They ask for service and product information, case studies, compliance documentation, pricing clarity, and help with security incidents or complex integrations, and these need to be redirected to the right contact.",
+      "typical_requests": [
+        "Information about digital strategy, digital marketing, SEO, social media and brand growth services, including approach and case studies (sales/marketing)",
+        "Information on data analytics solutions for investment optimization, including visualization features and success stories (sales/consulting)",
+        "Reports of suspected security breaches or unauthorized access to medical or hospital data, or requests for medical data security solutions (security/incident response team)",
+        "Requests for compliance and certification documentation such as HIPAA, GDPR and ISO 27001 for IoT devices (compliance/legal)",
+        "Questions about features, onboarding, integration options and limits of a project management SaaS platform (product/sales)",
+        "Technical integration or setup questions involving third-party tools and frameworks such as Django, Redis, WooCommerce, Airtable or Monday.com (technical/engineering team)",
+        "Suggestions or requests to change the website or documentation, such as clearer pricing models or simplified voice-to-text guides (web/content team)",
+        "Reports of crashes, login failures or performance problems on SaaS or analytics platforms that need specialist handling (IT operations/engineering)"
+      ]
+    }
+  },
+  "situation:urgent": {
+    "ok": true,
+    "parsed": {
+      "missing_information": [
+        "Exact start time, duration and whether the issue is ongoing or intermittent",
+        "Number of users, systems or sites affected and the scope of business or patient impact",
+        "Exact product names, versions, operating systems and recent change or update details",
+        "Error messages, logs or screenshots",
+        "For suspected breaches: what data was accessed, evidence of the intrusion and whether the incident has been reported to authorities or the security team",
+        "Account or contract identifier and a contact person with a phone number for urgent follow-up"
+      ],
+      "products_mentioned": [
+        "data analytics and investment optimization platform",
+        "hospital and medical records systems",
+        "firewalls, antivirus and security software",
+        "IoT and smart device security systems",
+        "project management SaaS and dashboards",
+        "digital marketing and social media tools",
+        "third-party integrations and APIs",
+        "database software (MySQL)",
+        "laptops and peripherals (MacBook Air, headset)",
+        "servers and cloud infrastructure",
+        "billing and financial software"
+      ],
+      "summary": "Customers, mostly business and healthcare or financial organizations, report serious incidents that need a fast response: suspected data breaches, outages, crashing or malfunctioning platforms, and failed integrations. They almost always describe the likely cause and the basic fixes already tried (restarts, updates, cache clearing, password resets, scans) and ask for prompt help, stressing operational disruption, financial loss or patient data risk.",
+      "typical_requests": [
+        "Investigate and contain a suspected security breach or unauthorized access to sensitive medical or patient records",
+        "Fix repeated outages, crashes or timeouts in a data analytics, investment optimization or project management platform",
+        "Resolve data integration, synchronization or API failures after a recent update or API change",
+        "Restore malfunctioning digital marketing tools or campaigns that have halted or failed to launch",
+        "Diagnose software or hardware compatibility problems that remain after restarts, reinstalls and updates",
+        "Provide a fast fix for a business-critical problem that is causing delays, financial losses or lost productivity",
+        "Correct a billing discrepancy affecting several software products",
+        "Advise on next steps and on what further information the customer should supply"
+      ]
+    }
+  },
+  "tag:account_access": {
+    "ok": true,
+    "parsed": {
+      "missing_information": [
+        "Account, customer or subscription identifier",
+        "Invoice number, billing period and the specific amount or charge in dispute",
+        "Exact product or platform affected and the user accounts concerned",
+        "Exact error messages, times and frequency of login failures, with device and browser details",
+        "Date and nature of the recent update or change before the problem began",
+        "Details of earlier contact with support, such as ticket numbers, and the preferred contact method"
+      ],
+      "products_mentioned": [
+        "SaaS and software subscriptions",
+        "Project management tools",
+        "Digital marketing and campaign platforms",
+        "Healthcare and hospital information systems",
+        "Patient records and billing data systems",
+        "Billing and invoicing system",
+        "Consumer networking hardware such as Wi-Fi routers",
+        "PC hardware",
+        "Account administration platform",
+        "Web login and authentication system",
+        "Servers and databases",
+        "Firewalls and security software"
+      ],
+      "summary": "Although filed under account and login access, the sample is dominated by billing complaints, with a smaller group reporting intermittent or blocked logins, often after system updates or at peak hours. A few emails concern unauthorised access to or unavailable data in healthcare systems, and some ask for security guidance. Most customers say they have already tried basic steps such as clearing the cache, resetting passwords or checking records, and ask for investigation and a prompt fix.",
+      "typical_requests": [
+        "Report billing discrepancies, overcharges or unexpected fees on invoices or subscriptions and ask for investigation and correction",
+        "Request an update to billing details or a billing adjustment or credit for services",
+        "Report intermittent or failed logins, especially at peak times or after a recent update, despite cache clearing and password resets",
+        "Report loss of access to specific platforms, tools or data, such as project management, campaign platforms or patient billing data",
+        "Report suspected unauthorised access or a data breach involving patient or medical records and ask for urgent help",
+        "Ask for security guidelines for protecting medical data, including encryption, access controls, backups and regulatory compliance",
+        "Ask for information on billing plans or on how account administration and team workflows are organised"
+      ]
+    }
+  },
+  "tag:analytics_data": {
+    "ok": true,
+    "parsed": {
+      "missing_information": [
+        "Exact product names, versions and software or driver versions in use",
+        "Specific error messages, logs or screenshots, and when the problem started",
+        "Which data sources, integrations or reports are affected and examples of the incorrect figures",
+        "Details of recent changes such as software updates or configuration changes",
+        "Exact troubleshooting steps already tried and their results",
+        "Business impact, number of users affected and the urgency or deadline"
+      ],
+      "products_mentioned": [
+        "Data analytics platforms",
+        "Investment optimization platform or module",
+        "Data visualization software",
+        "Predictive modeling and machine learning tools",
+        "Reporting and analysis reports",
+        "Data pipelines and integration connectors",
+        "Relational database",
+        "Cloud container orchestration service",
+        "Workflow and analytics automation tool",
+        "Project management spreadsheet tool",
+        "Servers and hardware for processing",
+        "Payment gateway and billing system"
+      ],
+      "summary": "Most emails come from financial or investment organizations that use data analytics and investment optimization tools. They either report faults such as inconsistent or incorrect results, failed data integrations, crashes, slowdowns or outages, or ask for guidance, documentation and upgrades to implement analytics, predictive modeling and visualization. A few emails stray from the topic into billing, medical data security or marketing growth.",
+      "typical_requests": [
+        "Report inconsistent, inaccurate or outdated data in investment analysis reports and forecasts, and ask for root cause and fix",
+        "Report failed data integration or synchronization between analytics platforms, databases and other software, often after updates or version conflicts",
+        "Report outages, crashes or performance degradation in analytics tools and ask for troubleshooting steps or priority handling",
+        "Ask for step-by-step guidance, documentation and best practices to implement or integrate analytics tools (predictive modeling, machine learning, visualization, real-time insights, risk evaluation)",
+        "Ask for integration help between specific tools or platforms, such as workflow automation, cloud container or database and programming environments",
+        "Request upgrades or optimization of analytics software and hardware to improve processing power, features and investment analysis",
+        "Ask about pricing, billing procedures and payment options for analytics services",
+        "Request escalation or priority change for a time-sensitive analytics problem"
+      ]
+    }
+  },
+  "tag:billing_invoices": {
+    "ok": true,
+    "parsed": {
+      "missing_information": [
+        "Invoice number, billing period or date of the disputed charge",
+        "Exact amounts expected versus amounts charged, and which products or items are affected",
+        "Account or subscription identifier and the plan the customer is on",
+        "Payment method and gateway used, with the exact error message or code for failed payments",
+        "Details of earlier contacts with support or the billing department and their outcome",
+        "Which products or plans a pricing inquiry is about, and the number of users or licenses"
+      ],
+      "products_mentioned": [
+        "SaaS project management software",
+        "Investment data analytics and optimization software",
+        "Payment gateway integrations",
+        "CRM and e-commerce platform integrations",
+        "Subscription services",
+        "Marketing and digital strategy software and hardware",
+        "Hospital and patient billing and payment systems",
+        "Billing and invoicing systems",
+        "Project and learning management platforms",
+        "Customer databases and transaction logs",
+        "Financial software platforms"
+      ],
+      "summary": "Customers mostly write about billing discrepancies: incorrect or inflated invoices, unexpected charges, and payment processing failures that they attribute to payment gateway or system integration problems. Another large group asks for information on billing plans, pricing, payment options, discounts and additional fees for SaaS products, and a few ask to update billing details or raise returns and data-access problems linked to billing. Most customers say they have already checked invoices, logs or settings and ask for an investigation, an explanation and often a corrected or itemized invoice.",
+      "typical_requests": [
+        "Investigate an incorrect, unexpected or inflated invoice or charge and explain the difference",
+        "Provide a corrected or itemized invoice or statement showing the cost of each product",
+        "Resolve failed or erroring payments and subscription renewals, often suspected to be caused by payment gateway or system integration problems",
+        "Explain billing plans, pricing, payment options, discounts, promotions, free trials and additional fees for SaaS subscriptions",
+        "Update billing information such as card details and billing address, and set up automatic payments",
+        "Look into unexplained or possibly unauthorized charges on an account",
+        "Help with returns and exchanges or refunds that are stuck",
+        "Restore access to billing or patient payment data that became unavailable after an update or billing error"
+      ]
+    }
+  },
+  "tag:bug_reports": {
+    "ok": true,
+    "parsed": {
+      "missing_information": [
+        "Exact product name, version and recent update or patch applied",
+        "Exact error messages, logs or screenshots",
+        "Date and time the problem started and how often it occurs",
+        "Steps to reproduce the problem and which users or devices are affected",
+        "Operating system, hardware and integration or API configuration details",
+        "Business impact and urgency"
+      ],
+      "products_mentioned": [
+        "Data analytics platform",
+        "Investment optimization tool",
+        "SaaS project management tool",
+        "CRM system",
+        "Accounting software",
+        "Marketing automation software",
+        "Electronic medical record and imaging integration platform",
+        "Medical data storage system",
+        "Mini projector",
+        "Smart devices and IoT sensors",
+        "Ubuntu and macOS workstations",
+        "APIs, databases and search engines"
+      ],
+      "summary": "Customers, mostly business users such as financial firms, marketing agencies and healthcare organisations, report that software behaves incorrectly: crashes, intermittent failures, slow performance, inconsistent analytics results and integration or compatibility conflicts between tools, often after a recent update. Nearly all say they have already restarted, updated, cleared caches or checked connections without success and ask for root-cause help and a fix. A smaller group reports security concerns, such as suspected breaches, data leaks or unauthorised access attempts, linked to software flaws.",
+      "typical_requests": [
+        "Help finding the cause of inconsistent or inaccurate results from data analytics or investment optimization tools, often after data integration changes",
+        "Fix integration or compatibility conflicts between SaaS tools, CRM, accounting software, connected devices and APIs",
+        "Resolve problems that began after a recent software or system update, such as access difficulties or failures",
+        "Stop frequent crashes or intermittent failures of applications on a workstation or in a SaaS platform",
+        "Improve slow performance when generating reports or processing data, possibly due to outdated libraries or drivers",
+        "Investigate suspected security flaws, data leaks or unauthorised access in medical or integration systems and advise on hardening",
+        "Resolve hardware or peripheral problems that appear to be caused by operating system compatibility, such as no video output",
+        "Restore interrupted marketing campaigns or workflows caused by unstable or misconfigured tools"
+      ]
+    }
+  },
+  "tag:business_strategy": {
+    "ok": true,
+    "parsed": {
+      "missing_information": [
+        "Which specific product, service or platform the request concerns",
+        "Campaign details and metrics, such as target audience, channels, budget, engagement and conversion figures",
+        "Current tools, software versions, operating system and device models, and the exact error messages or crash timing",
+        "Business goals, timeline and budget for the strategy or tool upgrade",
+        "Which departments, roles or teams are affected by organisational or communication problems",
+        "Customer identification and contact details, since several emails have placeholder signatures or are cut off, and any referenced attachments"
+      ],
+      "products_mentioned": [
+        "Digital marketing and brand development services",
+        "Social media marketing and advertising",
+        "Search engine optimisation tools",
+        "Email marketing",
+        "Data analytics and reporting tools",
+        "Project management software",
+        "Workflow automation tools",
+        "Account management platform",
+        "Microsoft business applications",
+        "Enterprise devices and operating systems",
+        "E-commerce platform and external storage device",
+        "Streaming/recording software",
+        "Team communication channels"
+      ],
+      "summary": "Most emails in this sample come from marketing agencies or businesses that want advice on digital strategies to grow their brand. They either ask what the company's agency services cover (social media, SEO, content) or report that existing campaigns are underperforming because of poor targeting or outdated content. A smaller group asks for better data analytics or digital tools, reports software crashes or tool malfunctions that disrupt campaign workflows, or raises internal organisation problems such as overlapping roles and poor team communication.",
+      "typical_requests": [
+        "Asking for an overview of digital strategies and tactics (social media, SEO, content, email marketing) that boost brand growth and online presence",
+        "Asking for details of the agency's digital strategy services, the working process, and case studies or success stories",
+        "Reporting that digital marketing campaigns are underperforming (low engagement, conversions or growth) despite optimisation, and requesting analysis of targeting and alternative strategies",
+        "Requesting upgrades to data analytics or digital strategy tools, for example real-time data, predictive insights and advanced reporting for investment decisions or campaign tracking",
+        "Asking for help integrating or optimising software and workflows, such as project management tools, task automation, Microsoft applications and enterprise devices",
+        "Reporting crashes or malfunctions in campaign management software after OS or system updates, even after restarts, reinstalls and updates",
+        "Asking how to combine digital marketing with e-commerce or media/storage tools to improve an online store or brand development",
+        "Reporting internal operational issues such as overlapping responsibilities after restructuring or team members excluded from communications, with a request for help or a call"
+      ]
+    }
+  },
+  "tag:customer_feedback": {
+    "ok": true,
+    "parsed": {
+      "missing_information": [
+        "Which specific product, service or platform and version the feedback or request refers to",
+        "The business goals, target audience and budget for the marketing or analytics work",
+        "Timeframe and metrics showing when engagement or traffic dropped and by how much",
+        "Details of recent changes made before the issue started, such as software updates, campaign settings or integrations",
+        "Account, plan or contract details and the number of users",
+        "Whether the message is a complaint, suggestion or request for service, and the desired outcome"
+      ],
+      "products_mentioned": [
+        "Digital marketing and marketing agency services",
+        "Social media management and advertising campaigns",
+        "Marketing automation and email marketing platforms",
+        "Data analytics and machine learning tools",
+        "Databases",
+        "Project management SaaS and dashboard",
+        "Document e-signature software",
+        "Developer tools and IDEs",
+        "Music production software",
+        "VR hardware",
+        "Projectors and healthcare IT environments",
+        "Network gateways and routers"
+      ],
+      "summary": "Although labelled as customer feedback, most emails are requests for advice, information or improvements rather than reviews or opinions. Customers mainly want guidance on digital marketing and brand growth, data analytics for investment decisions, and help with falling campaign engagement or analytics that stopped updating, plus questions on project management SaaS features, pricing and scalability. A few suggest product or website improvements such as better notifications, integrations and clearer pricing.",
+      "typical_requests": [
+        "Ask for recommendations and best practices to improve digital marketing, brand visibility and brand growth, including social media, content and SEO",
+        "Request guidance on using data analytics tools to optimize investment strategies or sales approaches",
+        "Report a sudden drop in online engagement, website traffic or campaign performance and ask for help diagnosing and fixing it",
+        "Report that campaign analytics or dashboards have stopped updating after platform or software changes",
+        "Ask for details on project management SaaS features, pricing plans, discounts, scalability and customer case studies",
+        "Suggest product or website improvements such as better task notifications, clearer pricing information, software updates or integration with other tools",
+        "Ask for support resources, tutorials or security best practices for specific software or hardware",
+        "Ask for an overview of the company's marketing agency services"
+      ]
+    }
+  },
+  "tag:data_recovery": {
+    "ok": true,
+    "parsed": {
+      "missing_information": [
+        "Exact start time, duration and frequency of the problem",
+        "Which specific products, users or locations are affected",
+        "Error messages, logs or monitoring data",
+        "Details of the recent update or configuration change and when it happened",
+        "Whether any data was actually lost and whether usable backups exist",
+        "Scope of the suspected breach and which systems or records may be exposed"
+      ],
+      "products_mentioned": [
+        "Cloud SaaS platforms",
+        "Project management SaaS",
+        "Data analytics and investment analysis platforms",
+        "Medical records and hospital systems",
+        "Relational databases such as MySQL, SQL Server and Oracle",
+        "E-commerce and CMS platforms",
+        "Developer tools",
+        "Accounting software",
+        "Firewalls and antivirus tools",
+        "Servers and network infrastructure",
+        "Mobile apps",
+        "Smart home and consumer devices"
+      ],
+      "summary": "Despite the topic label, almost none of these emails ask to restore lost data or about backups; only one asks for backup advice. Most report service outages, slowdowns, crashes or connectivity problems on SaaS and analytics platforms, often blamed on server overload or software conflicts, while others report suspected security breaches at healthcare organizations. Customers typically describe basic troubleshooting already done (restarts, cache clearing, updates) and ask for investigation and a lasting fix.",
+      "typical_requests": [
+        "Investigate and permanently fix recurring outages, slowdowns or crashes on a SaaS or project management platform, especially at peak times",
+        "Resolve slow or unreliable data analytics and financial analysis systems suspected of software conflicts or integration problems",
+        "Help with suspected unauthorized access or data breaches affecting patient or medical records, including recommended security steps",
+        "Restore connectivity or access to tools and dashboards after a recent update, network change or configuration change",
+        "Report an incident or outage and its status, often with a note that restarts and log checks were already done",
+        "Advise on securing a database holding sensitive data, including encryption, access control and backup procedures"
+      ]
+    }
+  },
+  "tag:documentation_training": {
+    "ok": true,
+    "parsed": {
+      "missing_information": [
+        "Exact product names, versions and the environment or hosting setup in use",
+        "The goal and scope of the integration or project, and the data involved",
+        "Steps already tried and their results, such as which settings, data sources or models were changed",
+        "Specific metrics, time frames or error symptoms for engagement drops and inconsistent reports",
+        "Applicable compliance or regulatory requirements and the size or type of organisation",
+        "Preferred contact method, availability for a call and the customer's plan or account details"
+      ],
+      "products_mentioned": [
+        "CRM platform",
+        "Project management SaaS platform",
+        "Web frameworks (Django, Laravel, Express.js)",
+        "Databases (Cassandra, Oracle)",
+        "Container and orchestration platforms (Docker, Kubernetes)",
+        "Data analytics and statistics software",
+        "Machine learning libraries",
+        "Team collaboration and video meeting tools",
+        "Issue tracking software",
+        "Endpoint security software",
+        "Note-taking and workspace apps",
+        "Wearable device integrations"
+      ],
+      "summary": "Customers mostly ask for guidance, documentation and best practices rather than for fixes to a specific fault. The main themes are step-by-step integration of software platforms (CRM, project management, frameworks, databases), securing sensitive medical data, and using data analytics or digital marketing to improve investment decisions and brand engagement. A smaller group describes falling engagement or inconsistent analytics results and wants troubleshooting advice, and a few ask about billing or plans.",
+      "typical_requests": [
+        "Step-by-step integration guides, requirements and limitations for connecting tools such as CRM, project management, collaboration and analytics software or development frameworks",
+        "Best practices for securing sensitive medical or patient data, including encryption, access control, backups and regulatory compliance",
+        "Recommendations and resources on using data analytics to optimise investment and sales decisions",
+        "Digital marketing and brand growth advice covering social media, SEO, content, tools and case studies",
+        "Help with declining digital engagement or poor campaign performance after algorithm changes, with advice on next steps",
+        "Guidance for troubleshooting inconsistent or inaccurate analytics and forecast results after data re-imports and recalibration",
+        "Detailed information on SaaS platform features, customisation, workflow automation and third-party integrations",
+        "Information on plans, billing cycles, payment methods and how integrations are charged"
+      ]
+    }
+  },
+  "tag:feature_requests": {
+    "ok": true,
+    "parsed": {
+      "missing_information": [
+        "Which specific product, tool and version the customer is using or wants to integrate",
+        "Whether the request is for new functionality, help with an existing feature, or pre-sales information",
+        "Current setup and environment (operating system, hosting, existing integrations, plan or licence)",
+        "Exact goal or business use case and expected outcome of the integration or feature",
+        "Error messages, steps already tried and API permissions or credentials in place",
+        "Scale, urgency and preferred contact method or timing"
+      ],
+      "products_mentioned": [
+        "Project management SaaS platforms (e.g. Monday.com, ClickUp, JIRA)",
+        "Web frameworks and runtimes (Node.js, Django)",
+        "Databases and search engines (Cassandra, Elasticsearch, Apache Hadoop)",
+        "Data analytics and machine learning tools (DataRobot, Alteryx, Scikit-learn)",
+        "Accounting and billing software (Sage Accounting, billing analytics)",
+        "Collaboration and communication tools (Cisco Webex Meetings, Discord)",
+        "Document signing software (DocuSign)",
+        "Marketing automation (ActiveCampaign)",
+        "Content management systems (TYPO3)",
+        "Healthcare IT systems and IoT sensors (EMR, PACS, smart water leak detectors)",
+        "Audio software and hardware (Cubase, sound card)",
+        "Source code hosting (GitHub)"
+      ],
+      "summary": "Although filed under feature requests, most emails are requests for information or guidance rather than requests for new functionality. Customers mainly want integration instructions and documentation for connecting a project management SaaS platform with other tools, frameworks and databases, plus details on SaaS features and scalability. A smaller group asks for upgrades to existing integrations or hardware, or for advice on data analytics for investment optimisation and on digital brand strategy.",
+      "typical_requests": [
+        "Step-by-step instructions, documentation or tutorials for integrating a project management SaaS platform with a third-party tool, framework or database",
+        "Information on compatibility, system requirements, supported tools, limitations and common pitfalls of an integration",
+        "Details on SaaS project management features and scalability, such as Gantt charts, workflows, task tracking, real-time reporting and support for large teams",
+        "Requests to update or improve an existing integration, for example better data syncing, performance or feature compatibility across products",
+        "Advice on using data analytics and machine learning tools to optimise investment strategies, with features, benefits and case studies",
+        "Guidance on optimising or customising a project management tool for better workflows and collaboration",
+        "Requests for hardware or software upgrades or an assessment of the current setup to handle growing load",
+        "General advice on digital strategies, brand growth and gaming marketing, and questions about billing and payment options"
+      ]
+    }
+  },
+  "tag:general_support": {
+    "ok": true,
+    "parsed": {
+      "missing_information": [
+        "Exact product name, version and software or update version in use",
+        "Exact error messages, logs or screenshots, and when the problem started",
+        "Operating system, hardware model and environment details",
+        "Account, subscription or invoice identifiers and the dates and amounts of disputed charges",
+        "Specific integration goal, tools involved and current setup, including authentication method or data volume",
+        "Precise description of what was tried so far and the actual result, instead of generic statements like 'tried troubleshooting'"
+      ],
+      "products_mentioned": [
+        "Mac Mini and video editing software",
+        "Wireless scanner and home Wi-Fi network",
+        "Redis SaaS platform and API",
+        "GitHub and IFTTT",
+        "Notion and PDFfiller",
+        "Microsoft Dynamics 365",
+        "Alteryx and MySQL",
+        "RapidMiner",
+        "Salesforce CRM",
+        "SaaS project management platform",
+        "Investment analytics and optimization platform",
+        "Billing and subscription renewal system",
+        "Digital marketing tools",
+        "Laser projector and VR headset"
+      ],
+      "summary": "Customers contact general support for a mix of troubleshooting, integration guidance, billing problems and marketing or analytics advice. Many report that basic steps such as rebooting, clearing caches, reinstalling or updating software did not fix the issue, and they often suspect a software update, version conflict or system glitch. A large share of emails are how-to requests for step-by-step instructions, documentation and best practices rather than actual faults.",
+      "typical_requests": [
+        "Step-by-step instructions and documentation for integrating one tool or platform with another (databases, CRM, automation, analytics, project management)",
+        "Help diagnosing a persistent technical fault such as crashes, slowdowns, sync failures or data discrepancies after basic troubleshooting failed",
+        "Investigation of billing errors such as duplicate or unexpected charges, wrong subscription renewals and outdated payment or billing details",
+        "Guidance, tutorials, webinars and best practices for using analytics or investment data platforms",
+        "Advice on digital marketing strategy, campaign targeting and brand growth, sometimes framed as a product issue",
+        "Help connecting a hardware device such as a scanner to a home Wi-Fi network",
+        "Review of a support ticket or incident that appears misclassified or mishandled, and requests for next steps"
+      ]
+    }
+  },
+  "tag:hardware_issues": {
+    "ok": true,
+    "parsed": {
+      "missing_information": [
+        "Exact make, model, and firmware or driver version of the affected device",
+        "Precise error messages, logs, or crash dumps and when the problem occurs",
+        "Operating system and software versions, and which updates were installed just before the problem began",
+        "Network setup details, such as topology, number of affected devices, and whether the problem affects all users or only some",
+        "Detailed account of the troubleshooting steps already taken and their results",
+        "Hardware health and load data, such as temperatures, resource utilisation, and drive status"
+      ],
+      "products_mentioned": [
+        "RAID controller",
+        "Routers and WLAN network equipment",
+        "Servers",
+        "GPU and graphics drivers",
+        "Sound card",
+        "Bluetooth keyboard",
+        "Chromebook and laptops",
+        "VR headset",
+        "Data analytics tools",
+        "Video conferencing and collaboration software",
+        "Creative and video software",
+        "Databases and SaaS platforms"
+      ],
+      "summary": "Customers, mostly from finance, healthcare, and marketing organisations, report hardware-related problems such as intermittent network and device connectivity, system crashes during heavy workloads, and compatibility issues after updates. Most have already tried restarts, driver or firmware updates, and reinstalls without success, and they ask for further troubleshooting guidance. A smaller group asks for integration guidance, hardware upgrades, or scaling advice, and some emails about security breaches or SaaS performance only loosely relate to hardware.",
+      "typical_requests": [
+        "Help with intermittent network or connectivity drops (routers, WLAN, network equipment, Bluetooth peripherals) that persist after restarts and updates",
+        "Troubleshooting for crashes or malfunctions of data analytics systems during heavy processing, suspected to be caused by GPU, driver, or overheating problems",
+        "Help resolving compatibility problems between hardware, drivers, and software following recent updates or integration",
+        "Fixes for peripheral issues such as sound card audio dropouts or keyboard connection problems",
+        "Guidance for storage hardware faults such as RAID controllers losing drives and causing degraded arrays",
+        "Advice or step-by-step guides for integrating new hardware and software into SaaS environments",
+        "Requests for hardware or software upgrades to improve processing power and analytics capability",
+        "Advice on scaling servers and capacity to handle peak load, slowdowns, and downtime"
+      ]
+    }
+  },
+  "tag:infrastructure_performance": {
+    "ok": true,
+    "parsed": {
+      "missing_information": [
+        "Exact product, version and environment affected",
+        "Precise error messages, logs or timestamps showing when the problem started",
+        "Number of affected users or systems and the business impact",
+        "Details of recent changes such as updates, migrations or infrastructure modifications",
+        "Concrete performance metrics, such as load times, traffic volumes or resource usage",
+        "Exact scope of the request, for example which integration, data sources or parameters, and the desired outcome or deadline"
+      ],
+      "products_mentioned": [
+        "SaaS project management platform",
+        "Data analytics and investment optimization system",
+        "Databases (MySQL, Cassandra)",
+        "Elasticsearch search indexing",
+        "Cloud infrastructure and Kubernetes (IBM Cloud)",
+        "Infrastructure as code deployment tooling (Terraform)",
+        "E-commerce and accounting platforms (Shopware, WooCommerce, Sage)",
+        "Collaboration and design tools (PowerPoint, JIRA, Figma)",
+        "Enterprise Wi-Fi and network equipment",
+        "USB storage devices",
+        "Healthcare records and billing systems",
+        "Marketing agency reporting platform"
+      ],
+      "summary": "Customers, mostly businesses using a scalable SaaS project management platform and related data analytics tools, write about slowness, crashes and outages that often follow infrastructure changes, upgrades or database migrations. Others ask for integration guidance, documentation and scalability options, or for tuning of analytics and investment optimization models. Most say they have already restarted servers or devices, cleared caches or updated software, and they want an urgent fix or guidance.",
+      "typical_requests": [
+        "Report slow performance, frequent crashes or unavailability of the SaaS platform, especially at peak usage, and ask for help with scalability and stability",
+        "Ask for guidance on integrating the platform with other systems (e-commerce, accounting, cloud, container platforms), including APIs, plugins, documentation and best practices",
+        "Report service disruptions or intermittent delays after infrastructure upgrades, migrations or configuration changes, and ask for root cause analysis and next steps",
+        "Report data discrepancies or integration errors across data sources that affect analytics, investment optimization or billing accuracy",
+        "Request tuning or updating of data analytics models and parameters to improve forecast accuracy",
+        "Ask for pre-sales information on features, scalability, pricing, customization, support and case studies",
+        "Ask for step-by-step configuration help for infrastructure and network setups such as databases, Kubernetes or secure Wi-Fi",
+        "Report device or software problems such as undetected USB drives or malfunctioning digital tools"
+      ]
+    }
+  },
+  "tag:integration_compatibility": {
+    "ok": true,
+    "parsed": {
+      "missing_information": [
+        "Exact product names, versions and the version of the update, firmware or API that preceded the problem",
+        "Exact error messages, logs, or screenshots and when the issue first started",
+        "Which systems, tools or devices are being connected and how (API, connector, middleware, authentication method)",
+        "Scope and size of the problem, such as affected users, records, devices or time period",
+        "Detailed list of troubleshooting steps already taken and their results",
+        "Technical environment and infrastructure details, such as hosting, operating system and deployment setup"
+      ],
+      "products_mentioned": [
+        "SaaS project management platform",
+        "Smart home hub and connected devices",
+        "Workflow automation platform",
+        "Container orchestration platform",
+        "E-commerce platform",
+        "ERP system",
+        "Data analytics and in-memory database tools",
+        "Programming language runtime",
+        "Billing and payment systems",
+        "Investment analytics and optimization tools",
+        "Collaboration and messaging apps",
+        "Video editing software"
+      ],
+      "summary": "Customers contact support either to ask for step-by-step documentation and best practices for connecting a product with third-party tools and platforms, or to report integration and synchronization failures that began after a software, firmware or API update. Many of the problem reports come from business users in finance, marketing and healthcare, and describe billing or data discrepancies, outages and crashes that remain unresolved after basic troubleshooting such as restarting systems, clearing caches or rolling back the update.",
+      "typical_requests": [
+        "Request for step-by-step integration guides and documentation for connecting a SaaS project management platform or analytics tool with third-party services (e.g. automation tools, container platforms, e-commerce or ERP systems)",
+        "Questions about available APIs, data formats, API key configuration, authentication, data migration, and technical requirements or limitations before an integration",
+        "Report of devices, products or data sets that no longer synchronize, or of duplicated records, after a firmware, software or API update",
+        "Report of intermittent outages, crashes or malfunctions across integrated applications suspected to be compatibility conflicts caused by a recent update",
+        "Report of billing errors, inaccurate charges or inconsistent analytics and forecast data believed to result from integration or data synchronization faults",
+        "Request for help after rollback, restart, cache clearing or reinstall has not fixed the problem, often with urgency because of business impact",
+        "Inquiry about updating or upgrading systems (billing, security protocols, software integrations) to work across multiple products and meet compliance needs"
+      ]
+    }
+  },
+  "tag:marketing_campaigns": {
+    "ok": true,
+    "parsed": {
+      "missing_information": [
+        "Which campaigns, channels or platforms are affected and the date range of the problem",
+        "Concrete performance metrics, such as the targets set and the results achieved",
+        "Target audience definition and the targeting or segmentation settings in use",
+        "Exact error messages, software versions and recent changes for platform or integration failures",
+        "Whether the customer wants consulting advice, a product recommendation or technical support",
+        "Account or contract details and the specific billing changes requested"
+      ],
+      "products_mentioned": [
+        "Digital advertising campaigns",
+        "Social media platforms",
+        "SEO tools",
+        "Email marketing",
+        "Content creation and video editing software",
+        "Project management software",
+        "Analytics and reporting tools",
+        "Customer relationship management systems",
+        "Campaign management platforms",
+        "API integrations",
+        "Gaming PC product marketing",
+        "Billing and payment processing for marketing services"
+      ],
+      "summary": "Customers, mostly marketing agencies and brand owners, write about digital marketing campaigns that underperform on visibility, engagement or conversions, or about technical problems with campaign platforms. A large share ask for general information on digital strategies such as social media, content, SEO, email and analytics, or for advice on improving targeting and strategy. A few emails cover tool integration, analytics upgrades and billing changes tied to marketing services.",
+      "typical_requests": [
+        "Review an underperforming digital campaign and explain why visibility, engagement or conversions fell short",
+        "Advise on improving audience targeting, segmentation and messaging after earlier adjustments had little effect",
+        "Provide an overview of digital strategies and methods for brand growth (social media, content marketing, SEO, email, influencer work)",
+        "Help troubleshoot failures or outages on campaign platforms, including integration, API and server problems after updates",
+        "Recommend or integrate analytics and reporting tools to measure campaign performance and support data-driven decisions",
+        "Explain how to connect marketing and project tools (for example video creation with project management) to streamline workflow",
+        "Update or adjust billing details and pricing for marketing services or digital products",
+        "Schedule a call or discussion to go through a campaign or strategy in detail"
+      ]
+    }
+  },
+  "tag:network_connectivity": {
+    "ok": true,
+    "parsed": {
+      "missing_information": [
+        "Exact error messages and when the problem started",
+        "Which users, devices, locations or network segments are affected",
+        "Software version and whether a recent update or configuration change preceded the problem",
+        "Frequency and timing of the failures, including peak-hour patterns",
+        "Network details such as connection type, router or firewall model and VPN configuration",
+        "Logs or screenshots, and details on the troubleshooting already done"
+      ],
+      "products_mentioned": [
+        "SaaS project management platform",
+        "Collaboration and video conferencing tools",
+        "VPN",
+        "Routers and mesh Wi-Fi systems",
+        "PostgreSQL database server",
+        "Data analytics platform",
+        "Digital marketing and e-commerce software",
+        "Messaging applications",
+        "Projectors and displays",
+        "HDMI cables and sound cards",
+        "External storage drives",
+        "Electronic medical record systems"
+      ],
+      "summary": "Customers, mostly business and healthcare, finance and marketing organisations, report intermittent connectivity, login, sync and performance problems with SaaS tools such as project management platforms, often at peak times or after a recent update. They usually say they have already restarted devices or servers, cleared caches, checked network settings and updated software without success. A smaller group asks for guidance on securing hospital networks and medical data, or on optimising network devices.",
+      "typical_requests": [
+        "Fix intermittent or sporadic connection failures in a SaaS project management platform, often after a recent software update",
+        "Resolve slow performance, outages or login failures during peak usage, with suspected server overload",
+        "Restore connectivity or data sync between devices and integrated tools such as collaboration, video and messaging apps",
+        "Fix access problems with business data, such as medical records or financial data, across several devices or services",
+        "Help with VPN, router, database or firewall connection errors that persist after restarts and reconfiguration",
+        "Request guidance on securing hospital networks and patient data, including Wi-Fi setup, encryption, firewalls and compliance standards",
+        "Advice on optimising network and storage performance of consumer and office devices such as routers, projectors and sound cards",
+        "Update maintenance and outage notification procedures for a SaaS platform"
+      ]
+    }
+  },
+  "tag:privacy_compliance": {
+    "ok": true,
+    "parsed": {
+      "missing_information": [
+        "Which specific product, system or version is affected or in scope",
+        "Whether the sender is a customer, a healthcare organization or a third party, and the organization's size and location",
+        "Which regulations or jurisdictions apply (HIPAA, HITECH, state or national laws)",
+        "For suspected breaches: when it began, which systems and data are affected, and logs or alert details",
+        "What measures are already in place and what has already been tried",
+        "Preferred contact method and availability, and the urgency or desired timeline"
+      ],
+      "products_mentioned": [
+        "Firewalls and network security tools",
+        "Data encryption and secure storage solutions",
+        "Hospital and healthcare information systems (EHR, laboratory information systems)",
+        "Medical billing and payment systems",
+        "Customer relationship management (CRM) software",
+        "Business and ERP platforms",
+        "Relational databases",
+        "Linux servers",
+        "Cloud hosting platforms",
+        "Consumer or endpoint antivirus software",
+        "Translation tools used in spreadsheets",
+        "Data analytics and integration tools",
+        "Web application frameworks"
+      ],
+      "summary": "Customers, mostly from hospitals and healthcare organizations, ask how to protect sensitive patient and medical data and how to meet regulations such as HIPAA. Most emails request best practices, documentation or details on the security measures and certifications of products and services. A smaller group reports suspected breaches or unauthorized access that firewall updates and password resets did not stop, and asks for urgent help.",
+      "typical_requests": [
+        "Best practices and protocols for keeping medical data confidential, intact and available (encryption, access control, auditing, network security)",
+        "Information on compliance certifications and adherence to regulations such as HIPAA and HITECH",
+        "Security and compliance features of a specific platform or tool (CRM, database, web framework, analytics or translation tools) when used with patient data",
+        "Help with a suspected breach or repeated unauthorized access attempts that initial measures such as firewall updates and password resets did not resolve",
+        "Request to review, update or strengthen existing security protocols, with a plan covering software updates, patching, staff training and timelines",
+        "Overview of the company's healthcare security and hospital management services, including consulting, integration, support, case studies and experience",
+        "Guidance on secure storage and transmission of data for billing and payment processes in healthcare",
+        "Documentation or resources on incident response procedures and staff data security training"
+      ]
+    }
+  },
+  "tag:product_information": {
+    "ok": true,
+    "parsed": {
+      "missing_information": [
+        "Exact product name, version and plan or edition",
+        "Specific error messages, timestamps and how often the problem occurs",
+        "Details of the environment (operating system, hardware, network setup, integrated systems)",
+        "Which third-party tools or systems they want to integrate and what the intended use case is",
+        "Company size, number of users or the scope of the pricing or plan needed",
+        "Whether the message is a question, a fault report or a feature request, and what outcome or urgency they expect"
+      ],
+      "products_mentioned": [
+        "Project management SaaS platform",
+        "Data analytics and investment analytics platform",
+        "Digital marketing and strategy tools",
+        "Smart water leak detectors",
+        "Healthcare systems (EMR, PACS)",
+        "Document scanner",
+        "Network switches",
+        "Databases and backend services (PostgreSQL, Firebase)",
+        "Billing and payment processing system",
+        "Design and media software",
+        "Smart kitchen appliances and cameras",
+        "Collaboration applications"
+      ],
+      "summary": "Customers mostly use this channel for questions about what products and SaaS platforms can do, especially integrations with third-party tools or hardware, data analytics for investment work, and pricing or billing plans. Many emails are actually incident reports (outages, crashes, data discrepancies, reporting errors) or feature and security improvement requests that were filed as general product questions. Sectors that recur are healthcare, finance and marketing agencies, and many messages are short, generic or template-like with little technical detail.",
+      "typical_requests": [
+        "Ask how to integrate a SaaS platform or hardware device with third-party tools, including APIs, webhooks, connectors, data formats and limitations",
+        "Request documentation, setup guidance and configuration settings for combining specific products or tools, including in regulated healthcare settings",
+        "Ask for information, case studies or examples of data analytics solutions for investment and financial analysis",
+        "Request pricing tiers, billing options and payment plans for project management software",
+        "Report outages, crashes, intermittent disconnections or reporting failures on SaaS and analytics platforms after restarts and updates did not help",
+        "Report data discrepancies in investment analytics or invoice and billing amounts and ask for investigation",
+        "Request new or improved features, such as predictive modeling and machine learning in analytics, or stronger security for medical data systems",
+        "Ask for advice on digital marketing strategy and campaign optimisation"
+      ]
+    }
+  },
+  "tag:sales_inquiries": {
+    "ok": true,
+    "parsed": {
+      "missing_information": [
+        "Company size, industry and number of users or team members",
+        "Specific services, product or plan the customer is interested in",
+        "Budget, timeline and expected purchase volume",
+        "Business goals and target audience for the marketing or analytics work",
+        "Current tools, systems or platforms the product must integrate with or be compatible with",
+        "Whether the customer wants a quote, a demo or general information, and preferred contact details"
+      ],
+      "products_mentioned": [
+        "Digital marketing services",
+        "Digital strategy and brand growth consulting",
+        "Social media management",
+        "SEO and content creation services",
+        "SaaS project management software",
+        "Data analytics services for investment optimization",
+        "Accounting software (QuickBooks Online)",
+        "CRM and marketing automation platform (Microsoft Dynamics 365)",
+        "Music production software (Cubase)",
+        "Smart baby monitor product",
+        "Team collaboration features",
+        "Third-party integrations"
+      ],
+      "summary": "Customers write mostly before buying, asking for details on digital marketing and brand-growth services, a SaaS project management platform, and data analytics or investment optimization offerings. They want service scope, pricing and plans, discounts, free trials or demos, case studies and onboarding or training information. A noticeable share of emails are really requests for advice on underperforming marketing campaigns rather than sales questions, and several are very short and vague.",
+      "typical_requests": [
+        "Detailed information on digital marketing and digital strategy services (social media, SEO, content creation, email marketing) for brand growth",
+        "Pricing tiers, packages, billing cycles and payment options for the SaaS project management platform",
+        "Discounts and promotions, such as annual payment, long-term commitment, bulk or large-team discounts",
+        "Free trials, demos, tutorials and training or support resources for new users",
+        "Case studies, success stories and examples of past campaigns, plus how campaign success is measured",
+        "Features, integrations, compatibility, customization, security and scalability of software products",
+        "Information on data analytics and investment optimization tools and services, including cost and integration with existing software",
+        "Guidance on improving underperforming marketing campaigns, which is not a sales question but arrives in this category"
+      ]
+    }
+  },
+  "tag:security_incidents": {
+    "ok": true,
+    "parsed": {
+      "missing_information": [
+        "Exact time and how the incident was detected, including the alert source",
+        "Which specific systems, software and versions are affected",
+        "Whether patient data was actually accessed or exposed, and how many records or users are involved",
+        "Details of the actions already taken and their results, with dates",
+        "Whether the incident is still ongoing, and which logs or scan results are available",
+        "Whether regulators or affected individuals have been notified, and the customer's contact person and preferred time for a call"
+      ],
+      "products_mentioned": [
+        "Hospital and medical data systems",
+        "Electronic health records",
+        "Databases and big data platforms",
+        "NAS storage systems",
+        "Firewalls and network configuration",
+        "Antivirus and malware scanning tools",
+        "Security patches and software updates",
+        "Network monitoring tools",
+        "CRM and project management software",
+        "Cloud and SaaS platforms",
+        "User authentication and password systems",
+        "System logs"
+      ],
+      "summary": "Most emails come from healthcare providers and hospitals reporting suspected or confirmed breaches, unauthorized access attempts, malware, or data leaks affecting medical data systems. Customers usually list the first steps they have already taken, such as patching, password resets, antivirus scans and firewall changes, and say the problem persists. They ask for urgent help with investigation, containment and next steps. A smaller number ask for security protocols or hardening guidance, and some emails in the sample are off-topic billing, performance or login issues.",
+      "typical_requests": [
+        "Report a suspected or confirmed data breach or data leak involving patient or medical records and ask for urgent help resolving it",
+        "Report unauthorized access attempts, possibly from phishing, malware, weak firewall settings or compromised credentials, and ask for an investigation",
+        "Ask for guidance on next steps and containment after patches, password resets, antivirus scans or system restarts did not resolve the problem",
+        "Ask for an assessment of the scope of the breach and the vulnerabilities that were exploited, such as outdated protocols or unpatched software",
+        "Request documentation of security measures and protocols, including encryption, access controls and breach notification procedures, to meet compliance and privacy requirements",
+        "Request stronger security measures, security reviews or staff training, and ask to be told what actions have been taken",
+        "Ask for status updates or to schedule a call to discuss the incident and ongoing concerns"
+      ]
+    }
+  },
+  "tag:security_threats": {
+    "ok": true,
+    "parsed": {
+      "missing_information": [
+        "Date, time and duration of the incident and when it was first noticed",
+        "Exact systems, devices, software and versions affected",
+        "Evidence of the breach or error messages, and relevant log excerpts",
+        "Which data was exposed or accessed and how many records or users are affected",
+        "Details of the actions already taken, and whether they changed anything",
+        "Current security setup and the compliance requirements that apply"
+      ],
+      "products_mentioned": [
+        "Antivirus software",
+        "Firewalls and network equipment",
+        "Hospital and medical records systems",
+        "Smart security cameras and other IoT devices",
+        "Smart home sensors and doorbells",
+        "Databases",
+        "CRM platforms",
+        "SaaS project management and collaboration tools",
+        "Data analytics and machine learning platforms",
+        "Billing systems",
+        "Cloud data and code storage tools",
+        "Mobile apps on Android"
+      ],
+      "summary": "Most emails come from healthcare organisations, mainly hospitals, reporting a suspected or confirmed data breach or unauthorised access attempt. They usually blame outdated software, weak protocols or misconfigured networks. They describe first steps already taken, such as updates, scans, firewall changes and password resets, and ask for help with containment, root cause and prevention. A smaller group asks for security and compliance documentation, best practices, or guidance on integrating antivirus and other tools, and a few report compatibility or access problems.",
+      "typical_requests": [
+        "Report of a suspected or confirmed data breach or unauthorised access attempt affecting patient or medical records, with a request for help containing it and finding the root cause",
+        "Report that the problem persists after the customer's own measures (software updates, security scans, firewall changes, password resets)",
+        "Request for recommendations to strengthen security: encryption, multi-factor authentication, access controls, regular audits, staff training, regular updates",
+        "Request for compliance information and documentation (HIPAA, GDPR, ISO 27001) for devices, CRM or software used in healthcare",
+        "Request for step-by-step instructions and recommended settings to integrate antivirus or security software into hospital or SaaS systems",
+        "Questions about how a product protects data confidentiality, integrity and availability and whether it is compatible with existing healthcare systems",
+        "Report of compatibility or access problems linked to security software, network configuration or drivers, such as crashes or intermittent access to patient data"
+      ]
+    }
+  },
+  "tag:service_outage": {
+    "ok": true,
+    "parsed": {
+      "missing_information": [
+        "Exact start time, duration and frequency of the outage",
+        "Which specific product, version, environment or user group is affected",
+        "Exact error messages, logs or screenshots",
+        "Details of recent changes, updates or deployments before the problem began",
+        "Precise description of the troubleshooting steps already tried and their results",
+        "Scale of business impact and urgency, including whether patient care or data loss is involved"
+      ],
+      "products_mentioned": [
+        "SaaS project management platform",
+        "Agile team collaboration tools",
+        "Kubernetes and CI/CD pipelines",
+        "Healthcare and hospital information systems",
+        "Financial or investment data analytics platform",
+        "Videoconferencing camera",
+        "Wi-Fi mesh router",
+        "Network switch",
+        "Databases and big data systems",
+        "CRM and marketing tools",
+        "E-commerce and email marketing platforms",
+        "Security and antivirus software"
+      ],
+      "summary": "Customers report services and systems that are down, intermittently unavailable or badly degraded, including SaaS and project management platforms, healthcare and hospital systems, financial analytics tools, and network or conferencing hardware. Most say the cause is unclear or suspected to be server overload, recent updates or outdated software, and that restarts, updates, cache clearing or scaling did not fix it. They ask for urgent help finding the root cause and a lasting fix, and some stress business or patient-care impact. A number of emails in this sample are really security incidents or data breaches, or reports of inconsistent results, rather than pure outages.",
+      "typical_requests": [
+        "Urgent help diagnosing the root cause of a platform or application that is down, unresponsive or intermittently unavailable",
+        "Fixing slow response times, timeouts or load delays during peak usage, with requests for more server capacity or better load distribution",
+        "Resolving recurring connectivity drops on network or conferencing hardware such as routers, switches and video cameras",
+        "Restoring access to critical healthcare or hospital systems, sometimes with a request for on-site technician dispatch",
+        "Finding the cause of failures that began after a recent software update, deployment or configuration change",
+        "Help with suspected data breaches or unauthorized access attempts that accompany or cause system disruption",
+        "Troubleshooting guidance or an action plan to prevent repeat outages and data loss",
+        "Investigating delayed or inconsistent analytics and reports caused by data integration or pipeline problems"
+      ]
+    }
+  },
+  "tag:updates_maintenance": {
+    "ok": true,
+    "parsed": {
+      "missing_information": [
+        "Exact product name, version and which update or patch was installed, with date and time",
+        "Exact error messages, logs or symptoms and when the problem began",
+        "Operating system, environment or hosting setup, and number of users or systems affected",
+        "Details of troubleshooting already tried and whether a rollback succeeded",
+        "Business impact and urgency, such as deadlines or critical operations affected",
+        "Details of the integrations involved and of any security incident, including dates and times"
+      ],
+      "products_mentioned": [
+        "Data analytics and investment optimization platforms",
+        "SaaS project management platform",
+        "Marketing and digital strategy tools",
+        "Websites and CMS plugins",
+        "Web hosting and servers",
+        "Audio production software",
+        "Data integration and machine learning tools",
+        "Third-party integrations and APIs",
+        "Medical and healthcare IT systems",
+        "Device drivers and peripherals such as touchscreens and webcams",
+        "Operating systems and security software",
+        "Software development and e-commerce tools"
+      ],
+      "summary": "Customers mostly report that systems such as analytics platforms, SaaS project management tools, marketing tools and websites crashed, slowed down, had outages or failed to sync after a recent software update, patch or plugin change. They say that restarts, cache clearing, reinstalls and rollbacks did not help, and they ask for help to diagnose and fix the problem quickly. A smaller number ask for advice on planning maintenance windows, request upgrades for outdated software, or raise security concerns about unpatched systems.",
+      "typical_requests": [
+        "Diagnose and fix crashes, slowdowns or intermittent outages that began after a recent software update, patch or plugin change",
+        "Help with data problems after an update, such as failed uploads, sync errors, integration failures or inconsistent analytics results",
+        "Advice on rolling back or reverting an update, or on updating outdated applications and tools correctly",
+        "Guidance and tools for scheduling maintenance windows, limiting downtime and notifying users in advance",
+        "Request to deploy upgrades or modernise outdated software, including security patches",
+        "Investigate security incidents or exposure linked to outdated software and recommend extra protection",
+        "Urgent restoration of service after outages during or following maintenance or server overload"
+      ]
+    }
+  }
+}

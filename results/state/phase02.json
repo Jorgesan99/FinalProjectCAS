@@ -1,0 +1,2527 @@
+{
+  "completed": "2026-11-29T15:35:54Z",
+  "mode": "live",
+  "phase": 2,
+  "runs": [
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1433-be7f",
+      "started": "2026-11-29T14:33:38Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1433-2dea",
+      "started": "2026-11-29T14:33:54Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1434-a841",
+      "started": "2026-11-29T14:34:37Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1435-e1dd",
+      "started": "2026-11-29T14:35:19Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1436-df45",
+      "started": "2026-11-29T14:36:02Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1437-3128",
+      "started": "2026-11-29T14:37:16Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1437-1fdc",
+      "started": "2026-11-29T14:37:59Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1438-7b9c",
+      "started": "2026-11-29T14:38:48Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1439-6b7a",
+      "started": "2026-11-29T14:39:32Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1440-3e33",
+      "started": "2026-11-29T14:40:15Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1441-ed8f",
+      "started": "2026-11-29T14:41:05Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1442-cf06",
+      "started": "2026-11-29T14:42:01Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1442-384e",
+      "started": "2026-11-29T14:42:45Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1443-3e12",
+      "started": "2026-11-29T14:43:34Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1444-6752",
+      "started": "2026-11-29T14:44:41Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1445-a922",
+      "started": "2026-11-29T14:45:29Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1446-a1e2",
+      "started": "2026-11-29T14:46:13Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1447-fb2c",
+      "started": "2026-11-29T14:47:21Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1448-902d",
+      "started": "2026-11-29T14:48:04Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1448-7f34",
+      "started": "2026-11-29T14:48:47Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1449-4921",
+      "started": "2026-11-29T14:49:35Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1449-98cd",
+      "started": "2026-11-29T14:49:50Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1450-b902",
+      "started": "2026-11-29T14:50:34Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1451-adf6",
+      "started": "2026-11-29T14:51:23Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1452-cf39",
+      "started": "2026-11-29T14:52:20Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1453-0b44",
+      "started": "2026-11-29T14:53:06Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1453-e856",
+      "started": "2026-11-29T14:53:49Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1454-0a29",
+      "started": "2026-11-29T14:54:32Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1454-7edd",
+      "started": "2026-11-29T14:54:51Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1455-9b03",
+      "started": "2026-11-29T14:55:34Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1456-869b",
+      "started": "2026-11-29T14:56:16Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1456-c2ec",
+      "started": "2026-11-29T14:56:59Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1457-3026",
+      "started": "2026-11-29T14:57:12Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1457-6885",
+      "started": "2026-11-29T14:57:56Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1458-89a6",
+      "started": "2026-11-29T14:58:39Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1459-4e8b",
+      "started": "2026-11-29T14:59:23Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1500-117e",
+      "started": "2026-11-29T15:00:08Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1500-796f",
+      "started": "2026-11-29T15:00:51Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1501-f312",
+      "started": "2026-11-29T15:01:34Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1502-b14a",
+      "started": "2026-11-29T15:02:17Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1503-543d",
+      "started": "2026-11-29T15:03:14Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1503-11f5",
+      "started": "2026-11-29T15:03:58Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1504-11e4",
+      "started": "2026-11-29T15:04:42Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1505-4b13",
+      "started": "2026-11-29T15:05:51Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1506-cd4e",
+      "started": "2026-11-29T15:06:34Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1507-e7cf",
+      "started": "2026-11-29T15:07:23Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1508-baa9",
+      "started": "2026-11-29T15:08:06Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1508-eaa0",
+      "started": "2026-11-29T15:08:51Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1509-7091",
+      "started": "2026-11-29T15:09:40Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1510-f203",
+      "started": "2026-11-29T15:10:23Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1511-6b5e",
+      "started": "2026-11-29T15:11:06Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1511-35ec",
+      "started": "2026-11-29T15:11:17Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1512-843c",
+      "started": "2026-11-29T15:12:00Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1513-677e",
+      "started": "2026-11-29T15:13:03Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1514-1bd1",
+      "started": "2026-11-29T15:14:38Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1515-6e74",
+      "started": "2026-11-29T15:15:17Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1515-2164",
+      "started": "2026-11-29T15:15:50Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1516-7bf4",
+      "started": "2026-11-29T15:16:18Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1516-f9dd",
+      "started": "2026-11-29T15:16:45Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1517-61d5",
+      "started": "2026-11-29T15:17:13Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1519-43cf",
+      "started": "2026-11-29T15:19:39Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1520-2cf0",
+      "started": "2026-11-29T15:20:00Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1520-19cf",
+      "started": "2026-11-29T15:20:30Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1520-5db2",
+      "started": "2026-11-29T15:20:53Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1521-e70f",
+      "started": "2026-11-29T15:21:35Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1522-c2f3",
+      "started": "2026-11-29T15:22:18Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1523-3f1b",
+      "started": "2026-11-29T15:23:05Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1523-38ce",
+      "started": "2026-11-29T15:23:16Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1523-ae94",
+      "started": "2026-11-29T15:23:59Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1524-486d",
+      "started": "2026-11-29T15:24:43Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1525-a665",
+      "started": "2026-11-29T15:25:46Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1526-c659",
+      "started": "2026-11-29T15:26:09Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1526-1fff",
+      "started": "2026-11-29T15:26:40Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1527-dd6c",
+      "started": "2026-11-29T15:27:09Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1527-a06e",
+      "started": "2026-11-29T15:27:32Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1527-f084",
+      "started": "2026-11-29T15:27:54Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1528-4e54",
+      "started": "2026-11-29T15:28:27Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1529-28f9",
+      "started": "2026-11-29T15:29:00Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1529-cbc3",
+      "started": "2026-11-29T15:29:13Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1529-dde0",
+      "started": "2026-11-29T15:29:35Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1530-5f2d",
+      "started": "2026-11-29T15:30:25Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1531-dde4",
+      "started": "2026-11-29T15:31:14Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1531-729e",
+      "started": "2026-11-29T15:31:28Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1532-67af",
+      "started": "2026-11-29T15:32:17Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1533-6fd2",
+      "started": "2026-11-29T15:33:29Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1533-1ead",
+      "started": "2026-11-29T15:33:38Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1534-cc45",
+      "started": "2026-11-29T15:34:21Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1535-15d0",
+      "started": "2026-11-29T15:35:04Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1535-97ab",
+      "started": "2026-11-29T15:35:11Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1535-0ebe",
+      "started": "2026-11-29T15:35:13Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1535-b4b6",
+      "started": "2026-11-29T15:35:17Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1535-c0df",
+      "started": "2026-11-29T15:35:20Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p2-20261129T1535-b9dd",
+      "started": "2026-11-29T15:35:49Z"
+    }
+  ],
+  "steps": {
+    "applicability_eval_v1": {
+      "attempts": 0,
+      "finished": "2026-11-29T15:35:08Z",
+      "result": {
+        "labelled": 439,
+        "mean_jaccard": 0.9593959243371009,
+        "pairs": 50,
+        "repeat_agreement": 0.96,
+        "status": "pass"
+      },
+      "started": "2026-11-29T15:35:08Z",
+      "status": "done"
+    },
+    "applicability_final": {
+      "attempts": 0,
+      "finished": "2026-11-29T15:35:09Z",
+      "result": {
+        "mean_jaccard": 0.9594,
+        "repeat_agreement": 0.96,
+        "selected": "applicability_v1",
+        "status": "pass"
+      },
+      "started": "2026-11-29T15:35:08Z",
+      "status": "done"
+    },
+    "applicability_prompt_v2": {
+      "attempts": 0,
+      "finished": "2026-11-29T15:35:08Z",
+      "result": {
+        "written": false
+      },
+      "started": "2026-11-29T15:35:08Z",
+      "status": "done"
+    },
+    "applicability_refine": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T15:35:08Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T15:35:08Z"
+    },
+    "applicability_refine_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T15:35:08Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T15:35:08Z"
+    },
+    "applicability_v1": {
+      "attempts": 0,
+      "chunks": [
+        {
+          "batch_id": "msgbatch_01GQrm3eKCAXWE4SqcKNwdwZ",
+          "custom_ids": [
+            "04fda63229d2ac732949cf605135eed397e3d2ab",
+            "089983219c9c48b0ab86d5e04f48110d88812e5f",
+            "0aa57876bf2a9ec52ecc2593e076fffdffe87f96",
+            "0ad4e1a90f61fae3b5f2f74fba953de396e5e307",
+            "0c265d969880201db4af06fd63945e114ce85bbd",
+            "0cd3e72f8bb84b7d3aa63f97fab22f579e76718f",
+            "0f0a27ddcdf29a7cbe538333b2284e67544d3dee",
+            "12f4e17a65a7218e739febd93166113224ef2dac",
+            "14891b6f468aeca12cb4137ebe74e49b3c07ee6c",
+            "1525d778c84bca708648018002444066ee06ef99",
+            "16a10bf9307439e5994e3b60f9311532cd8ecfda",
+            "1750f7dc761af4d310f46c3ea6192292f590e0cc",
+            "17f638efaa84f10db4877edd33fce04f066e5fb4",
+            "17f96527f624a5ad66f1d77bfcb4893673d7f3ef",
+            "1a081cc2c21c775dade5f3ac23e4e9b406337fc2",
+            "1b90a7cf9a04ace20ffac0cbec8561ea57998f28",
+            "1dfc38ac5b18735106b35aedcc5ad0cd8f19cf23",
+            "229182801f9c6958599d09ceaec58b6c70ab58d6",
+            "25d723c08236a8d0d7c7cc12e067027ecb3af488",
+            "275bae61ad1a31aa3c9e712eb298678c809093d8",
+            "285ba7d04ed12f935fb8bc344a2c3414e38ef80b",
+            "30cacc56ca302553ab4375f02a9a016570d6ad2f",
+            "368fb2bc5769c73433310877a6935d662d3959e3",
+            "36defb0d9c176b050106ad78588a67bf09b0f64f",
+            "36f565f2a2a9a362e52c1fd13474019551b502f9",
+            "3a5549c404a41e375b8f6cfbd75628f96558ea3f",
+            "3e8eb8fef93442ac8012c48d04ff79b1d59e613d",
+            "42effdf1f69dd80e35d661827ed3aa9fdcd73e35",
+            "44af7067c33ee53d3475cec6c318801fcb1f8d5c",
+            "48cbd947a4f1e62d6366f6dc272270ed54acb045",
+            "4a5c7619b42207d881815ff824725ff65ad0061f",
+            "4b4afb59308c739f7409be1cd17667e1d7af5179",
+            "4b5509d37815ef9f1d9bf25d29bb342a706ae91c",
+            "545e346b357fd1fc873d2c1a93ffc1b204e21e62",
+            "557d4cb327713919b31ebc1d07c61cab2bcf0b84",
+            "56a6ff097c42e8030b82022171f5552665277105",
+            "5c69ff071c79ef5d7193ebced3d14d2c430f968f",
+            "625b912319fecda586f855bb52c5bdd7469503a6",
+            "6332449941b5525c8f91ea8afdbe4589b694ab73",
+            "648908cc91b821a1df094783aa314200053c3c30",
+            "6722999439d309fd16603383c17896bfcd01e72a",
+            "69c8b28be41399879360847611eb1c1a368b1427",
+            "72a0be0d1b5e7c154c558dd4ccbee6023fb58689",
+            "73c2826127fa5c908915f2b5216215ad64365fb1",
+            "7433d53c39c5f8a1c84108b4f31d33e08b71ce6a",
+            "7513e86640a817c954b543098a930962fb367d5a",
+            "756302b58f11a69f1427da74967139953eba167e",
+            "774c339924d26952aa2bc7ea74cbe2bd9cf0d710",
+            "78de8bd46ed1adca3c7ff7d16af7123cdb28c3cf",
+            "7cf924ee78733ae2b33f0b1a48c6bc9422262961",
+            "7ecd2eca8bb1feb1b30b3c5403b07340ab326b04",
+            "84427dfb0bc859432ca4ddfd439d3dde410d827b",
+            "84e6d02eb9cb98479a717a468532341c4f69c544",
+            "85e6cc0270257a9e135ff4243a4314b9fd90fb7b",
+            "87812449ea157fb8b4c83590876555287f87bd09",
+            "8cfdbe8f406307b03acc50bd42ec5c5a2efa55e3",
+            "909285841e0009d02cba343bc082dfd1390e5772",
+            "914ca4f8f46b9af2a9b9748eec421a83b5e689f7",
+            "95ad25cacfc97b3a0e77ec8fde019cc040461465",
+            "9889a4bc631bdf03dedd3882f9c7f6e60a93f873",
+            "9a88476a63654d912f2c60f582928100132a8e5a",
+            "9f2d76e6bc33938c7990955f0259d0f9eaecad83",
+            "9f8d95a6079ea868b878942b5425e429cb9671ce",
+            "a16d8f35b6eab02b51ec36840afc7684f9ace3ce",
+            "a2b860d75a5581e426826ed9a7ab91decbcbdd2b",
+            "a4c9d5441d9d4a9c1dd7f7b59d51310be0ad0030",
+            "a7e1133c02f22299c51b5006b1c301ed8495521c",
+            "abc9a0c23795e6c859a62a95611bb85bbd3a8e4c",
+            "ace202ff5afa27362c829f4f0b25483e868b6ead",
+            "ae76c31c16fe2600c540bf9aead9ca77aaadde2b",
+            "afb59392d30d8975521d80cb8d40469fbab5c9a7",
+            "b07994d80042f984398479e932ec030d9b58f78f",
+            "b1c419edd59f38703b24fa7e71948d882d27664b",
+            "b5aa8ee309991db8e60b681b44651e1a9b482f4d",
+            "bd59d7cad9d35af46afe873ee6f61ab7bfaf3f5a",
+            "c5bbad078b32c1f760d2edabdd50cf8736eaf14f",
+            "c687c44b96881fbbf8ede803b798e2bf5a494acb",
+            "c69ebcea0430ebfa9a3168f1a2bc0117e50c4d8b",
+            "c7466c8394491befe0ee28959076608933509e8e",
+            "c785c07dde484d2556983d63e19d3b03e12f774f",
+            "cafbc44a095bd61e843b16d1f5a7ec24ad25dc6b",
+            "cbaa6c5c884fd6346fbc4399ed27e9a85f82795d",
+            "cded27f033d791a2020613b052774be957dc09cf",
+            "cdf3d14c4bf199ed76e39389d6dd8684dd11b363",
+            "cf47a923dde5c577ce72259b3a97cc27eba5b90f",
+            "d04eace542e025336bba8dd982384cfa525061b1",
+            "d096b5db4f7c99697695e7be2d29cce8240dd219",
+            "d15ebfef1e8f7423e2fdc8ca7552f2014c44e5c2",
+            "d2fcb667ff38fa4508c7d20fb4f64513260c1953",
+            "d4491e04205e5ad56224d9e74f2d9ad8cd11573f",
+            "d4deab981be3193c0d21af79be494aeb7fb0ed1e",
+            "d65fae8d2d59fc34f235cd2dbaecf159840ccdbf",
+            "d8e493a3b3b0fd1835575a5b685dafb5ef93decc",
+            "df6b9c4bafe38805b99b398241871a13ca7c5393",
+            "dfd42aeeadbc2ecc0e5c3bb237826b9ac15d61c9",
+            "e24b27d7429518fd6cfbec3fddff777884d42a36",
+            "e5e9bb25ee79ad12f48a3f50895417704621a4a0",
+            "e8c1ac6873ce4b7a5135e785d2e5cf2f3b1cd0b9",
+            "e9150aac058dc55b2295af7722ba9cb500d7a6ed",
+            "eb52785b4cc8fc4c891aa3b9dc6fcd305829e881",
+            "f1dd20847c5b07f668badaa341eb288587efa8f9",
+            "f3af3da56cc55247fcb7ddd39ed817adc8f0d75f",
+            "f4b6bdbb1041ccef9b9a204dab7d21590c911a37",
+            "f84d84c66bd628f6198f3d29ee88b58ca4daa82b",
+            "f9f6618c45c9788b5f37890a8e0b9fd615b1fe5f",
+            "fc56b36f3c2e23c20a8d4b0d8a12d2160a2e701f",
+            "fdf419196eb3ac50cebf68e604308646087ef6a2",
+            "ff3544cc5f3df34ab7ff688df1f39926d347892d"
+          ],
+          "halvings": 0,
+          "part": 0,
+          "provider": "anthropic",
+          "size": 108,
+          "status": "collected",
+          "submitted": "2026-11-29T15:29:23Z"
+        }
+      ],
+      "finished": "2026-11-29T15:32:34Z",
+      "last_poll": "2026-11-29T15:31:35Z",
+      "result": {
+        "failed": 3,
+        "items": 439,
+        "ok": 436
+      },
+      "status": "done",
+      "submitted": "2026-11-29T15:29:23Z"
+    },
+    "applicability_v1_repeat": {
+      "attempts": 0,
+      "chunks": [
+        {
+          "batch_id": "msgbatch_01BBZmUjaQnErUxR5GbgkeX4",
+          "custom_ids": [
+            "1571bc0224be88a654a66729586742ba3b0c646b",
+            "1876357684f0c308c58a15adfbf51b086c884775",
+            "2d2dc5fefbd23b4eae60c722128a376e085f3177",
+            "2dd857a2a661be3237e80a7fa19f06b35edb14f1",
+            "33f273016e4274e6cd5f08ea49b727f3f21ac819",
+            "3b6da60d3f76433296eb2e94af330550e492dff5",
+            "3f0d333f05e118b55c319bc559adee4c96eb1759",
+            "5c4d0457c1d26f2bebcc180c9c140b8e560e17a4",
+            "6cc5ac435d6638ca383e571c2b561c3f4cfdb13b",
+            "7c46aefda29d6c67b34298a12366456a48ca591e",
+            "8636160a19fbe57ec6e38006870d1d812042cfea",
+            "8dc1223984f985689ded65ffd2bd928d6645fe97",
+            "93e4550fbaf2025cd453e79bfc688e4edd5fc25c",
+            "c7c5dcc46ee08e39bca57803a95dd2babcb6e0d1",
+            "c9705932dde185eb5a1b641d2d8d5d8365ae683b",
+            "e07845ec4eb469ec1545a26e3a16a3faf083ae8f"
+          ],
+          "halvings": 0,
+          "part": 0,
+          "provider": "anthropic",
+          "size": 16,
+          "status": "collected",
+          "submitted": "2026-11-29T15:29:43Z"
+        }
+      ],
+      "finished": "2026-11-29T15:32:46Z",
+      "last_poll": "2026-11-29T15:31:36Z",
+      "result": {
+        "failed": 1,
+        "items": 50,
+        "ok": 49
+      },
+      "status": "done",
+      "submitted": "2026-11-29T15:29:44Z"
+    },
+    "applicability_v1_repeat_retry": {
+      "attempts": 0,
+      "chunks": [
+        {
+          "batch_id": "msgbatch_01MMhUExTBPBMCUSYatanZED",
+          "custom_ids": [
+            "1d0984b82e9f0cd7d0cf43b43000cc758a72e7ec"
+          ],
+          "halvings": 0,
+          "part": 0,
+          "provider": "anthropic",
+          "size": 1,
+          "status": "collected",
+          "submitted": "2026-11-29T15:32:47Z"
+        }
+      ],
+      "finished": "2026-11-29T15:35:08Z",
+      "last_poll": "2026-11-29T15:34:23Z",
+      "result": {
+        "failed": 0,
+        "items": 1,
+        "ok": 1
+      },
+      "status": "done",
+      "submitted": "2026-11-29T15:32:47Z"
+    },
+    "applicability_v1_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T15:32:44Z",
+      "result": {
+        "failed": 0,
+        "items": 3,
+        "ok": 3
+      },
+      "status": "done",
+      "submitted": "2026-11-29T15:32:39Z"
+    },
+    "applicability_v2": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T15:35:08Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T15:35:08Z"
+    },
+    "applicability_v2_repeat": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T15:35:08Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T15:35:08Z"
+    },
+    "applicability_v2_repeat_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T15:35:08Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T15:35:08Z"
+    },
+    "applicability_v2_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T15:35:08Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T15:35:08Z"
+    },
+    "catalogue": {
+      "attempts": 0,
+      "finished": "2026-11-29T14:57:02Z",
+      "result": {
+        "model": 321,
+        "model_values_not_verbatim": 0,
+        "pattern": 3
+      },
+      "started": "2026-11-29T14:57:02Z",
+      "status": "done"
+    },
+    "company_0": {
+      "attempts": 0,
+      "chunks": [
+        {
+          "batch_id": "msgbatch_01U5Dfj2V8LjZgJyAjj6EvTG",
+          "custom_ids": [
+            "b59653f269568d1c42137448623dfae16f3735b4"
+          ],
+          "halvings": 0,
+          "part": 0,
+          "provider": "anthropic",
+          "size": 1,
+          "status": "collected",
+          "submitted": "2026-11-29T14:36:07Z"
+        }
+      ],
+      "finished": "2026-11-29T14:38:03Z",
+      "last_poll": "2026-11-29T14:37:18Z",
+      "result": {
+        "failed": 0,
+        "items": 1,
+        "ok": 1
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:36:07Z"
+    },
+    "company_0_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T14:38:04Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:38:04Z"
+    },
+    "company_1": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T14:38:05Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:38:05Z"
+    },
+    "company_1_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T14:38:05Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:38:05Z"
+    },
+    "company_2": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T14:38:05Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:38:05Z"
+    },
+    "company_2_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T14:38:05Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:38:05Z"
+    },
+    "company_eval_0": {
+      "attempts": 0,
+      "finished": "2026-11-29T14:38:05Z",
+      "result": {
+        "attempt": 0,
+        "problems": 0
+      },
+      "started": "2026-11-29T14:38:04Z",
+      "status": "done"
+    },
+    "company_eval_1": {
+      "attempts": 0,
+      "finished": "2026-11-29T14:38:05Z",
+      "result": {
+        "attempt": 0,
+        "problems": 0
+      },
+      "started": "2026-11-29T14:38:05Z",
+      "status": "done"
+    },
+    "company_eval_2": {
+      "attempts": 0,
+      "finished": "2026-11-29T14:38:05Z",
+      "result": {
+        "attempt": 0,
+        "problems": 0
+      },
+      "started": "2026-11-29T14:38:05Z",
+      "status": "done"
+    },
+    "company_write": {
+      "attempts": 0,
+      "finished": "2026-11-29T14:38:05Z",
+      "result": {
+        "name": "Quillmere Digital Solutions",
+        "problems": [],
+        "tokens": 324
+      },
+      "started": "2026-11-29T14:38:05Z",
+      "status": "done"
+    },
+    "cov_select": {
+      "attempts": 0,
+      "finished": "2026-11-29T14:54:36Z",
+      "result": {
+        "accepted": [],
+        "rejected": [],
+        "tokens": 14742
+      },
+      "started": "2026-11-29T14:54:35Z",
+      "status": "done"
+    },
+    "coverage_eval": {
+      "attempts": 0,
+      "finished": "2026-11-29T14:54:35Z",
+      "result": {
+        "rate": 1.0,
+        "regenerate": []
+      },
+      "started": "2026-11-29T14:54:35Z",
+      "status": "done"
+    },
+    "freeze": {
+      "attempts": 0,
+      "finished": "2026-11-29T15:35:09Z",
+      "result": {
+        "frozen": [
+          "technical_doc.md",
+          "technical_facts.json",
+          "company_profile.md",
+          "layers",
+          "rule"
+        ]
+      },
+      "started": "2026-11-29T15:35:09Z",
+      "status": "done"
+    },
+    "gate": {
+      "attempts": 0,
+      "finished": "2026-11-29T15:35:54Z",
+      "result": {
+        "status": "pass",
+        "tests": 14
+      },
+      "started": "2026-11-29T15:35:52Z",
+      "status": "done"
+    },
+    "layer_apply_1": {
+      "attempts": 0,
+      "finished": "2026-11-29T15:04:51Z",
+      "result": {
+        "changes": 97,
+        "removed": 23
+      },
+      "started": "2026-11-29T15:04:51Z",
+      "status": "done"
+    },
+    "layer_apply_2": {
+      "attempts": 0,
+      "finished": "2026-11-29T15:08:57Z",
+      "result": {
+        "changes": 22,
+        "removed": 4
+      },
+      "started": "2026-11-29T15:08:57Z",
+      "status": "done"
+    },
+    "layer_consistency_0": {
+      "attempts": 0,
+      "chunks": [
+        {
+          "batch_id": "msgbatch_01BQkAhsvTER4EtfPcnANTX4",
+          "custom_ids": [
+            "c964f387d7d610aebc331e6a2b9ec5306320936b"
+          ],
+          "halvings": 0,
+          "part": 0,
+          "provider": "anthropic",
+          "size": 1,
+          "status": "collected",
+          "submitted": "2026-11-29T14:59:32Z"
+        }
+      ],
+      "finished": "2026-11-29T15:02:22Z",
+      "last_poll": "2026-11-29T15:01:36Z",
+      "result": {
+        "failed": 0,
+        "items": 1,
+        "ok": 1
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:59:32Z"
+    },
+    "layer_consistency_0_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T15:02:22Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T15:02:22Z"
+    },
+    "layer_consistency_1": {
+      "attempts": 0,
+      "chunks": [
+        {
+          "batch_id": "msgbatch_01DZ8GBY5JycTJXxh6kKGGJA",
+          "custom_ids": [
+            "246cb030bf8a57d89a6dce2f4c6c80f58956c077"
+          ],
+          "halvings": 0,
+          "part": 0,
+          "provider": "anthropic",
+          "size": 1,
+          "status": "collected",
+          "submitted": "2026-11-29T15:04:53Z"
+        }
+      ],
+      "finished": "2026-11-29T15:06:38Z",
+      "last_poll": "2026-11-29T15:05:53Z",
+      "result": {
+        "failed": 0,
+        "items": 1,
+        "ok": 1
+      },
+      "status": "done",
+      "submitted": "2026-11-29T15:04:53Z"
+    },
+    "layer_consistency_1_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T15:06:38Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T15:06:38Z"
+    },
+    "layer_consistency_2": {
+      "attempts": 0,
+      "chunks": [
+        {
+          "batch_id": "msgbatch_01RJohsf9PnC9ptfNwKgKy26",
+          "custom_ids": [
+            "b8a9bfcdba383968f766a6a2d7001b42b7c8d5ad"
+          ],
+          "halvings": 0,
+          "part": 0,
+          "provider": "anthropic",
+          "size": 1,
+          "status": "collected",
+          "submitted": "2026-11-29T15:08:59Z"
+        }
+      ],
+      "finished": "2026-11-29T15:11:09Z",
+      "last_poll": "2026-11-29T15:10:25Z",
+      "result": {
+        "failed": 0,
+        "items": 1,
+        "ok": 1
+      },
+      "status": "done",
+      "submitted": "2026-11-29T15:08:59Z"
+    },
+    "layer_consistency_2_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T15:11:09Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T15:11:09Z"
+    },
+    "layer_draft_0": {
+      "attempts": 0,
+      "finished": "2026-11-29T14:59:30Z",
+      "result": {
+        "by_type": {
+          "form": 4,
+          "guideline": 29,
+          "qa": 86
+        },
+        "items": 119
+      },
+      "started": "2026-11-29T14:59:30Z",
+      "status": "done"
+    },
+    "layer_final": {
+      "attempts": 0,
+      "finished": "2026-11-29T15:29:15Z",
+      "result": {
+        "items": 91,
+        "removed_final": 15,
+        "total_tokens": 7089
+      },
+      "started": "2026-11-29T15:29:13Z",
+      "status": "done"
+    },
+    "layer_fix_1": {
+      "attempts": 0,
+      "chunks": [
+        {
+          "batch_id": "msgbatch_01XopPEEW9JdXTf145ty4X48",
+          "custom_ids": [
+            "04a070cadcaa53eb292c808bdae0a691be041f3a",
+            "0988da5fada0664d2517588345c0725e135c1e3e",
+            "0cdd727765c30e4522513cf4bcf4d0274ed5064e",
+            "0d316a3ffc2578c19f724c289b0c0a420fdd7f1f",
+            "1a61d800c5a4d30062cfd6037f5ff6668f5b7f63",
+            "4114bc9c8cbd369d04f5dda9783c1c3c8fe85aee",
+            "472f0417f4670decdc8d3f15b826218ef991002a",
+            "52a16157bf5d4e154b549b6094fb694bde06e253",
+            "5ace1c2077288a90e3c383bf4c2403120970f1b8",
+            "5fedc0d665e09527bb70b08f2a8eb4da5c83f042",
+            "6886414673ce06d1f66b0a4672b7f6c69a3070d3",
+            "7cfead628084c2cb981d1ace8d895c15edc8ca63",
+            "7f746df20e86b6daddd04b0654e251a95a8bc464",
+            "8c336efd100b0d49711714a35574e752514df6a3",
+            "8eac334381de91facad8075b15aca7c2d0e22463",
+            "a7145b51eebdc64b8c9acf9ba5a8312dd2d7898f",
+            "adfc01a9dcbe4c6bb9020596a7fffdc7c3e3b039",
+            "b34202e345dd419165afc502347d230aa3e43022",
+            "baf881a453d56c48c03e3c0a4398e1050f67a251",
+            "d3cd8d631b7d1615c24d1ebb136be9c1213ce879",
+            "de915c76408acd89639f4c8854ef6c583e63fe66",
+            "ea10f35182e74eee490f5622428412443e8d905e",
+            "eb1fed44a9cc96ea3164a51b772f920bc2cc838c",
+            "f835e703f22f696efa1d3083035444c4e2150704"
+          ],
+          "halvings": 0,
+          "part": 0,
+          "provider": "anthropic",
+          "size": 24,
+          "status": "collected",
+          "submitted": "2026-11-29T15:02:26Z"
+        }
+      ],
+      "finished": "2026-11-29T15:04:48Z",
+      "last_poll": "2026-11-29T15:04:01Z",
+      "result": {
+        "failed": 0,
+        "items": 24,
+        "ok": 24
+      },
+      "status": "done",
+      "submitted": "2026-11-29T15:02:26Z"
+    },
+    "layer_fix_1_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T15:04:51Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T15:04:50Z"
+    },
+    "layer_fix_2": {
+      "attempts": 0,
+      "chunks": [
+        {
+          "batch_id": "msgbatch_011pVn4Q1ZFXNXoMeXd7dA6a",
+          "custom_ids": [
+            "0a056c6be2e7749af6174bca429a039ea01f84b5",
+            "22c0d2a33fe29e87c7bc227c3abf14f708aec345",
+            "34e4871ec85847e89c27982d1e4750f3bbb9fa1f",
+            "3c8ccb39941e99c5393585a60c8dd8bf93dc39be",
+            "4523ba9e4b98a13d98cdc1b65dfd18de5e8210b7",
+            "5697693bf1bd36ae6e3c585d4151530ac517ca92",
+            "5c3cb02bd8484baa836afe6df6ed11250b8d0834",
+            "6fdc98a2b242f06b181fd3c77505bda3de298ac5",
+            "933d60d625eccc1e89904bf5fb91ed619912f84c",
+            "c1977e0e112d61a54e6b981c663cbe96da4fc17a",
+            "e34efef89df77eca9f403ab8ea4714c8e82fd39f"
+          ],
+          "halvings": 0,
+          "part": 0,
+          "provider": "anthropic",
+          "size": 11,
+          "status": "collected",
+          "submitted": "2026-11-29T15:06:41Z"
+        }
+      ],
+      "finished": "2026-11-29T15:08:55Z",
+      "last_poll": "2026-11-29T15:08:08Z",
+      "result": {
+        "failed": 0,
+        "items": 11,
+        "ok": 11
+      },
+      "status": "done",
+      "submitted": "2026-11-29T15:06:41Z"
+    },
+    "layer_fix_2_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T15:08:57Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T15:08:56Z"
+    },
+    "layer_prefinal": {
+      "attempts": 0,
+      "finished": "2026-11-29T15:19:41Z",
+      "result": {
+        "failing": [
+          "tag:feature_requests",
+          "tag:general_support",
+          "tag:infrastructure_performance",
+          "tag:sales_inquiries",
+          "tag:security_incidents"
+        ],
+        "items": 89
+      },
+      "started": "2026-11-29T15:19:39Z",
+      "status": "done"
+    },
+    "layer_repair": {
+      "attempts": 0,
+      "chunks": [
+        {
+          "batch_id": "msgbatch_015zeGr7bPABP6mdhdLBVvSD",
+          "custom_ids": [
+            "1a2db5d9c28245dee33badd9a0a14ce3f57a045b",
+            "46cea8f0f96fcc10a21e9eb58554a731f9595ced",
+            "a4097ade042093587df68c510da1327c9e69a05a",
+            "b587075fbc34a2618ce16017d03880426f4c64af",
+            "b6e1533ff814f6bfafb305015aec3681f160f845"
+          ],
+          "halvings": 0,
+          "part": 0,
+          "provider": "anthropic",
+          "size": 5,
+          "status": "collected",
+          "submitted": "2026-11-29T15:19:44Z"
+        }
+      ],
+      "finished": "2026-11-29T15:22:22Z",
+      "last_poll": "2026-11-29T15:21:38Z",
+      "result": {
+        "failed": 0,
+        "items": 5,
+        "ok": 5
+      },
+      "status": "done",
+      "submitted": "2026-11-29T15:19:44Z"
+    },
+    "layer_repair_apply": {
+      "attempts": 0,
+      "finished": "2026-11-29T15:22:22Z",
+      "result": {
+        "repaired": [
+          "tag:feature_requests",
+          "tag:general_support",
+          "tag:infrastructure_performance",
+          "tag:sales_inquiries",
+          "tag:security_incidents"
+        ]
+      },
+      "started": "2026-11-29T15:22:22Z",
+      "status": "done"
+    },
+    "layer_repair_consistency": {
+      "attempts": 0,
+      "chunks": [
+        {
+          "batch_id": "msgbatch_0124as8jz6Whefk4h9jq2BUY",
+          "custom_ids": [
+            "259e0e3c6395301190a4e1b4669693ba99dd2c33"
+          ],
+          "halvings": 0,
+          "part": 0,
+          "provider": "anthropic",
+          "size": 1,
+          "status": "collected",
+          "submitted": "2026-11-29T15:22:24Z"
+        }
+      ],
+      "finished": "2026-11-29T15:24:45Z",
+      "last_poll": "2026-11-29T15:24:02Z",
+      "result": {
+        "failed": 0,
+        "items": 1,
+        "ok": 1
+      },
+      "status": "done",
+      "submitted": "2026-11-29T15:22:24Z"
+    },
+    "layer_repair_consistency_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T15:24:46Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T15:24:45Z"
+    },
+    "layer_repair_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T15:22:22Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T15:22:22Z"
+    },
+    "layer_repair_trace": {
+      "attempts": 0,
+      "chunks": [
+        {
+          "batch_id": "msgbatch_01RvVkGREYevsq5dEupbnPj6",
+          "custom_ids": [
+            "10ad1df2480c3ee63a1c6c974491d5f7a50cd45a",
+            "2443ba08fa6ca1706c81f6c3c4c90acfb7ad2652",
+            "84de3fd2a146116cf5472e9ff7439348a416656b",
+            "b86463fe2eaffaa318db8043fbc2b68922ec6810",
+            "ef8556561d8d606fcee690387f0a2c6131069b4c"
+          ],
+          "halvings": 0,
+          "part": 0,
+          "provider": "anthropic",
+          "size": 5,
+          "status": "collected",
+          "submitted": "2026-11-29T15:22:23Z"
+        }
+      ],
+      "finished": "2026-11-29T15:24:01Z",
+      "last_poll": "2026-11-29T15:23:18Z",
+      "result": {
+        "failed": 0,
+        "items": 5,
+        "ok": 5
+      },
+      "status": "done",
+      "submitted": "2026-11-29T15:22:23Z"
+    },
+    "layer_repair_trace_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T15:24:02Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T15:24:01Z"
+    },
+    "layer_review_0": {
+      "attempts": 0,
+      "finished": "2026-11-29T15:02:23Z",
+      "result": {
+        "high": 0,
+        "issues": 3,
+        "sections_with_problems": 24,
+        "unsupported_items": 7
+      },
+      "started": "2026-11-29T15:02:22Z",
+      "status": "done"
+    },
+    "layer_review_1": {
+      "attempts": 0,
+      "finished": "2026-11-29T15:06:39Z",
+      "result": {
+        "high": 3,
+        "issues": 11,
+        "sections_with_problems": 11,
+        "unsupported_items": 2
+      },
+      "started": "2026-11-29T15:06:38Z",
+      "status": "done"
+    },
+    "layer_review_2": {
+      "attempts": 0,
+      "finished": "2026-11-29T15:12:04Z",
+      "result": {
+        "high": 7,
+        "issues": 16,
+        "sections_with_problems": 13,
+        "unsupported_items": 2
+      },
+      "started": "2026-11-29T15:12:03Z",
+      "status": "done"
+    },
+    "layer_trace_0": {
+      "attempts": 0,
+      "chunks": [
+        {
+          "batch_id": "msgbatch_017Hsy7gLf47fcnhcCTBLBn5",
+          "custom_ids": [
+            "0dc63b294cfd663c7c21622437ea57c8dd52564a",
+            "12b47a5011f2cb6974564581592f48366bc7f64e",
+            "1c3b8838f0d4bbe6efd137ae29939e712d925486",
+            "202a4c748ef2f51bd4fc534e6ef020b71f09ca86",
+            "26c2178ae1741f0a4f2a1f06c8ce0fc807fff2ba",
+            "303ee0a36b484cf8ce8ed33e9bb7e7d7010e992c",
+            "3198d9a299c7d37f262ccf7464a033ff8bbf94ff",
+            "3498db5aee34ba83ea1fc9073fcf62b0aeeb80ff",
+            "3ade21fe1466b6b09c0f2ebfd9f71d7415bc00f1",
+            "3b7484a54cf1385e29e54eae4db6d61234e2f0ee",
+            "3d1f8960bc924d334282f1b7c62eee49f204c233",
+            "4f3563957b279ec1c8928f9f71ef8777dbe8c4f2",
+            "8aadaaffaba1a292351e5a17afef6d58f66069d2",
+            "99fe46f901cf09e937b7a849788b3ef1c10b9884",
+            "9a54df46d3733c14287df86b2bf02b60ed2ea81d",
+            "ab5a3be994c5357699824fbdd702df96bf9bad95",
+            "ad40033f4294e01b2110fc1d98fad6e159fde4a7",
+            "c1e8ad91cec405feb3d818e697e4d21dc8fa1194",
+            "c9d65742e203c3f9a2093e9fa157e64b76cbc1b5",
+            "d498cb42145e49f39f4881d31263a4b2def6f2f0",
+            "d64a8c478c61dee5e8f7d88244e04c2d519297a5",
+            "db5a260ea36dac5002af92fb58114372af6ba208",
+            "e41d39045f8934a33094da9e7cbddd37e1fda5ea",
+            "e7659e4f58ce3a314b8bc3c5a85260b6bfdd9326",
+            "e854b89e4fca7545e0d3693df0af84974dbe1cbc",
+            "f8e1c94c9fd391266ba4920fb08b849968028574",
+            "fb8c7c48d84cad61a37ff6fb1b22266b5d482776"
+          ],
+          "halvings": 0,
+          "part": 0,
+          "provider": "anthropic",
+          "size": 27,
+          "status": "collected",
+          "submitted": "2026-11-29T14:59:32Z"
+        }
+      ],
+      "finished": "2026-11-29T15:02:20Z",
+      "last_poll": "2026-11-29T15:01:36Z",
+      "result": {
+        "failed": 0,
+        "items": 27,
+        "ok": 27
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:59:32Z"
+    },
+    "layer_trace_0_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T15:02:21Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T15:02:20Z"
+    },
+    "layer_trace_1": {
+      "attempts": 0,
+      "chunks": [
+        {
+          "batch_id": "msgbatch_01Yb6iEGRqac51PXMZMWUueg",
+          "custom_ids": [
+            "06b286f69cf2b24241e7f9e6f926486b4a09b5bd",
+            "0c11817eb90494ca12f99e9807164b606d154b07",
+            "0ce3fd54d807b248c325d365081ecdb055e814a4",
+            "15e2e2e53d88885adb59ab67670ef5025c4f4a13",
+            "20d06db689f418aac08c532f6065f99d548e7999",
+            "216ea5d5ba5447588e7992fc2eb8766f8ee86c0c",
+            "327dea8f516b640ed3c69f7ac0dc08a0e7bcb740",
+            "3bd1f74214bf1efd4013cdbe3a9e9787712214c1",
+            "3d9e293fdf8cb2114566d90c864b1cc580e6d5c5",
+            "5483c164367d6dea2fa41eeea294b357ea0ddc7e",
+            "5daf8f3621c566d237632322020b901605ee4c7c",
+            "64a648ffb2dfcf0496f90c6adc4133f222e966f6",
+            "a245ba5eb155fce4942d5c920c015e6cdc896ff6",
+            "b9a517fdbf2eb79fe3982821999be94c076b3177",
+            "ba0a1663864aa1a4ea911cae0416d8375791ff3b",
+            "c14669a1c51a59ad0bde07644b978413af695be3",
+            "cc7bad883c080d98846eabc66556ab8e85b39613",
+            "ceeb8cf5fdb1cb00303a96e8f5d97cc051c14579",
+            "d1e579b8c12a6793496467fff2d164af094cc816",
+            "d324cf6a526d2e831ce48664257cd5eeaf80dec1",
+            "d8a5fc83885d3327bd9ad4cd89e7d894db7e7a71",
+            "dd16da867b696ef58defe0a447df1c20dc02eadf",
+            "ee293f694f477ad7acf5f422f76515904e6459df",
+            "efe8be716735a91304c1e7e27ddad18663cc4711"
+          ],
+          "halvings": 0,
+          "part": 0,
+          "provider": "anthropic",
+          "size": 24,
+          "status": "collected",
+          "submitted": "2026-11-29T15:04:52Z"
+        }
+      ],
+      "finished": "2026-11-29T15:06:37Z",
+      "last_poll": "2026-11-29T15:05:53Z",
+      "result": {
+        "failed": 0,
+        "items": 27,
+        "ok": 27
+      },
+      "status": "done",
+      "submitted": "2026-11-29T15:04:52Z"
+    },
+    "layer_trace_1_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T15:06:37Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T15:06:37Z"
+    },
+    "layer_trace_2": {
+      "attempts": 0,
+      "chunks": [
+        {
+          "batch_id": "msgbatch_01QVFBgHzdYh691YKTnm6rzh",
+          "custom_ids": [
+            "367844b5f0cfd29961e59b7a4f8b02b4f5821383",
+            "5480f05236fe4e46248404961565e1b7d494b0f6",
+            "5d58d91421264f62f63a47d7271d8cac69bf0184",
+            "7b9f1759ccbb17cdbd770bbaa60227ba70f970a4",
+            "7cc86dd65b3f671b89aca4dece52f3c38d2794d5",
+            "7cf92669da8ee865d5fc3c27c38843f72b552ba9",
+            "905c4c4e5fdd9e8c7c45e2834ffa8bcd81e3a9f2",
+            "b09700a9228d1749c87b3f9af690c9dbcfd3beee",
+            "b2788b0b1bd2dc5d50541f8ff5b3a194c55c3b2e",
+            "b9d6bd9af74eaaf9f86b40bf0d547e8fcaf83d86",
+            "d0371dec7a508240fa65a429388f5094c43638b1"
+          ],
+          "halvings": 0,
+          "part": 0,
+          "provider": "anthropic",
+          "size": 11,
+          "status": "collected",
+          "submitted": "2026-11-29T15:08:58Z"
+        }
+      ],
+      "finished": "2026-11-29T15:12:03Z",
+      "last_poll": "2026-11-29T15:11:19Z",
+      "result": {
+        "failed": 0,
+        "items": 27,
+        "ok": 27
+      },
+      "status": "done",
+      "submitted": "2026-11-29T15:08:58Z"
+    },
+    "layer_trace_2_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T15:12:03Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T15:12:03Z"
+    },
+    "layer_write": {
+      "attempts": 0,
+      "chunks": [
+        {
+          "batch_id": "msgbatch_01UUGCootFEWoj3tSP91ALaX",
+          "custom_ids": [
+            "028c8b0193f37b5c18d062ec6d011c214809c4cc",
+            "099974667a9d043ffe6f741d63da1f72ac2352a0",
+            "19b9818923b7ac99166ac9cff9fa573dc7df88b7",
+            "270efc5a78db42cf34c40765d25d7cd52ba1d6ab",
+            "389976e4ab4128156b738823de2b039c32de5c23",
+            "3b077b529999fad52eb285fa52e1fc4052f0c9eb",
+            "49c4041a6018fb5d709cfdb4def41d949b9afee7",
+            "4b47d8f95a69bebaac0f61b1d65d3b00a040d6a6",
+            "5a2e76b5730611abbb645da5c8197c47c08726c9",
+            "605e656b72d1b17767c7373856aaaf17f1aba3cc",
+            "71e5396f2bcb27b14cf96e0f83330c75ec6711f4",
+            "9fda581dd8b38aa5e74c230a875fa7aaae1e7533",
+            "bcd83b75d0d6b1c675a3295a7e138a448fc2e717",
+            "bcf8db646b8d6d14e58014fad22176f4ad0bcd48",
+            "c30d328cc4bfb699e6afa461125512f0e14e3b9b",
+            "cf2bb4d9e876a67df3edffa719f9144404621e20",
+            "df8632b974321cc625f0f3eea92724d8938aae9d",
+            "e414cce42e1bd3ba1db73e88026b8cf4281e556c",
+            "e59d668075cb4f6b7b7171b25ef2ef06a904c9ae",
+            "ea3c9b599d49edaa558d13a213bd7db82b3a5e0f",
+            "eb55afad92ef1f9a18e8a156b96aa83224ea6858",
+            "ef802e8ca5be1ed515a55c898191d2121327f55b",
+            "f8843031ca034bf89628e374dc7d74e377b7f491"
+          ],
+          "halvings": 0,
+          "part": 0,
+          "provider": "anthropic",
+          "size": 23,
+          "status": "collected",
+          "submitted": "2026-11-29T14:57:04Z"
+        }
+      ],
+      "finished": "2026-11-29T14:59:28Z",
+      "last_poll": "2026-11-29T14:58:42Z",
+      "result": {
+        "failed": 0,
+        "items": 23,
+        "ok": 23
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:57:04Z"
+    },
+    "layer_write_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T14:59:30Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:59:29Z"
+    },
+    "memoria": {
+      "attempts": 0,
+      "finished": "2026-11-29T15:35:52Z",
+      "result": {
+        "pdf": true,
+        "sections": [
+          "1",
+          "4",
+          "A"
+        ]
+      },
+      "started": "2026-11-29T15:35:49Z",
+      "status": "done"
+    },
+    "outline_0": {
+      "attempts": 0,
+      "chunks": [
+        {
+          "batch_id": "msgbatch_015u47nxHwzLgSQMF9J5W3Sf",
+          "custom_ids": [
+            "4f80db36a70a22edf8cdef2b9d15a3837c44fa41"
+          ],
+          "halvings": 0,
+          "part": 0,
+          "provider": "anthropic",
+          "size": 1,
+          "status": "collected",
+          "submitted": "2026-11-29T14:38:06Z"
+        }
+      ],
+      "finished": "2026-11-29T14:40:19Z",
+      "last_poll": "2026-11-29T14:39:34Z",
+      "result": {
+        "failed": 0,
+        "items": 1,
+        "ok": 1
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:38:06Z"
+    },
+    "outline_0_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T14:40:20Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:40:19Z"
+    },
+    "outline_1": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T14:40:20Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:40:20Z"
+    },
+    "outline_1_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T14:40:20Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:40:20Z"
+    },
+    "outline_2": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T14:40:20Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:40:20Z"
+    },
+    "outline_2_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T14:40:20Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:40:20Z"
+    },
+    "outline_eval_0": {
+      "attempts": 0,
+      "finished": "2026-11-29T14:40:20Z",
+      "result": {
+        "attempt": 0,
+        "problems": 0
+      },
+      "started": "2026-11-29T14:40:20Z",
+      "status": "done"
+    },
+    "outline_eval_1": {
+      "attempts": 0,
+      "finished": "2026-11-29T14:40:20Z",
+      "result": {
+        "attempt": 0,
+        "problems": 0
+      },
+      "started": "2026-11-29T14:40:20Z",
+      "status": "done"
+    },
+    "outline_eval_2": {
+      "attempts": 0,
+      "finished": "2026-11-29T14:40:20Z",
+      "result": {
+        "attempt": 0,
+        "problems": 0
+      },
+      "started": "2026-11-29T14:40:20Z",
+      "status": "done"
+    },
+    "outline_write": {
+      "attempts": 0,
+      "finished": "2026-11-29T14:40:21Z",
+      "result": {
+        "facts": 40,
+        "sections": 15,
+        "targets_total": 12500
+      },
+      "started": "2026-11-29T14:40:20Z",
+      "status": "done"
+    },
+    "profiles_sample": {
+      "attempts": 0,
+      "finished": "2026-11-29T14:33:38Z",
+      "result": {
+        "topics": 25,
+        "without_pool_emails": [
+          "situation:aggressive_tone"
+        ]
+      },
+      "started": "2026-11-29T14:33:38Z",
+      "status": "done"
+    },
+    "profiles_write": {
+      "attempts": 0,
+      "finished": "2026-11-29T14:36:05Z",
+      "result": {
+        "from_definition_only": [
+          "situation:aggressive_tone"
+        ],
+        "profiles": 25
+      },
+      "started": "2026-11-29T14:36:05Z",
+      "status": "done"
+    },
+    "summary": {
+      "attempts": 0,
+      "finished": "2026-11-29T15:35:10Z",
+      "result": {
+        "company": "Quillmere Digital Solutions"
+      },
+      "started": "2026-11-29T15:35:09Z",
+      "status": "done"
+    },
+    "td_coverage_0": {
+      "attempts": 0,
+      "chunks": [
+        {
+          "batch_id": "msgbatch_01BFaoyfbc1QKewgPZNMJBqN",
+          "custom_ids": [
+            "07dc806a8f35b16f1bdc0656d11035cfe19632a8",
+            "0b149f8673d27155de17f5736e4e08bf7f05e7c2",
+            "164ea0d9fb6961a24cc9ea888d938a9eaa0fe6e8",
+            "23c3813ab20e9881ace8c662b93bb6a856a3f092",
+            "27048578a31beb8c406518757b8aa15d7ac92559",
+            "30aa977e306793a58c075637f0d4d9a1e4f22a93",
+            "34b2da0fabdb9e3f56d4373f646d34b32026e585",
+            "36a1804d63fc9452647c19dc04fd37dbda3da5de",
+            "37d7284ce97382fcac3bde830764618001c5329f",
+            "384e7d90ddc0d7907836d76166324ef56bd50301",
+            "3b2b4ae5276b9911f10a4f8c624a7798aa48f9f4",
+            "3d54b319477eb45b2e7dd6c8e618220ca27abf65",
+            "445820e7fe0dce354ee6796a0b29dcd64f27498f",
+            "4aa0d2f898cf76a1e5fd69b22c9df3086943f2fb",
+            "4c8462db91ec0a734ff91168b2dddacc0f82a04e",
+            "4de87072392192aa9ebbf5f070e78308854e05ef",
+            "4fd5665c7c2441a32da503645b701ee006c97b1e",
+            "5acd303df0504bf3a9a136a6b3bd51ed02570517",
+            "66b8ad706b123a7f23d57b13c2f8a1ad3994bc5b",
+            "6b7ca7582c592a66a4a7faf1659fdab155959f0a",
+            "6ec990880d3549c44644e62f929877ff2b4036bd",
+            "6efb8ac0426b10f1341b16d549b47cba19b00ac2",
+            "72d360f2b5ede2391a86ea6856a8f2e0b9a46008",
+            "84f72a6570e3b8ee3cd102e3aa0cb8e36bba395e",
+            "86460d9c7fdcca3e7e8ae35e4c296ff6b6dedbba",
+            "9807186198700c60405fe8b1f16f8401194f4d8d",
+            "a7483c3048b19f45b20b60cd8960c12c8e7c2dfa",
+            "a75175baf1166851836e1baec5cbe55e0564d8f2",
+            "b1910f28c9680211c8fcb1a5f39eea02177dfb0e",
+            "b1f887efea38ffcb7443e9cd4695be30be7c8a65",
+            "b5cf0f376cd322d6d186769f3d41c8bfcb3aebe0",
+            "bcf285c37118db1f891e6b2ab00d661d05041aa5",
+            "c108de1220e17cf3371c8186d2f941142943961e",
+            "c8789f154bead18988621c3d99804022dbd81d4d",
+            "cca291fc5e27420a240f9deecde08af6c03c4542",
+            "cda38c506e3a88963233a5a3ec86eb18ce0f11e5",
+            "ceb83fe5a9efcec9ac58b58ecb7725a8610d9920",
+            "d114dc239f3d6d3f6b9020d865ee10839728485c",
+            "d2af54053f9a33e1c11ce0f98bd57127d3e0540a",
+            "df5f7aa9735c67e3aa11685e9250b7690e034192",
+            "df79a6017b2dd7ea545269f71580665367222c58",
+            "e431a1cc8371b3cc369f1c4390d1d994d4ae8b2a",
+            "eb04049a05e617d658e4ad5198432d5ab83162a3",
+            "ebb16581ef89e6aa031faf1d5f18726b72c76704",
+            "ecce14cd113a0e941f76e2d2abb625e356087013",
+            "efe68f43bc56e137ed7b3014d1c86902b2c742f1",
+            "f1d7aa5b50360caab69619eb967527368d29e5ca",
+            "f3610dbd69e58ee56c1e83cb0bcfe0a31b64eeed",
+            "f51c0662b28e8dc3835b8d2ea9ebb7d3edfcf34e",
+            "fa518375c9f018162c84d0683d61b596dc131a9a"
+          ],
+          "halvings": 0,
+          "part": 0,
+          "provider": "anthropic",
+          "size": 50,
+          "status": "collected",
+          "submitted": "2026-11-29T14:52:25Z"
+        }
+      ],
+      "finished": "2026-11-29T14:54:35Z",
+      "last_poll": "2026-11-29T14:53:51Z",
+      "result": {
+        "failed": 0,
+        "items": 50,
+        "ok": 50
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:52:25Z"
+    },
+    "td_coverage_0_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T14:54:35Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:54:35Z"
+    },
+    "td_coverage_1": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T14:54:36Z",
+      "result": {
+        "failed": 0,
+        "items": 50,
+        "ok": 50
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:54:36Z"
+    },
+    "td_coverage_1_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T14:54:36Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:54:36Z"
+    },
+    "td_facts": {
+      "attempts": 0,
+      "chunks": [
+        {
+          "batch_id": "msgbatch_01BJX9LFuVJVVYfUFF9STA8o",
+          "custom_ids": [
+            "0e836bc81c2473ae0b9848a0ba571c321e34e431",
+            "13ba267fe021d3949f7bdc090fe81fcd8c46de52",
+            "1916172d9adb93888e901c8b5cf9c5fc09539e8c",
+            "32348a57452bb08d014e024a27703363c93f26db",
+            "48e7e724b4bd246cf27a7e6c2b3bcaf75f3f6c97",
+            "49c3a925497018c2e47c975e532c7f018e57f461",
+            "57e7abe43afc11ca5a63e1528e2f78845c0d635c",
+            "6ecaee389e89dd253f98437af85f098b05f32390",
+            "7a77141c1703dce9e0cd6eabc07a3437a88eb9f0",
+            "88e1c6ae57f1ea9cba7a4ebf39ebca81d4b7d3f5",
+            "952adcd6fc28e9585606aeb92f0d55e7ba4aac9d",
+            "b409c1279d8a2b59f71f9471dda600e3fbd16aa6",
+            "cb2318fe2c5bbfceeba2a65b344b31d397226a14",
+            "f7157e128f4dabf93349a3f0ed1021c7c0e05deb",
+            "ffc50ab979897c5436cf06e7b83e7810aceffba9"
+          ],
+          "halvings": 0,
+          "part": 0,
+          "provider": "anthropic",
+          "size": 15,
+          "status": "collected",
+          "submitted": "2026-11-29T14:54:37Z"
+        }
+      ],
+      "finished": "2026-11-29T14:57:02Z",
+      "last_poll": "2026-11-29T14:56:18Z",
+      "result": {
+        "failed": 0,
+        "items": 15,
+        "ok": 15
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:54:37Z"
+    },
+    "td_facts_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T14:57:02Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:57:02Z"
+    },
+    "td_final": {
+      "attempts": 0,
+      "finished": "2026-11-29T14:54:37Z",
+      "result": {
+        "coverage": 1.0,
+        "sections": 15,
+        "tokens": 14742
+      },
+      "started": "2026-11-29T14:54:36Z",
+      "status": "done"
+    },
+    "td_sections_0": {
+      "attempts": 0,
+      "chunks": [
+        {
+          "batch_id": "msgbatch_012ziKBVdEDT3JrT5Sw4uhzT",
+          "custom_ids": [
+            "4502f5659d649bf673b77a3edf319305ebd2c769",
+            "4936ffe5ee58cc1645714be97ebcfb70db45a2ff",
+            "4cae4ae164e6dd07d21aa4d2dc23624ae2b87f81",
+            "4fbc56339e2e2836e1e2718919c701e522cd0926",
+            "5719b8ca52a952e0e7feb5025febfa260f157f84",
+            "66fc1610cd26f0df679c9f20779b1da8bcd8e069",
+            "6fe68d299ec90d7b267660216ffffe798aef7969",
+            "777ffa0381b911c0fb6bdbd32ce7678be0693e60",
+            "78e1d3dc91ef6a0570982975f911ffd79c151ebf",
+            "7f3810422d8f038576b6d1d3b38f6cccb63e3ca4",
+            "85630c33b0ddbf46e9ee5d47b6ccbacbe0436206",
+            "8a95d71de974ba9f9b2b48de228aab05b057a8b1",
+            "a834b7ac6a0aed0253a3b0dcc8a38f3ec681ac11",
+            "bd5df30e0d8aa2f89bc84d2e8b6ef1288355f3d6",
+            "e9566a5dc1bfeee1415a0cd447e4d6db04b91c49"
+          ],
+          "halvings": 0,
+          "part": 0,
+          "provider": "anthropic",
+          "size": 15,
+          "status": "collected",
+          "submitted": "2026-11-29T14:40:22Z"
+        }
+      ],
+      "finished": "2026-11-29T14:42:50Z",
+      "last_poll": "2026-11-29T14:42:04Z",
+      "result": {
+        "failed": 0,
+        "items": 15,
+        "ok": 15
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:40:22Z"
+    },
+    "td_sections_0_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T14:42:52Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:42:51Z"
+    },
+    "td_sections_1": {
+      "attempts": 0,
+      "chunks": [
+        {
+          "batch_id": "msgbatch_01YTAH1SCYppW1EHdSyknhwG",
+          "custom_ids": [
+            "0c42a6581482b601bdfbf3ed0ae21e26407db739",
+            "24f02daa4a81af21b3941ed7c21ea3336d700b71",
+            "27576ecc5c926d4cf9b40766d3b085ab69a7b71e",
+            "51e23c1e934be020070e041196fb0b649c74fc84",
+            "7592aa0d4fc45680fd0d4d9ac5bd26d2ad7df9c8",
+            "7901cc2fc3aad32d1908599ea33acbc0cf7d76f8",
+            "8898d761402beceef999fde31602ddb21945fe33",
+            "8a7669d06bbe23ac46363167eb07f46371c84c7d",
+            "8efe664fa8d2ff2217cd252ef19b0ffe97eb351b",
+            "91301c4b63d6057fd925f59e532c0c57ddbb36d2",
+            "97ca55f06940a41a0843f9aee359ab69048e050b",
+            "97e69ede9d5146dd311f56b64d64fc40cacfad48",
+            "ce712f853e533747e1a5edb9fe0a59b3a14e13f7",
+            "cf23cd02bb22ca144850b601e77ffc227d6d7c10",
+            "fe732642ef9cf1320a4697a154f19a1c3e725def"
+          ],
+          "halvings": 0,
+          "part": 0,
+          "provider": "anthropic",
+          "size": 15,
+          "status": "collected",
+          "submitted": "2026-11-29T14:44:47Z"
+        }
+      ],
+      "finished": "2026-11-29T14:46:18Z",
+      "last_poll": "2026-11-29T14:45:32Z",
+      "result": {
+        "failed": 0,
+        "items": 15,
+        "ok": 15
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:44:47Z"
+    },
+    "td_sections_1_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T14:46:20Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:46:19Z"
+    },
+    "td_sections_2": {
+      "attempts": 0,
+      "chunks": [
+        {
+          "batch_id": "msgbatch_018iGBn3WnDp4REmNbHYg5rh",
+          "custom_ids": [
+            "47e39b0292e6d84e6475508f6fa878dfc5bf6b00",
+            "4f144dbb6b7afad10effd1c9d47d249a2d4246bd",
+            "660e6e3ea154f594555a858cf28a7773c409aaec",
+            "69e1805b268a26584f111cf6ff57e5ed1650bbe0",
+            "8bb770b74bc78c483968abf3d0fe25553ef4dc2e",
+            "8dd1cb0077b577b2233dd1c27a00e37b5c0618ee",
+            "8dec853f1826c16cb36f503e9829e58df92dfcf3",
+            "a2fab629fb65320312ec35c6b6b8414718a06f91",
+            "bc6765d4dfe7df0178f688ac9df6c48a25dc30f8",
+            "c10df8f26a39a2740e314f594dd913d0e422bc3c",
+            "d81722fc980876d773decf24bc828b48d39d236c",
+            "dbf293bf3e8735733ccc8a547cea132f9a026cac",
+            "e05008377525a5a2f7d5548cb32b033c333e4d7b",
+            "e5cdb7110c3d5ce79ddfdd57822f2846718149f2",
+            "e9aec8c05ca6190abcd207470d3f923b5164b745"
+          ],
+          "halvings": 0,
+          "part": 0,
+          "provider": "anthropic",
+          "size": 15,
+          "status": "collected",
+          "submitted": "2026-11-29T14:48:53Z"
+        }
+      ],
+      "finished": "2026-11-29T14:50:39Z",
+      "last_poll": "2026-11-29T14:49:53Z",
+      "result": {
+        "failed": 0,
+        "items": 15,
+        "ok": 15
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:48:53Z"
+    },
+    "td_sections_2_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T14:50:41Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:50:40Z"
+    },
+    "td_sections_check_0": {
+      "attempts": 0,
+      "chunks": [
+        {
+          "batch_id": "msgbatch_01F49J7ndzJZceNKvetQdTod",
+          "custom_ids": [
+            "25e03ad1102a566fee79d88c581f369d8c60b2d1",
+            "28293c32ddd53d66c115bef5728ec384f80d63a8",
+            "307a09bbeb0668bff0f5bac8c5c9ce0686b9ea11",
+            "426a93be5d6cc7d6557e2f2e83e2c10088aec10e",
+            "48b0ef85fb8313e22cc0c21c4034bea803372c89",
+            "4ec1fe58f36279612dc3bc0f4475ec857a3ac420",
+            "577424e09561c3e333bfe0ab9864c92ddfab4756",
+            "713d0de97f4a6c2f7ea6f499efa8e7fd4848d4ea",
+            "72aa2a2a78c039b97a158d0df9b9e4dd0a16bddc",
+            "8935cc17647faac96ac8a715e82926a12a82b69f",
+            "912c5c06653821519ae3ee2607d7b29e044093da",
+            "961b5799c37f90b5b58bb7b51ed7770a55a26ff2",
+            "c3a05d137a2238ce3531feefe465106fdb5996fe",
+            "cc83fc754ecf294e0b88093dc061c077eddda230",
+            "d2c09b2303298230f871274f4fc3a7fa06d76e26"
+          ],
+          "halvings": 0,
+          "part": 0,
+          "provider": "anthropic",
+          "size": 15,
+          "status": "collected",
+          "submitted": "2026-11-29T14:42:53Z"
+        }
+      ],
+      "finished": "2026-11-29T14:44:44Z",
+      "last_poll": "2026-11-29T14:43:36Z",
+      "result": {
+        "failed": 0,
+        "items": 15,
+        "ok": 15
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:42:53Z"
+    },
+    "td_sections_check_0_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T14:44:45Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:44:44Z"
+    },
+    "td_sections_check_1": {
+      "attempts": 0,
+      "chunks": [
+        {
+          "batch_id": "msgbatch_016m8JrmuyABQLpwvJLcxQqk",
+          "custom_ids": [
+            "0b82455f61e2332d6f718ac6f71b69fb68fc1b0e",
+            "0d99a819fbf4b4677a06248b9183357b772933d5",
+            "2261971bedd88a67d4f075c08b2cb799617beb86",
+            "3604da3a8b46fdceb34d731036a048b68e8f3ba6",
+            "3faafc0494e493fc578ab24bbf563c19311ceaec",
+            "44c18d7105230176e64bae51db7cefbea7c2050b",
+            "5427de7ebd0503029d13bb8428a57c310a219c67",
+            "618590ad6779bf4350b9c616db216792505fbbef",
+            "899a59cb8d6b7bb2d8723e1540ea86459427e50a",
+            "8ee73df584aef83652c5a91d5bffda52e828e494",
+            "aa518be579ce7f07f7d69f52bf657d8754333c1f",
+            "b816558ef20314f7bfd611dc4e4a0099b968ad04",
+            "bbcbf6c420d9e3ab7c10787b3b5b612f40cc8531",
+            "eacf70293224b86c132327ed9d81dece8ecd08b2",
+            "f8d1c8868a5ae74f86e0bb8f54b2b5362d1992bf"
+          ],
+          "halvings": 0,
+          "part": 0,
+          "provider": "anthropic",
+          "size": 15,
+          "status": "collected",
+          "submitted": "2026-11-29T14:46:21Z"
+        }
+      ],
+      "finished": "2026-11-29T14:48:50Z",
+      "last_poll": "2026-11-29T14:48:06Z",
+      "result": {
+        "failed": 0,
+        "items": 15,
+        "ok": 15
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:46:21Z"
+    },
+    "td_sections_check_1_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T14:48:50Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:48:50Z"
+    },
+    "td_sections_check_2": {
+      "attempts": 0,
+      "chunks": [
+        {
+          "batch_id": "msgbatch_013FRTUNz385x7wCrUtncZ9N",
+          "custom_ids": [
+            "17513f971f134eda5f289003085b21f8ce299f14",
+            "1bb96f5c36508b4213cf8e12a1be0ca82ce21529",
+            "2d63436e2574dec74c81b4db434e53b6b40d18a3",
+            "373c429e5196bcf62ce61e194d97542fb41fc128",
+            "76ac0076203462bb78ebc1ec24b68bfce4c5937d",
+            "95a9839004d0475ef50288a5db0d32cb7d3240b6",
+            "aa1c449bf05b49f63fc69b734f1700cb99a27b84",
+            "abaa90950b723ef301632fb12a425a66316b92aa",
+            "c62d617f15205f9cbbe6b99ee3236c2a06a963a6",
+            "d135d7fc48095e6e5097b434e0c781c5bac6d42c",
+            "db9f4e1f23a7cc557b7ce9744c2581a1b6ec2018",
+            "debbf06d1d265ed8eb6e51129fa815050ebc31c6",
+            "e320b6551d62c9836e0cfc60dbd4b4c383beb5c2",
+            "e432208af7773b1b3dcab8ae464e5a32aad0bf33",
+            "e451f01ea344cba8c22515d02470f1a3628b387f"
+          ],
+          "halvings": 0,
+          "part": 0,
+          "provider": "anthropic",
+          "size": 15,
+          "status": "collected",
+          "submitted": "2026-11-29T14:50:42Z"
+        }
+      ],
+      "finished": "2026-11-29T14:52:22Z",
+      "last_poll": "2026-11-29T14:51:25Z",
+      "result": {
+        "failed": 0,
+        "items": 15,
+        "ok": 15
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:50:42Z"
+    },
+    "td_sections_check_2_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T14:52:23Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:52:23Z"
+    },
+    "td_sections_cov": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T14:54:35Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:54:35Z"
+    },
+    "td_sections_cov_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T14:54:35Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:54:35Z"
+    },
+    "td_sections_eval_0": {
+      "attempts": 0,
+      "finished": "2026-11-29T14:44:45Z",
+      "result": {
+        "total_tokens": 15900,
+        "with_problems": [
+          "TD-01",
+          "TD-02",
+          "TD-03",
+          "TD-04",
+          "TD-05",
+          "TD-06",
+          "TD-07",
+          "TD-08",
+          "TD-09",
+          "TD-10",
+          "TD-11",
+          "TD-12",
+          "TD-13",
+          "TD-14",
+          "TD-15"
+        ]
+      },
+      "started": "2026-11-29T14:44:45Z",
+      "status": "done"
+    },
+    "td_sections_eval_1": {
+      "attempts": 0,
+      "finished": "2026-11-29T14:48:51Z",
+      "result": {
+        "total_tokens": 15648,
+        "with_problems": [
+          "TD-01",
+          "TD-02",
+          "TD-03",
+          "TD-04",
+          "TD-05",
+          "TD-06",
+          "TD-07",
+          "TD-08",
+          "TD-09",
+          "TD-10",
+          "TD-11",
+          "TD-12",
+          "TD-13",
+          "TD-14",
+          "TD-15"
+        ]
+      },
+      "started": "2026-11-29T14:48:50Z",
+      "status": "done"
+    },
+    "td_sections_eval_2": {
+      "attempts": 0,
+      "finished": "2026-11-29T14:52:23Z",
+      "result": {
+        "total_tokens": 14742,
+        "with_problems": []
+      },
+      "started": "2026-11-29T14:52:23Z",
+      "status": "done"
+    },
+    "td_select": {
+      "attempts": 0,
+      "finished": "2026-11-29T14:52:23Z",
+      "result": {
+        "length_rule": null,
+        "sections_with_problems": 0,
+        "tokens": 14742
+      },
+      "started": "2026-11-29T14:52:23Z",
+      "status": "done"
+    },
+    "td_style_cov": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T14:54:35Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:54:35Z"
+    },
+    "td_style_cov_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T14:54:35Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:54:35Z"
+    },
+    "tests": {
+      "attempts": 0,
+      "finished": "2026-11-29T15:35:12Z",
+      "result": {
+        "status": "pass",
+        "tests": 13
+      },
+      "started": "2026-11-29T15:35:11Z",
+      "status": "done"
+    },
+    "topic_profiles": {
+      "attempts": 0,
+      "chunks": [
+        {
+          "batch_id": "msgbatch_01LsSQ83jvqnkyqaNjpsoa8t",
+          "custom_ids": [
+            "0524e46cf3f62d28bffeec675315ccbf293760d4",
+            "403cf2880a263f674143214c9499452c8a8cb8bc",
+            "4203ab371b519c946ca8114bb075343ac0dce514",
+            "4a44f0d6df554ceef4416681d9f1d2e0bb93fa4b",
+            "572d0ef15c8224ea48671445ab24c9e25138ba67",
+            "6221904b7c367c3b6ad6378968d6648f3aac564e",
+            "636c90ddf6ff5920a23b664f1607a0b68a49eed4",
+            "648872215ed9ca5b6a96fbea0959362663071497",
+            "7b79b9f663cee7b4689370439d6c1854149c5766",
+            "80ecaf39338bc6e0e5f01c5cd77700ddce07f635",
+            "936b3d63a1fd08ad4425df6ecf3ba4d3cbfd4975",
+            "a53d65cce771859b9d6890b593c18967f752337c",
+            "b5f6bc123209903e6ecf2736a404d1104196a738",
+            "bbc5e78e45554e8394f99212a870a472856441f0",
+            "c7afac6d129c5f311b1b46178f034032fb85ad4d",
+            "cb9c2a1554562393dfc9bfcfc592d2b950b93e8f",
+            "daa0d8b2f94360e02bc5bc0ab816529a6fb007bf",
+            "dbb2f59f5474edef05a53e1437c6bdb1fb3fabed",
+            "e889e7216bb6b2da0b1e8c6abd1a2389dd6f4b65",
+            "ea62320cb22f844f6a999d215b79c6e5277466f6",
+            "f006938c8a9d1c43a34288e19ce3d1311657587d",
+            "f1c48d65227e70f8e5291d133cc6f73e60f80a79",
+            "fb602e640de4d028fcc3a124abd69153fd1df3fa",
+            "fc03072297a9d62403d88308fb6a510e587758be"
+          ],
+          "halvings": 0,
+          "part": 0,
+          "provider": "anthropic",
+          "size": 24,
+          "status": "collected",
+          "submitted": "2026-11-29T14:33:40Z"
+        }
+      ],
+      "finished": "2026-11-29T14:36:05Z",
+      "last_poll": "2026-11-29T14:35:21Z",
+      "result": {
+        "failed": 0,
+        "items": 24,
+        "ok": 24
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:33:40Z"
+    },
+    "topic_profiles_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-29T14:36:05Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-29T14:36:05Z"
+    },
+    "validation": {
+      "attempts": 0,
+      "finished": "2026-11-29T15:35:09Z",
+      "result": {
+        "recall": 1.0
+      },
+      "started": "2026-11-29T15:35:09Z",
+      "status": "done"
+    }
+  }
+}

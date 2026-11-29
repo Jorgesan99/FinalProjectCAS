@@ -1,0 +1,29 @@
+{
+  "refine_v3": {
+    "ok": true,
+    "parsed": {
+      "definitions": [
+        {
+          "definition": "Use when backups or recovery are part of the issue: restoring lost, corrupted or inconsistent data or systems, setting up or checking backups, and recovering after a fault such as a failed update, integration or security incident. Typical requests are to restore or repair data, reconcile records after an incident, or confirm backups exist. Plain requests for help or troubleshooting with no recovery or backup element belong to general_support, and connection or sync setup questions belong to integration_compatibility.",
+          "tag_id": "data_recovery"
+        },
+        {
+          "definition": "Use when the customer makes a generic request for assistance, guidance, technical help or troubleshooting, usually layered on a more specific topic such as billing, product details or an integration. Typical wording is 'please assist', 'seeking guidance' or 'need technical support'. A report that a service is down, failing or disrupted belongs to service_outage, and asking for new or improved functionality belongs to feature_requests, even when the customer also asks for help.",
+          "tag_id": "general_support"
+        },
+        {
+          "definition": "Use for general questions about what a named product, software, SaaS, cloud platform or technology service is, does, requires or supports, such as options, system requirements, integration details or best-practice guidance for using it. Opinions, comments or reviews belong to customer_feedback, and requests for new or improved functionality belong to feature_requests.",
+          "tag_id": "product_information"
+        },
+        {
+          "definition": "Use for servers, databases, caching, system configuration, scalability and performance optimization, including slowness, delays, re-indexing and best-practice setup of data stores or hosting. Typical requests are tuning performance, configuring a system or planning capacity. Services being fully down, unavailable or critically disrupted belong to service_outage, and restoring lost data or backups belongs to data_recovery.",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "definition": "Use for strategic and business-development topics such as growth, brand building and expansion, investment, digital strategy, workflow, project management, HR and staffing. Typical requests seek strategic direction or planning for the company's growth or operations. Feedback or reviews on how a campaign or service performed belong to customer_feedback, and requests for new or improved product functionality belong to feature_requests.",
+          "tag_id": "business_strategy"
+        }
+      ]
+    }
+  }
+}

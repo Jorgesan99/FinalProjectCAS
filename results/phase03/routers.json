@@ -1,0 +1,45 @@
+{
+  "layer_version": "v1",
+  "routers": {
+    "A-4.1m": {
+      "baseline": "models/baseline_tfidf.joblib",
+      "classifier_prompt": "classifier_v2",
+      "max_tag_sections": 4,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "model_key": "4.1m",
+      "router": "union",
+      "thresholds": "results/phase03/thresholds_41m.json",
+      "uses_llm": true
+    },
+    "A-5.4m": {
+      "baseline": "models/baseline_tfidf.joblib",
+      "classifier_prompt": "classifier_v3",
+      "max_tag_sections": 4,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "model_key": "5.4m",
+      "router": "union",
+      "thresholds": "results/phase03/thresholds_54m.json",
+      "uses_llm": true
+    },
+    "A-6L": {
+      "baseline": "models/baseline_tfidf.joblib",
+      "classifier_prompt": "classifier_v3",
+      "max_tag_sections": 4,
+      "model": "gpt-6-luna",
+      "model_key": "6L",
+      "router": "union",
+      "thresholds": "results/phase03/thresholds_6L.json",
+      "uses_llm": true
+    },
+    "A-6S": {
+      "baseline": "models/baseline_tfidf.joblib",
+      "classifier_prompt": "classifier_v2",
+      "max_tag_sections": 4,
+      "model": "gpt-6-sol",
+      "model_key": "6S",
+      "router": "llm",
+      "thresholds": "results/phase03/thresholds_6S.json",
+      "uses_llm": true
+    }
+  }
+}

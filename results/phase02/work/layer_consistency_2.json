@@ -1,0 +1,155 @@
+{
+  "layer": {
+    "ok": true,
+    "parsed": {
+      "issues": [
+        {
+          "confidence": "high",
+          "description": "Both answer an underperforming campaign or targeting question the same way: rule out a technical cause, then refer to Sales and Pre-Sales with no strategy advice.",
+          "item_ids": [
+            "QA-MKTG-01",
+            "QA-STRAT-02"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "high",
+          "description": "Both give the same answer for campaign engagement drops or underperformance: no strategy advice, rule out a technical cause, refer to Sales.",
+          "item_ids": [
+            "QA-FDBK-01",
+            "QA-SUPP-04"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "high",
+          "description": "All four ask whether or how a Quillmere product connects to a third-party tool. Each gives the same answer: point to the integration guides, promise no compatibility, log a feature request.",
+          "item_ids": [
+            "QA-FEAT-01",
+            "QA-DOCS-01",
+            "QA-PROD-01",
+            "QA-INTEG-01"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "medium",
+          "description": "Both tell the assistant to log a suggestion or integration improvement as product feedback and promise no delivery dates.",
+          "item_ids": [
+            "QA-FDBK-04",
+            "QA-FEAT-03"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "medium",
+          "description": "Both cover campaign dashboards, platforms or integrations failing after an update. Both say to check the status page and then diagnose or escalate.",
+          "item_ids": [
+            "QA-FDBK-02",
+            "QA-MKTG-02"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "medium",
+          "description": "Both cover failures after an update: check the status page and compare with the update time, then follow the diagnostic workflow.",
+          "item_ids": [
+            "QA-BUG-01",
+            "QA-UPDT-01"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "medium",
+          "description": "Both cover sync stopping or duplicating after an update. Both check the connector version, authentication and field mappings.",
+          "item_ids": [
+            "QA-INTEG-02",
+            "QA-ANLY-02"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "high",
+          "description": "Both cover suspected unauthorised access to patient or medical records: high priority, report to security within 1 hour, never confirm a breach.",
+          "item_ids": [
+            "QA-SECTHR-01",
+            "QA-ACCT-02"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "medium",
+          "description": "Both cover a security problem that persists after patches, scans, resets or firewall updates. Both say to pass the earlier actions to the security team.",
+          "item_ids": [
+            "QA-SECTHR-02",
+            "QA-PRIV-04"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "high",
+          "description": "Both cover an unrecognised charge. Both say to check for another subscription, a colleague's purchase or a renewal, then escalate to security and not reverse it.",
+          "item_ids": [
+            "QA-SUPP-03",
+            "QA-SECINC-01"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "medium",
+          "description": "QA-BILL-02 repeats the unrecognised-charge handling already in QA-SECINC-01. It also skips the preliminary check against other subscriptions, colleague purchases and renewals, so it sends every such charge straight to security.",
+          "item_ids": [
+            "QA-SECINC-01",
+            "QA-BILL-02"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "high",
+          "description": "Both cover a request for more capacity or processing power at peak load. Both route the upgrade to Sales with the collected metrics and no quote.",
+          "item_ids": [
+            "QA-HW-04",
+            "QA-INFRA-01"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "high",
+          "description": "Both cover certification or compliance questions and documentation requests. Both state only the GDPR, HIPAA and ISO 27001 alignment and refer the rest to the privacy mailbox.",
+          "item_ids": [
+            "QA-SECTHR-04",
+            "QA-PRIV-01"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "medium",
+          "description": "Both cover a product that keeps crashing, slowing or failing to sync. Both check the status page and then open a ticket for diagnosis.",
+          "item_ids": [
+            "QA-PROD-03",
+            "QA-SUPP-02"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "low",
+          "description": "Both cover a platform that is slow or crashing at peak times, with the same status-page check and routing to the troubleshooting sections.",
+          "item_ids": [
+            "QA-NETW-01",
+            "QA-RECOV-02"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "low",
+          "description": "QA-HW-01 says to escalate to Tier 2 with the full data but is flagged Escalate: no. QA-NETW-02 gives the same escalation and is flagged Escalate: yes.",
+          "item_ids": [
+            "QA-HW-01",
+            "QA-NETW-02"
+          ],
+          "type": "contradiction"
+        }
+      ]
+    }
+  }
+}

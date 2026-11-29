@@ -1,0 +1,152 @@
+{
+  "forms": [
+    "FM-01",
+    "FM-02",
+    "FM-03",
+    "FM-04"
+  ],
+  "global": [
+    "GL-01",
+    "GL-02",
+    "GL-03",
+    "GL-04",
+    "GL-05",
+    "GL-06",
+    "GL-07",
+    "GL-08"
+  ],
+  "situations": {
+    "aggressive_tone": [
+      "GL-AGGR-01",
+      "GL-AGGR-02",
+      "GL-AGGR-03"
+    ],
+    "other_department": [
+      "GL-DEPT-01",
+      "GL-DEPT-02",
+      "GL-DEPT-03"
+    ],
+    "urgent": [
+      "GL-URG-01",
+      "GL-URG-02",
+      "GL-URG-03"
+    ]
+  },
+  "tags": {
+    "account_access": [
+      "QA-ACCT-01",
+      "QA-ACCT-02",
+      "QA-ACCT-04"
+    ],
+    "analytics_data": [
+      "QA-ANLY-01",
+      "QA-ANLY-02",
+      "QA-ANLY-03"
+    ],
+    "billing_invoices": [
+      "QA-BILL-01",
+      "QA-BILL-02",
+      "QA-BILL-03"
+    ],
+    "bug_reports": [
+      "QA-BUG-01",
+      "QA-BUG-02",
+      "QA-BUG-04"
+    ],
+    "business_strategy": [
+      "QA-STRAT-01",
+      "QA-STRAT-03",
+      "QA-STRAT-04"
+    ],
+    "customer_feedback": [
+      "QA-FDBK-01",
+      "QA-FDBK-02",
+      "QA-FDBK-04",
+      "GL-FDBK-01"
+    ],
+    "data_recovery": [
+      "QA-RECOV-01",
+      "QA-RECOV-02",
+      "QA-RECOV-03"
+    ],
+    "documentation_training": [
+      "QA-DOCS-01",
+      "QA-DOCS-02",
+      "QA-DOCS-03"
+    ],
+    "feature_requests": [
+      "QA-FEAT-01",
+      "QA-FEAT-02",
+      "QA-FEAT-03"
+    ],
+    "general_support": [
+      "QA-SUPP-02",
+      "QA-SUPP-03",
+      "QA-SUPP-04"
+    ],
+    "hardware_issues": [
+      "QA-HW-01",
+      "QA-HW-02",
+      "QA-HW-04",
+      "GL-HW-01"
+    ],
+    "infrastructure_performance": [
+      "QA-INFRA-01",
+      "QA-INFRA-04",
+      "QA-INFRA-05"
+    ],
+    "integration_compatibility": [
+      "QA-INTEG-01",
+      "QA-INTEG-02",
+      "QA-INTEG-03"
+    ],
+    "marketing_campaigns": [
+      "QA-MKTG-01",
+      "QA-MKTG-02",
+      "QA-MKTG-03",
+      "GL-MKTG-01"
+    ],
+    "network_connectivity": [
+      "QA-NETW-01",
+      "QA-NETW-02",
+      "QA-NETW-03"
+    ],
+    "privacy_compliance": [
+      "QA-PRIV-01",
+      "QA-PRIV-03",
+      "QA-PRIV-04",
+      "GL-PRIV-01"
+    ],
+    "product_information": [
+      "QA-PROD-01",
+      "QA-PROD-02",
+      "QA-PROD-03"
+    ],
+    "sales_inquiries": [
+      "QA-SALES-01",
+      "QA-SALES-02",
+      "QA-SALES-03"
+    ],
+    "security_incidents": [
+      "QA-SECINC-01",
+      "QA-SECINC-02",
+      "QA-SECINC-05"
+    ],
+    "security_threats": [
+      "QA-SECTHR-01",
+      "QA-SECTHR-02",
+      "QA-SECTHR-04"
+    ],
+    "service_outage": [
+      "QA-OUTAGE-01",
+      "QA-OUTAGE-02",
+      "QA-OUTAGE-03"
+    ],
+    "updates_maintenance": [
+      "QA-UPDT-01",
+      "QA-UPDT-02",
+      "QA-UPDT-03"
+    ]
+  },
+  "version": "v1"
+}

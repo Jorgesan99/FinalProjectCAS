@@ -1,0 +1,55 @@
+{
+  "attempt": 0,
+  "channels": [
+    "E-mail",
+    "Phone",
+    "Web portal",
+    "Live chat"
+  ],
+  "departments": [
+    {
+      "name": "Customer Support",
+      "scope": "Handles the queues Billing and Payments, Customer Service, General Inquiry, IT Support, Product Support, Returns and Exchanges, Service Outages and Maintenance, and Technical Support."
+    },
+    {
+      "name": "Human Resources",
+      "scope": "Handles internal people matters such as recruitment, employment questions, team organisation and workplace communication."
+    },
+    {
+      "name": "Sales and Pre-Sales",
+      "scope": "Handles pre-purchase questions on product and service scope, pricing and plans, discounts, trials, demos, case studies and onboarding."
+    }
+  ],
+  "name": "Quillmere Digital Solutions",
+  "one_line_profile": "Quillmere Digital Solutions sells SaaS, analytics, marketing, healthcare IT, networking and security products and services to business and consumer customers.",
+  "opening_hours": "Monday to Friday, 08:00 to 18:00 CET (Central European Time), closed on public holidays; critical outage and security incidents can be reported through the web portal at any time.",
+  "problems": [],
+  "product_lines": [
+    {
+      "description": "A scalable SaaS project management platform with dashboards, team collaboration features and integrations with common developer, database and business tools.",
+      "name": "Taskwell Cloud"
+    },
+    {
+      "description": "Data analytics, machine learning and investment optimization tools with visualization, reporting and data pipeline connectors.",
+      "name": "Insightforge Analytics"
+    },
+    {
+      "description": "Digital marketing and brand growth services plus marketing automation, email marketing and social media management platforms.",
+      "name": "Campaign Lift"
+    },
+    {
+      "description": "Healthcare IT offerings including electronic medical record and imaging integration, secure medical data storage and compliance tooling.",
+      "name": "MedBridge Secure"
+    },
+    {
+      "description": "Networking and security products such as routers, mesh Wi-Fi systems, switches, firewalls, VPN and antivirus software.",
+      "name": "NetGuard Edge"
+    },
+    {
+      "description": "Consumer and office hardware such as projectors, VR headsets, sound cards, smart home devices and IoT sensors.",
+      "name": "Quillmere Devices"
+    }
+  ],
+  "profile_tokens": 324,
+  "sector": "Technology products and IT services (software, cloud and SaaS, hardware, networking and security)"
+}

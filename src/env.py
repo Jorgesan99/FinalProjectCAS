@@ -1,7 +1,8 @@
 """Virtual environment management (standard library only).
 
 The virtual environment lives in the VM home (`~/venvs/cas`), outside the project folder, because
-the VM home is erased after each session. It is rebuilt at the start of a session from the
+the VM home is erased after each session; when the home filesystem has too little free space it
+lives in a per-user directory of the VM's temporary filesystem instead (`config.venv_dir`). It is rebuilt at the start of a session from the
 wheelhouse of pinned packages kept in the project folder (`vendor/wheels/`), installed offline
 (about 30 seconds). The environment hash covers `requirements.txt` and the Python version; every
 CLI call checks it and rebuilds the environment when it is missing.
@@ -86,12 +87,15 @@ def bootstrap(time_budget: float = TIME_BUDGET) -> int:
     pip_ok = venv_python().exists() and subprocess.run(
         [str(venv_python()), "-m", "pip", "--version"], capture_output=True).returncode == 0
     if not pip_ok:
-        subprocess.run([sys.executable, "-m", "venv", "--clear", str(venv)], check=True, timeout=120)
+        subprocess.run([sys.executable, "-m", "venv", "--clear", str(venv)], check=True, timeout=120,
+                       env=config.tool_env())
+        (venv / ".cas_location").write_text("chosen\n")
         pip_wheel = sorted(wheels.glob("pip-*.whl"))
         if pip_wheel:
             subprocess.run([str(venv_python()), "-m", "pip", "install", "-q", "--disable-pip-version-check",
                             "--no-index", "--find-links", str(wheels), pip_wheel[-1].name.split("-")[0] + "=="
-                            + pip_wheel[-1].name.split("-")[1]], check=True, timeout=120)
+                            + pip_wheel[-1].name.split("-")[1]], check=True, timeout=120,
+                           env=config.tool_env())
     have = _installed()
     todo = [r for r in pinned() if have.get(_norm(r.split("==")[0])) != r.split("==")[1]]
     while todo:
@@ -101,7 +105,7 @@ def bootstrap(time_budget: float = TIME_BUDGET) -> int:
         group, todo = todo[:GROUP], todo[GROUP:]
         res = subprocess.run([str(venv_python()), "-m", "pip", "install", "-q", "--disable-pip-version-check",
                               "--no-deps", "--no-index", "--find-links", str(wheels), *group],
-                             capture_output=True, text=True, timeout=170)
+                             capture_output=True, text=True, timeout=170, env=config.tool_env())
         if res.returncode != 0:
             print("bootstrap: install failed:", res.stderr[-1500:])
             return EXIT_FAILED
@@ -173,7 +177,7 @@ def ensure_venv_and_reexec(argv: list[str]) -> None:
         code = bootstrap()
         if code != EXIT_DONE:
             sys.exit(code)
-    env = dict(os.environ)
+    env = config.tool_env()
     env["PYTHONDONTWRITEBYTECODE"] = "1"
     env.setdefault("CAS_PROJECT_ROOT", str(config.project_root()))
     os.execve(str(venv_python()), [str(venv_python()), "-B", "-m", "src.cli", *argv], env)

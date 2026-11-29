@@ -177,8 +177,11 @@ class ResponseCache:
     hash and the template/variable references are, and prompts are rebuilt from the templates."""
 
     def __init__(self, p: Path):
+        import threading
+
         self.path = p
-        self.con = sqlite_connect(p)
+        self.lock = threading.RLock()      # concurrent calls (call_many) share one connection
+        self.con = sqlite_connect(p, shared=True)
         self.con.execute(
             """CREATE TABLE IF NOT EXISTS responses (
                 key TEXT PRIMARY KEY, provider TEXT, model TEXT, prompt_version TEXT, input_hash TEXT,
@@ -188,11 +191,12 @@ class ResponseCache:
         self.con.commit()
 
     def get(self, key: str) -> dict | None:
-        cur = self.con.execute("SELECT * FROM responses WHERE key=?", (key,))
-        row = cur.fetchone()
+        with self.lock:
+            cur = self.con.execute("SELECT * FROM responses WHERE key=?", (key,))
+            row = cur.fetchone()
+            cols = [c[0] for c in cur.description]
         if not row:
             return None
-        cols = [c[0] for c in cur.description]
         d = dict(zip(cols, row))
         for k in ("template_ref", "params", "parsed", "usage", "headers"):
             d[k] = json.loads(d[k]) if d[k] else None
@@ -200,6 +204,11 @@ class ResponseCache:
 
     def put(self, req: LLMRequest, reply: ProviderReply, status: str, cost: float, latency_ms: int,
             processing: str, run_id: str, commit: bool = True) -> None:
+        with self.lock:
+            self._put(req, reply, status, cost, latency_ms, processing, run_id, commit)
+
+    def _put(self, req: LLMRequest, reply: ProviderReply, status: str, cost: float, latency_ms: int,
+             processing: str, run_id: str, commit: bool) -> None:
         self.con.execute(
             "INSERT OR REPLACE INTO responses VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (req.cache_key(), req.provider, req.model, req.prompt_version, req.input_hash(),
@@ -757,6 +766,10 @@ class LLMClient:
         """Concurrent calls with a concurrency limit. Stop conditions and budget refusals propagate."""
 
         async def _run():
+            from concurrent.futures import ThreadPoolExecutor
+
+            # the default executor has only min(32, cpus + 4) threads; one thread per concurrent call
+            asyncio.get_running_loop().set_default_executor(ThreadPoolExecutor(max_workers=max(1, concurrency)))
             sem = asyncio.Semaphore(concurrency)
             return await asyncio.gather(*[self.acall(r, sem) for r in reqs])
 

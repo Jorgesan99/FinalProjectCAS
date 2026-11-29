@@ -10,6 +10,7 @@ sections:
     data:
       models: configs/models.yaml
       experiments: configs/experiments.yaml
+      company: results/phase02/summary.json
     planned: Problem, hypothesis, architecture, configurations and how to run the project.
   - id: "2"
     title: Environment and reproducibility
@@ -47,6 +48,13 @@ sections:
     title: Simulated company and knowledge
     owner: 2
     updated_by: [6]
+    template: 04_knowledge.md.j2
+    data:
+      summary: results/phase02/summary.json
+      taxonomy: data/processed/taxonomy.json
+      tests: results/phase02/tests.json
+      models: configs/models.yaml
+      experiments: configs/experiments.yaml
     planned: >-
       Company profile; the technical document and its fact catalogue; the structured response layer
       (items, scopes, kinds, budget); traceability, consistency and coverage checks; applicability labels.
@@ -54,6 +62,12 @@ sections:
     title: Classification
     owner: 3
     updated_by: [7]
+    template: 05_classification.md.j2
+    data:
+      summary: results/phase03/summary.json
+      taxonomy: data/processed/taxonomy.json
+      tests: results/phase03/tests.json
+      experiments: configs/experiments.yaml
     planned: >-
       Classical baseline and LLM classifiers; prompt design; dev-A and dev-B metrics; calibration and
       thresholds; router selection per architecture configuration.

@@ -1,0 +1,605 @@
+{
+  "covered": 50,
+  "n": 50,
+  "rate": 1.0,
+  "rate_before_regeneration": 1.0,
+  "rows": [
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-10",
+        "TD-09",
+        "TD-04"
+      ],
+      "ticket_id": "T000179"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-10",
+        "TD-11",
+        "TD-05",
+        "TD-04"
+      ],
+      "ticket_id": "T000419"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-02",
+        "TD-03"
+      ],
+      "ticket_id": "T000893"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-15",
+        "TD-03",
+        "TD-02",
+        "TD-01",
+        "TD-04"
+      ],
+      "ticket_id": "T001392"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-04",
+        "TD-02",
+        "TD-09"
+      ],
+      "ticket_id": "T001621"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-02",
+        "TD-14",
+        "TD-03"
+      ],
+      "ticket_id": "T001662"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-09",
+        "TD-15",
+        "TD-04",
+        "TD-05"
+      ],
+      "ticket_id": "T001761"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-15",
+        "TD-01",
+        "TD-03",
+        "TD-09"
+      ],
+      "ticket_id": "T003191"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-15",
+        "TD-03",
+        "TD-02",
+        "TD-01",
+        "TD-09"
+      ],
+      "ticket_id": "T003594"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-09",
+        "TD-15",
+        "TD-10",
+        "TD-11",
+        "TD-05"
+      ],
+      "ticket_id": "T003723"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-14",
+        "TD-12",
+        "TD-09",
+        "TD-02",
+        "TD-13"
+      ],
+      "ticket_id": "T004079"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-08",
+        "TD-10",
+        "TD-11",
+        "TD-05"
+      ],
+      "ticket_id": "T004724"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-09",
+        "TD-15",
+        "TD-04",
+        "TD-02",
+        "TD-05"
+      ],
+      "ticket_id": "T004963"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-09",
+        "TD-11",
+        "TD-05",
+        "TD-15",
+        "TD-10"
+      ],
+      "ticket_id": "T005276"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-12",
+        "TD-14",
+        "TD-05",
+        "TD-08"
+      ],
+      "ticket_id": "T005518"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-09",
+        "TD-15",
+        "TD-10"
+      ],
+      "ticket_id": "T005574"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-10",
+        "TD-09",
+        "TD-15",
+        "TD-05"
+      ],
+      "ticket_id": "T005801"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-09",
+        "TD-10",
+        "TD-15",
+        "TD-05"
+      ],
+      "ticket_id": "T005813"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-10",
+        "TD-09",
+        "TD-05",
+        "TD-11"
+      ],
+      "ticket_id": "T006295"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-09",
+        "TD-15",
+        "TD-11",
+        "TD-05"
+      ],
+      "ticket_id": "T007490"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-12",
+        "TD-14",
+        "TD-05",
+        "TD-08",
+        "TD-13"
+      ],
+      "ticket_id": "T007602"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-03",
+        "TD-02",
+        "TD-15"
+      ],
+      "ticket_id": "T007943"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-02",
+        "TD-04",
+        "TD-09",
+        "TD-03"
+      ],
+      "ticket_id": "T008423"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-02",
+        "TD-03",
+        "TD-15"
+      ],
+      "ticket_id": "T008674"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-15",
+        "TD-09",
+        "TD-13",
+        "TD-05"
+      ],
+      "ticket_id": "T008843"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-12",
+        "TD-05",
+        "TD-14",
+        "TD-08"
+      ],
+      "ticket_id": "T010552"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-15",
+        "TD-09",
+        "TD-11",
+        "TD-13",
+        "TD-05"
+      ],
+      "ticket_id": "T010970"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-09",
+        "TD-08",
+        "TD-11",
+        "TD-05",
+        "TD-10"
+      ],
+      "ticket_id": "T012751"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-15",
+        "TD-03",
+        "TD-01"
+      ],
+      "ticket_id": "T012970"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-10",
+        "TD-05",
+        "TD-11",
+        "TD-09"
+      ],
+      "ticket_id": "T013112"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-15",
+        "TD-03",
+        "TD-01",
+        "TD-02"
+      ],
+      "ticket_id": "T013271"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-15",
+        "TD-03",
+        "TD-01"
+      ],
+      "ticket_id": "T013640"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-15",
+        "TD-03",
+        "TD-01"
+      ],
+      "ticket_id": "T014717"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-02",
+        "TD-04",
+        "TD-09"
+      ],
+      "ticket_id": "T015142"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-09",
+        "TD-04",
+        "TD-10",
+        "TD-02"
+      ],
+      "ticket_id": "T015458"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-02",
+        "TD-09"
+      ],
+      "ticket_id": "T016398"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-14",
+        "TD-12",
+        "TD-02",
+        "TD-09"
+      ],
+      "ticket_id": "T017749"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-14",
+        "TD-12",
+        "TD-09",
+        "TD-02"
+      ],
+      "ticket_id": "T017899"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-09",
+        "TD-15",
+        "TD-11",
+        "TD-05"
+      ],
+      "ticket_id": "T018865"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-09",
+        "TD-11",
+        "TD-05",
+        "TD-13",
+        "TD-08",
+        "TD-10"
+      ],
+      "ticket_id": "T019422"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-14",
+        "TD-02",
+        "TD-12",
+        "TD-09"
+      ],
+      "ticket_id": "T020605"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-09",
+        "TD-15",
+        "TD-04",
+        "TD-01"
+      ],
+      "ticket_id": "T021192"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-12",
+        "TD-05",
+        "TD-14",
+        "TD-13",
+        "TD-04"
+      ],
+      "ticket_id": "T021310"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-12",
+        "TD-05",
+        "TD-14",
+        "TD-08"
+      ],
+      "ticket_id": "T021733"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-02",
+        "TD-04",
+        "TD-09"
+      ],
+      "ticket_id": "T022568"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-15",
+        "TD-02",
+        "TD-04",
+        "TD-03"
+      ],
+      "ticket_id": "T022667"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-11",
+        "TD-05",
+        "TD-10",
+        "TD-09"
+      ],
+      "ticket_id": "T022817"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-15",
+        "TD-09",
+        "TD-05",
+        "TD-04"
+      ],
+      "ticket_id": "T024524"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-03",
+        "TD-15",
+        "TD-02",
+        "TD-01"
+      ],
+      "ticket_id": "T025069"
+    },
+    {
+      "covered": true,
+      "missing_topic": "",
+      "ok": true,
+      "relevant_sections": [
+        "TD-02",
+        "TD-04",
+        "TD-09",
+        "TD-03"
+      ],
+      "ticket_id": "T026635"
+    }
+  ]
+}

@@ -1,0 +1,487 @@
+{
+  "baseline": {
+    "macro_f1": 0.7023759394342088,
+    "micro_f1": 0.720136518771331
+  },
+  "models": {
+    "4.1m": {
+      "confusion": [
+        {
+          "count": 19,
+          "gold": "service_outage",
+          "predicted": "general_support"
+        },
+        {
+          "count": 18,
+          "gold": "feature_requests",
+          "predicted": "integration_compatibility"
+        },
+        {
+          "count": 13,
+          "gold": "bug_reports",
+          "predicted": "general_support"
+        },
+        {
+          "count": 13,
+          "gold": "customer_feedback",
+          "predicted": "integration_compatibility"
+        },
+        {
+          "count": 12,
+          "gold": "customer_feedback",
+          "predicted": "product_information"
+        },
+        {
+          "count": 12,
+          "gold": "data_recovery",
+          "predicted": "general_support"
+        },
+        {
+          "count": 12,
+          "gold": "feature_requests",
+          "predicted": "product_information"
+        },
+        {
+          "count": 12,
+          "gold": "network_connectivity",
+          "predicted": "general_support"
+        },
+        {
+          "count": 10,
+          "gold": "feature_requests",
+          "predicted": "general_support"
+        },
+        {
+          "count": 9,
+          "gold": "customer_feedback",
+          "predicted": "analytics_data"
+        },
+        {
+          "count": 9,
+          "gold": "documentation_training",
+          "predicted": "general_support"
+        },
+        {
+          "count": 9,
+          "gold": "network_connectivity",
+          "predicted": "infrastructure_performance"
+        },
+        {
+          "count": 9,
+          "gold": "product_information",
+          "predicted": "general_support"
+        },
+        {
+          "count": 8,
+          "gold": "data_recovery",
+          "predicted": "infrastructure_performance"
+        },
+        {
+          "count": 7,
+          "gold": "bug_reports",
+          "predicted": "updates_maintenance"
+        }
+      ],
+      "failed": 0,
+      "low_tags": [
+        "analytics_data",
+        "data_recovery",
+        "infrastructure_performance"
+      ],
+      "macro_f1": 0.4970067278382473,
+      "micro_f1": 0.49474535165723516,
+      "min_tag_f1": 0.11764705882352941,
+      "n": 200,
+      "per_tag_f1": {
+        "account_access": 0.4827586206896552,
+        "analytics_data": 0.2641509433962264,
+        "billing_invoices": 0.9285714285714286,
+        "bug_reports": 0.6736842105263158,
+        "business_strategy": 0.37209302325581395,
+        "customer_feedback": 0.575,
+        "data_recovery": 0.11764705882352941,
+        "documentation_training": 0.6129032258064515,
+        "feature_requests": 0.4067796610169491,
+        "general_support": 0.3206106870229008,
+        "hardware_issues": 0.6896551724137931,
+        "infrastructure_performance": 0.27906976744186046,
+        "integration_compatibility": 0.36585365853658536,
+        "marketing_campaigns": 0.5116279069767441,
+        "network_connectivity": 0.5882352941176471,
+        "privacy_compliance": 0.6341463414634146,
+        "product_information": 0.3614457831325301,
+        "sales_inquiries": 0.4166666666666667,
+        "security_incidents": 0.5142857142857143,
+        "security_threats": 0.9176470588235294,
+        "service_outage": 0.5263157894736843,
+        "updates_maintenance": 0.37499999999999994
+      },
+      "reasons": [
+        "macro F1 0.497 < baseline 0.702 - 0.05",
+        "tags with F1 < 0.3: analytics_data, data_recovery, infrastructure_performance"
+      ],
+      "threshold": 0.05,
+      "trigger": false,
+      "version": "classifier_v3"
+    },
+    "5.4m": {
+      "confusion": [
+        {
+          "count": 27,
+          "gold": "service_outage",
+          "predicted": "general_support"
+        },
+        {
+          "count": 22,
+          "gold": "bug_reports",
+          "predicted": "general_support"
+        },
+        {
+          "count": 19,
+          "gold": "feature_requests",
+          "predicted": "integration_compatibility"
+        },
+        {
+          "count": 14,
+          "gold": "customer_feedback",
+          "predicted": "integration_compatibility"
+        },
+        {
+          "count": 14,
+          "gold": "data_recovery",
+          "predicted": "general_support"
+        },
+        {
+          "count": 14,
+          "gold": "feature_requests",
+          "predicted": "product_information"
+        },
+        {
+          "count": 14,
+          "gold": "service_outage",
+          "predicted": "integration_compatibility"
+        },
+        {
+          "count": 13,
+          "gold": "bug_reports",
+          "predicted": "updates_maintenance"
+        },
+        {
+          "count": 12,
+          "gold": "customer_feedback",
+          "predicted": "business_strategy"
+        },
+        {
+          "count": 12,
+          "gold": "feature_requests",
+          "predicted": "business_strategy"
+        },
+        {
+          "count": 11,
+          "gold": "bug_reports",
+          "predicted": "integration_compatibility"
+        },
+        {
+          "count": 11,
+          "gold": "service_outage",
+          "predicted": "infrastructure_performance"
+        },
+        {
+          "count": 10,
+          "gold": "customer_feedback",
+          "predicted": "product_information"
+        },
+        {
+          "count": 10,
+          "gold": "feature_requests",
+          "predicted": "general_support"
+        },
+        {
+          "count": 10,
+          "gold": "network_connectivity",
+          "predicted": "general_support"
+        }
+      ],
+      "failed": 0,
+      "low_tags": [
+        "business_strategy",
+        "data_recovery",
+        "general_support",
+        "infrastructure_performance"
+      ],
+      "macro_f1": 0.4857643618402035,
+      "micro_f1": 0.47399702823179796,
+      "min_tag_f1": 0.09090909090909091,
+      "n": 200,
+      "per_tag_f1": {
+        "account_access": 0.5,
+        "analytics_data": 0.31578947368421056,
+        "billing_invoices": 0.9285714285714286,
+        "bug_reports": 0.6046511627906976,
+        "business_strategy": 0.29850746268656714,
+        "customer_feedback": 0.5301204819277109,
+        "data_recovery": 0.09090909090909091,
+        "documentation_training": 0.6493506493506495,
+        "feature_requests": 0.360655737704918,
+        "general_support": 0.2937062937062937,
+        "hardware_issues": 0.75,
+        "infrastructure_performance": 0.2916666666666667,
+        "integration_compatibility": 0.34408602150537637,
+        "marketing_campaigns": 0.5306122448979592,
+        "network_connectivity": 0.6285714285714286,
+        "privacy_compliance": 0.5084745762711865,
+        "product_information": 0.40816326530612246,
+        "sales_inquiries": 0.5,
+        "security_incidents": 0.48484848484848486,
+        "security_threats": 0.9425287356321839,
+        "service_outage": 0.41791044776119407,
+        "updates_maintenance": 0.3076923076923077
+      },
+      "reasons": [
+        "macro F1 0.486 < baseline 0.702 - 0.05",
+        "tags with F1 < 0.3: business_strategy, data_recovery, general_support, infrastructure_performance"
+      ],
+      "threshold": 0.05,
+      "trigger": false,
+      "version": "classifier_v3"
+    },
+    "6L": {
+      "confusion": [
+        {
+          "count": 19,
+          "gold": "feature_requests",
+          "predicted": "integration_compatibility"
+        },
+        {
+          "count": 19,
+          "gold": "service_outage",
+          "predicted": "general_support"
+        },
+        {
+          "count": 18,
+          "gold": "feature_requests",
+          "predicted": "general_support"
+        },
+        {
+          "count": 14,
+          "gold": "data_recovery",
+          "predicted": "general_support"
+        },
+        {
+          "count": 12,
+          "gold": "feature_requests",
+          "predicted": "product_information"
+        },
+        {
+          "count": 11,
+          "gold": "service_outage",
+          "predicted": "integration_compatibility"
+        },
+        {
+          "count": 10,
+          "gold": "feature_requests",
+          "predicted": "business_strategy"
+        },
+        {
+          "count": 10,
+          "gold": "service_outage",
+          "predicted": "infrastructure_performance"
+        },
+        {
+          "count": 10,
+          "gold": "service_outage",
+          "predicted": "updates_maintenance"
+        },
+        {
+          "count": 9,
+          "gold": "network_connectivity",
+          "predicted": "general_support"
+        },
+        {
+          "count": 9,
+          "gold": "product_information",
+          "predicted": "general_support"
+        },
+        {
+          "count": 9,
+          "gold": "product_information",
+          "predicted": "integration_compatibility"
+        },
+        {
+          "count": 8,
+          "gold": "bug_reports",
+          "predicted": "general_support"
+        },
+        {
+          "count": 8,
+          "gold": "customer_feedback",
+          "predicted": "integration_compatibility"
+        },
+        {
+          "count": 8,
+          "gold": "data_recovery",
+          "predicted": "infrastructure_performance"
+        }
+      ],
+      "failed": 0,
+      "low_tags": [
+        "business_strategy",
+        "data_recovery"
+      ],
+      "macro_f1": 0.507614770308524,
+      "micro_f1": 0.5062937062937063,
+      "min_tag_f1": 0.16,
+      "n": 200,
+      "per_tag_f1": {
+        "account_access": 0.5142857142857143,
+        "analytics_data": 0.3103448275862069,
+        "billing_invoices": 0.9333333333333333,
+        "bug_reports": 0.7428571428571428,
+        "business_strategy": 0.2962962962962963,
+        "customer_feedback": 0.6407766990291263,
+        "data_recovery": 0.16,
+        "documentation_training": 0.6419753086419753,
+        "feature_requests": 0.36666666666666664,
+        "general_support": 0.3184713375796178,
+        "hardware_issues": 0.6875,
+        "infrastructure_performance": 0.3076923076923077,
+        "integration_compatibility": 0.3404255319148936,
+        "marketing_campaigns": 0.5263157894736842,
+        "network_connectivity": 0.7027027027027027,
+        "privacy_compliance": 0.5084745762711865,
+        "product_information": 0.3529411764705882,
+        "sales_inquiries": 0.5,
+        "security_incidents": 0.4571428571428571,
+        "security_threats": 0.9555555555555556,
+        "service_outage": 0.5750000000000001,
+        "updates_maintenance": 0.32876712328767127
+      },
+      "reasons": [
+        "macro F1 0.508 < baseline 0.702 - 0.05",
+        "tags with F1 < 0.3: business_strategy, data_recovery"
+      ],
+      "threshold": 0.15,
+      "trigger": false,
+      "version": "classifier_v3"
+    },
+    "6S": {
+      "confusion": [
+        {
+          "count": 19,
+          "gold": "feature_requests",
+          "predicted": "integration_compatibility"
+        },
+        {
+          "count": 19,
+          "gold": "service_outage",
+          "predicted": "general_support"
+        },
+        {
+          "count": 15,
+          "gold": "customer_feedback",
+          "predicted": "integration_compatibility"
+        },
+        {
+          "count": 15,
+          "gold": "feature_requests",
+          "predicted": "general_support"
+        },
+        {
+          "count": 13,
+          "gold": "data_recovery",
+          "predicted": "general_support"
+        },
+        {
+          "count": 12,
+          "gold": "feature_requests",
+          "predicted": "product_information"
+        },
+        {
+          "count": 11,
+          "gold": "customer_feedback",
+          "predicted": "general_support"
+        },
+        {
+          "count": 11,
+          "gold": "service_outage",
+          "predicted": "infrastructure_performance"
+        },
+        {
+          "count": 10,
+          "gold": "network_connectivity",
+          "predicted": "general_support"
+        },
+        {
+          "count": 10,
+          "gold": "service_outage",
+          "predicted": "integration_compatibility"
+        },
+        {
+          "count": 9,
+          "gold": "product_information",
+          "predicted": "general_support"
+        },
+        {
+          "count": 8,
+          "gold": "customer_feedback",
+          "predicted": "analytics_data"
+        },
+        {
+          "count": 8,
+          "gold": "customer_feedback",
+          "predicted": "business_strategy"
+        },
+        {
+          "count": 8,
+          "gold": "customer_feedback",
+          "predicted": "marketing_campaigns"
+        },
+        {
+          "count": 8,
+          "gold": "customer_feedback",
+          "predicted": "product_information"
+        }
+      ],
+      "failed": 0,
+      "low_tags": [
+        "data_recovery"
+      ],
+      "macro_f1": 0.49447422763237137,
+      "micro_f1": 0.4984939759036145,
+      "min_tag_f1": 0.15384615384615385,
+      "n": 200,
+      "per_tag_f1": {
+        "account_access": 0.32,
+        "analytics_data": 0.30769230769230765,
+        "billing_invoices": 0.9285714285714286,
+        "bug_reports": 0.8113207547169811,
+        "business_strategy": 0.38095238095238093,
+        "customer_feedback": 0.4788732394366197,
+        "data_recovery": 0.15384615384615385,
+        "documentation_training": 0.6341463414634146,
+        "feature_requests": 0.3870967741935483,
+        "general_support": 0.3129251700680272,
+        "hardware_issues": 0.7142857142857143,
+        "infrastructure_performance": 0.3137254901960784,
+        "integration_compatibility": 0.35555555555555557,
+        "marketing_campaigns": 0.5263157894736842,
+        "network_connectivity": 0.611111111111111,
+        "privacy_compliance": 0.5263157894736842,
+        "product_information": 0.3116883116883117,
+        "sales_inquiries": 0.48484848484848486,
+        "security_incidents": 0.48484848484848486,
+        "security_threats": 0.9176470588235294,
+        "service_outage": 0.55,
+        "updates_maintenance": 0.36666666666666664
+      },
+      "reasons": [
+        "macro F1 0.494 < baseline 0.702 - 0.05",
+        "tags with F1 < 0.3: data_recovery"
+      ],
+      "threshold": 0.2,
+      "trigger": false,
+      "version": "classifier_v3"
+    }
+  },
+  "version": "classifier_v3"
+}

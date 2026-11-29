@@ -1,0 +1,36 @@
+{
+  "layer": {
+    "ok": true,
+    "parsed": {
+      "issues": [
+        {
+          "confidence": "medium",
+          "description": "Both guidelines say never to state whether the 99.9% uptime commitment was breached and to refer such claims to the Tier 2 lead. GL-INFRA-01 only adds the list of covered products, which GL-OUTAGE-01, QA-SALES-01 and GL-03 already give.",
+          "item_ids": [
+            "GL-OUTAGE-01",
+            "GL-INFRA-01"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "medium",
+          "description": "Both guidelines say that strategy or investment consulting is not standard support and goes to Sales and Pre-Sales. GL-STRAT-01 already states this rule, and many QA items repeat it.",
+          "item_ids": [
+            "GL-STRAT-01",
+            "GL-ANLY-01"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "low",
+          "description": "Both say never to advise a rebuild, reinitialisation or drive swap until the customer confirms a current backup. QA-INFRA-04 repeats the same rule.",
+          "item_ids": [
+            "QA-HW-02",
+            "GL-RECOV-01"
+          ],
+          "type": "duplicate"
+        }
+      ]
+    }
+  }
+}

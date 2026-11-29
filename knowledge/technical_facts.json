@@ -1,0 +1,2617 @@
+{
+  "counts": {
+    "model": 321,
+    "model_values_not_verbatim": 0,
+    "pattern": 3
+  },
+  "facts": [
+    {
+      "description": "number of Quillmere product lines",
+      "fact_id": "F-0001",
+      "source": "model",
+      "td_section": "TD-01",
+      "type": "number",
+      "value": "six product lines"
+    },
+    {
+      "description": "product line",
+      "fact_id": "F-0002",
+      "source": "model",
+      "td_section": "TD-01",
+      "type": "product",
+      "value": "Taskwell Cloud"
+    },
+    {
+      "description": "product line",
+      "fact_id": "F-0003",
+      "source": "model",
+      "td_section": "TD-01",
+      "type": "product",
+      "value": "Insightforge Analytics"
+    },
+    {
+      "description": "product line",
+      "fact_id": "F-0004",
+      "source": "model",
+      "td_section": "TD-01",
+      "type": "product",
+      "value": "Campaign Lift"
+    },
+    {
+      "description": "product line",
+      "fact_id": "F-0005",
+      "source": "model",
+      "td_section": "TD-01",
+      "type": "product",
+      "value": "MedBridge Secure"
+    },
+    {
+      "description": "product line",
+      "fact_id": "F-0006",
+      "source": "model",
+      "td_section": "TD-01",
+      "type": "product",
+      "value": "NetGuard Edge"
+    },
+    {
+      "description": "product line",
+      "fact_id": "F-0007",
+      "source": "model",
+      "td_section": "TD-01",
+      "type": "product",
+      "value": "Quillmere Devices"
+    },
+    {
+      "description": "department handling billing and payments, customer service, general inquiries, IT support, product support, returns and exchanges, service outages and maintenance, technical support",
+      "fact_id": "F-0008",
+      "source": "model",
+      "td_section": "TD-01",
+      "type": "contact",
+      "value": "Customer Support"
+    },
+    {
+      "description": "department handling recruitment, employment questions, team organisation, workplace communication; Quillmere's own staff only",
+      "fact_id": "F-0009",
+      "source": "model",
+      "td_section": "TD-01",
+      "type": "contact",
+      "value": "Human Resources"
+    },
+    {
+      "description": "department handling pre-purchase questions on scope, pricing, plans, discounts, trials, demos, case studies, onboarding; also consultations for customers' overlapping responsibilities or excluded team members",
+      "fact_id": "F-0010",
+      "source": "model",
+      "td_section": "TD-01",
+      "type": "contact",
+      "value": "Sales and Pre-Sales"
+    },
+    {
+      "description": "section with contact details and general routing rules",
+      "fact_id": "F-0011",
+      "source": "model",
+      "td_section": "TD-01",
+      "type": "other",
+      "value": "TD-04"
+    },
+    {
+      "description": "section for strategy services overview, working process, case studies, trials, demos",
+      "fact_id": "F-0012",
+      "source": "model",
+      "td_section": "TD-01",
+      "type": "other",
+      "value": "TD-03"
+    },
+    {
+      "description": "section for underperforming campaigns, targeting analysis, analytics upgrades, reporting",
+      "fact_id": "F-0013",
+      "source": "model",
+      "td_section": "TD-01",
+      "type": "other",
+      "value": "TD-15"
+    },
+    {
+      "description": "section for software crashes after OS or system updates, and project management tool, task automation, Microsoft application, e-commerce or storage tool integration or optimisation",
+      "fact_id": "F-0014",
+      "source": "model",
+      "td_section": "TD-01",
+      "type": "other",
+      "value": "TD-09"
+    },
+    {
+      "description": "section for enterprise device or network problems",
+      "fact_id": "F-0015",
+      "source": "model",
+      "td_section": "TD-01",
+      "type": "other",
+      "value": "TD-10"
+    },
+    {
+      "description": "product documentation, integration guides and tutorials",
+      "fact_id": "F-0016",
+      "source": "model",
+      "td_section": "TD-02",
+      "type": "url",
+      "value": "https://docs.quillmere.example"
+    },
+    {
+      "description": "scalable SaaS project management platform",
+      "fact_id": "F-0017",
+      "source": "model",
+      "td_section": "TD-02",
+      "type": "product",
+      "value": "Taskwell Cloud"
+    },
+    {
+      "description": "data analytics and machine learning tools",
+      "fact_id": "F-0018",
+      "source": "model",
+      "td_section": "TD-02",
+      "type": "product",
+      "value": "Insightforge Analytics"
+    },
+    {
+      "description": "digital marketing and brand growth services",
+      "fact_id": "F-0019",
+      "source": "model",
+      "td_section": "TD-02",
+      "type": "product",
+      "value": "Campaign Lift"
+    },
+    {
+      "description": "healthcare IT product for medical record and imaging integration and secure storage",
+      "fact_id": "F-0020",
+      "source": "model",
+      "td_section": "TD-02",
+      "type": "product",
+      "value": "MedBridge Secure"
+    },
+    {
+      "description": "network and security hardware and software",
+      "fact_id": "F-0021",
+      "source": "model",
+      "td_section": "TD-02",
+      "type": "product",
+      "value": "NetGuard Edge"
+    },
+    {
+      "description": "consumer and business devices",
+      "fact_id": "F-0022",
+      "source": "model",
+      "td_section": "TD-02",
+      "type": "product",
+      "value": "Quillmere Devices"
+    },
+    {
+      "description": "Taskwell Cloud Starter plan price per user per month",
+      "fact_id": "F-0023",
+      "source": "model",
+      "td_section": "TD-02",
+      "type": "amount",
+      "value": "Starter EUR 9"
+    },
+    {
+      "description": "Taskwell Cloud Business plan price per user per month",
+      "fact_id": "F-0024",
+      "source": "model",
+      "td_section": "TD-02",
+      "type": "amount",
+      "value": "Business EUR 19"
+    },
+    {
+      "description": "Taskwell Cloud Enterprise plan pricing",
+      "fact_id": "F-0025",
+      "source": "model",
+      "td_section": "TD-02",
+      "type": "other",
+      "value": "Enterprise custom quote"
+    },
+    {
+      "description": "discount for paying annually instead of monthly",
+      "fact_id": "F-0026",
+      "source": "model",
+      "td_section": "TD-02",
+      "type": "percentage",
+      "value": "15%"
+    },
+    {
+      "description": "large team discount for 100 or more seats",
+      "fact_id": "F-0027",
+      "source": "model",
+      "td_section": "TD-02",
+      "type": "percentage",
+      "value": "10%"
+    },
+    {
+      "description": "seat threshold for large team discount",
+      "fact_id": "F-0028",
+      "source": "model",
+      "td_section": "TD-02",
+      "type": "number",
+      "value": "100 or more seats"
+    },
+    {
+      "description": "free trial length for Taskwell Cloud and Campaign Lift",
+      "fact_id": "F-0029",
+      "source": "model",
+      "td_section": "TD-02",
+      "type": "duration",
+      "value": "14 days"
+    },
+    {
+      "description": "monthly uptime commitment for Taskwell Cloud Business and Enterprise plans and MedBridge Secure",
+      "fact_id": "F-0030",
+      "source": "model",
+      "td_section": "TD-02",
+      "type": "percentage",
+      "value": "99.9%"
+    },
+    {
+      "description": "Sales and Pre-Sales contact for Enterprise sizing and custom quotes",
+      "fact_id": "F-0031",
+      "source": "model",
+      "td_section": "TD-02",
+      "type": "email",
+      "value": "sales@quillmere.example"
+    },
+    {
+      "description": "team for Enterprise sizing, strategy advice, case studies, scoping, budget and goals",
+      "fact_id": "F-0032",
+      "source": "model",
+      "td_section": "TD-02",
+      "type": "contact",
+      "value": "Sales and Pre-Sales"
+    },
+    {
+      "description": "hardware warranty for manufacturing defects on NetGuard Edge and Quillmere Devices",
+      "fact_id": "F-0033",
+      "source": "model",
+      "td_section": "TD-02",
+      "type": "duration",
+      "value": "24 months"
+    },
+    {
+      "description": "return or exchange window for unused or defective hardware",
+      "fact_id": "F-0034",
+      "source": "model",
+      "td_section": "TD-02",
+      "type": "duration",
+      "value": "30 days from delivery"
+    },
+    {
+      "description": "returns and warranty repairs",
+      "fact_id": "F-0035",
+      "source": "model",
+      "td_section": "TD-02",
+      "type": "named_procedure",
+      "value": "TD-07"
+    },
+    {
+      "description": "connectivity, firmware and device faults; network and hardware fault diagnosis",
+      "fact_id": "F-0036",
+      "source": "model",
+      "td_section": "TD-02",
+      "type": "named_procedure",
+      "value": "TD-10"
+    },
+    {
+      "description": "software fault diagnosis and errors with existing integrations",
+      "fact_id": "F-0037",
+      "source": "model",
+      "td_section": "TD-02",
+      "type": "named_procedure",
+      "value": "TD-09"
+    },
+    {
+      "description": "plans, prices and trials",
+      "fact_id": "F-0038",
+      "source": "model",
+      "td_section": "TD-02",
+      "type": "named_procedure",
+      "value": "TD-03"
+    },
+    {
+      "description": "analytics and marketing guidance, strategy requests",
+      "fact_id": "F-0039",
+      "source": "model",
+      "td_section": "TD-02",
+      "type": "named_procedure",
+      "value": "TD-15"
+    },
+    {
+      "description": "compliance, encryption and certification questions",
+      "fact_id": "F-0040",
+      "source": "model",
+      "td_section": "TD-02",
+      "type": "named_procedure",
+      "value": "TD-14"
+    },
+    {
+      "description": "high priority handling of healthcare outages and routing of fault reports",
+      "fact_id": "F-0041",
+      "source": "model",
+      "td_section": "TD-02",
+      "type": "named_procedure",
+      "value": "TD-05"
+    },
+    {
+      "description": "high priority handling of healthcare system outages",
+      "fact_id": "F-0042",
+      "source": "model",
+      "td_section": "TD-02",
+      "type": "named_procedure",
+      "value": "TD-11"
+    },
+    {
+      "description": "web portal for logging tickets with feedback and feature requests",
+      "fact_id": "F-0043",
+      "source": "model",
+      "td_section": "TD-02",
+      "type": "url",
+      "value": "https://support.quillmere.example"
+    },
+    {
+      "description": "channel for logging feedback and feature requests in the ticket",
+      "fact_id": "F-0044",
+      "source": "model",
+      "td_section": "TD-02",
+      "type": "channel",
+      "value": "web portal"
+    },
+    {
+      "description": "Sales and Pre-Sales contact email",
+      "fact_id": "F-0045",
+      "source": "model",
+      "td_section": "TD-03",
+      "type": "email",
+      "value": "sales@quillmere.example"
+    },
+    {
+      "description": "Sales and Pre-Sales phone number",
+      "fact_id": "F-0046",
+      "source": "model",
+      "td_section": "TD-03",
+      "type": "phone",
+      "value": "+1-555-0120"
+    },
+    {
+      "description": "Sales and Pre-Sales opening hours",
+      "fact_id": "F-0047",
+      "source": "model",
+      "td_section": "TD-03",
+      "type": "opening_hours",
+      "value": "Monday to Friday, 08:00 to 18:00 CET, closed on public holidays"
+    },
+    {
+      "description": "Taskwell Cloud Starter plan price per user per month",
+      "fact_id": "F-0048",
+      "source": "model",
+      "td_section": "TD-03",
+      "type": "amount",
+      "value": "EUR 9"
+    },
+    {
+      "description": "Taskwell Cloud Business plan price per user per month",
+      "fact_id": "F-0049",
+      "source": "model",
+      "td_section": "TD-03",
+      "type": "amount",
+      "value": "EUR 19"
+    },
+    {
+      "description": "Taskwell Cloud Enterprise plan pricing",
+      "fact_id": "F-0050",
+      "source": "model",
+      "td_section": "TD-03",
+      "type": "other",
+      "value": "Custom quote"
+    },
+    {
+      "description": "monthly uptime commitment for Business and Enterprise plans",
+      "fact_id": "F-0051",
+      "source": "model",
+      "td_section": "TD-03",
+      "type": "percentage",
+      "value": "99.9%"
+    },
+    {
+      "description": "accepted payment methods",
+      "fact_id": "F-0052",
+      "source": "model",
+      "td_section": "TD-03",
+      "type": "other",
+      "value": "credit card, SEPA direct debit and bank transfer"
+    },
+    {
+      "description": "payment term for invoiced customers from invoice date, and also quote validity period",
+      "fact_id": "F-0053",
+      "source": "model",
+      "td_section": "TD-03",
+      "type": "duration",
+      "value": "30 days"
+    },
+    {
+      "description": "annual payment discount",
+      "fact_id": "F-0054",
+      "source": "model",
+      "td_section": "TD-03",
+      "type": "percentage",
+      "value": "15%"
+    },
+    {
+      "description": "large team discount for 100 or more seats on Taskwell Cloud",
+      "fact_id": "F-0055",
+      "source": "model",
+      "td_section": "TD-03",
+      "type": "percentage",
+      "value": "10%"
+    },
+    {
+      "description": "threshold for large team discount",
+      "fact_id": "F-0056",
+      "source": "model",
+      "td_section": "TD-03",
+      "type": "number",
+      "value": "100 or more seats"
+    },
+    {
+      "description": "free trial length for Taskwell Cloud and Campaign Lift",
+      "fact_id": "F-0057",
+      "source": "model",
+      "td_section": "TD-03",
+      "type": "duration",
+      "value": "14 days"
+    },
+    {
+      "description": "tutorials and integration guides",
+      "fact_id": "F-0058",
+      "source": "model",
+      "td_section": "TD-03",
+      "type": "url",
+      "value": "https://docs.quillmere.example"
+    },
+    {
+      "description": "time for Sales to send a quote after receiving details",
+      "fact_id": "F-0059",
+      "source": "model",
+      "td_section": "TD-03",
+      "type": "deadline",
+      "value": "within 2 business days"
+    },
+    {
+      "description": "product with Starter, Business and Enterprise plans and a free trial",
+      "fact_id": "F-0060",
+      "source": "model",
+      "td_section": "TD-03",
+      "type": "product",
+      "value": "Taskwell Cloud"
+    },
+    {
+      "description": "product with free trial; services quoted individually",
+      "fact_id": "F-0061",
+      "source": "model",
+      "td_section": "TD-03",
+      "type": "product",
+      "value": "Campaign Lift"
+    },
+    {
+      "description": "product quoted individually",
+      "fact_id": "F-0062",
+      "source": "model",
+      "td_section": "TD-03",
+      "type": "product",
+      "value": "Insightforge Analytics"
+    },
+    {
+      "description": "product quoted individually",
+      "fact_id": "F-0063",
+      "source": "model",
+      "td_section": "TD-03",
+      "type": "product",
+      "value": "MedBridge Secure"
+    },
+    {
+      "description": "product whose projects are quoted individually",
+      "fact_id": "F-0064",
+      "source": "model",
+      "td_section": "TD-03",
+      "type": "product",
+      "value": "NetGuard Edge"
+    },
+    {
+      "description": "handles onboarding questions after purchase",
+      "fact_id": "F-0065",
+      "source": "model",
+      "td_section": "TD-03",
+      "type": "contact",
+      "value": "Customer Support (see TD-04)"
+    },
+    {
+      "description": "route for underperforming existing campaign and campaign reporting detail",
+      "fact_id": "F-0066",
+      "source": "model",
+      "td_section": "TD-03",
+      "type": "named_procedure",
+      "value": "TD-15"
+    },
+    {
+      "description": "route for invoice, charge or renewal on an existing account and invoicing details",
+      "fact_id": "F-0067",
+      "source": "model",
+      "td_section": "TD-03",
+      "type": "named_procedure",
+      "value": "TD-06"
+    },
+    {
+      "description": "route for refund, return or warranty",
+      "fact_id": "F-0068",
+      "source": "model",
+      "td_section": "TD-03",
+      "type": "named_procedure",
+      "value": "TD-07"
+    },
+    {
+      "description": "route for defect or integration failure in a purchased product",
+      "fact_id": "F-0069",
+      "source": "model",
+      "td_section": "TD-03",
+      "type": "named_procedure",
+      "value": "TD-09"
+    },
+    {
+      "description": "route for security or compliance questionnaire",
+      "fact_id": "F-0070",
+      "source": "model",
+      "td_section": "TD-03",
+      "type": "named_procedure",
+      "value": "TD-14"
+    },
+    {
+      "description": "source for feature, security and scalability answers",
+      "fact_id": "F-0071",
+      "source": "model",
+      "td_section": "TD-03",
+      "type": "named_procedure",
+      "value": "TD-02"
+    },
+    {
+      "description": "route for recruitment or employment requests",
+      "fact_id": "F-0072",
+      "source": "model",
+      "td_section": "TD-03",
+      "type": "contact",
+      "value": "Human Resources (TD-04)"
+    },
+    {
+      "description": "route for products not in the catalogue",
+      "fact_id": "F-0073",
+      "source": "model",
+      "td_section": "TD-03",
+      "type": "contact",
+      "value": "General Inquiry via Customer Support (TD-04)"
+    },
+    {
+      "description": "grations with third-party tools such as QuickBooks Online or Microsoft Dynamics 365 are confirmed only if they appear in the integration guides at https://docs.qui",
+      "fact_id": "F-0074",
+      "source": "pattern",
+      "td_section": "TD-03",
+      "type": "number",
+      "value": "365"
+    },
+    {
+      "description": "customer contact channels",
+      "fact_id": "F-0075",
+      "source": "model",
+      "td_section": "TD-04",
+      "type": "channel",
+      "value": "E-mail, phone, web portal, live chat"
+    },
+    {
+      "description": "Customer Support e-mail",
+      "fact_id": "F-0076",
+      "source": "model",
+      "td_section": "TD-04",
+      "type": "email",
+      "value": "support@quillmere.example"
+    },
+    {
+      "description": "Customer Support and Billing and Payments phone",
+      "fact_id": "F-0077",
+      "source": "model",
+      "td_section": "TD-04",
+      "type": "phone",
+      "value": "+1-555-0110"
+    },
+    {
+      "description": "web portal for support",
+      "fact_id": "F-0078",
+      "source": "model",
+      "td_section": "TD-04",
+      "type": "url",
+      "value": "https://support.quillmere.example"
+    },
+    {
+      "description": "standard support hours",
+      "fact_id": "F-0079",
+      "source": "model",
+      "td_section": "TD-04",
+      "type": "opening_hours",
+      "value": "Monday to Friday, 08:00 to 18:00 CET"
+    },
+    {
+      "description": "support is closed on public holidays",
+      "fact_id": "F-0080",
+      "source": "model",
+      "td_section": "TD-04",
+      "type": "other",
+      "value": "closed on public holidays"
+    },
+    {
+      "description": "critical outage and security incident reporting",
+      "fact_id": "F-0081",
+      "source": "model",
+      "td_section": "TD-04",
+      "type": "opening_hours",
+      "value": "24/7 via web portal"
+    },
+    {
+      "description": "Billing and Payments e-mail",
+      "fact_id": "F-0082",
+      "source": "model",
+      "td_section": "TD-04",
+      "type": "email",
+      "value": "billing@quillmere.example"
+    },
+    {
+      "description": "Sales and Pre-Sales e-mail",
+      "fact_id": "F-0083",
+      "source": "model",
+      "td_section": "TD-04",
+      "type": "email",
+      "value": "sales@quillmere.example"
+    },
+    {
+      "description": "Sales and Pre-Sales phone",
+      "fact_id": "F-0084",
+      "source": "model",
+      "td_section": "TD-04",
+      "type": "phone",
+      "value": "+1-555-0120"
+    },
+    {
+      "description": "Human Resources e-mail",
+      "fact_id": "F-0085",
+      "source": "model",
+      "td_section": "TD-04",
+      "type": "email",
+      "value": "hr@quillmere.example"
+    },
+    {
+      "description": "Human Resources phone",
+      "fact_id": "F-0086",
+      "source": "model",
+      "td_section": "TD-04",
+      "type": "phone",
+      "value": "+1-555-0130"
+    },
+    {
+      "description": "Security team e-mail",
+      "fact_id": "F-0087",
+      "source": "model",
+      "td_section": "TD-04",
+      "type": "email",
+      "value": "security@quillmere.example"
+    },
+    {
+      "description": "Data protection officer e-mail (e-mail only, no phone)",
+      "fact_id": "F-0088",
+      "source": "model",
+      "td_section": "TD-04",
+      "type": "email",
+      "value": "privacy@quillmere.example"
+    },
+    {
+      "description": "documentation for integration instructions",
+      "fact_id": "F-0089",
+      "source": "model",
+      "td_section": "TD-04",
+      "type": "url",
+      "value": "https://docs.quillmere.example"
+    },
+    {
+      "description": "status page to check for outages and maintenance",
+      "fact_id": "F-0090",
+      "source": "model",
+      "td_section": "TD-04",
+      "type": "url",
+      "value": "https://status.quillmere.example"
+    },
+    {
+      "description": "handles security incidents and vulnerability reports",
+      "fact_id": "F-0091",
+      "source": "model",
+      "td_section": "TD-04",
+      "type": "contact",
+      "value": "Security team"
+    },
+    {
+      "description": "handles privacy, compliance and data subject requests",
+      "fact_id": "F-0092",
+      "source": "model",
+      "td_section": "TD-04",
+      "type": "contact",
+      "value": "Data protection officer"
+    },
+    {
+      "description": "receives escalations from Customer Support; customers do not contact Tier 2 directly",
+      "fact_id": "F-0093",
+      "source": "model",
+      "td_section": "TD-04",
+      "type": "contact",
+      "value": "Tier 2 lead"
+    },
+    {
+      "description": "priority definitions, response targets, escalation and ticket reclassification",
+      "fact_id": "F-0094",
+      "source": "model",
+      "td_section": "TD-04",
+      "type": "named_procedure",
+      "value": "TD-05"
+    },
+    {
+      "description": "billing errors procedure",
+      "fact_id": "F-0095",
+      "source": "model",
+      "td_section": "TD-04",
+      "type": "named_procedure",
+      "value": "TD-06"
+    },
+    {
+      "description": "integration instructions and persistent faults procedure",
+      "fact_id": "F-0096",
+      "source": "model",
+      "td_section": "TD-04",
+      "type": "named_procedure",
+      "value": "TD-09"
+    },
+    {
+      "description": "network and device faults procedure",
+      "fact_id": "F-0097",
+      "source": "model",
+      "td_section": "TD-04",
+      "type": "named_procedure",
+      "value": "TD-10"
+    },
+    {
+      "description": "outages and maintenance procedure",
+      "fact_id": "F-0098",
+      "source": "model",
+      "td_section": "TD-04",
+      "type": "named_procedure",
+      "value": "TD-11"
+    },
+    {
+      "description": "security concerns procedure",
+      "fact_id": "F-0099",
+      "source": "model",
+      "td_section": "TD-04",
+      "type": "named_procedure",
+      "value": "TD-12"
+    },
+    {
+      "description": "privacy concerns procedure",
+      "fact_id": "F-0100",
+      "source": "model",
+      "td_section": "TD-04",
+      "type": "named_procedure",
+      "value": "TD-14"
+    },
+    {
+      "description": "analytics guidance and marketing strategy",
+      "fact_id": "F-0101",
+      "source": "model",
+      "td_section": "TD-04",
+      "type": "named_procedure",
+      "value": "TD-15"
+    },
+    {
+      "description": "pre-purchase questions procedure",
+      "fact_id": "F-0102",
+      "source": "model",
+      "td_section": "TD-04",
+      "type": "named_procedure",
+      "value": "TD-03"
+    },
+    {
+      "description": "example integration tools",
+      "fact_id": "F-0103",
+      "source": "model",
+      "td_section": "TD-04",
+      "type": "product",
+      "value": "Salesforce CRM, Microsoft Dynamics 365, GitHub and IFTTT, Alteryx and MySQL"
+    },
+    {
+      "description": "High priority first response target",
+      "fact_id": "F-0104",
+      "source": "model",
+      "td_section": "TD-05",
+      "type": "duration",
+      "value": "1 hour"
+    },
+    {
+      "description": "High priority resolution or workaround target",
+      "fact_id": "F-0105",
+      "source": "model",
+      "td_section": "TD-05",
+      "type": "duration",
+      "value": "8 hours"
+    },
+    {
+      "description": "Medium priority first response target",
+      "fact_id": "F-0106",
+      "source": "model",
+      "td_section": "TD-05",
+      "type": "duration",
+      "value": "4 business hours"
+    },
+    {
+      "description": "Medium priority resolution or workaround target",
+      "fact_id": "F-0107",
+      "source": "model",
+      "td_section": "TD-05",
+      "type": "duration",
+      "value": "3 business days"
+    },
+    {
+      "description": "Low priority first response target",
+      "fact_id": "F-0108",
+      "source": "model",
+      "td_section": "TD-05",
+      "type": "duration",
+      "value": "1 business day"
+    },
+    {
+      "description": "Low priority resolution or workaround target",
+      "fact_id": "F-0109",
+      "source": "model",
+      "td_section": "TD-05",
+      "type": "duration",
+      "value": "7 business days"
+    },
+    {
+      "description": "Support opening hours",
+      "fact_id": "F-0110",
+      "source": "model",
+      "td_section": "TD-05",
+      "type": "opening_hours",
+      "value": "Monday to Friday, 08:00 to 18:00 CET, closed on public holidays"
+    },
+    {
+      "description": "Support web portal",
+      "fact_id": "F-0111",
+      "source": "model",
+      "td_section": "TD-05",
+      "type": "url",
+      "value": "https://support.quillmere.example"
+    },
+    {
+      "description": "Critical tickets can be submitted through the web portal at any time",
+      "fact_id": "F-0112",
+      "source": "model",
+      "td_section": "TD-05",
+      "type": "other",
+      "value": "24/7 via web portal"
+    },
+    {
+      "description": "Monthly uptime commitment",
+      "fact_id": "F-0113",
+      "source": "model",
+      "td_section": "TD-05",
+      "type": "percentage",
+      "value": "99.9%"
+    },
+    {
+      "description": "Plans covered by the uptime commitment",
+      "fact_id": "F-0114",
+      "source": "model",
+      "td_section": "TD-05",
+      "type": "product",
+      "value": "Taskwell Cloud Business and Enterprise plans"
+    },
+    {
+      "description": "Product covered by the uptime commitment",
+      "fact_id": "F-0115",
+      "source": "model",
+      "td_section": "TD-05",
+      "type": "product",
+      "value": "MedBridge Secure"
+    },
+    {
+      "description": "Plan not covered by the uptime commitment; do not quote it",
+      "fact_id": "F-0116",
+      "source": "model",
+      "td_section": "TD-05",
+      "type": "product",
+      "value": "Starter plan"
+    },
+    {
+      "description": "Public status page to check for known incidents",
+      "fact_id": "F-0117",
+      "source": "model",
+      "td_section": "TD-05",
+      "type": "url",
+      "value": "https://status.quillmere.example"
+    },
+    {
+      "description": "Receives claims that the uptime commitment was missed and escalated tickets",
+      "fact_id": "F-0118",
+      "source": "model",
+      "td_section": "TD-05",
+      "type": "contact",
+      "value": "Tier 2 lead"
+    },
+    {
+      "description": "High-priority ticket unresolved this long is escalated to the Tier 2 lead",
+      "fact_id": "F-0119",
+      "source": "model",
+      "td_section": "TD-05",
+      "type": "duration",
+      "value": "after 4 hours"
+    },
+    {
+      "description": "Security team for security incidents",
+      "fact_id": "F-0120",
+      "source": "model",
+      "td_section": "TD-05",
+      "type": "email",
+      "value": "security@quillmere.example"
+    },
+    {
+      "description": "Customer support e-mail for follow-ups",
+      "fact_id": "F-0121",
+      "source": "model",
+      "td_section": "TD-05",
+      "type": "email",
+      "value": "support@quillmere.example"
+    },
+    {
+      "description": "Customer support phone number",
+      "fact_id": "F-0122",
+      "source": "model",
+      "td_section": "TD-05",
+      "type": "phone",
+      "value": "+1-555-0110"
+    },
+    {
+      "description": "Support channels the service levels apply to",
+      "fact_id": "F-0123",
+      "source": "model",
+      "td_section": "TD-05",
+      "type": "channel",
+      "value": "E-mail, phone, web portal, live chat"
+    },
+    {
+      "description": "team within Customer Support that owns invoices, charges, payment failures, renewals and billing detail changes",
+      "fact_id": "F-0124",
+      "source": "model",
+      "td_section": "TD-06",
+      "type": "contact",
+      "value": "Billing and Payments team"
+    },
+    {
+      "description": "billing team e-mail address",
+      "fact_id": "F-0125",
+      "source": "model",
+      "td_section": "TD-06",
+      "type": "email",
+      "value": "billing@quillmere.example"
+    },
+    {
+      "description": "payment term for invoiced customers from invoice date",
+      "fact_id": "F-0126",
+      "source": "model",
+      "td_section": "TD-06",
+      "type": "duration",
+      "value": "30 days"
+    },
+    {
+      "description": "accepted payment methods",
+      "fact_id": "F-0127",
+      "source": "model",
+      "td_section": "TD-06",
+      "type": "other",
+      "value": "credit card, SEPA direct debit and bank transfer"
+    },
+    {
+      "description": "product billed per user per month; free trial 14 days",
+      "fact_id": "F-0128",
+      "source": "model",
+      "td_section": "TD-06",
+      "type": "product",
+      "value": "Taskwell Cloud"
+    },
+    {
+      "description": "Taskwell Cloud Starter plan price per user per month",
+      "fact_id": "F-0129",
+      "source": "model",
+      "td_section": "TD-06",
+      "type": "amount",
+      "value": "Starter EUR 9"
+    },
+    {
+      "description": "Taskwell Cloud Business plan price per user per month",
+      "fact_id": "F-0130",
+      "source": "model",
+      "td_section": "TD-06",
+      "type": "amount",
+      "value": "Business EUR 19"
+    },
+    {
+      "description": "Taskwell Cloud Enterprise plan pricing",
+      "fact_id": "F-0131",
+      "source": "model",
+      "td_section": "TD-06",
+      "type": "other",
+      "value": "Enterprise custom quote"
+    },
+    {
+      "description": "discount for paying annually",
+      "fact_id": "F-0132",
+      "source": "model",
+      "td_section": "TD-06",
+      "type": "percentage",
+      "value": "15%"
+    },
+    {
+      "description": "team size threshold for volume discount",
+      "fact_id": "F-0133",
+      "source": "model",
+      "td_section": "TD-06",
+      "type": "number",
+      "value": "100 or more seats"
+    },
+    {
+      "description": "discount for teams of 100 or more seats",
+      "fact_id": "F-0134",
+      "source": "model",
+      "td_section": "TD-06",
+      "type": "percentage",
+      "value": "10%"
+    },
+    {
+      "description": "free trial length for Taskwell Cloud and Campaign Lift",
+      "fact_id": "F-0135",
+      "source": "model",
+      "td_section": "TD-06",
+      "type": "duration",
+      "value": "14 days"
+    },
+    {
+      "description": "product with 14-day free trial",
+      "fact_id": "F-0136",
+      "source": "model",
+      "td_section": "TD-06",
+      "type": "product",
+      "value": "Campaign Lift"
+    },
+    {
+      "description": "team for plan choice, promotions and custom quotes",
+      "fact_id": "F-0137",
+      "source": "model",
+      "td_section": "TD-06",
+      "type": "contact",
+      "value": "Sales and Pre-Sales"
+    },
+    {
+      "description": "security team address for suspected unauthorised charges",
+      "fact_id": "F-0138",
+      "source": "model",
+      "td_section": "TD-06",
+      "type": "email",
+      "value": "security@quillmere.example"
+    },
+    {
+      "description": "refund credit time after approval",
+      "fact_id": "F-0139",
+      "source": "model",
+      "td_section": "TD-06",
+      "type": "duration",
+      "value": "10 business days"
+    },
+    {
+      "description": "automatic retries of failed renewals before subscription is flagged overdue",
+      "fact_id": "F-0140",
+      "source": "model",
+      "td_section": "TD-06",
+      "type": "number",
+      "value": "3 attempts"
+    },
+    {
+      "description": "where invoices are available and billing administrators update card details, billing address and automatic payment setup",
+      "fact_id": "F-0141",
+      "source": "model",
+      "td_section": "TD-06",
+      "type": "channel",
+      "value": "web portal"
+    },
+    {
+      "description": "original invoice cancelled and new one issued with reference to it; only way to change past invoices",
+      "fact_id": "F-0142",
+      "source": "model",
+      "td_section": "TD-06",
+      "type": "named_procedure",
+      "value": "corrected invoice process"
+    },
+    {
+      "description": "product whose customers get a high-priority ticket when billing or patient payment data is missing after an update",
+      "fact_id": "F-0143",
+      "source": "model",
+      "td_section": "TD-06",
+      "type": "product",
+      "value": "MedBridge Secure"
+    },
+    {
+      "description": "escalation level for integration faults and missing billing data",
+      "fact_id": "F-0144",
+      "source": "model",
+      "td_section": "TD-06",
+      "type": "contact",
+      "value": "Tier 2"
+    },
+    {
+      "description": "software subscription refund period",
+      "fact_id": "F-0145",
+      "source": "model",
+      "td_section": "TD-07",
+      "type": "duration",
+      "value": "30 days after first purchase or annual renewal"
+    },
+    {
+      "description": "software subscription product",
+      "fact_id": "F-0146",
+      "source": "model",
+      "td_section": "TD-07",
+      "type": "product",
+      "value": "Taskwell Cloud"
+    },
+    {
+      "description": "software subscription product",
+      "fact_id": "F-0147",
+      "source": "model",
+      "td_section": "TD-07",
+      "type": "product",
+      "value": "Campaign Lift"
+    },
+    {
+      "description": "hardware product eligible for returns, exchanges and warranty",
+      "fact_id": "F-0148",
+      "source": "model",
+      "td_section": "TD-07",
+      "type": "product",
+      "value": "NetGuard Edge"
+    },
+    {
+      "description": "hardware product eligible for returns, exchanges and warranty",
+      "fact_id": "F-0149",
+      "source": "model",
+      "td_section": "TD-07",
+      "type": "product",
+      "value": "Quillmere Devices"
+    },
+    {
+      "description": "hardware return and exchange period",
+      "fact_id": "F-0150",
+      "source": "model",
+      "td_section": "TD-07",
+      "type": "duration",
+      "value": "within 30 days from delivery"
+    },
+    {
+      "description": "hardware warranty period covering manufacturing defects",
+      "fact_id": "F-0151",
+      "source": "model",
+      "td_section": "TD-07",
+      "type": "duration",
+      "value": "24 months from delivery date"
+    },
+    {
+      "description": "refund processing time to credit original payment method after approval",
+      "fact_id": "F-0152",
+      "source": "model",
+      "td_section": "TD-07",
+      "type": "duration",
+      "value": "10 business days"
+    },
+    {
+      "description": "Billing and Payments team email for requests outside stated periods",
+      "fact_id": "F-0153",
+      "source": "model",
+      "td_section": "TD-07",
+      "type": "email",
+      "value": "billing@quillmere.example"
+    },
+    {
+      "description": "team that decides on out-of-period refund requests and handles failed or pending refunds",
+      "fact_id": "F-0154",
+      "source": "model",
+      "td_section": "TD-07",
+      "type": "contact",
+      "value": "Billing and Payments team"
+    },
+    {
+      "description": "authorisation number required before any hardware return, exchange or warranty repair shipment",
+      "fact_id": "F-0155",
+      "source": "model",
+      "td_section": "TD-07",
+      "type": "named_procedure",
+      "value": "RMA (Return Merchandise Authorisation)"
+    },
+    {
+      "description": "escalation contact for items lost in transit",
+      "fact_id": "F-0156",
+      "source": "model",
+      "td_section": "TD-07",
+      "type": "contact",
+      "value": "Customer Support lead"
+    },
+    {
+      "description": "team that dispatches exchange replacements",
+      "fact_id": "F-0157",
+      "source": "model",
+      "td_section": "TD-07",
+      "type": "contact",
+      "value": "returns team"
+    },
+    {
+      "description": "section handling invoice corrections and disputed charges",
+      "fact_id": "F-0158",
+      "source": "model",
+      "td_section": "TD-07",
+      "type": "named_procedure",
+      "value": "TD-06"
+    },
+    {
+      "description": "first-line checks for undiagnosed hardware faults",
+      "fact_id": "F-0159",
+      "source": "model",
+      "td_section": "TD-07",
+      "type": "named_procedure",
+      "value": "TD-10"
+    },
+    {
+      "description": "verification of account owner or authorised billing contact",
+      "fact_id": "F-0160",
+      "source": "model",
+      "td_section": "TD-07",
+      "type": "named_procedure",
+      "value": "TD-08"
+    },
+    {
+      "description": "priority assignment",
+      "fact_id": "F-0161",
+      "source": "model",
+      "td_section": "TD-07",
+      "type": "named_procedure",
+      "value": "TD-05"
+    },
+    {
+      "description": "support portal",
+      "fact_id": "F-0162",
+      "source": "model",
+      "td_section": "TD-07",
+      "type": "url",
+      "value": "https://support.quillmere.example"
+    },
+    {
+      "description": "support email for customer follow-up",
+      "fact_id": "F-0163",
+      "source": "model",
+      "td_section": "TD-07",
+      "type": "email",
+      "value": "support@quillmere.example"
+    },
+    {
+      "description": "support phone number for customer follow-up",
+      "fact_id": "F-0164",
+      "source": "model",
+      "td_section": "TD-07",
+      "type": "phone",
+      "value": "+1-555-0110"
+    },
+    {
+      "description": "status page to check for active outages",
+      "fact_id": "F-0165",
+      "source": "model",
+      "td_section": "TD-08",
+      "type": "url",
+      "value": "https://status.quillmere.example"
+    },
+    {
+      "description": "number of failed logins that locks an account",
+      "fact_id": "F-0166",
+      "source": "model",
+      "td_section": "TD-08",
+      "type": "number",
+      "value": "5 consecutive failed login attempts"
+    },
+    {
+      "description": "validity period of the password reset link",
+      "fact_id": "F-0167",
+      "source": "model",
+      "td_section": "TD-08",
+      "type": "duration",
+      "value": "60 minutes"
+    },
+    {
+      "description": "security team address for reporting suspected account compromise",
+      "fact_id": "F-0168",
+      "source": "model",
+      "td_section": "TD-08",
+      "type": "email",
+      "value": "security@quillmere.example"
+    },
+    {
+      "description": "deadline to report suspected compromise to the security team",
+      "fact_id": "F-0169",
+      "source": "model",
+      "td_section": "TD-08",
+      "type": "deadline",
+      "value": "within 1 hour of detection"
+    },
+    {
+      "description": "data protection officer address for cases involving patient or medical records",
+      "fact_id": "F-0170",
+      "source": "model",
+      "td_section": "TD-08",
+      "type": "email",
+      "value": "privacy@quillmere.example"
+    },
+    {
+      "description": "deadline to notify affected customers after a confirmed breach",
+      "fact_id": "F-0171",
+      "source": "model",
+      "td_section": "TD-08",
+      "type": "deadline",
+      "value": "72 hours from confirmation of a breach"
+    },
+    {
+      "description": "product whose access can only be granted on organisation administrator request",
+      "fact_id": "F-0172",
+      "source": "model",
+      "td_section": "TD-08",
+      "type": "product",
+      "value": "MedBridge Secure"
+    },
+    {
+      "description": "channel for also submitting critical suspected compromise cases",
+      "fact_id": "F-0173",
+      "source": "model",
+      "td_section": "TD-08",
+      "type": "channel",
+      "value": "web portal"
+    },
+    {
+      "description": "escalation team for intermittent failures and for roles that cannot be restored",
+      "fact_id": "F-0174",
+      "source": "model",
+      "td_section": "TD-08",
+      "type": "contact",
+      "value": "Tier 2"
+    },
+    {
+      "description": "team to report suspected account compromise to",
+      "fact_id": "F-0175",
+      "source": "model",
+      "td_section": "TD-08",
+      "type": "contact",
+      "value": "security team"
+    },
+    {
+      "description": "contact to inform when patient or medical records may be involved",
+      "fact_id": "F-0176",
+      "source": "model",
+      "td_section": "TD-08",
+      "type": "contact",
+      "value": "data protection officer"
+    },
+    {
+      "description": "principle followed when applying permission changes",
+      "fact_id": "F-0177",
+      "source": "model",
+      "td_section": "TD-08",
+      "type": "named_procedure",
+      "value": "principle of least privilege"
+    },
+    {
+      "description": "product covered by this troubleshooting section",
+      "fact_id": "F-0178",
+      "source": "model",
+      "td_section": "TD-09",
+      "type": "product",
+      "value": "Taskwell Cloud"
+    },
+    {
+      "description": "product covered by this troubleshooting section",
+      "fact_id": "F-0179",
+      "source": "model",
+      "td_section": "TD-09",
+      "type": "product",
+      "value": "Insightforge Analytics"
+    },
+    {
+      "description": "product covered by this troubleshooting section",
+      "fact_id": "F-0180",
+      "source": "model",
+      "td_section": "TD-09",
+      "type": "product",
+      "value": "Campaign Lift"
+    },
+    {
+      "description": "product covered by this troubleshooting section",
+      "fact_id": "F-0181",
+      "source": "model",
+      "td_section": "TD-09",
+      "type": "product",
+      "value": "MedBridge Secure"
+    },
+    {
+      "description": "procedure for hardware and network faults",
+      "fact_id": "F-0182",
+      "source": "model",
+      "td_section": "TD-09",
+      "type": "named_procedure",
+      "value": "TD-10"
+    },
+    {
+      "description": "procedure for outages affecting many customers",
+      "fact_id": "F-0183",
+      "source": "model",
+      "td_section": "TD-09",
+      "type": "named_procedure",
+      "value": "TD-11"
+    },
+    {
+      "description": "procedure for suspected breaches or data leaks and unauthorised access",
+      "fact_id": "F-0184",
+      "source": "model",
+      "td_section": "TD-09",
+      "type": "named_procedure",
+      "value": "TD-12"
+    },
+    {
+      "description": "procedure for login problems",
+      "fact_id": "F-0185",
+      "source": "model",
+      "td_section": "TD-09",
+      "type": "named_procedure",
+      "value": "TD-08"
+    },
+    {
+      "description": "public status page for incidents and maintenance",
+      "fact_id": "F-0186",
+      "source": "model",
+      "td_section": "TD-09",
+      "type": "url",
+      "value": "https://status.quillmere.example"
+    },
+    {
+      "description": "procedure for analytics and marketing strategy, best practices and training",
+      "fact_id": "F-0187",
+      "source": "model",
+      "td_section": "TD-09",
+      "type": "named_procedure",
+      "value": "TD-15"
+    },
+    {
+      "description": "priority-setting procedure",
+      "fact_id": "F-0188",
+      "source": "model",
+      "td_section": "TD-09",
+      "type": "named_procedure",
+      "value": "TD-05"
+    },
+    {
+      "description": "first-response target for high-priority defects (healthcare system down or critical outage)",
+      "fact_id": "F-0189",
+      "source": "model",
+      "td_section": "TD-09",
+      "type": "duration",
+      "value": "1 hour"
+    },
+    {
+      "description": "time after which an unresolved high-priority ticket is escalated",
+      "fact_id": "F-0190",
+      "source": "model",
+      "td_section": "TD-09",
+      "type": "duration",
+      "value": "4 hours"
+    },
+    {
+      "description": "escalation contact for unresolved high-priority tickets",
+      "fact_id": "F-0191",
+      "source": "model",
+      "td_section": "TD-09",
+      "type": "contact",
+      "value": "Tier 2 lead"
+    },
+    {
+      "description": "product documentation, integration guides and tutorials",
+      "fact_id": "F-0192",
+      "source": "model",
+      "td_section": "TD-09",
+      "type": "url",
+      "value": "https://docs.quillmere.example"
+    },
+    {
+      "description": "procedure for best practices on securing medical data",
+      "fact_id": "F-0193",
+      "source": "model",
+      "td_section": "TD-09",
+      "type": "named_procedure",
+      "value": "TD-14"
+    },
+    {
+      "description": "reference for what is currently supported in features and integrations",
+      "fact_id": "F-0194",
+      "source": "model",
+      "td_section": "TD-09",
+      "type": "named_procedure",
+      "value": "TD-02"
+    },
+    {
+      "description": "procedure for questions about plans or integration charges",
+      "fact_id": "F-0195",
+      "source": "model",
+      "td_section": "TD-09",
+      "type": "named_procedure",
+      "value": "TD-03"
+    },
+    {
+      "description": "procedure for questions about plans or integration charges",
+      "fact_id": "F-0196",
+      "source": "model",
+      "td_section": "TD-09",
+      "type": "named_procedure",
+      "value": "TD-06"
+    },
+    {
+      "description": "portal where customers can open tickets",
+      "fact_id": "F-0197",
+      "source": "model",
+      "td_section": "TD-09",
+      "type": "url",
+      "value": "https://support.quillmere.example"
+    },
+    {
+      "description": "support email address",
+      "fact_id": "F-0198",
+      "source": "model",
+      "td_section": "TD-09",
+      "type": "email",
+      "value": "support@quillmere.example"
+    },
+    {
+      "description": "he customer to confirm the result and record it in the ticket. 8. If steps 1 to 7 do not resolve it, escalate with the collected information, reproduction steps",
+      "fact_id": "F-0199",
+      "source": "pattern",
+      "td_section": "TD-09",
+      "type": "number",
+      "value": "7"
+    },
+    {
+      "description": "ration stops syncing or duplicates records after an update | Follow steps 4 and 5, and check whether the connector version matches the product release | | Interr",
+      "fact_id": "F-0200",
+      "source": "pattern",
+      "td_section": "TD-09",
+      "type": "number",
+      "value": "5"
+    },
+    {
+      "description": "documentation site with guides for customers",
+      "fact_id": "F-0201",
+      "source": "model",
+      "td_section": "TD-10",
+      "type": "url",
+      "value": "https://docs.quillmere.example"
+    },
+    {
+      "description": "status page to check first for capacity/performance issues",
+      "fact_id": "F-0202",
+      "source": "model",
+      "td_section": "TD-10",
+      "type": "url",
+      "value": "https://status.quillmere.example"
+    },
+    {
+      "description": "hardware product with 24-month warranty",
+      "fact_id": "F-0203",
+      "source": "model",
+      "td_section": "TD-10",
+      "type": "product",
+      "value": "NetGuard Edge"
+    },
+    {
+      "description": "hardware product with 24-month warranty",
+      "fact_id": "F-0204",
+      "source": "model",
+      "td_section": "TD-10",
+      "type": "product",
+      "value": "Quillmere Devices"
+    },
+    {
+      "description": "hosted platform; 99.9% uptime on Business and Enterprise plans",
+      "fact_id": "F-0205",
+      "source": "model",
+      "td_section": "TD-10",
+      "type": "product",
+      "value": "Taskwell Cloud"
+    },
+    {
+      "description": "hosted platform",
+      "fact_id": "F-0206",
+      "source": "model",
+      "td_section": "TD-10",
+      "type": "product",
+      "value": "Insightforge Analytics"
+    },
+    {
+      "description": "hosted platform with 99.9% uptime commitment",
+      "fact_id": "F-0207",
+      "source": "model",
+      "td_section": "TD-10",
+      "type": "product",
+      "value": "MedBridge Secure"
+    },
+    {
+      "description": "planned work window",
+      "fact_id": "F-0208",
+      "source": "model",
+      "td_section": "TD-10",
+      "type": "opening_hours",
+      "value": "Sundays 02:00 to 06:00 CET"
+    },
+    {
+      "description": "uptime commitment for Taskwell Cloud Business and Enterprise plans and MedBridge Secure",
+      "fact_id": "F-0209",
+      "source": "model",
+      "td_section": "TD-10",
+      "type": "percentage",
+      "value": "99.9%"
+    },
+    {
+      "description": "Sales and Pre-Sales contact for upgrade requests",
+      "fact_id": "F-0210",
+      "source": "model",
+      "td_section": "TD-10",
+      "type": "email",
+      "value": "sales@quillmere.example"
+    },
+    {
+      "description": "address for unresolved technical questions",
+      "fact_id": "F-0211",
+      "source": "model",
+      "td_section": "TD-10",
+      "type": "email",
+      "value": "support@quillmere.example"
+    },
+    {
+      "description": "first response target for high-priority tickets and deadline for reporting suspected security issues to the security team",
+      "fact_id": "F-0212",
+      "source": "model",
+      "td_section": "TD-10",
+      "type": "duration",
+      "value": "1 hour"
+    },
+    {
+      "description": "resolution or workaround target for high-priority tickets",
+      "fact_id": "F-0213",
+      "source": "model",
+      "td_section": "TD-10",
+      "type": "duration",
+      "value": "8 hours"
+    },
+    {
+      "description": "high-priority ticket unresolved after this time is escalated to Tier 2 lead",
+      "fact_id": "F-0214",
+      "source": "model",
+      "td_section": "TD-10",
+      "type": "deadline",
+      "value": "4 hours"
+    },
+    {
+      "description": "return or exchange period from delivery for unused or defective hardware",
+      "fact_id": "F-0215",
+      "source": "model",
+      "td_section": "TD-10",
+      "type": "duration",
+      "value": "30 days"
+    },
+    {
+      "description": "warranty period from delivery for manufacturing defects on NetGuard Edge and Quillmere Devices",
+      "fact_id": "F-0216",
+      "source": "model",
+      "td_section": "TD-10",
+      "type": "duration",
+      "value": "24-month"
+    },
+    {
+      "description": "required, issued by Customer Support, before any return, exchange or warranty repair shipment",
+      "fact_id": "F-0217",
+      "source": "model",
+      "td_section": "TD-10",
+      "type": "named_procedure",
+      "value": "RMA (Return Merchandise Authorisation) number"
+    },
+    {
+      "description": "escalation point for unresolved high-priority tickets",
+      "fact_id": "F-0218",
+      "source": "model",
+      "td_section": "TD-10",
+      "type": "contact",
+      "value": "Tier 2 lead"
+    },
+    {
+      "description": "receives reports of suspected security issues",
+      "fact_id": "F-0219",
+      "source": "model",
+      "td_section": "TD-10",
+      "type": "contact",
+      "value": "security team"
+    },
+    {
+      "description": "only accepted channel for configuration export attachments to the ticket",
+      "fact_id": "F-0220",
+      "source": "model",
+      "td_section": "TD-10",
+      "type": "channel",
+      "value": "web portal"
+    },
+    {
+      "description": "procedure for hosted platform issues affecting several customers or sites",
+      "fact_id": "F-0221",
+      "source": "model",
+      "td_section": "TD-10",
+      "type": "other",
+      "value": "TD-11"
+    },
+    {
+      "description": "security issue procedure",
+      "fact_id": "F-0222",
+      "source": "model",
+      "td_section": "TD-10",
+      "type": "other",
+      "value": "TD-12"
+    },
+    {
+      "description": "procedure if data may already be lost in storage faults",
+      "fact_id": "F-0223",
+      "source": "model",
+      "td_section": "TD-10",
+      "type": "other",
+      "value": "TD-13"
+    },
+    {
+      "description": "procedure for integration conflicts after update or new hardware",
+      "fact_id": "F-0224",
+      "source": "model",
+      "td_section": "TD-10",
+      "type": "other",
+      "value": "TD-09"
+    },
+    {
+      "description": "refund and exchange handling",
+      "fact_id": "F-0225",
+      "source": "model",
+      "td_section": "TD-10",
+      "type": "other",
+      "value": "TD-07"
+    },
+    {
+      "description": "channels customers can use to report an outage",
+      "fact_id": "F-0226",
+      "source": "model",
+      "td_section": "TD-11",
+      "type": "channel",
+      "value": "E-mail, phone, web portal, live chat"
+    },
+    {
+      "description": "standard support hours (closed on public holidays)",
+      "fact_id": "F-0227",
+      "source": "model",
+      "td_section": "TD-11",
+      "type": "opening_hours",
+      "value": "Monday to Friday, 08:00 to 18:00 CET"
+    },
+    {
+      "description": "web portal for submitting critical outages 24/7",
+      "fact_id": "F-0228",
+      "source": "model",
+      "td_section": "TD-11",
+      "type": "url",
+      "value": "https://support.quillmere.example"
+    },
+    {
+      "description": "support e-mail, staffed only during opening hours",
+      "fact_id": "F-0229",
+      "source": "model",
+      "td_section": "TD-11",
+      "type": "email",
+      "value": "support@quillmere.example"
+    },
+    {
+      "description": "support phone, staffed only during opening hours",
+      "fact_id": "F-0230",
+      "source": "model",
+      "td_section": "TD-11",
+      "type": "phone",
+      "value": "+1-555-0110"
+    },
+    {
+      "description": "public status page for incidents and maintenance",
+      "fact_id": "F-0231",
+      "source": "model",
+      "td_section": "TD-11",
+      "type": "url",
+      "value": "https://status.quillmere.example"
+    },
+    {
+      "description": "first response time for high priority",
+      "fact_id": "F-0232",
+      "source": "model",
+      "td_section": "TD-11",
+      "type": "duration",
+      "value": "1 hour"
+    },
+    {
+      "description": "resolution or workaround time for high priority",
+      "fact_id": "F-0233",
+      "source": "model",
+      "td_section": "TD-11",
+      "type": "duration",
+      "value": "8 hours"
+    },
+    {
+      "description": "first response time for medium priority",
+      "fact_id": "F-0234",
+      "source": "model",
+      "td_section": "TD-11",
+      "type": "duration",
+      "value": "4 business hours"
+    },
+    {
+      "description": "resolution or workaround time for medium priority",
+      "fact_id": "F-0235",
+      "source": "model",
+      "td_section": "TD-11",
+      "type": "duration",
+      "value": "3 business days"
+    },
+    {
+      "description": "first response time for low priority",
+      "fact_id": "F-0236",
+      "source": "model",
+      "td_section": "TD-11",
+      "type": "duration",
+      "value": "1 business day"
+    },
+    {
+      "description": "resolution or workaround time for low priority",
+      "fact_id": "F-0237",
+      "source": "model",
+      "td_section": "TD-11",
+      "type": "duration",
+      "value": "7 business days"
+    },
+    {
+      "description": "deadline to report unauthorised access or breach to the security team",
+      "fact_id": "F-0238",
+      "source": "model",
+      "td_section": "TD-11",
+      "type": "deadline",
+      "value": "within 1 hour of detection"
+    },
+    {
+      "description": "security team e-mail for reporting breaches",
+      "fact_id": "F-0239",
+      "source": "model",
+      "td_section": "TD-11",
+      "type": "email",
+      "value": "security@quillmere.example"
+    },
+    {
+      "description": "high-priority ticket unresolved this long is escalated to the Tier 2 lead",
+      "fact_id": "F-0240",
+      "source": "model",
+      "td_section": "TD-11",
+      "type": "duration",
+      "value": "4 hours"
+    },
+    {
+      "description": "escalation contact for high-priority tickets, rollbacks, uptime breach questions, customer-specific scheduling and dispatch approval",
+      "fact_id": "F-0241",
+      "source": "model",
+      "td_section": "TD-11",
+      "type": "contact",
+      "value": "Tier 2 lead"
+    },
+    {
+      "description": "monthly uptime commitment for Taskwell Cloud Business and Enterprise and MedBridge Secure",
+      "fact_id": "F-0242",
+      "source": "model",
+      "td_section": "TD-11",
+      "type": "percentage",
+      "value": "99.9%"
+    },
+    {
+      "description": "products with a monthly uptime commitment",
+      "fact_id": "F-0243",
+      "source": "model",
+      "td_section": "TD-11",
+      "type": "product",
+      "value": "Taskwell Cloud Business and Enterprise plans and MedBridge Secure"
+    },
+    {
+      "description": "plan with no uptime commitment",
+      "fact_id": "F-0244",
+      "source": "model",
+      "td_section": "TD-11",
+      "type": "product",
+      "value": "Taskwell Cloud Starter"
+    },
+    {
+      "description": "standard planned maintenance window",
+      "fact_id": "F-0245",
+      "source": "model",
+      "td_section": "TD-11",
+      "type": "opening_hours",
+      "value": "Sundays 02:00 to 06:00 CET"
+    },
+    {
+      "description": "minimum notice for planned maintenance, on status page and by e-mail",
+      "fact_id": "F-0246",
+      "source": "model",
+      "td_section": "TD-11",
+      "type": "deadline",
+      "value": "5 business days in advance"
+    },
+    {
+      "description": "documentation guides for limiting downtime, release notes and integration guides",
+      "fact_id": "F-0247",
+      "source": "model",
+      "td_section": "TD-11",
+      "type": "url",
+      "value": "https://docs.quillmere.example"
+    },
+    {
+      "description": "Sales and Pre-Sales contact for upgrade or modernisation requests",
+      "fact_id": "F-0248",
+      "source": "model",
+      "td_section": "TD-11",
+      "type": "email",
+      "value": "sales@quillmere.example"
+    },
+    {
+      "description": "retention of standard daily backups of hosted data",
+      "fact_id": "F-0249",
+      "source": "model",
+      "td_section": "TD-11",
+      "type": "duration",
+      "value": "35 days"
+    },
+    {
+      "description": "team handling upgrade or modernisation requests",
+      "fact_id": "F-0250",
+      "source": "model",
+      "td_section": "TD-11",
+      "type": "contact",
+      "value": "Sales and Pre-Sales"
+    },
+    {
+      "description": "team to notify of breaches",
+      "fact_id": "F-0251",
+      "source": "model",
+      "td_section": "TD-11",
+      "type": "contact",
+      "value": "security team"
+    },
+    {
+      "description": "first response time for high-priority security incident tickets",
+      "fact_id": "F-0252",
+      "source": "model",
+      "td_section": "TD-12",
+      "type": "duration",
+      "value": "within 1 hour"
+    },
+    {
+      "description": "resolution or workaround time for high-priority security incident tickets",
+      "fact_id": "F-0253",
+      "source": "model",
+      "td_section": "TD-12",
+      "type": "duration",
+      "value": "within 8 hours"
+    },
+    {
+      "description": "product handling patient or medical data; incidents involving it are high priority",
+      "fact_id": "F-0254",
+      "source": "model",
+      "td_section": "TD-12",
+      "type": "product",
+      "value": "MedBridge Secure"
+    },
+    {
+      "description": "security team address for reporting suspected security incidents",
+      "fact_id": "F-0255",
+      "source": "model",
+      "td_section": "TD-12",
+      "type": "email",
+      "value": "security@quillmere.example"
+    },
+    {
+      "description": "procedure to follow when reporting a suspected security incident internally",
+      "fact_id": "F-0256",
+      "source": "model",
+      "td_section": "TD-12",
+      "type": "named_procedure",
+      "value": "Incident Response Procedure"
+    },
+    {
+      "description": "web portal for customers to submit critical incidents 24/7",
+      "fact_id": "F-0257",
+      "source": "model",
+      "td_section": "TD-12",
+      "type": "url",
+      "value": "https://support.quillmere.example"
+    },
+    {
+      "description": "support opening hours",
+      "fact_id": "F-0258",
+      "source": "model",
+      "td_section": "TD-12",
+      "type": "opening_hours",
+      "value": "Monday to Friday, 08:00 to 18:00 CET, closed on public holidays"
+    },
+    {
+      "description": "channel for customer critical incident reports; the only monitored path outside opening hours",
+      "fact_id": "F-0259",
+      "source": "model",
+      "td_section": "TD-12",
+      "type": "channel",
+      "value": "24/7 via web portal"
+    },
+    {
+      "description": "time after which an unresolved ticket is escalated to the Tier 2 lead",
+      "fact_id": "F-0260",
+      "source": "model",
+      "td_section": "TD-12",
+      "type": "duration",
+      "value": "4 hours"
+    },
+    {
+      "description": "escalation contact for tickets unresolved after 4 hours",
+      "fact_id": "F-0261",
+      "source": "model",
+      "td_section": "TD-12",
+      "type": "contact",
+      "value": "Tier 2 lead"
+    },
+    {
+      "description": "owns the investigation and directs containment",
+      "fact_id": "F-0262",
+      "source": "model",
+      "td_section": "TD-12",
+      "type": "contact",
+      "value": "security team"
+    },
+    {
+      "description": "owns customer contact during a security incident",
+      "fact_id": "F-0263",
+      "source": "model",
+      "td_section": "TD-12",
+      "type": "contact",
+      "value": "Customer Support"
+    },
+    {
+      "description": "retention period of standard daily backups",
+      "fact_id": "F-0264",
+      "source": "model",
+      "td_section": "TD-12",
+      "type": "duration",
+      "value": "35 days"
+    },
+    {
+      "description": "deadline to notify affected customers and authorities of a confirmed personal data breach",
+      "fact_id": "F-0265",
+      "source": "model",
+      "td_section": "TD-12",
+      "type": "deadline",
+      "value": "within 72 hours from confirmation"
+    },
+    {
+      "description": "data protection officer/privacy mailbox for breach notification decisions, regulator questions and compliance documentation requests",
+      "fact_id": "F-0266",
+      "source": "model",
+      "td_section": "TD-12",
+      "type": "email",
+      "value": "privacy@quillmere.example"
+    },
+    {
+      "description": "Sales and Pre-Sales contact for quotes on security reviews, audits and training",
+      "fact_id": "F-0267",
+      "source": "model",
+      "td_section": "TD-12",
+      "type": "email",
+      "value": "sales@quillmere.example"
+    },
+    {
+      "description": "product documentation and integration guides",
+      "fact_id": "F-0268",
+      "source": "model",
+      "td_section": "TD-12",
+      "type": "url",
+      "value": "https://docs.quillmere.example"
+    },
+    {
+      "description": "hosted product covered by standard daily backups",
+      "fact_id": "F-0269",
+      "source": "model",
+      "td_section": "TD-13",
+      "type": "product",
+      "value": "Taskwell Cloud"
+    },
+    {
+      "description": "hosted product covered by standard daily backups",
+      "fact_id": "F-0270",
+      "source": "model",
+      "td_section": "TD-13",
+      "type": "product",
+      "value": "Insightforge Analytics"
+    },
+    {
+      "description": "hosted product covered by standard daily backups",
+      "fact_id": "F-0271",
+      "source": "model",
+      "td_section": "TD-13",
+      "type": "product",
+      "value": "Campaign Lift"
+    },
+    {
+      "description": "hosted product covered by standard daily backups; any data loss is high priority",
+      "fact_id": "F-0272",
+      "source": "model",
+      "td_section": "TD-13",
+      "type": "product",
+      "value": "MedBridge Secure"
+    },
+    {
+      "description": "backup retention period",
+      "fact_id": "F-0273",
+      "source": "model",
+      "td_section": "TD-13",
+      "type": "duration",
+      "value": "35 days"
+    },
+    {
+      "description": "backup frequency for hosted customer data",
+      "fact_id": "F-0274",
+      "source": "model",
+      "td_section": "TD-13",
+      "type": "other",
+      "value": "standard daily backups"
+    },
+    {
+      "description": "backup and encryption guidance for customer-managed systems",
+      "fact_id": "F-0275",
+      "source": "model",
+      "td_section": "TD-13",
+      "type": "url",
+      "value": "https://docs.quillmere.example"
+    },
+    {
+      "description": "status page to check for related outage or maintenance",
+      "fact_id": "F-0276",
+      "source": "model",
+      "td_section": "TD-13",
+      "type": "url",
+      "value": "https://status.quillmere.example"
+    },
+    {
+      "description": "address to report suspected breaches",
+      "fact_id": "F-0277",
+      "source": "model",
+      "td_section": "TD-13",
+      "type": "email",
+      "value": "security@quillmere.example"
+    },
+    {
+      "description": "deadline to report a suspected breach to security",
+      "fact_id": "F-0278",
+      "source": "model",
+      "td_section": "TD-13",
+      "type": "deadline",
+      "value": "within 1 hour of detection"
+    },
+    {
+      "description": "deadline to notify affected customers of a personal data breach",
+      "fact_id": "F-0279",
+      "source": "model",
+      "td_section": "TD-13",
+      "type": "deadline",
+      "value": "within 72 hours from confirmation"
+    },
+    {
+      "description": "address to forward access, export and erasure requests",
+      "fact_id": "F-0280",
+      "source": "model",
+      "td_section": "TD-13",
+      "type": "email",
+      "value": "privacy@quillmere.example"
+    },
+    {
+      "description": "deadline for forwarding data requests to the data protection officer",
+      "fact_id": "F-0281",
+      "source": "model",
+      "td_section": "TD-13",
+      "type": "deadline",
+      "value": "the same business day"
+    },
+    {
+      "description": "deadline for access, export and erasure requests",
+      "fact_id": "F-0282",
+      "source": "model",
+      "td_section": "TD-13",
+      "type": "deadline",
+      "value": "30 days from verified request"
+    },
+    {
+      "description": "handles access, export and erasure requests",
+      "fact_id": "F-0283",
+      "source": "model",
+      "td_section": "TD-13",
+      "type": "contact",
+      "value": "data protection officer"
+    },
+    {
+      "description": "team that performs data restoration",
+      "fact_id": "F-0284",
+      "source": "model",
+      "td_section": "TD-13",
+      "type": "contact",
+      "value": "Tier 2"
+    },
+    {
+      "description": "procedure for setting ticket priority",
+      "fact_id": "F-0285",
+      "source": "model",
+      "td_section": "TD-13",
+      "type": "named_procedure",
+      "value": "TD-05"
+    },
+    {
+      "description": "procedure for verifying account owner or administrator",
+      "fact_id": "F-0286",
+      "source": "model",
+      "td_section": "TD-13",
+      "type": "named_procedure",
+      "value": "TD-08"
+    },
+    {
+      "description": "route for inaccessible data and recurring slowdowns or crashes",
+      "fact_id": "F-0287",
+      "source": "model",
+      "td_section": "TD-13",
+      "type": "named_procedure",
+      "value": "TD-09"
+    },
+    {
+      "description": "route for inaccessible data and recurring slowdowns or crashes",
+      "fact_id": "F-0288",
+      "source": "model",
+      "td_section": "TD-13",
+      "type": "named_procedure",
+      "value": "TD-10"
+    },
+    {
+      "description": "procedure for linking ticket to an outage",
+      "fact_id": "F-0289",
+      "source": "model",
+      "td_section": "TD-13",
+      "type": "named_procedure",
+      "value": "TD-11"
+    },
+    {
+      "description": "breach handling and database encryption/security questions",
+      "fact_id": "F-0290",
+      "source": "model",
+      "td_section": "TD-13",
+      "type": "named_procedure",
+      "value": "TD-12"
+    },
+    {
+      "description": "source for questions about encrypting and securing databases",
+      "fact_id": "F-0291",
+      "source": "model",
+      "td_section": "TD-13",
+      "type": "named_procedure",
+      "value": "TD-14"
+    },
+    {
+      "description": "invoices that must be kept by law, excluded from erasure",
+      "fact_id": "F-0292",
+      "source": "model",
+      "td_section": "TD-13",
+      "type": "named_procedure",
+      "value": "TD-06"
+    },
+    {
+      "description": "Data protection officer (DPO) contact address",
+      "fact_id": "F-0293",
+      "source": "model",
+      "td_section": "TD-14",
+      "type": "email",
+      "value": "privacy@quillmere.example"
+    },
+    {
+      "description": "retention of standard daily backups for hosted customer data",
+      "fact_id": "F-0294",
+      "source": "model",
+      "td_section": "TD-14",
+      "type": "duration",
+      "value": "35 days"
+    },
+    {
+      "description": "encryption standard for data at rest (MedBridge Secure storage, hosted backups)",
+      "fact_id": "F-0295",
+      "source": "model",
+      "td_section": "TD-14",
+      "type": "other",
+      "value": "AES-256 encryption"
+    },
+    {
+      "description": "encryption standard for data in transit (portal, APIs, integrations)",
+      "fact_id": "F-0296",
+      "source": "model",
+      "td_section": "TD-14",
+      "type": "other",
+      "value": "TLS 1.2 or higher"
+    },
+    {
+      "description": "monthly uptime availability commitment for MedBridge Secure",
+      "fact_id": "F-0297",
+      "source": "model",
+      "td_section": "TD-14",
+      "type": "percentage",
+      "value": "99.9%"
+    },
+    {
+      "description": "Quillmere product hosting/processing sensitive healthcare data",
+      "fact_id": "F-0298",
+      "source": "model",
+      "td_section": "TD-14",
+      "type": "product",
+      "value": "MedBridge Secure"
+    },
+    {
+      "description": "firewall network protection option (with VPN), described in TD-02 and TD-10",
+      "fact_id": "F-0299",
+      "source": "model",
+      "td_section": "TD-14",
+      "type": "product",
+      "value": "NetGuard Edge"
+    },
+    {
+      "description": "frameworks Quillmere aligns its handling of sensitive healthcare data with",
+      "fact_id": "F-0300",
+      "source": "model",
+      "td_section": "TD-14",
+      "type": "other",
+      "value": "GDPR, HIPAA and ISO 27001"
+    },
+    {
+      "description": "public product documentation and integration guides",
+      "fact_id": "F-0301",
+      "source": "model",
+      "td_section": "TD-14",
+      "type": "url",
+      "value": "https://docs.quillmere.example"
+    },
+    {
+      "description": "security team contact for security protocol reviews",
+      "fact_id": "F-0302",
+      "source": "model",
+      "td_section": "TD-14",
+      "type": "email",
+      "value": "security@quillmere.example"
+    },
+    {
+      "description": "customer support web portal, available 24/7",
+      "fact_id": "F-0303",
+      "source": "model",
+      "td_section": "TD-14",
+      "type": "url",
+      "value": "https://support.quillmere.example"
+    },
+    {
+      "description": "availability of the support portal",
+      "fact_id": "F-0304",
+      "source": "model",
+      "td_section": "TD-14",
+      "type": "opening_hours",
+      "value": "24/7 via web portal"
+    },
+    {
+      "description": "deadline to report a suspected breach to the security team",
+      "fact_id": "F-0305",
+      "source": "model",
+      "td_section": "TD-14",
+      "type": "deadline",
+      "value": "within 1 hour of detection"
+    },
+    {
+      "description": "deadline to notify affected customers and authorities after a confirmed personal data breach",
+      "fact_id": "F-0306",
+      "source": "model",
+      "td_section": "TD-14",
+      "type": "deadline",
+      "value": "within 72 hours from confirmation"
+    },
+    {
+      "description": "data protection officer, authority on privacy and compliance statements and data subject requests",
+      "fact_id": "F-0307",
+      "source": "model",
+      "td_section": "TD-14",
+      "type": "contact",
+      "value": "DPO"
+    },
+    {
+      "description": "team for service overview and consulting requests and case study approval",
+      "fact_id": "F-0308",
+      "source": "model",
+      "td_section": "TD-14",
+      "type": "contact",
+      "value": "Sales and Pre-Sales"
+    },
+    {
+      "description": "security incident procedure for suspected breach or repeated unauthorised access",
+      "fact_id": "F-0309",
+      "source": "model",
+      "td_section": "TD-14",
+      "type": "named_procedure",
+      "value": "TD-12"
+    },
+    {
+      "description": "Product covering data analytics, machine learning, investment optimization",
+      "fact_id": "F-0310",
+      "source": "model",
+      "td_section": "TD-15",
+      "type": "product",
+      "value": "Insightforge Analytics"
+    },
+    {
+      "description": "Product for digital marketing, marketing automation, email marketing",
+      "fact_id": "F-0311",
+      "source": "model",
+      "td_section": "TD-15",
+      "type": "product",
+      "value": "Campaign Lift"
+    },
+    {
+      "description": "Billing and Payments contact for pricing, invoices, payment options, billing detail changes",
+      "fact_id": "F-0312",
+      "source": "model",
+      "td_section": "TD-15",
+      "type": "email",
+      "value": "billing@quillmere.example"
+    },
+    {
+      "description": "Sales and Pre-Sales email for referrals",
+      "fact_id": "F-0313",
+      "source": "model",
+      "td_section": "TD-15",
+      "type": "email",
+      "value": "sales@quillmere.example"
+    },
+    {
+      "description": "Sales and Pre-Sales phone number",
+      "fact_id": "F-0314",
+      "source": "model",
+      "td_section": "TD-15",
+      "type": "phone",
+      "value": "+1-555-0120"
+    },
+    {
+      "description": "Contact for compliance questions",
+      "fact_id": "F-0315",
+      "source": "model",
+      "td_section": "TD-15",
+      "type": "email",
+      "value": "privacy@quillmere.example"
+    },
+    {
+      "description": "Trial length for Taskwell Cloud and Campaign Lift",
+      "fact_id": "F-0316",
+      "source": "model",
+      "td_section": "TD-15",
+      "type": "duration",
+      "value": "14 days"
+    },
+    {
+      "description": "Product with a 14-day trial",
+      "fact_id": "F-0317",
+      "source": "model",
+      "td_section": "TD-15",
+      "type": "product",
+      "value": "Taskwell Cloud"
+    },
+    {
+      "description": "Team handling pre-purchase and commercial questions, strategy referrals, upgrades and demos",
+      "fact_id": "F-0318",
+      "source": "model",
+      "td_section": "TD-15",
+      "type": "contact",
+      "value": "Sales and Pre-Sales"
+    },
+    {
+      "description": "Team handling technical and data faults, documentation and training, feedback",
+      "fact_id": "F-0319",
+      "source": "model",
+      "td_section": "TD-15",
+      "type": "contact",
+      "value": "Customer Support"
+    },
+    {
+      "description": "Team handling pricing, invoices, payment options, billing detail changes",
+      "fact_id": "F-0320",
+      "source": "model",
+      "td_section": "TD-15",
+      "type": "contact",
+      "value": "Billing and Payments"
+    },
+    {
+      "description": "Escalation level for root cause analysis when the cause is not found at Tier 1",
+      "fact_id": "F-0321",
+      "source": "model",
+      "td_section": "TD-15",
+      "type": "named_procedure",
+      "value": "Tier 2"
+    },
+    {
+      "description": "Source for integration guides, tutorials and best-practice material",
+      "fact_id": "F-0322",
+      "source": "model",
+      "td_section": "TD-15",
+      "type": "other",
+      "value": "docs_url"
+    },
+    {
+      "description": "Place to check for open incidents or maintenance",
+      "fact_id": "F-0323",
+      "source": "model",
+      "td_section": "TD-15",
+      "type": "other",
+      "value": "status_page_url"
+    },
+    {
+      "description": "Priority a time-sensitive analytics problem with a documented deadline may be raised to",
+      "fact_id": "F-0324",
+      "source": "model",
+      "td_section": "TD-15",
+      "type": "other",
+      "value": "medium"
+    }
+  ],
+  "types": {
+    "amount": 6,
+    "channel": 8,
+    "contact": 36,
+    "deadline": 13,
+    "duration": 41,
+    "email": 32,
+    "named_procedure": 52,
+    "number": 9,
+    "opening_hours": 9,
+    "other": 24,
+    "percentage": 12,
+    "phone": 8,
+    "product": 50,
+    "url": 24
+  }
+}

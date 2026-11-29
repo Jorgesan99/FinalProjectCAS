@@ -1,0 +1,36 @@
+{
+  "company_profile.md": {
+    "sha256": "fe36a1a593a216b5642ad5a2ed7be8e7b4963ae9b91c9295be3fad033c665968"
+  },
+  "layers": {
+    "v1": {
+      "file": "response_layer_v1.json",
+      "sha256": "bc6580b9fabb0a3a083dcfddd2980e826b89e5af2f28c21aef0ce7ad12f18eec"
+    }
+  },
+  "rule": "the technical document, its fact catalogue and the company profile are frozen for the whole project; only the structured layer gets new versions (Phase 6)",
+  "technical_doc.md": {
+    "sections": [
+      "TD-01",
+      "TD-02",
+      "TD-03",
+      "TD-04",
+      "TD-05",
+      "TD-06",
+      "TD-07",
+      "TD-08",
+      "TD-09",
+      "TD-10",
+      "TD-11",
+      "TD-12",
+      "TD-13",
+      "TD-14",
+      "TD-15"
+    ],
+    "sha256": "9c3e8c6867c9e016d9e8899ccd05b71d204a1b8b9f38a9482e4a73739e0d9ca4",
+    "tokens": 14742
+  },
+  "technical_facts.json": {
+    "sha256": "f5b0281b98eaac074ed9332da69f8e27bef9c01d932eb56acc1aee5283b75209"
+  }
+}

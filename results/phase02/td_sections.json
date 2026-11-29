@@ -1,0 +1,155 @@
+{
+  "sections": [
+    {
+      "covers_tags": [
+        "business_strategy"
+      ],
+      "target_tokens": 500,
+      "td_section": "TD-01",
+      "title": "Company Overview and Document Scope",
+      "tokens": 559
+    },
+    {
+      "covers_tags": [
+        "customer_feedback",
+        "feature_requests",
+        "product_information"
+      ],
+      "target_tokens": 1000,
+      "td_section": "TD-02",
+      "title": "Product Catalogue and Specifications",
+      "tokens": 1167
+    },
+    {
+      "covers_tags": [
+        "sales_inquiries"
+      ],
+      "target_tokens": 800,
+      "td_section": "TD-03",
+      "title": "Plans, Pricing and Pre-Sales Procedures",
+      "tokens": 818
+    },
+    {
+      "covers_tags": [
+        "general_support"
+      ],
+      "target_tokens": 900,
+      "td_section": "TD-04",
+      "title": "Support Channels, Opening Hours and Department Directory",
+      "tokens": 1123
+    },
+    {
+      "covers_tags": [
+        "general_support",
+        "service_outage"
+      ],
+      "target_tokens": 900,
+      "td_section": "TD-05",
+      "title": "Service Levels, Priorities and Escalation",
+      "tokens": 1036
+    },
+    {
+      "covers_tags": [
+        "billing_invoices"
+      ],
+      "target_tokens": 900,
+      "td_section": "TD-06",
+      "title": "Billing and Payments Procedures",
+      "tokens": 1082
+    },
+    {
+      "covers_tags": [
+        "billing_invoices",
+        "hardware_issues"
+      ],
+      "target_tokens": 800,
+      "td_section": "TD-07",
+      "title": "Refunds, Returns, Exchanges and Warranty",
+      "tokens": 941
+    },
+    {
+      "covers_tags": [
+        "account_access"
+      ],
+      "target_tokens": 800,
+      "td_section": "TD-08",
+      "title": "Account and Access Management",
+      "tokens": 850
+    },
+    {
+      "covers_tags": [
+        "bug_reports",
+        "documentation_training",
+        "feature_requests",
+        "integration_compatibility"
+      ],
+      "target_tokens": 900,
+      "td_section": "TD-09",
+      "title": "Troubleshooting Software Defects and Integrations",
+      "tokens": 1080
+    },
+    {
+      "covers_tags": [
+        "hardware_issues",
+        "infrastructure_performance",
+        "network_connectivity"
+      ],
+      "target_tokens": 900,
+      "td_section": "TD-10",
+      "title": "Network, Hardware and Infrastructure Performance",
+      "tokens": 1024
+    },
+    {
+      "covers_tags": [
+        "service_outage",
+        "updates_maintenance"
+      ],
+      "target_tokens": 900,
+      "td_section": "TD-11",
+      "title": "Service Outages, Updates and Maintenance",
+      "tokens": 1202
+    },
+    {
+      "covers_tags": [
+        "security_incidents",
+        "security_threats"
+      ],
+      "target_tokens": 900,
+      "td_section": "TD-12",
+      "title": "Security Threats and Incident Response",
+      "tokens": 1160
+    },
+    {
+      "covers_tags": [
+        "data_recovery"
+      ],
+      "target_tokens": 700,
+      "td_section": "TD-13",
+      "title": "Data Recovery, Backups and Data Requests",
+      "tokens": 711
+    },
+    {
+      "covers_tags": [
+        "privacy_compliance"
+      ],
+      "target_tokens": 800,
+      "td_section": "TD-14",
+      "title": "Privacy, Data Protection and Compliance",
+      "tokens": 932
+    },
+    {
+      "covers_tags": [
+        "analytics_data",
+        "business_strategy",
+        "customer_feedback",
+        "documentation_training",
+        "marketing_campaigns"
+      ],
+      "target_tokens": 800,
+      "td_section": "TD-15",
+      "title": "Analytics, Marketing and Strategy Requests",
+      "tokens": 1016
+    }
+  ],
+  "tokens": 14742
+}

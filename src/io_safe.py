@@ -113,11 +113,12 @@ def run_in_scratch(cmd: list[str], cwd: Path | None = None, timeout: int = 170,
     return res
 
 
-def sqlite_connect(p: Path | str) -> sqlite3.Connection:
-    """SQLite connection with journal mode PERSIST (the journal is kept, never deleted)."""
+def sqlite_connect(p: Path | str, shared: bool = False) -> sqlite3.Connection:
+    """SQLite connection with journal mode PERSIST (the journal is kept, never deleted). A `shared`
+    connection may be used from several threads; its user serialises access with a lock."""
     p = Path(p)
     _ensure_parent(p)
-    con = sqlite3.connect(str(p), timeout=30)
+    con = sqlite3.connect(str(p), timeout=30, check_same_thread=not shared)
     con.execute("PRAGMA journal_mode=PERSIST")
     con.execute("PRAGMA synchronous=NORMAL")
     return con

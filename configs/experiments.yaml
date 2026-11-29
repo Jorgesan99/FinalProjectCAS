@@ -53,6 +53,34 @@ data:
   stress_dev: 40
   block_quotas_per_tag: [25, 50, 75, 100]
 
+knowledge:
+  profile_emails: 30                  # pool emails sampled per tag and situation for the topic profiles
+  profile_email_chars: 1000
+  company_profile_max_tokens: 400
+  td_sections: [12, 16]
+  td_section_tokens: [500, 1500]
+  td_target_total: 12500
+  td_total_tokens: [10000, 15000]
+  td_section_tolerance: [0.6, 1.6]    # accepted length of a section relative to its target
+  words_per_token: 0.75
+  generation_attempts: 3              # first generation + at most 2 regenerations
+  catalogue_recall_min: 0.98
+  coverage_emails: 50                 # dev-A emails for the coverage check of the document
+  coverage_target: 0.95
+  layer:
+    qa_per_tag: [3, 6]
+    global_guidelines: [8, 10]
+    situation_guidelines_min: 2
+    forms: [3, 5]
+    limits: {tag: 400, situation: 300, global: 800, forms: 400}
+    budget_per_tag: 400
+    budget_per_situation: 300
+    budget_fixed: 1200
+    v1_share: 0.75                    # layer v1 uses at most 75% of every limit and of the total
+    fix_loops_max: 2                  # traceability and consistency loops
+  applicability_repeat: 50            # dev emails re-labelled with sample_index = 1
+  applicability_versions_max: 2
+
 gates:
   applicability: {repeat_agreement: {target: 0.90, floor: 0.80}, jaccard: {target: 0.75, floor: 0.60}}
   classifier_determinism: {target: 0.90, floor: 0.75}
@@ -84,3 +112,27 @@ reduction_ladders:
 expansion_ladder: [smallest_block_with_n_star, A-6S, next_blocks_up_to_4]
 
 test: null                            # written by the Phase 5 budget and power decision
+
+classification:
+  effort: {"6S": default}             # GPT-6 Sol classifies at its default effort; the small models at their role effort
+  reasoning_cap: 4000                 # output cap (reasoning included) at default effort
+  attempts: 3                         # first answer + at most 2 re-asks with the validation problem
+  concurrency: 24                     # concurrent Flex calls
+  min_seconds_per_round: 60           # a round of Flex calls starts only with this much time left in the call
+  fewshot: 8
+  fewshot_body_chars: [150, 700]
+  fewshot_situations: {urgent: 2, other_department: 2, none: 2}
+  repeat_emails: 20                   # determinism test (sample_index = 1)
+  threshold_grid: [0.05, 0.95, 0.05]
+  per_tag_threshold_min_positives: 15
+  max_fallback_share: 0.01            # persistent invalid outputs (baseline fallback) allowed per classifier
+  baseline: {cv_folds: 5, word_max_features: 40000, char_max_features: 60000, min_df: 3}
+  refine:
+    macro_margin: 0.05                # refine if dev-A macro F1 < baseline macro F1 - margin
+    tag_f1_min: 0.30                  # or if any tag has dev-A F1 below this value
+    macro_tags: 4                     # tags clarified when only the macro rule triggers
+    max_tags: 8
+    contrastive_examples: 8
+    example_chars: 500
+    output_cap: 3000
+  router: {max_tag_sections: 4, recall_margin: 0.02}

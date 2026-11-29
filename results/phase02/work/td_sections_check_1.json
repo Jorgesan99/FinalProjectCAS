@@ -1,0 +1,122 @@
+{
+  "TD-01": {
+    "ok": true,
+    "parsed": {
+      "evidence": "",
+      "qa_format": false,
+      "response_instructions": false
+    }
+  },
+  "TD-02": {
+    "ok": true,
+    "parsed": {
+      "evidence": "",
+      "qa_format": false,
+      "response_instructions": false
+    }
+  },
+  "TD-03": {
+    "ok": true,
+    "parsed": {
+      "evidence": "",
+      "qa_format": false,
+      "response_instructions": false
+    }
+  },
+  "TD-04": {
+    "ok": true,
+    "parsed": {
+      "evidence": "",
+      "qa_format": false,
+      "response_instructions": false
+    }
+  },
+  "TD-05": {
+    "ok": true,
+    "parsed": {
+      "evidence": "",
+      "qa_format": false,
+      "response_instructions": false
+    }
+  },
+  "TD-06": {
+    "ok": true,
+    "parsed": {
+      "evidence": "",
+      "qa_format": false,
+      "response_instructions": false
+    }
+  },
+  "TD-07": {
+    "ok": true,
+    "parsed": {
+      "evidence": "",
+      "qa_format": false,
+      "response_instructions": false
+    }
+  },
+  "TD-08": {
+    "ok": true,
+    "parsed": {
+      "evidence": "",
+      "qa_format": false,
+      "response_instructions": false
+    }
+  },
+  "TD-09": {
+    "ok": true,
+    "parsed": {
+      "evidence": "",
+      "qa_format": false,
+      "response_instructions": false
+    }
+  },
+  "TD-10": {
+    "ok": true,
+    "parsed": {
+      "evidence": "",
+      "qa_format": false,
+      "response_instructions": false
+    }
+  },
+  "TD-11": {
+    "ok": true,
+    "parsed": {
+      "evidence": "",
+      "qa_format": false,
+      "response_instructions": false
+    }
+  },
+  "TD-12": {
+    "ok": true,
+    "parsed": {
+      "evidence": "",
+      "qa_format": false,
+      "response_instructions": false
+    }
+  },
+  "TD-13": {
+    "ok": true,
+    "parsed": {
+      "evidence": "",
+      "qa_format": false,
+      "response_instructions": false
+    }
+  },
+  "TD-14": {
+    "ok": true,
+    "parsed": {
+      "evidence": "",
+      "qa_format": false,
+      "response_instructions": false
+    }
+  },
+  "TD-15": {
+    "ok": true,
+    "parsed": {
+      "evidence": "",
+      "qa_format": false,
+      "response_instructions": false
+    }
+  }
+}

@@ -1,0 +1,1047 @@
+{
+  "T000188": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-DOCS-01",
+        "QA-DOCS-03"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The customer asks for integration documentation, API docs, prerequisites and troubleshooting guidance for adding services to their infrastructure. QA-DOCS-01 (connecting a product to other tools, guides at docs) and QA-DOCS-03 (tutorials, best-practice material) fit. QA-DOCS-02 (patient data security) and the feature items (QA-FEAT-01/02/03) do not match, since no third-party tool pairing, specific feature or improvement request is raised. GL-01, GL-02 (product, version missing), GL-03 (no compatibility promises), GL-07 (routing and one ticket for multiple topics) and GL-08 (web portal and opening hours) apply. GL-04, GL-05 and GL-06 do not apply because there is no account change, credentials or payment issue, or escalation or incident. All form and language items (FM-01 to FM-04) apply to every response."
+    }
+  },
+  "T000492": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-04",
+        "GL-06",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "GL-HW-01",
+        "QA-NETW-02",
+        "GL-URG-01",
+        "GL-URG-02",
+        "GL-URG-03"
+      ],
+      "has_applicable_qa": true,
+      "reason": "Urgent, widespread hardware and network disruption that persists after reboots and connection checks. The general guidelines and the form and language items apply. GL-HW-01 applies because physical devices are involved. The urgency guidelines and the high-priority escalation rule apply. QA-NETW-02 fits network hardware that still fails after restarts. GL-05 is left out because there is no credential or payment matter. The other Q&A entries are left out because the email does not describe a platform outage after an update, a hospital system, a possible breach, RAID, capacity or peak-time slowness."
+    }
+  },
+  "T000559": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-07",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-FEAT-01"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The customer asks how to integrate Performance Marketing Analytics with their NAS system and wants tools, APIs or workflows. This is a case of QA-FEAT-01, a third-party integration question, so the assistant should point to the docs and promise no compatibility. The general guidelines apply: answer every request, ask for missing details, promise no compatibility, and open one ticket for a multi-topic request. All form and language items apply. The email has no outage, sync failure after an update, billing, personal data, credential or security issue, and no campaign performance question. The portal and escalation guidelines, QA-ANLY-01 to 03, QA-FEAT-02 and QA-FEAT-03, and QA-SUPP-02 to 04 do not apply."
+    }
+  },
+  "T000763": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04"
+      ],
+      "has_applicable_qa": false,
+      "reason": "The email reports Excel formulas not calculating, a third-party product problem that none of the Q&A entries cover (no update, integration, security or feature request is involved). General guidelines on answering every request, asking for missing details (version, exact error, steps tried), not promising beyond policy, routing by actual problem, and portal and hours apply. Form and language items apply to every response. Guidelines on personal data, credentials, escalation and security do not apply."
+    }
+  },
+  "T000960": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-04",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04"
+      ],
+      "has_applicable_qa": false,
+      "reason": "The email asks for general advice on safeguarding medical data on mobile and IoT devices in hospitals. No Q&A entry matches: it reports no suspected breach or persisting unauthorised access, asks about no third-party tool, and does not ask for certifications or documentation. GL-01 applies since there is a request to answer. GL-02 applies because the product and environment are unknown. GL-03 applies as a limit on promises. GL-04 applies because the topic is patient data privacy. GL-07 applies because two topics are involved. GL-08 applies as a general channel guideline. GL-05 (credentials and payment) does not apply. GL-06 (escalation) does not apply since no incident is suspected. GL-PRIV-01 does not apply because no breach or certification is mentioned. All form and language items apply to every response."
+    }
+  },
+  "T001051": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-06",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-BUG-01",
+        "QA-SUPP-02",
+        "QA-PROD-03",
+        "QA-OUTAGE-01",
+        "GL-URG-01",
+        "GL-URG-02",
+        "GL-URG-03"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The email reports tools failing after a suspected conflicting update, with reboot and troubleshooting not helping, and asks for urgent investigation and guidance. General guidelines, format items and urgency guidelines apply. The QA entries on failure after an update, crashing or failing products, repeated crashes where restarts did not help, and a platform failing since an update fit. Not applicable: no third-party integration, data leak, data loss, patient care, billing, campaign, pricing or hospital issue is mentioned. Personal data and credential guidelines do not apply, since no account change is requested."
+    }
+  },
+  "T001066": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-07",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-FEAT-01",
+        "QA-INTEG-01",
+        "QA-PROD-01"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The customer asks whether the platform integrates with Jira, Asana, Trello, Basecamp and similar tools. The three third-party integration entries (QA-FEAT-01, QA-INTEG-01, QA-PROD-01) cover this. The general guidelines apply: answer all requests, ask for missing product and plan details, promise no integration compatibility, and route by the actual problem. The form and language items apply to every response. The other guidelines concern escalation, credentials, personal data and the web portal, and their conditions do not hold here. The remaining entries cover other topics (strategy services, crashes, billing, pricing, feature scaling, feature requests, sync problems, integration limits)."
+    }
+  },
+  "T001298": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-07",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-FDBK-04"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The email asks for guidance on data analytics tools for investment strategy and wants these tools used effectively. This is general improvement feedback with no specific product named, so QA-FDBK-04 (log as product feedback, no delivery dates) is the closest fit. The general guidelines on answering every request, asking for missing details, not over-promising, routing, and the form items apply to every email. QA-FEAT-01 and QA-FEAT-02 do not fit because there is no third-party integration or specific Taskwell Cloud feature question, and QA-FEAT-03 is not clearly a request to add a specific feature or improve an integration. QA-FDBK-01 and QA-FDBK-02 do not fit because the email is not about marketing campaigns or dashboards. GL-04, GL-05, GL-06, GL-08 and GL-FDBK-01 have unmet conditions, since there are no account changes, payment or credential matters, escalation triggers, log or outage needs, or service complaints."
+    }
+  },
+  "T001799": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-STRAT-01",
+        "GL-MKTG-01"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The customer asks which marketing and digital strategy services are offered, which matches QA-STRAT-01 (Campaign Lift overview, with Sales agreeing scope). GL-MKTG-01 applies because case studies or results must not be shared from memory. The general guidelines on answering every request, asking for missing information, promising nothing beyond policy, routing and opening one ticket, and the web portal and opening hours apply to any email. The form items apply to every response. The security, billing and credential guidelines, the escalation guideline, and the QA entries on software crashes, dashboards, campaign underperformance, billing, payment, discounts and quotes do not match this inquiry. The feedback items do not match either: there is no complaint, improvement suggestion or fault report."
+    }
+  },
+  "T002279": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-BUG-02",
+        "QA-SUPP-02"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The email reports repeated Alteryx crashes, possibly from software conflicts, after Python updates and a reinstall failed. QA-SUPP-02 (recurring crashes) and QA-BUG-02 (conflicts with a third-party tool) fit. QA-BUG-01 is not included because no recent update of the company's product is the cause. The security topic is only a label: the email describes no breach, unauthorised access or suspicious charge, so GL-04, GL-05, GL-06, QA-BUG-04 and the QA-SECINC items do not apply. The general guidelines on answering every request, asking for missing details (version, error message), promising nothing, routing and ticketing, the web portal for logs, and the form and language items apply to every response."
+    }
+  },
+  "T003161": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-04",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-INTEG-01",
+        "QA-INTEG-03",
+        "QA-PRIV-01",
+        "GL-PRIV-01",
+        "QA-SECTHR-04"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The email asks how security features keep medical data confidential, intact and available, how to configure them with existing infrastructure, which certifications and regulations apply, and for documentation. Integration and requirements entries (QA-INTEG-01, QA-INTEG-03) fit the setup request. The certification entries (QA-PRIV-01, QA-SECTHR-04) and GL-PRIV-01 fit the compliance and documentation request. General guidelines (GL-01 to GL-04, GL-07, GL-08) and all form items apply. GL-05 (credentials/payment) and GL-06 (escalation) do not apply because no incident, breach, credential or payment issue is raised. The analytics, update-sync, outage, breach and unauthorised-access entries do not match any request."
+    }
+  },
+  "T003258": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-07",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-SUPP-04",
+        "QA-MKTG-01"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The email reports that an agency's marketing strategy failed to grow the brand and may be misaligned with the audience. This matches the underperformance and targeting Q&As (QA-SUPP-04, QA-MKTG-01): rule out a technical cause, give no strategy advice, and refer to Sales and Pre-Sales. General guidelines on answering every request, asking for missing details, promising nothing beyond policy and routing by the actual problem apply, as do all form items. Bug, security, billing, escalation, credential and personal-data items do not apply because the email mentions no crash, update, breach, charge or account change. QA-STRAT-01 does not apply because the customer is not asking about service offerings or case studies. GL-MKTG-01 does not apply because case studies are not requested."
+    }
+  },
+  "T003743": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-04",
+        "GL-05",
+        "GL-06",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-BUG-01",
+        "QA-OUTAGE-01"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The email reports malfunctions after a system update that were fixed by restarting and reverting. This matches QA-BUG-01 (failure after an update) and QA-OUTAGE-01 (failure since an update). The unconditional guidelines and form items apply. The email mentions no integration, data leak, data loss, peak slowdown, hardware fault, hospital or capacity request. So the other Q&A entries and GL-HW-01 do not apply."
+    }
+  },
+  "T003993": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-DOCS-01",
+        "QA-FEAT-01"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The customer asks how to connect Airtable and Scrivener, which is a third-party integration question. QA-DOCS-01 and QA-FEAT-01 cover it by pointing to the guides, promising no compatibility and logging a feature request if the pairing is undocumented. The general guidelines on answering every request, asking for missing details, not promising compatibility, routing a multi-topic request into one ticket and the support channels apply, as do all the form and language items. The data-protection, credentials and escalation guidelines have conditions that do not hold here."
+    }
+  },
+  "T004158": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-DOCS-01",
+        "QA-PROD-01"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The customer asks how to integrate Smartsheet, a third-party project management tool, so QA-DOCS-01 and QA-PROD-01 apply: point to the guides and promise no compatibility. GL-01 (answer every request), GL-02 (product, version and plan are missing), GL-03 (no compatibility promises), GL-07 (multi-topic request) and GL-08 (web portal and opening hours) apply. The form items FM-01 to FM-04 apply to every response. The security and synchronization question is general and does not report an incident or ask for compliance confirmation, so the security QA entries, GL-04, GL-05 and GL-06 do not apply. QA-DOCS-02 asks about patient data, so it does not apply. QA-DOCS-03 is about tutorials and training, so it does not apply either."
+    }
+  },
+  "T004254": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-04",
+        "GL-06",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-OUTAGE-01",
+        "GL-URG-01",
+        "GL-URG-02",
+        "GL-URG-03"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The email is an urgent report of intermittent access problems to medical records that may follow a recent update, and it says timely care is affected. The general guidelines and the form items apply. The escalation, routing, portal and urgency guidelines apply because patient care is affected. QA-OUTAGE-01 fits a service failing since an update. No breach is suspected, the problem is not said to persist, and the system is not fully down, so the breach, persistence and technician entries do not apply. GL-05 does not apply because no credential or payment handling is requested."
+    }
+  },
+  "T004285": {
+    "error": "cached invalid output",
+    "ok": false
+  },
+  "T004467": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-07",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04"
+      ],
+      "has_applicable_qa": false,
+      "reason": "The email asks for guidance on getting started with the platform's data analytics tools, metrics and indicators. No Q&A entry covers this. The marketing, dashboard, integration, pricing, payment, discount and quote entries do not match, and the customer names no specific feature, integration or cost. The guidelines on answering every request, asking for missing information (product, plan), promising nothing beyond documentation, and routing apply. The multi-topic routing guideline also applies. The credentials, escalation, personal-data and web-portal guidelines do not apply. All form and language items apply."
+    }
+  },
+  "T004621": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-04",
+        "GL-07",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-PRIV-01",
+        "GL-PRIV-01",
+        "QA-SECTHR-04"
+      ],
+      "has_applicable_qa": true,
+      "reason": "General inquiry about medical data security, encryption, access control and regulatory compliance. Always-on guidelines and form items apply (GL-01 to GL-04, GL-07 for routing, FM-01 to FM-04). QA-PRIV-01 and QA-SECTHR-04 apply because the customer asks how measures comply with standards and regulations, so only GDPR, HIPAA and ISO 27001 alignment may be stated and documentation goes to privacy@quillmere.example. GL-PRIV-01 applies as a privacy and compliance guideline. No breach, incident, outage or credential or payment matter is reported, so the escalation, portal, credential and outage items do not apply."
+    }
+  },
+  "T004724": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-04",
+        "GL-05",
+        "GL-06",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-ACCT-01",
+        "QA-INFRA-05",
+        "QA-OUTAGE-01"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The email reports intermittent login failures on the hosted SaaS platform during load spikes. QA-ACCT-01 (intermittent login), QA-INFRA-05 (hosted platform slow or unavailable at peak) and QA-OUTAGE-01 (service failing) match. The general guidelines and the form and language items apply to every email. The email does not mention a security incident, a hospital system, lost access after an update, or the customer's own servers, so the other Q&A entries do not apply."
+    }
+  },
+  "T005813": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-ANLY-03",
+        "QA-BUG-01",
+        "QA-PROD-03"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The email reports an analytics tool crashing despite reinstalling and updating, which matches QA-ANLY-03 (tool crashing, priority), QA-PROD-03 (platform keeps crashing, updates did not help) and QA-BUG-01 (failure after updates). General guidelines on answering all requests, asking for missing details (product, version, error), promising nothing, routing/ticketing, and the web portal for logs apply, as do all form and language items. Not applicable: GL-04 and GL-05 (no account, credential or payment change), GL-06 (no high-priority ticket or security incident), QA-ANLY-01 (no inconsistent reports), QA-ANLY-02 and QA-BUG-02 (no integration sync problem), QA-BUG-04 (no breach), QA-PROD-01 (no integration question), QA-PROD-02 (no pricing)."
+    }
+  },
+  "T005983": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-04",
+        "GL-06",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-SUPP-02",
+        "QA-PROD-03",
+        "QA-OUTAGE-01",
+        "GL-URG-01",
+        "GL-URG-02",
+        "GL-URG-03"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The customer's tools are failing after updates, and a reboot and basic troubleshooting did not help. The failure and urgency match QA-SUPP-02, QA-PROD-03 and QA-OUTAGE-01, and the urgent-request guidelines apply. The general guidelines and the form items apply to every response. The password and payment guideline, the hardware shipping rule, and the OS-update, peak-load, hosted-platform, hardware and sales entries do not match this email."
+    }
+  },
+  "T006505": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-07",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-DOCS-01",
+        "QA-DOCS-03",
+        "QA-INTEG-01",
+        "QA-INTEG-03",
+        "QA-PROD-01"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The customer asks for a step-by-step integration guide for SaaS with Debian 10 Android platforms, plus system requirements, compatibility issues, workarounds and troubleshooting tips. The integration how-to entries (QA-DOCS-01, QA-INTEG-01, QA-PROD-01) apply, QA-INTEG-03 covers the requirements and limits, and QA-DOCS-03 covers the request for guides and best-practice material. Product, version and error details are missing, so GL-02 applies. GL-03 applies because compatibility must not be promised. GL-01 and GL-07 apply because the email has several requests, and the form items apply to every response. No crash, billing, security, campaign, pricing or sync-failure issue is raised, so the other items do not apply."
+    }
+  },
+  "T007482": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-06",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-BUG-02",
+        "QA-SUPP-02",
+        "QA-INTEG-02"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The email reports sporadic sync failures with a project management SaaS platform, suspected API rate limiting, and unresolved restarts and log checks. This matches the sync-failure entries QA-BUG-02, QA-SUPP-02 and QA-INTEG-02. Product, version, error message and start time are missing (GL-02). GL-03 applies because no fix or compatibility can be promised. GL-06 and GL-07 apply because the issue may need escalation and routing to Technical Support. GL-08 applies because logs go through the web portal. GL-01 and the form items FM-01 to FM-04 apply to every response. Not applicable: QA-BUG-01 (no update is mentioned), QA-INTEG-03 (no limits question), QA-OUTAGE items (no outage or hospital system, no security suspicion) and the data-protection, credentials, billing, campaign and security items GL-04, GL-05, QA-BUG-04, QA-SUPP-03 and QA-SUPP-04."
+    }
+  },
+  "T007490": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-04",
+        "GL-06",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-BUG-01",
+        "QA-MKTG-02",
+        "GL-MKTG-01",
+        "QA-UPDT-01",
+        "GL-URG-01",
+        "GL-URG-02",
+        "GL-URG-03"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The email reports urgent campaign disruption and system conflicts after software updates. The matching Q&A entries are QA-BUG-01, QA-MKTG-02 and QA-UPDT-01. The unconditional guidelines and form items apply, as do the urgency guidelines and the escalation guideline for a high-priority ticket. GL-05 does not apply because no credentials or payment details are involved. The customer does not ask for a rollback (it was already tried), so QA-UPDT-02 does not apply. The email does not describe a third-party integration, hosted-platform slowness, a campaign performance question or a billing change, so QA-BUG-02, QA-INFRA-05, QA-MKTG-01 and QA-MKTG-03 do not apply. The remaining Q&A entries cover a suspected breach, customer-owned servers, maintenance scheduling, and capacity, so they do not match."
+    }
+  },
+  "T008176": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-PRIV-01",
+        "GL-PRIV-01",
+        "QA-SECTHR-04"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The email is a general inquiry about security protocol updates, software integrations and data security compliance for patient information. It has no incident, breach, billing or credential issue, so GL-04, GL-05, GL-06, QA-PRIV-04, QA-SECTHR-01 and QA-SECTHR-02 do not apply. GL-01, GL-02, GL-03 (no promises on integration compatibility), GL-07 and GL-08 apply, as do all form items. The compliance and regulation request matches QA-PRIV-01 and QA-SECTHR-04 (state only alignment, refer to privacy@quillmere.example), and GL-PRIV-01 applies to the compliance topic. QA-PRIV-03 is not triggered because no specific third-party tool is named. QA-SUPP items are not relevant."
+    }
+  },
+  "T009668": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-04",
+        "GL-06",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "GL-URG-01",
+        "GL-URG-02",
+        "GL-URG-03"
+      ],
+      "has_applicable_qa": false,
+      "reason": "The email is an urgent request to deploy a security update for hospital products. It reports no breach, rollback, crash, maintenance, compliance or pricing question, so no question-and-answer entry matches. The general guidelines, the form and language items and the urgency guidelines apply. The credential and payment guideline (GL-05) does not apply, because no credential or payment matter is involved."
+    }
+  },
+  "T010266": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-DOCS-01",
+        "QA-DOCS-03",
+        "QA-FEAT-01",
+        "QA-FEAT-02",
+        "QA-FEAT-03"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The email asks for advanced analytics features (real-time visualization, predictive analytics, automated reporting), an implementation timeline and integration process information. General guidelines (answer all requests, ask for missing product/version, promise no timelines or compatibility, one ticket for multi-topic, portal/hours info) apply, as do all form items. Applicable Q&A: QA-FEAT-03 (feature request, no delivery dates), QA-FEAT-02 (analytics/real-time reporting feature question, documented capabilities only), QA-FEAT-01 and QA-DOCS-01 (integration process, point to guides, no compatibility promise), QA-DOCS-03 (analytics documentation/training). Not applicable: marketing/dashboard fault, patient data security, personal data, credentials, escalation, complaint items. QA-FDBK-04 is a suggestion of a new integration, but this is a request for support and a timeline for specific features, better covered by FEAT-03."
+    }
+  },
+  "T010548": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-NETW-01"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The email reports platform slowness after a surge in sign-ups, which is a case of QA-NETW-01 (slow or failing at peak times). GL-01, GL-02 (missing error messages, start time, version), GL-03, GL-07 and GL-08 (logs via the web portal, channel hours) apply, and all form and language items apply. GL-04, GL-05 and GL-06 do not apply: there are no account, credential or payment requests, no security incident, and no high-priority ticket is stated. QA-NETW-02 concerns VPN, router or firewall faults, and QA-NETW-03 concerns hospital network security and compliance, so neither fits."
+    }
+  },
+  "T010929": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-04",
+        "GL-05",
+        "GL-06",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-ACCT-02",
+        "QA-SECTHR-01",
+        "GL-URG-01",
+        "GL-URG-02",
+        "GL-URG-03"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The email reports unauthorised access to patient medical data, so QA-ACCT-02 and QA-SECTHR-01 apply, along with the unconditional guidelines and the form items. It is a security incident and an urgent request, so the urgency guidelines apply. The customer does not say that the password updates failed to stop the problem, and mentions no unfamiliar logins, login failures or compliance request. QA-SECINC-05, QA-SECTHR-02, QA-SECINC-02, QA-ACCT-01 and QA-SECTHR-04 are therefore excluded, as are the unrelated QA-ACCT-04 and QA-SECINC-01."
+    }
+  },
+  "T010970": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-BUG-01"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The email reports irregularities in a performance analytics system possibly linked to recent updates, so QA-BUG-01 (failure after a recent update) applies. Guidelines on answering all requests, asking for missing details (product, version, error), not promising fixes, routing by the actual problem, and the web portal and opening hours apply, as do all form and language items. QA-BUG-02 does not apply because no third-party integration is mentioned. QA-BUG-04 and the escalation, personal data and credential guidelines do not apply because there is no sign of a breach, account change or payment matter."
+    }
+  },
+  "T011762": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-04",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "GL-DEPT-01",
+        "GL-DEPT-03"
+      ],
+      "has_applicable_qa": false,
+      "reason": "The email asks for the pricing structure of bundled products to be changed. Pricing belongs to Sales and Pre-Sales, so GL-DEPT-01 and GL-DEPT-03 apply, along with the general guidelines and the form and language items. No Q&A entry matches: the email does not ask for plan prices, a feature, an integration or a service complaint."
+    }
+  },
+  "T012111": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-04",
+        "GL-05",
+        "GL-07",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-BILL-01",
+        "QA-SUPP-03"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The email reports duplicate subscription charges and billing inconsistencies, so QA-SUPP-03 (charged twice) and QA-BILL-01 (charged more than expected, corrected invoice) apply. General guidelines on answering all requests, missing information, no promises, data protection, billing credentials and invoices, routing, and the form items apply to every response. GL-06, GL-08 and GL-FDBK-01 do not apply: there is no high-priority or security situation, no logs, screenshots or outage report, and no service-experience complaint to ticket. Login, outage, campaign and refund entries do not match the request."
+    }
+  },
+  "T012295": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-06",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "GL-URG-01",
+        "GL-URG-02",
+        "GL-URG-03"
+      ],
+      "has_applicable_qa": false,
+      "reason": "The email reports crashes and slowness on a data analytics platform and asks for immediate attention. The general guidelines apply: address every request, ask for missing details (product, version, error messages), promise nothing beyond policy, escalate high-priority tickets unresolved after 4 hours, route by the actual problem, and point to the web portal for logs. The form items apply to every response. The urgency guidelines apply because the email is an urgent request about a possible critical outage. GL-04 and GL-05 do not apply, as no personal data, account change or payment handling is involved. QA-BUG-01 does not apply because the email does not say the problems started after a recent update (the customer only tried updating the software afterwards). QA-BUG-02 does not apply because no integration is mentioned. QA-BUG-04 does not apply because no data leak is suspected."
+    }
+  },
+  "T012970": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-04",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-FDBK-01",
+        "GL-DEPT-03"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The customer asks for help finding the cause of stalled marketing campaign performance and for solutions to grow the brand. That is a case of QA-FDBK-01, which means giving no strategy advice, ruling out a technical cause and referring to Sales and Pre-Sales. The situation is a request for another department, so GL-07 (routing) and GL-DEPT-03 (hand over the details and give the contact) apply. The unconditional guidelines and the form and language items apply to every response. The remaining items are excluded: GL-05 (credentials and payment), GL-06 (escalation), GL-FDBK-01 (service complaints), GL-DEPT-01 and GL-DEPT-02 (pre-purchase, HR), the dashboard fault QA, the feature suggestion QA and the documentation and training QAs. This email matches none of their conditions or questions."
+    }
+  },
+  "T015662": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-06",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-BUG-01",
+        "QA-BUG-02",
+        "QA-OUTAGE-01",
+        "GL-URG-01",
+        "GL-URG-02",
+        "GL-URG-03"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The email reports a system failure after updates that affects a Discord integration and asks for urgent help. General guidelines on answering, asking for missing details, not promising rollbacks, escalation, routing, and portal and hours apply, as do the form items. QA-BUG-01 (failure after an update), QA-BUG-02 (integration failing to sync) and QA-OUTAGE-01 (platform failing since an update) fit the request. The urgent situation brings in all three urgency guidelines. GL-04 and GL-05 (personal data, credentials) do not apply. There is no security, hospital or patient-care element, so QA-BUG-04, QA-OUTAGE-02 and QA-OUTAGE-03 are excluded."
+    }
+  },
+  "T016644": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-06",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-BUG-02",
+        "GL-URG-01",
+        "GL-URG-03"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The email reports an AutoCAD 2022 integration that fails repeatedly and is urgent, so QA-BUG-02 (third-party integration failing) applies. QA-BUG-01 does not apply because no recent update is mentioned. QA-BUG-04 does not apply because there is no suspected leak. General guidelines on answering every request, asking for missing details, not promising compatibility, escalation of high-priority tickets, routing, and the portal and opening hours apply. All form and language items apply. The urgency guidelines on stating targets and starting work at once apply. GL-URG-02 is excluded because this is not stated as a critical outage or security incident. GL-04 and GL-05 are excluded because no account, personal data, credential or payment matter is involved."
+    }
+  },
+  "T019247": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04"
+      ],
+      "has_applicable_qa": false,
+      "reason": "The email asks for tips and resources on using data analytics for investment strategy, which is not a request covered by any Q&A entry. QA-FDBK-01 covers marketing advice, not investing. The other Q&A entries cover dashboards, suggestions, payment, discounts and quotes, none of which are requested. The general guidelines on answering every request, asking for missing details, not promising beyond policy, routing, and the web portal apply, as do the form and language items. The personal-data, credentials, escalation and complaint guidelines have conditions that do not hold."
+    }
+  },
+  "T019628": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04"
+      ],
+      "has_applicable_qa": false,
+      "reason": "The email reports recurring slowness on project dashboards, not a platform outage after an update, a hospital system outage, or suspected unauthorised access, so none of the QA-OUTAGE entries fit. GL-01 (address the request), GL-02 (product, version, start time and steps tried are missing), GL-03 (do not promise beyond documentation), GL-07 (route by the actual problem) and GL-08 (web portal for logs and screenshots) apply. GL-04, GL-05 and GL-06 do not apply: there are no account changes, credentials or payment details, no high-priority ticket and no security incident. The form and language items FM-01 to FM-04 apply to every response."
+    }
+  },
+  "T020681": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-FDBK-01"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The customer asks why marketing engagement dropped and wants a solution, which is the case in QA-FDBK-01 (rule out a technical cause, refer to Sales and Pre-Sales). The general guidelines on answering every request, asking for missing details, making no promises, routing by the real problem and the portal and hours apply, as do all form and language items. The email does not describe a dashboard that stopped updating, so QA-FDBK-02 does not apply. It does not suggest a feature or integration, so the feedback and feature Q&As do not apply either. There is no personal data, credential, security or complaint issue, so GL-04, GL-05, GL-06 and GL-FDBK-01 do not apply."
+    }
+  },
+  "T020771": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-07",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-DOCS-03"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The email asks about analytics tools, how they help investment decisions, and implementation, support and training. Only QA-DOCS-03 applies, because it covers training and tutorials on analytics. The unconditional guidelines (GL-01, GL-02, GL-03) apply, as does GL-07 because the email touches several topics. The form items (FM-01 to FM-04) apply to every response. Other items cover security, escalation, credentials, marketing, integrations or feature requests, which this email does not raise."
+    }
+  },
+  "T021621": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-BUG-01",
+        "QA-BUG-02"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The email reports a data analytics defect that may stem from a recent software update or system integration problem, so QA-BUG-01 (failure after update) and QA-BUG-02 (integration issues) both apply. Guidelines on addressing all requests, asking for missing details (product, version, error message), not promising rollbacks or compatibility, routing by actual problem, and the web portal for logs apply. Form items apply to every response. GL-04 and GL-05 (personal data, credentials) and GL-06 (escalation) have no trigger here, and QA-BUG-04 does not apply because no leak or unauthorised access is suspected."
+    }
+  },
+  "T021735": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-07",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-FDBK-01"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The email asks for help with a marketing agency's ineffective campaigns and growth, which is the case covered by QA-FDBK-01 (no strategy advice, rule out a technical cause, refer to Sales and Pre-Sales). General guidelines apply: GL-01 (address every request), GL-02 (ask for missing details such as product, channels, audience and budget), GL-03 (no promises) and GL-07 (route by the actual problem, one ticket for a multi-topic request). All form and language items apply. The email does not mention personal data, credentials, an escalation case, logs or screenshots, dashboards, integrations, a feature suggestion, a complaint, or payment, discount or quote questions, so those items do not apply."
+    }
+  },
+  "T022153": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-07",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-FDBK-04",
+        "QA-FEAT-03"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The email asks for improved integration of digital marketing tools, which is a feature and integration improvement suggestion. QA-FDBK-04 and QA-FEAT-03 both cover this. General guidelines apply: answer every request (GL-01), ask for missing product, version and plan details (GL-02), promise no delivery dates or compatibility (GL-03), and route by the actual problem (GL-07). All form and language items apply. The other items do not match: no dashboard fault, campaign advice request, specific third-party tool pairing, Taskwell feature question, personal data, credentials, escalation, or complaint is present, and no portal logs are needed."
+    }
+  },
+  "T024017": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-07",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-FDBK-04",
+        "QA-FEAT-01",
+        "QA-FEAT-03"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The email asks for a Sage Accounting integration, which is a suggestion for a new integration (QA-FDBK-04), a question about integrating with a third-party tool (QA-FEAT-01) and a request to add a feature or integration (QA-FEAT-03). GL-01, GL-02 (product, plan and use case details are missing), GL-03 (no integration compatibility promise) and GL-07 (single ticket, route by the actual problem) apply to this email. The form and language items FM-01 to FM-04 apply to every response. The marketing, dashboard, Taskwell Cloud feature and scale, complaint, personal data, credential, escalation and portal-logs items do not match this email."
+    }
+  },
+  "T025069": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-07",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-FDBK-01"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The email asks for digital marketing strategy advice, which is a case of QA-FDBK-01 (give no strategy advice, refer to Sales and Pre-Sales). The general guidelines on answering every request, asking for missing details, not promising beyond policy and routing/ticketing apply, as do all form and language items. Security, credentials, escalation, portal-only and other situation-specific items do not hold. QA-FDBK-02, QA-FDBK-04, GL-FDBK-01 and the sales Q&As (payment, discounts, quote) do not match this request."
+    }
+  },
+  "T026594": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-04",
+        "GL-06",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-SECINC-05",
+        "QA-SECTHR-01",
+        "QA-SECTHR-02",
+        "QA-BUG-04",
+        "GL-URG-01",
+        "GL-URG-02",
+        "GL-URG-03"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The email reports ongoing unauthorized access to medical data despite updates and firewall improvements, which is a suspected breach and an urgent request. The general guidelines, form items and urgency guidelines apply. GL-05 is excluded because no credential or payment topic arises. The Q&As on a suspected data leak (QA-BUG-04), a breach involving patient records where patches did not help (QA-SECINC-05), suspected unauthorized access to medical records (QA-SECTHR-01) and a persisting problem after updates (QA-SECTHR-02) apply. The other Q&As do not match: QA-BUG-01 and QA-BUG-02 cover update failures and integration sync, QA-SECINC-01 and QA-SECINC-02 cover charges and account logins, and QA-SECTHR-04 covers compliance."
+    }
+  },
+  "T026802": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-04",
+        "GL-05",
+        "GL-06",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-FEAT-01",
+        "QA-FEAT-03",
+        "QA-INTEG-01"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The email asks to adjust billing integration compatibility for Salesforce CRM and QuickBooks, a request to change or improve an integration with third-party tools. This matches the third-party integration entries (QA-FEAT-01, QA-INTEG-01) and the feature/integration improvement entry (QA-FEAT-03). Billing-charge, refund, sync-failure and technical-limit entries do not fit. Unconditional guidelines and the form and language items apply. GL-04 and GL-05 are included as they relate to the billing topic, where account verification and billing-contact routes matter."
+    }
+  },
+  "T027134": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-NETW-01",
+        "GL-URG-01",
+        "GL-URG-03"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The customer reports analytics processing delays that they suspect come from peak-hour server overload, which is a case of QA-NETW-01. The email is urgent, so GL-URG-01 and GL-URG-03 apply. It is also missing the product, version, error messages and start time (GL-02). It spans two topics (GL-07) and logs may be needed (GL-08). General guidelines and all form items apply. Not applicable: QA-BUG-01 (no update mentioned), QA-BUG-02 (no integration), QA-BUG-04 (no breach), QA-NETW-02 (no VPN, router or firewall), QA-NETW-03 (no hospital network), GL-04 and GL-05 (no account, credential or payment matter), GL-06 (peak slowness is medium priority, not a high-priority or security case) and GL-URG-02 (not a critical outage or security incident)."
+    }
+  },
+  "T027187": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-05",
+        "GL-06",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-OUTAGE-01",
+        "GL-URG-01",
+        "GL-URG-02",
+        "GL-URG-03"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The email reports a multi-product service disruption possibly caused by recent updates, with urgency. QA-OUTAGE-01 matches (outage possibly after an update). Guidelines about addressing requests, asking for missing info, promising nothing, escalation for high priority, routing, and the web portal apply, as do the form items and urgency guidelines. GL-04 and GL-05 are not triggered: there is no account, billing or credential change. Outage-hospital, security and rollback/maintenance QAs are not requested."
+    }
+  }
+}

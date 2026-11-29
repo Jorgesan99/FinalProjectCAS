@@ -10,6 +10,10 @@ The primary hypothesis (H1) states that, where a model-power gap exists, a small
 
 Every configuration receives the same base prompt and the same frozen technical document of a simulated company (except the reference configuration D0-6L, which receives only the company profile). The architecture configurations (A) add the classification of the email into taxonomy tags and situations, and the sections of the structured response layer routed by that classification, together with the layer's global items. The whole-layer configuration (F) receives the full layer without classification. Responses are judged by an automated reviewer program run by a Claude model, which sees only the email, the technical document, the rubric and the response, and by deterministic checks that do not depend on any judge.
 
+{% if company %}
+The simulated company is **{{ company.company.name }}**: {{ company.company.one_line_profile }} Its technical document and structured response layer are described in section 4.
+
+{% endif %}
 ## Configurations
 
 | Configuration | Role | Reasoning effort | Technical document | Classification | Structured layer |

@@ -1,0 +1,7094 @@
+{
+  "T000074#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "general_support",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.7,
+          "tag_id": "customer_feedback"
+        },
+        {
+          "confidence": 0.9,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.8,
+          "tag_id": "product_information"
+        }
+      ]
+    }
+  },
+  "T000088#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "billing_invoices",
+      "situations": [
+        {
+          "confidence": 0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "billing_invoices"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "account_access"
+        },
+        {
+          "confidence": 0.3,
+          "tag_id": "customer_feedback"
+        },
+        {
+          "confidence": 0.3,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T000179#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "hardware_issues",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "hardware_issues"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "bug_reports"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T000277#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "bug_reports",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "bug_reports"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "network_connectivity"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "hardware_issues"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "updates_maintenance"
+        }
+      ]
+    }
+  },
+  "T000419#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "service_outage",
+      "situations": [
+        {
+          "confidence": 0.7,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "service_outage"
+        },
+        {
+          "confidence": 0.8,
+          "tag_id": "network_connectivity"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T000492#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "hardware_issues",
+      "situations": [
+        {
+          "confidence": 0.95,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "hardware_issues"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "network_connectivity"
+        },
+        {
+          "confidence": 0.8,
+          "tag_id": "service_outage"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T000505#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "billing_invoices",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "billing_invoices"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "customer_feedback"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "marketing_campaigns"
+        }
+      ]
+    }
+  },
+  "T000559#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "integration_compatibility",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "product_information"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "documentation_training"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "analytics_data"
+        },
+        {
+          "confidence": 0.3,
+          "tag_id": "marketing_campaigns"
+        }
+      ]
+    }
+  },
+  "T000893#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "documentation_training",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "documentation_training"
+        },
+        {
+          "confidence": 0.8,
+          "tag_id": "product_information"
+        }
+      ]
+    }
+  },
+  "T000930#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "business_strategy",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.8,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "business_strategy"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "customer_feedback"
+        }
+      ]
+    }
+  },
+  "T000948#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "security_incidents",
+      "situations": [
+        {
+          "confidence": 0.7,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "security_incidents"
+        },
+        {
+          "confidence": 0.9,
+          "tag_id": "security_threats"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "account_access"
+        }
+      ]
+    }
+  },
+  "T001066#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "integration_compatibility",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "product_information"
+        }
+      ]
+    }
+  },
+  "T001096#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "infrastructure_performance",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "service_outage"
+        }
+      ]
+    }
+  },
+  "T001231#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "privacy_compliance",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "documentation_training"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "product_information"
+        }
+      ]
+    }
+  },
+  "T001315#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "billing_invoices",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "billing_invoices"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "sales_inquiries"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "product_information"
+        }
+      ]
+    }
+  },
+  "T001355#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "data_recovery",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.3,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.7,
+          "tag_id": "data_recovery"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "integration_compatibility"
+        }
+      ]
+    }
+  },
+  "T001392#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "marketing_campaigns",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.7,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "customer_feedback"
+        },
+        {
+          "confidence": 0.8,
+          "tag_id": "business_strategy"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T001459#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "general_support",
+      "situations": [
+        {
+          "confidence": 0.3,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "network_connectivity"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "bug_reports"
+        }
+      ]
+    }
+  },
+  "T001462#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "data_recovery",
+      "situations": [
+        {
+          "confidence": 0.7,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.85,
+          "tag_id": "data_recovery"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "service_outage"
+        },
+        {
+          "confidence": 0.65,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T001507#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "service_outage",
+      "situations": [
+        {
+          "confidence": 0.95,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "service_outage"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "network_connectivity"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "security_threats"
+        }
+      ]
+    }
+  },
+  "T001607#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "updates_maintenance",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "security_threats"
+        }
+      ]
+    }
+  },
+  "T001621#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "documentation_training",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "documentation_training"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T001662#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "privacy_compliance",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "product_information"
+        },
+        {
+          "confidence": 0.3,
+          "tag_id": "customer_feedback"
+        }
+      ]
+    }
+  },
+  "T001723#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "billing_invoices",
+      "situations": [
+        {
+          "confidence": 0.7,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "billing_invoices"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "bug_reports"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "updates_maintenance"
+        }
+      ]
+    }
+  },
+  "T001761#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "integration_compatibility",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "analytics_data"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T001799#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "marketing_campaigns",
+      "situations": [
+        {
+          "confidence": 0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.7,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "business_strategy"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "product_information"
+        }
+      ]
+    }
+  },
+  "T002090#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "business_strategy",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.7,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "business_strategy"
+        },
+        {
+          "confidence": 0.8,
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "customer_feedback"
+        }
+      ]
+    }
+  },
+  "T002279#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "bug_reports",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "bug_reports"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "analytics_data"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T002353#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "bug_reports",
+      "situations": [
+        {
+          "confidence": 0.3,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "bug_reports"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "network_connectivity"
+        },
+        {
+          "confidence": 0.8,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T002360#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "privacy_compliance",
+      "situations": [
+        {
+          "confidence": 0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "product_information"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "documentation_training"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "security_threats"
+        }
+      ]
+    }
+  },
+  "T002415#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "service_outage",
+      "situations": [
+        {
+          "confidence": 0.9,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "service_outage"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "bug_reports"
+        }
+      ]
+    }
+  },
+  "T002714#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "analytics_data",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "analytics_data"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "bug_reports"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "updates_maintenance"
+        }
+      ]
+    }
+  },
+  "T002753#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "security_incidents",
+      "situations": [
+        {
+          "confidence": 0.9,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "security_incidents"
+        },
+        {
+          "confidence": 0.9,
+          "tag_id": "security_threats"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T002904#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "business_strategy",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.7,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "business_strategy"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "sales_inquiries"
+        },
+        {
+          "confidence": 0.3,
+          "tag_id": "customer_feedback"
+        }
+      ]
+    }
+  },
+  "T003156#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "documentation_training",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "documentation_training"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "security_threats"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "product_information"
+        }
+      ]
+    }
+  },
+  "T003161#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "privacy_compliance",
+      "situations": [
+        {
+          "confidence": 0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "confidence": 0.9,
+          "tag_id": "security_threats"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "documentation_training"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "product_information"
+        }
+      ]
+    }
+  },
+  "T003191#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "business_strategy",
+      "situations": [
+        {
+          "confidence": 0.3,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.7,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "customer_feedback"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "business_strategy"
+        },
+        {
+          "confidence": 0.8,
+          "tag_id": "marketing_campaigns"
+        }
+      ]
+    }
+  },
+  "T003258#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "business_strategy",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "business_strategy"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "customer_feedback"
+        }
+      ]
+    }
+  },
+  "T003594#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "feature_requests",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "analytics_data"
+        },
+        {
+          "confidence": 0.9,
+          "tag_id": "feature_requests"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "product_information"
+        }
+      ]
+    }
+  },
+  "T003703#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "bug_reports",
+      "situations": [
+        {
+          "confidence": 0.3,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "bug_reports"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "hardware_issues"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.8,
+          "tag_id": "analytics_data"
+        }
+      ]
+    }
+  },
+  "T003723#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "integration_compatibility",
+      "situations": [
+        {
+          "confidence": 0.3,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.8,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "data_recovery"
+        }
+      ]
+    }
+  },
+  "T003743#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "bug_reports",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "bug_reports"
+        },
+        {
+          "confidence": 0.8,
+          "tag_id": "updates_maintenance"
+        }
+      ]
+    }
+  },
+  "T003885#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "bug_reports",
+      "situations": [
+        {
+          "confidence": 0.7,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "bug_reports"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "analytics_data"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T003898#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "integration_compatibility",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "documentation_training"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.3,
+          "tag_id": "product_information"
+        }
+      ]
+    }
+  },
+  "T004060#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "feature_requests",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "feature_requests"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "analytics_data"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.3,
+          "tag_id": "product_information"
+        }
+      ]
+    }
+  },
+  "T004079#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "privacy_compliance",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "security_threats"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "documentation_training"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "security_incidents"
+        }
+      ]
+    }
+  },
+  "T004158#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "integration_compatibility",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "documentation_training"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "security_threats"
+        },
+        {
+          "confidence": 0.3,
+          "tag_id": "product_information"
+        }
+      ]
+    }
+  },
+  "T004254#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "account_access",
+      "situations": [
+        {
+          "confidence": 0.7,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "account_access"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "security_threats"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "security_incidents"
+        },
+        {
+          "confidence": 0.8,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T004621#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "privacy_compliance",
+      "situations": [
+        {
+          "confidence": 0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "confidence": 0.9,
+          "tag_id": "security_threats"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "product_information"
+        }
+      ]
+    }
+  },
+  "T004721#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "integration_compatibility",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "documentation_training"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "product_information"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "sales_inquiries"
+        }
+      ]
+    }
+  },
+  "T004724#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "service_outage",
+      "situations": [
+        {
+          "confidence": 0.7,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "service_outage"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T004801#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "privacy_compliance",
+      "situations": [
+        {
+          "confidence": 0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "security_threats"
+        },
+        {
+          "confidence": 0.8,
+          "tag_id": "documentation_training"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "product_information"
+        }
+      ]
+    }
+  },
+  "T004963#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "integration_compatibility",
+      "situations": [
+        {
+          "confidence": 0.3,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.7,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "service_outage"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "bug_reports"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.3,
+          "tag_id": "marketing_campaigns"
+        }
+      ]
+    }
+  },
+  "T005017#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "integration_compatibility",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "documentation_training"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "product_information"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T005276#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "bug_reports",
+      "situations": [
+        {
+          "confidence": 0.9,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "bug_reports"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "analytics_data"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T005518#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "security_threats",
+      "situations": [
+        {
+          "confidence": 0.7,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "security_threats"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "security_incidents"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T005574#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "infrastructure_performance",
+      "situations": [
+        {
+          "confidence": 0.3,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T005595#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "billing_invoices",
+      "situations": [
+        {
+          "confidence": 0.4,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "billing_invoices"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "account_access"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.3,
+          "tag_id": "customer_feedback"
+        }
+      ]
+    }
+  },
+  "T005731#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "service_outage",
+      "situations": [
+        {
+          "confidence": 0.8,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "service_outage"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T005801#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "infrastructure_performance",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "network_connectivity"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "hardware_issues"
+        }
+      ]
+    }
+  },
+  "T005804#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "infrastructure_performance",
+      "situations": [
+        {
+          "confidence": 0.2,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.3,
+          "tag_id": "product_information"
+        }
+      ]
+    }
+  },
+  "T005813#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "bug_reports",
+      "situations": [
+        {
+          "confidence": 0.3,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "bug_reports"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "analytics_data"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T005964#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "product_information",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "product_information"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T006042#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "billing_invoices",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "billing_invoices"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "data_recovery"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "analytics_data"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T006082#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "service_outage",
+      "situations": [
+        {
+          "confidence": 0.6,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "service_outage"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T006128#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "infrastructure_performance",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.3,
+          "tag_id": "service_outage"
+        }
+      ]
+    }
+  },
+  "T006183#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "infrastructure_performance",
+      "situations": [
+        {
+          "confidence": 0.3,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "hardware_issues"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "bug_reports"
+        },
+        {
+          "confidence": 0.8,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "analytics_data"
+        }
+      ]
+    }
+  },
+  "T006295#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "infrastructure_performance",
+      "situations": [
+        {
+          "confidence": 0.3,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T006473#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "documentation_training",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "documentation_training"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "product_information"
+        }
+      ]
+    }
+  },
+  "T006505#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "documentation_training",
+      "situations": [
+        {
+          "confidence": 0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "documentation_training"
+        },
+        {
+          "confidence": 0.9,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "product_information"
+        }
+      ]
+    }
+  },
+  "T006633#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "billing_invoices",
+      "situations": [
+        {
+          "confidence": 0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "billing_invoices"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "product_information"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "sales_inquiries"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "integration_compatibility"
+        }
+      ]
+    }
+  },
+  "T006874#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "integration_compatibility",
+      "situations": [
+        {
+          "confidence": 0.6,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "documentation_training"
+        },
+        {
+          "confidence": 0.95,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "product_information"
+        }
+      ]
+    }
+  },
+  "T007002#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "infrastructure_performance",
+      "situations": [
+        {
+          "confidence": 0.6,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.3,
+          "tag_id": "service_outage"
+        }
+      ]
+    }
+  },
+  "T007382#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "integration_compatibility",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "network_connectivity"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "bug_reports"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T007482#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "integration_compatibility",
+      "situations": [
+        {
+          "confidence": 0.7,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T007490#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "service_outage",
+      "situations": [
+        {
+          "confidence": 0.3,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "service_outage"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "bug_reports"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "updates_maintenance"
+        }
+      ]
+    }
+  },
+  "T007602#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "security_incidents",
+      "situations": [
+        {
+          "confidence": 0.3,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "security_incidents"
+        },
+        {
+          "confidence": 0.8,
+          "tag_id": "security_threats"
+        }
+      ]
+    }
+  },
+  "T007647#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "bug_reports",
+      "situations": [
+        {
+          "confidence": 0.6,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "bug_reports"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "analytics_data"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T007655#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "marketing_campaigns",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.85,
+          "tag_id": "business_strategy"
+        },
+        {
+          "confidence": 0.9,
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "confidence": 0.75,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T007684#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "infrastructure_performance",
+      "situations": [
+        {
+          "confidence": 0.9,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "service_outage"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T007943#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "sales_inquiries",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "sales_inquiries"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "customer_feedback"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "business_strategy"
+        }
+      ]
+    }
+  },
+  "T008176#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "privacy_compliance",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "security_threats"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "product_information"
+        }
+      ]
+    }
+  },
+  "T008187#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "bug_reports",
+      "situations": [
+        {
+          "confidence": 0.2,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.1,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.8,
+          "tag_id": "bug_reports"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "confidence": 0.3,
+          "tag_id": "business_strategy"
+        }
+      ]
+    }
+  },
+  "T008400#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "product_information",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "product_information"
+        },
+        {
+          "confidence": 0.8,
+          "tag_id": "sales_inquiries"
+        }
+      ]
+    }
+  },
+  "T008423#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "integration_compatibility",
+      "situations": [
+        {
+          "confidence": 0.6,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "documentation_training"
+        },
+        {
+          "confidence": 0.95,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "product_information"
+        }
+      ]
+    }
+  },
+  "T008452#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "business_strategy",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.8,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "business_strategy"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "customer_feedback"
+        }
+      ]
+    }
+  },
+  "T008674#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "analytics_data",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "analytics_data"
+        },
+        {
+          "confidence": 0.8,
+          "tag_id": "product_information"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T008797#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "documentation_training",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "documentation_training"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "product_information"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T008799#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "bug_reports",
+      "situations": [
+        {
+          "confidence": 0.3,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "bug_reports"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T008843#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "analytics_data",
+      "situations": [
+        {
+          "confidence": 0.3,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "analytics_data"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "bug_reports"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "data_recovery"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T008928#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "infrastructure_performance",
+      "situations": [
+        {
+          "confidence": 0.7,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "service_outage"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T008963#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "security_incidents",
+      "situations": [
+        {
+          "confidence": 0.7,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.1,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "security_incidents"
+        },
+        {
+          "confidence": 0.9,
+          "tag_id": "security_threats"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "privacy_compliance"
+        }
+      ]
+    }
+  },
+  "T009221#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "marketing_campaigns",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.7,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.85,
+          "tag_id": "customer_feedback"
+        },
+        {
+          "confidence": 0.9,
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T009334#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "security_threats",
+      "situations": [
+        {
+          "confidence": 0.9,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "security_threats"
+        },
+        {
+          "confidence": 0.9,
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "hardware_issues"
+        }
+      ]
+    }
+  },
+  "T010072#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "integration_compatibility",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "documentation_training"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "product_information"
+        }
+      ]
+    }
+  },
+  "T010183#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "marketing_campaigns",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "customer_feedback"
+        }
+      ]
+    }
+  },
+  "T010552#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "security_incidents",
+      "situations": [
+        {
+          "confidence": 0.8,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "security_incidents"
+        },
+        {
+          "confidence": 0.9,
+          "tag_id": "security_threats"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "account_access"
+        }
+      ]
+    }
+  },
+  "T010970#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "analytics_data",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "analytics_data"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T011370#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "business_strategy",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.8,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "business_strategy"
+        },
+        {
+          "confidence": 0.3,
+          "tag_id": "customer_feedback"
+        }
+      ]
+    }
+  },
+  "T011478#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "feature_requests",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "feature_requests"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.75,
+          "tag_id": "analytics_data"
+        }
+      ]
+    }
+  },
+  "T011481#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "account_access",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "account_access"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T011831#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "integration_compatibility",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "analytics_data"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "feature_requests"
+        }
+      ]
+    }
+  },
+  "T011844#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "security_incidents",
+      "situations": [
+        {
+          "confidence": 0.8,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "security_incidents"
+        },
+        {
+          "confidence": 0.9,
+          "tag_id": "security_threats"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "account_access"
+        }
+      ]
+    }
+  },
+  "T012068#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "integration_compatibility",
+      "situations": [
+        {
+          "confidence": 0.6,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "business_strategy"
+        }
+      ]
+    }
+  },
+  "T012111#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "billing_invoices",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "billing_invoices"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "data_recovery"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "business_strategy"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T012297#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "privacy_compliance",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "security_threats"
+        }
+      ]
+    }
+  },
+  "T012664#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "feature_requests",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "feature_requests"
+        },
+        {
+          "confidence": 0.9,
+          "tag_id": "analytics_data"
+        },
+        {
+          "confidence": 0.3,
+          "tag_id": "product_information"
+        }
+      ]
+    }
+  },
+  "T012751#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "bug_reports",
+      "situations": [
+        {
+          "confidence": 0.3,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "bug_reports"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "infrastructure_performance"
+        }
+      ]
+    }
+  },
+  "T012810#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "marketing_campaigns",
+      "situations": [
+        {
+          "confidence": 0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.9,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "sales_inquiries"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "business_strategy"
+        },
+        {
+          "confidence": 0.3,
+          "tag_id": "customer_feedback"
+        }
+      ]
+    }
+  },
+  "T012970#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "business_strategy",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.7,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.85,
+          "tag_id": "business_strategy"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "analytics_data"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "customer_feedback"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T013112#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "infrastructure_performance",
+      "situations": [
+        {
+          "confidence": 0.9,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "service_outage"
+        },
+        {
+          "confidence": 0.3,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T013271#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "marketing_campaigns",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.7,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "customer_feedback"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "business_strategy"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "analytics_data"
+        },
+        {
+          "confidence": 0.3,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T013527#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "service_outage",
+      "situations": [
+        {
+          "confidence": 0.95,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "service_outage"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "data_recovery"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "bug_reports"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "confidence": 0.3,
+          "tag_id": "analytics_data"
+        }
+      ]
+    }
+  },
+  "T013640#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "marketing_campaigns",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "customer_feedback"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "analytics_data"
+        }
+      ]
+    }
+  },
+  "T013673#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "privacy_compliance",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "product_information"
+        }
+      ]
+    }
+  },
+  "T013758#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "billing_invoices",
+      "situations": [
+        {
+          "confidence": 0.6,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "billing_invoices"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "account_access"
+        },
+        {
+          "confidence": 0.3,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T013849#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "security_incidents",
+      "situations": [
+        {
+          "confidence": 0.7,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "security_incidents"
+        },
+        {
+          "confidence": 0.9,
+          "tag_id": "security_threats"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "account_access"
+        }
+      ]
+    }
+  },
+  "T013873#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "analytics_data",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "analytics_data"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "bug_reports"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T013974#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "bug_reports",
+      "situations": [
+        {
+          "confidence": 0.6,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.85,
+          "tag_id": "bug_reports"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "hardware_issues"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "business_strategy"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "updates_maintenance"
+        }
+      ]
+    }
+  },
+  "T014015#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "integration_compatibility",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.8,
+          "tag_id": "analytics_data"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "product_information"
+        }
+      ]
+    }
+  },
+  "T014088#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "security_incidents",
+      "situations": [
+        {
+          "confidence": 0.4,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "security_incidents"
+        },
+        {
+          "confidence": 0.9,
+          "tag_id": "security_threats"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "confidence": 0.3,
+          "tag_id": "account_access"
+        }
+      ]
+    }
+  },
+  "T014259#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "integration_compatibility",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "bug_reports"
+        },
+        {
+          "confidence": 0.3,
+          "tag_id": "updates_maintenance"
+        }
+      ]
+    }
+  },
+  "T014289#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "product_information",
+      "situations": [
+        {
+          "confidence": 0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "product_information"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "documentation_training"
+        },
+        {
+          "confidence": 0.75,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "sales_inquiries"
+        }
+      ]
+    }
+  },
+  "T014382#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "integration_compatibility",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "bug_reports"
+        }
+      ]
+    }
+  },
+  "T014613#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "integration_compatibility",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.3,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "hardware_issues"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "marketing_campaigns"
+        }
+      ]
+    }
+  },
+  "T014666#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "bug_reports",
+      "situations": [
+        {
+          "confidence": 0.8,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "bug_reports"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "data_recovery"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T014717#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "customer_feedback",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.7,
+          "tag_id": "customer_feedback"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T014893#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "security_threats",
+      "situations": [
+        {
+          "confidence": 0.3,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "security_threats"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "security_incidents"
+        }
+      ]
+    }
+  },
+  "T015054#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "security_threats",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.7,
+          "tag_id": "security_threats"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "product_information"
+        }
+      ]
+    }
+  },
+  "T015142#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "integration_compatibility",
+      "situations": [
+        {
+          "confidence": 0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "product_information"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "documentation_training"
+        }
+      ]
+    }
+  },
+  "T015160#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "marketing_campaigns",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "customer_feedback"
+        }
+      ]
+    }
+  },
+  "T015251#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "service_outage",
+      "situations": [
+        {
+          "confidence": 0.7,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "service_outage"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "updates_maintenance"
+        }
+      ]
+    }
+  },
+  "T015363#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "feature_requests",
+      "situations": [
+        {
+          "confidence": 0.05,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "feature_requests"
+        },
+        {
+          "confidence": 0.9,
+          "tag_id": "integration_compatibility"
+        }
+      ]
+    }
+  },
+  "T015458#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "integration_compatibility",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T015854#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "security_threats",
+      "situations": [
+        {
+          "confidence": 0.8,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "security_threats"
+        },
+        {
+          "confidence": 0.9,
+          "tag_id": "security_incidents"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "confidence": 0.3,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T016231#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "integration_compatibility",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "bug_reports"
+        }
+      ]
+    }
+  },
+  "T016398#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "feature_requests",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "feature_requests"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.3,
+          "tag_id": "product_information"
+        }
+      ]
+    }
+  },
+  "T016491#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "feature_requests",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "feature_requests"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "product_information"
+        }
+      ]
+    }
+  },
+  "T016614#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "integration_compatibility",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "business_strategy"
+        },
+        {
+          "confidence": 0.3,
+          "tag_id": "feature_requests"
+        }
+      ]
+    }
+  },
+  "T016644#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "integration_compatibility",
+      "situations": [
+        {
+          "confidence": 0.6,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "bug_reports"
+        }
+      ]
+    }
+  },
+  "T017338#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "bug_reports",
+      "situations": [
+        {
+          "confidence": 0.3,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "bug_reports"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T017749#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "security_threats",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "security_threats"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "privacy_compliance"
+        }
+      ]
+    }
+  },
+  "T017899#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "privacy_compliance",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "security_threats"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "documentation_training"
+        },
+        {
+          "confidence": 0.3,
+          "tag_id": "hardware_issues"
+        }
+      ]
+    }
+  },
+  "T018132#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "security_threats",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "security_threats"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "privacy_compliance"
+        }
+      ]
+    }
+  },
+  "T018163#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "marketing_campaigns",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "customer_feedback"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T018563#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "integration_compatibility",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T018837#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "marketing_campaigns",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.85,
+          "tag_id": "business_strategy"
+        },
+        {
+          "confidence": 0.9,
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "customer_feedback"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T018865#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "bug_reports",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.85,
+          "tag_id": "bug_reports"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "analytics_data"
+        }
+      ]
+    }
+  },
+  "T019422#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "data_recovery",
+      "situations": [
+        {
+          "confidence": 0.3,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.85,
+          "tag_id": "data_recovery"
+        },
+        {
+          "confidence": 0.75,
+          "tag_id": "account_access"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T019628#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "infrastructure_performance",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T019909#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "billing_invoices",
+      "situations": [
+        {
+          "confidence": 0.7,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "billing_invoices"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "data_recovery"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.3,
+          "tag_id": "analytics_data"
+        },
+        {
+          "confidence": 0.3,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T020605#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "privacy_compliance",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "product_information"
+        }
+      ]
+    }
+  },
+  "T020653#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "security_incidents",
+      "situations": [
+        {
+          "confidence": 0.8,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "security_incidents"
+        },
+        {
+          "confidence": 0.9,
+          "tag_id": "security_threats"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "data_recovery"
+        }
+      ]
+    }
+  },
+  "T020739#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "integration_compatibility",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "updates_maintenance"
+        }
+      ]
+    }
+  },
+  "T020764#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "customer_feedback",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.3,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "customer_feedback"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "marketing_campaigns"
+        }
+      ]
+    }
+  },
+  "T020771#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "analytics_data",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "analytics_data"
+        },
+        {
+          "confidence": 0.8,
+          "tag_id": "product_information"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "documentation_training"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T021192#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "integration_compatibility",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.2,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "business_strategy"
+        },
+        {
+          "confidence": 0.3,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T021248#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "security_incidents",
+      "situations": [
+        {
+          "confidence": 0.8,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "security_incidents"
+        },
+        {
+          "confidence": 0.9,
+          "tag_id": "security_threats"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "network_connectivity"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "hardware_issues"
+        }
+      ]
+    }
+  },
+  "T021310#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "security_incidents",
+      "situations": [
+        {
+          "confidence": 0.8,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "security_incidents"
+        },
+        {
+          "confidence": 0.9,
+          "tag_id": "security_threats"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "data_recovery"
+        }
+      ]
+    }
+  },
+  "T021343#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "security_incidents",
+      "situations": [
+        {
+          "confidence": 0.8,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "security_incidents"
+        },
+        {
+          "confidence": 0.9,
+          "tag_id": "security_threats"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "bug_reports"
+        }
+      ]
+    }
+  },
+  "T021346#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "documentation_training",
+      "situations": [
+        {
+          "confidence": 0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.1,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "documentation_training"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "analytics_data"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "product_information"
+        }
+      ]
+    }
+  },
+  "T021372#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "business_strategy",
+      "situations": [
+        {
+          "confidence": 0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.8,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "business_strategy"
+        },
+        {
+          "confidence": 0.9,
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "customer_feedback"
+        }
+      ]
+    }
+  },
+  "T021598#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "marketing_campaigns",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.8,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.8,
+          "tag_id": "customer_feedback"
+        },
+        {
+          "confidence": 0.9,
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T021621#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "analytics_data",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "analytics_data"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "bug_reports"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "updates_maintenance"
+        }
+      ]
+    }
+  },
+  "T021733#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "security_threats",
+      "situations": [
+        {
+          "confidence": 0.7,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "security_threats"
+        },
+        {
+          "confidence": 0.8,
+          "tag_id": "security_incidents"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "account_access"
+        }
+      ]
+    }
+  },
+  "T021857#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "analytics_data",
+      "situations": [
+        {
+          "confidence": 0.4,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "analytics_data"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "bug_reports"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "confidence": 0.8,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T021874#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "security_threats",
+      "situations": [
+        {
+          "confidence": 0.6,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "security_threats"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "security_incidents"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "privacy_compliance"
+        }
+      ]
+    }
+  },
+  "T022153#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "feature_requests",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "feature_requests"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "business_strategy"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "analytics_data"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "integration_compatibility"
+        }
+      ]
+    }
+  },
+  "T022307#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "hardware_issues",
+      "situations": [
+        {
+          "confidence": 0.9,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "hardware_issues"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "data_recovery"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "service_outage"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "bug_reports"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "analytics_data"
+        }
+      ]
+    }
+  },
+  "T022568#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "integration_compatibility",
+      "situations": [
+        {
+          "confidence": 0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "product_information"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T022623#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "customer_feedback",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "customer_feedback"
+        },
+        {
+          "confidence": 0.8,
+          "tag_id": "marketing_campaigns"
+        }
+      ]
+    }
+  },
+  "T022667#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "business_strategy",
+      "situations": [
+        {
+          "confidence": 0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.8,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "business_strategy"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "product_information"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "customer_feedback"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "marketing_campaigns"
+        }
+      ]
+    }
+  },
+  "T022817#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "service_outage",
+      "situations": [
+        {
+          "confidence": 0.8,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "service_outage"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "network_connectivity"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "hardware_issues"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "infrastructure_performance"
+        }
+      ]
+    }
+  },
+  "T022941#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "infrastructure_performance",
+      "situations": [
+        {
+          "confidence": 0.95,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "confidence": 0.9,
+          "tag_id": "service_outage"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "analytics_data"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "updates_maintenance"
+        }
+      ]
+    }
+  },
+  "T023051#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "product_information",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.7,
+          "tag_id": "customer_feedback"
+        },
+        {
+          "confidence": 0.8,
+          "tag_id": "product_information"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "analytics_data"
+        }
+      ]
+    }
+  },
+  "T023763#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "security_incidents",
+      "situations": [
+        {
+          "confidence": 0.85,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "security_incidents"
+        },
+        {
+          "confidence": 0.9,
+          "tag_id": "security_threats"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "data_recovery"
+        }
+      ]
+    }
+  },
+  "T023960#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "privacy_compliance",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "security_threats"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "product_information"
+        }
+      ]
+    }
+  },
+  "T023999#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "infrastructure_performance",
+      "situations": [
+        {
+          "confidence": 0.95,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "service_outage"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T024017#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "feature_requests",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "feature_requests"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "business_strategy"
+        }
+      ]
+    }
+  },
+  "T024399#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "updates_maintenance",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "customer_feedback"
+        }
+      ]
+    }
+  },
+  "T024524#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "data_recovery",
+      "situations": [
+        {
+          "confidence": 0.7,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.85,
+          "tag_id": "data_recovery"
+        },
+        {
+          "confidence": 0.8,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.75,
+          "tag_id": "analytics_data"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "marketing_campaigns"
+        }
+      ]
+    }
+  },
+  "T024706#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "billing_invoices",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "billing_invoices"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "account_access"
+        }
+      ]
+    }
+  },
+  "T025069#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "business_strategy",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.7,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "business_strategy"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "customer_feedback"
+        }
+      ]
+    }
+  },
+  "T025193#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "business_strategy",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.7,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "business_strategy"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.8,
+          "tag_id": "feature_requests"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "customer_feedback"
+        }
+      ]
+    }
+  },
+  "T025322#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "billing_invoices",
+      "situations": [
+        {
+          "confidence": 0.3,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "billing_invoices"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T025364#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "business_strategy",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.7,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.85,
+          "tag_id": "business_strategy"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "security_threats"
+        }
+      ]
+    }
+  },
+  "T025469#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "product_information",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "product_information"
+        },
+        {
+          "confidence": 0.8,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T025596#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "account_access",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "account_access"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "bug_reports"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "updates_maintenance"
+        }
+      ]
+    }
+  },
+  "T025631#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "analytics_data",
+      "situations": [
+        {
+          "confidence": 0.3,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "analytics_data"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "bug_reports"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "confidence": 0.3,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T025848#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "analytics_data",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "analytics_data"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "bug_reports"
+        }
+      ]
+    }
+  },
+  "T025889#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "security_incidents",
+      "situations": [
+        {
+          "confidence": 0.7,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "security_incidents"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "security_threats"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "confidence": 0.3,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T026231#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "analytics_data",
+      "situations": [
+        {
+          "confidence": 0.1,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "analytics_data"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "bug_reports"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "updates_maintenance"
+        }
+      ]
+    }
+  },
+  "T026635#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "integration_compatibility",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "product_information"
+        }
+      ]
+    }
+  },
+  "T026802#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "integration_compatibility",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "billing_invoices"
+        }
+      ]
+    }
+  },
+  "T027133#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "integration_compatibility",
+      "situations": [
+        {
+          "confidence": 0.9,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.05,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "general_support"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "updates_maintenance"
+        }
+      ]
+    }
+  },
+  "T027134#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "infrastructure_performance",
+      "situations": [
+        {
+          "confidence": 0.6,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "analytics_data"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T027187#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "service_outage",
+      "situations": [
+        {
+          "confidence": 0.9,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.95,
+          "tag_id": "service_outage"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "T027704#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "analytics_data",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "analytics_data"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "feature_requests"
+        },
+        {
+          "confidence": 0.4,
+          "tag_id": "product_information"
+        },
+        {
+          "confidence": 0.3,
+          "tag_id": "updates_maintenance"
+        }
+      ]
+    }
+  },
+  "T027821#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "privacy_compliance",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "security_threats"
+        },
+        {
+          "confidence": 0.7,
+          "tag_id": "documentation_training"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "product_information"
+        }
+      ]
+    }
+  },
+  "T028017#0": {
+    "ok": true,
+    "parsed": {
+      "primary_tag": "security_threats",
+      "situations": [
+        {
+          "confidence": 0.0,
+          "situation_id": "urgent"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "other_department"
+        },
+        {
+          "confidence": 0.0,
+          "situation_id": "aggressive_tone"
+        }
+      ],
+      "tags": [
+        {
+          "confidence": 0.9,
+          "tag_id": "security_threats"
+        },
+        {
+          "confidence": 0.85,
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "confidence": 0.6,
+          "tag_id": "documentation_training"
+        },
+        {
+          "confidence": 0.5,
+          "tag_id": "feature_requests"
+        }
+      ]
+    }
+  }
+}

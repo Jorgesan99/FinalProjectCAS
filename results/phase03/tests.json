@@ -1,0 +1,45 @@
+{
+  "status": "fail",
+  "tests": {
+    "test_determinism": {
+      "file": "tests.phase03.test_phase03",
+      "message": "AssertionError: determinism 0.500 below the floor 0.75\nassert 'fail' != 'fail'",
+      "outcome": "failed"
+    },
+    "test_examples_from_pool": {
+      "file": "tests.phase03.test_phase03",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_metric_code": {
+      "file": "tests.phase03.test_phase03",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_output_validity": {
+      "file": "tests.phase03.test_phase03",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_router_rule": {
+      "file": "tests.phase03.test_phase03",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_sanity_floor": {
+      "file": "tests.phase03.test_phase03",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_test_lock": {
+      "file": "tests.phase03.test_phase03",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_thresholds_dev_a": {
+      "file": "tests.phase03.test_phase03",
+      "message": "",
+      "outcome": "passed"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "config_snapshot": {
+    "cost_model.yaml": "ef18086efc074e9604ceb43f8be85dd67da16a7ec8fb04bef3d49d33fb6d73f0",
+    "experiments.yaml": "9a5b30dcb59944609f83ee3ab1b93a895fbe4fc7d05b9b7e520e86364a23d995",
+    "models.yaml": "1fb2d46c74023a203bd86f1cb45d7752376b4e450340ef43e5309ced179bb416",
+    "prices.yaml": "b8c4df77d4d383d11f72e611d8531168ba33ea0b1319283e95a221c73c85ef12",
+    "situations.yaml": "8636933459275d3ba6d75fbd9f9eab21155b829fed68f43462fad6516cae2a6a"
+  },
+  "environment": {
+    "env_hash": "dafe2271e8d7bd6f",
+    "platform": "Linux",
+    "python": "3.10.12",
+    "venv": "/tmp/cas-rcw-01ghjfzfmrdcqivtrd6jdave/venv"
+  },
+  "inputs": {
+    "configs/experiments.yaml": "9a5b30dcb59944609f83ee3ab1b93a895fbe4fc7d05b9b7e520e86364a23d995",
+    "configs/situations.yaml": "8636933459275d3ba6d75fbd9f9eab21155b829fed68f43462fad6516cae2a6a",
+    "data/processed/dev.parquet": "table:31876b54eb93e3f145e6148aa546820070612644dd12a196ba1ffdd04fba996f",
+    "data/processed/dev_stress.parquet": "table:7df74108fbdc0504b98f671ad599f4f46ea068d60bae867531e39566bb491869",
+    "data/processed/pool.parquet": "table:e24be929c95548aee88831750494cb2aa0972d03971dc1894981f4c64c90f676",
+    "data/processed/taxonomy.json": "652480543946806d3d932ec88827d09b2e192f5d58d52ceac955374f90f0b106",
+    "prompts/applicability_refine_v1.md": "8ed3a3257b4951497c8b21a2fb8a9a7a0d58e03ff4799def01b4a8761e95e99e",
+    "prompts/applicability_v1.md": "45b3ba712be571cd69c136d9ef133958ebdf1bd4313b1094bbb52dd20e898b97",
+    "prompts/company_profile_v1.md": "db3ccf7754ce1a2905bac858a265f485097f8ae6176864776e5610acb34ca122",
+    "prompts/layer_consistency_v1.md": "f137f0296eae3e2f205369fdde9cfadfe3c9a3003a4cd87d6b21b54fb15a8a42",
+    "prompts/layer_repair_v1.md": "e87e0b3d248f9fac63c0b1bf1ee4f74666d5f590968f0f90a1b2990195859cc4",
+    "prompts/layer_trace_v1.md": "1627f8469afdb3ef7cd0fedba10519773048440d6a5c9834f138a18d14e3d4e7",
+    "prompts/layer_v1.md": "036beb27669b7bcd88766c178731669febc74035e518e4bcdefbc49771b6d38d",
+    "prompts/td_coverage_v1.md": "56d51e18014870fc09814ba8cf0430695103f9de0d4d579f89f4bb286f0ec532",
+    "prompts/td_facts_v1.md": "425a673eeb4f75392ab67f09630a0a5e4f980989d71e48d95b2c488761a44b4f",
+    "prompts/td_outline_v1.md": "6cc905ac678e870d8769f48a3d81c005281ce52101144bd5d7bfed7547578b4b",
+    "prompts/td_section_v1.md": "bef45c466737035885ba1d68d6a89a24c1664ef7f3f58b4f58efb2cceeb28f42",
+    "prompts/td_style_check_v1.md": "6f601e86a6bd57cd4682fc88f010dd8c4eeedb5ca7f1964ef7dca8bd8638aa6d",
+    "prompts/topic_profile_v1.md": "1e670477cdd26de49122d550a665b8b87f62dd34163af167da01b04a5576eba3"
+  },
+  "mode": "live",
+  "outputs": {
+    "knowledge/CHANGELOG.md": "13852fa0a4ccca38d5e65a7057778dde266a0bf050be5e479c6647b977321449",
+    "knowledge/applicability_dev_v1.parquet": "table:410d4499f0bd9a923fafad55dd8472d46d51ceed340143fd2f54febb4ac98b38",
+    "knowledge/company.json": "709300e19858ba9b4f602682085fa8ebfdf9c01ab2c6167e090fc8bbb1e9df95",
+    "knowledge/company_profile.md": "fe36a1a593a216b5642ad5a2ed7be8e7b4963ae9b91c9295be3fad033c665968",
+    "knowledge/frozen.json": "bd809401a5495a584906b7937a6d8bad7654ff00c90f247eef08e9ba2752422f",
+    "knowledge/layer_index.json": "238d64e9d0a7802123106f7eaaf8248dbd7a2773d97860b71956df8cbd488b0c",
+    "knowledge/response_layer_v1.json": "08741b73a367db82b64a8540e1a9d820f101257bb364a49d0b006083d5aa53a8",
+    "knowledge/response_layer_v1.md": "13ec57335a17d7bbffda7195c5cecda5c776d630621f22963d81316341d5e337",
+    "knowledge/technical_doc.md": "9c3e8c6867c9e016d9e8899ccd05b71d204a1b8b9f38a9482e4a73739e0d9ca4",
+    "knowledge/technical_facts.json": "7cac2b3948c19c47f947ee2b4dadd03f984d978969847cc32afab956c5cbba0e",
+    "report/memoria/built/CAS_project_memoria.docx": "docx:1fbc3f20c8eeb70b953659bb89d8630a6c91c02fe4f51c2b7c00e85b80d87be4",
+    "report/memoria/built/CAS_project_memoria.pdf": "pdf:built",
+    "report/memoria/built/memoria.md": "02df9f035c33164981dcd0073bb32561b974309df564bf1437c8a58953f02a75",
+    "results/gates/phase02.json": "1712698d059f8a7ae12585348650d5568e5c63336727ed28fcd3495ed947420e",
+    "results/phase02/knowledge_validation_v1.json": "f8ae6f5e8127a9f5e4c05c76cdc25308d40ec4d8fa0a4ac88f8c83be0c1cacc5",
+    "results/phase02/summary.json": "3d6fb58cecb76809901be48acc4238024d4f3fd5798fa2d0e134c3d16001ff78"
+  },
+  "phase": 2,
+  "run_id": "p2-20261129T1535-b4b6"
+}

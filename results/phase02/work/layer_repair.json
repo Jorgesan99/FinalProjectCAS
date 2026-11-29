@@ -1,0 +1,320 @@
+{
+  "tag:feature_requests": {
+    "ok": true,
+    "parsed": {
+      "guidelines": [],
+      "qa": [
+        {
+          "answer": "Point to the guides at https://docs.quillmere.example; if the pairing is undocumented, promise no compatibility and record a feature request.",
+          "escalate": false,
+          "info_to_request": [
+            "Quillmere product, version and plan",
+            "Third-party tool and use case"
+          ],
+          "item_id": "QA-FEAT-01",
+          "kind": "good_practice",
+          "question": "Can Taskwell Cloud or another product integrate with a third-party tool?",
+          "severity": "major",
+          "sources": [
+            "TD-02"
+          ]
+        },
+        {
+          "answer": "Name only documented capabilities (dashboards, task tracking, workflows, real-time reporting, integrations), confirm no specific feature or chart type without documentation or Sales and Pre-Sales, say it is designed to grow from small teams to large organisations, and send Enterprise sizing to sales@quillmere.example.",
+          "escalate": false,
+          "info_to_request": [
+            "Plan",
+            "Team size"
+          ],
+          "item_id": "QA-FEAT-02",
+          "kind": "good_practice",
+          "question": "Does Taskwell Cloud offer a specific feature (e.g. Gantt charts) and scale to large teams?",
+          "severity": "major",
+          "sources": [
+            "TD-02"
+          ]
+        },
+        {
+          "answer": "Log it as product feedback at https://support.quillmere.example and promise no delivery dates.",
+          "escalate": false,
+          "info_to_request": [
+            "Product, version and plan",
+            "Business goal and desired outcome"
+          ],
+          "item_id": "QA-FEAT-03",
+          "kind": "good_practice",
+          "question": "Can you add a feature or improve an existing integration?",
+          "severity": "major",
+          "sources": [
+            "TD-02"
+          ]
+        }
+      ]
+    }
+  },
+  "tag:general_support": {
+    "ok": true,
+    "parsed": {
+      "guidelines": [],
+      "qa": [
+        {
+          "answer": "Check https://status.quillmere.example for a known incident, then open a ticket for Technical Support.",
+          "escalate": false,
+          "info_to_request": [
+            "Product name and version",
+            "Exact error message or logs"
+          ],
+          "item_id": "QA-SUPP-02",
+          "kind": "good_practice",
+          "question": "My product keeps crashing, slowing down or failing to sync. Can you help?",
+          "severity": "major",
+          "sources": [
+            "TD-04",
+            "TD-09"
+          ]
+        },
+        {
+          "answer": "Route it to Billing and Payments (billing@quillmere.example), say the charge will be checked against the invoice and subscription record, promise no refund or reversal beforehand, and escalate unrecognised charges to security@quillmere.example.",
+          "escalate": true,
+          "info_to_request": [
+            "Invoice number or charge date",
+            "Amount expected and amount charged"
+          ],
+          "item_id": "QA-SUPP-03",
+          "kind": "good_practice",
+          "question": "I was charged twice or unexpectedly. What happens now?",
+          "severity": "critical",
+          "sources": [
+            "TD-04",
+            "TD-06"
+          ]
+        },
+        {
+          "answer": "Give no strategy advice; rule out a technical cause, then refer to Sales and Pre-Sales (sales@quillmere.example).",
+          "escalate": true,
+          "info_to_request": [
+            "Channels and target audience",
+            "Budget and goals"
+          ],
+          "item_id": "QA-SUPP-04",
+          "kind": "good_practice",
+          "question": "Why did my campaign underperform, and which strategy should I use?",
+          "severity": "major",
+          "sources": [
+            "TD-04",
+            "TD-15"
+          ]
+        },
+        {
+          "answer": "Point to the integration guides at https://docs.quillmere.example and do not promise compatibility for undocumented pairings.",
+          "escalate": false,
+          "info_to_request": [
+            "Quillmere product and version",
+            "Third-party tool and intended use"
+          ],
+          "item_id": "",
+          "kind": "good_practice",
+          "question": "How do I integrate a third-party tool with your product?",
+          "severity": "major",
+          "sources": [
+            "TD-02",
+            "TD-04",
+            "TD-09"
+          ]
+        }
+      ]
+    }
+  },
+  "tag:infrastructure_performance": {
+    "ok": true,
+    "parsed": {
+      "guidelines": [],
+      "qa": [
+        {
+          "answer": "Point to the documentation's scaling and tuning guidance (caching, database indexing, adding capacity) and send upgrade requests to Sales and Pre-Sales (sales@quillmere.example) with the collected metrics.",
+          "escalate": true,
+          "info_to_request": [
+            "Load times and traffic volumes",
+            "Resource utilisation and recent configuration changes"
+          ],
+          "item_id": "QA-INFRA-01",
+          "kind": "good_practice",
+          "question": "Our own servers slow down at peak usage. How can we gain capacity or processing power?",
+          "severity": "major",
+          "sources": [
+            "TD-10"
+          ]
+        },
+        {
+          "answer": "Customer-owned systems get diagnostic guidance only; never change the customer's environment and do not advise a storage rebuild until a current backup is confirmed.",
+          "escalate": false,
+          "info_to_request": [
+            "Make, model and version",
+            "Error logs"
+          ],
+          "item_id": "QA-INFRA-04",
+          "kind": "good_practice",
+          "question": "Can you configure our databases, Kubernetes or network for us?",
+          "severity": "critical",
+          "sources": [
+            "TD-10"
+          ]
+        },
+        {
+          "answer": "Check https://status.quillmere.example and the Sundays 02:00 to 06:00 CET maintenance window first, and handle it under TD-11 if several customers are affected.",
+          "escalate": false,
+          "info_to_request": [
+            "Start time and frequency",
+            "Recent upgrades or configuration changes"
+          ],
+          "item_id": "",
+          "kind": "good_practice",
+          "question": "The hosted platform is slow or unavailable at peak usage. What is happening?",
+          "severity": "major",
+          "sources": [
+            "TD-10",
+            "TD-11"
+          ]
+        },
+        {
+          "answer": "Point to the integration guides at https://docs.quillmere.example, and if the pairing is not documented, do not promise compatibility but record it as a feature request.",
+          "escalate": false,
+          "info_to_request": [
+            "Quillmere product, version and plan",
+            "Third-party tool and use case"
+          ],
+          "item_id": "",
+          "kind": "good_practice",
+          "question": "Can the platform integrate with our e-commerce, accounting or container tools?",
+          "severity": "major",
+          "sources": [
+            "TD-02"
+          ]
+        }
+      ]
+    }
+  },
+  "tag:sales_inquiries": {
+    "ok": true,
+    "parsed": {
+      "guidelines": [],
+      "qa": [
+        {
+          "answer": "Accepted methods are credit card, SEPA direct debit and bank transfer, and invoiced customers pay within 30 days of the invoice date.",
+          "escalate": false,
+          "info_to_request": [
+            "Preferred payment method"
+          ],
+          "item_id": "QA-SALES-01",
+          "kind": "good_practice",
+          "question": "How can I pay for Taskwell Cloud, and what are the payment terms?",
+          "severity": "major",
+          "sources": [
+            "TD-03",
+            "TD-06"
+          ]
+        },
+        {
+          "answer": "Documented discounts are 15% for annual payment and 10% for 100 or more seats, the free trial lasts 14 days for Taskwell Cloud and Campaign Lift, and any other request goes to Sales without a promise.",
+          "escalate": true,
+          "info_to_request": [
+            "Number of seats",
+            "Preferred billing cycle"
+          ],
+          "item_id": "QA-SALES-02",
+          "kind": "good_practice",
+          "question": "Are there discounts, promotions or a free trial?",
+          "severity": "critical",
+          "sources": [
+            "TD-03"
+          ]
+        },
+        {
+          "answer": "Support never issues quotes; hand the lead to Sales and Pre-Sales (sales@quillmere.example), who send a quote within 2 business days of receiving the details, and share only Sales-approved case studies.",
+          "escalate": true,
+          "info_to_request": [
+            "Quote, demo or general information",
+            "Budget and timeline"
+          ],
+          "item_id": "QA-SALES-03",
+          "kind": "good_practice",
+          "question": "Can I get a quote, a demo, or a case study?",
+          "severity": "critical",
+          "sources": [
+            "TD-03"
+          ]
+        }
+      ]
+    }
+  },
+  "tag:security_incidents": {
+    "ok": true,
+    "parsed": {
+      "guidelines": [],
+      "qa": [
+        {
+          "answer": "If the charge matches no other subscription, colleague's purchase or renewal, or the payment method may have been misused, escalate to security@quillmere.example, tell the customer it is under review and do not reverse it before the security team decides.",
+          "escalate": true,
+          "info_to_request": [
+            "Invoice number or charge date",
+            "Account or subscription identifier"
+          ],
+          "item_id": "QA-SECINC-01",
+          "kind": "company_convention",
+          "question": "I see a charge I do not recognise. Can you reverse it?",
+          "severity": "major",
+          "sources": [
+            "TD-06"
+          ]
+        },
+        {
+          "answer": "Treat as suspected account compromise: set high priority, report to security@quillmere.example within 1 hour of detection, and do not reset credentials until the security team agrees.",
+          "escalate": true,
+          "info_to_request": [
+            "Account or subscription identifier",
+            "Times of the unfamiliar logins or changes"
+          ],
+          "item_id": "QA-SECINC-02",
+          "kind": "company_convention",
+          "question": "We see logins from unfamiliar locations or unexpected permission changes on our account.",
+          "severity": "critical",
+          "sources": [
+            "TD-05",
+            "TD-08"
+          ]
+        },
+        {
+          "answer": "Set high priority, report to security@quillmere.example within 1 hour of detection, and pass the earlier actions to the security team instead of repeating them.",
+          "escalate": true,
+          "info_to_request": [
+            "When the incident was first noticed",
+            "Affected systems"
+          ],
+          "item_id": "",
+          "kind": "company_convention",
+          "question": "We suspect a data breach involving patient records, and patches and password resets did not help.",
+          "severity": "critical",
+          "sources": [
+            "TD-05",
+            "TD-12"
+          ]
+        },
+        {
+          "answer": "Do not confirm or rule out a breach or give its scope before the security team releases it, and refer documentation and compliance questions to privacy@quillmere.example.",
+          "escalate": true,
+          "info_to_request": [
+            "Which documentation is needed"
+          ],
+          "item_id": "",
+          "kind": "company_convention",
+          "question": "Can you confirm the breach and its scope, or send documentation of your security measures?",
+          "severity": "critical",
+          "sources": [
+            "TD-12",
+            "TD-14"
+          ]
+        }
+      ]
+    }
+  }
+}

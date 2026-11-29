@@ -1,0 +1,352 @@
+{
+  "classifier_v2": {
+    "base": "classifier_v1",
+    "changed": {
+      "account_access": "Use for account management, login problems and access permissions, including requests to review, adjust or change a customer's account. Typical requests are password or login trouble, permission changes and account updates. It is often paired with billing_invoices when the account is mentioned in a billing matter, but the billing question itself belongs to billing_invoices.",
+      "analytics_data": "Use for questions and issues about data analytics, reporting, data insights, data accuracy and algorithms, such as inaccurate investment insights, data discrepancies or upgrading analytics tools. Typical requests concern how analytics work or why analytical output is wrong. General inquiries or opinions about services, which fit customer_feedback, do not belong here unless the analytics itself is the subject.",
+      "customer_feedback": "Use for tickets where the customer gives or invites feedback, opinions, comments or reviews, or sends a general inquiry that annotators treated as feedback about the company's offerings. Typical examples are comments on a service or an information request about services. Marketing, brand or growth strategy topics belong to business_strategy, and technical problems connecting systems belong to integration_compatibility.",
+      "data_recovery": "Use when the ticket involves backups or recovery: restoring lost, corrupted or inconsistent data or systems, backup setup or failures, and recovery after a problem such as an upgrade or integration fault. Typical requests are to restore data, reconcile or repair data after an incident, or confirm backups exist. Generic calls for help or troubleshooting belong to general_support, and server, caching or performance tuning belongs to infrastructure_performance.",
+      "general_support": "Use when the customer simply asks support for assistance, guidance, technical help or troubleshooting, often as a generic request on top of a more specific topic such as product details, billing or integration instructions. Typical wording is 'please assist', 'seeking guidance' or 'need technical support'. Reports that a service is down or disrupted belong to service_outage, and restoring lost data belongs to data_recovery.",
+      "infrastructure_performance": "Use for servers, databases, caching, system configuration, scalability and performance optimization, including slowness or delays, and best-practice setup of search or data stores. Typical requests are tuning performance, configuring a system or planning capacity. Services being fully down or unavailable belong to service_outage, and restoring lost data or backups belongs to data_recovery.",
+      "product_information": "Use for general questions about what a product, software, SaaS, cloud platform or technology service is, does or requires, such as options, system requirements and performance guidance for a named product. Opinions, comments or reviews belong to customer_feedback, and asking for new or improved functionality belongs to feature_requests."
+    },
+    "contrastive": [
+      {
+        "body": "Our marketing agency's digital campaigns are not performing well across several platforms. We have attempted troubleshooting steps such as auditing platforms, reconnecting accounts, updating software, and adjusting campaign settings, which have resulted in some improvements. We suspect there may be integration errors or misconfigurations. Kindly assist us in resolving this issue to enhance campaign effectiveness.",
+        "subject": "Support Needed for Digital Campaign Performance Issues",
+        "tags": [
+          "data_recovery",
+          "service_outage"
+        ],
+        "ticket_id": "T004809"
+      },
+      {
+        "body": "Customer Support: The digital campaigns managed by our marketing agency have experienced unexpected declines in engagement and conversions, potentially due to recent changes in the platform's algorithms. Our initial troubleshooting steps included modifying ad content, adjusting target demographics, and increasing the budget, but these did not restore previous performance levels. Despite our efforts, the campaigns have not regained their prior success. We are concerned that there may be an ...",
+        "subject": "Assistance with Marketing Agency Campaign Performance Issues",
+        "tags": [
+          "data_recovery",
+          "security_threats",
+          "service_outage"
+        ],
+        "ticket_id": "T001002"
+      },
+      {
+        "body": "Customer Support, I am reaching out to highlight an issue with our financial firm's investment insights, which appear to be inaccurate. Despite our efforts to recalibrate the models and review data sources, the problem remains unresolved. We have tried multiple approaches to fix the issue, but unfortunately, no solution has been found. These inaccurate insights are causing significant disruptions to our business operations, and we are concerned that outdated data models may be the cause. We ...",
+        "subject": "Financial Institution Support Inquiry",
+        "tags": [
+          "analytics_data",
+          "business_strategy",
+          "general_support",
+          "service_outage"
+        ],
+        "ticket_id": "T006139"
+      },
+      {
+        "body": "Dear Customer Support, I am seeking comprehensive details about your product options. Would you be able to supply the relevant information about the services you offer? Your assistance would be greatly appreciated. Thanks in advance.",
+        "subject": "Inquiry for Product Information",
+        "tags": [
+          "customer_feedback",
+          "general_support",
+          "product_information"
+        ],
+        "ticket_id": "T000289"
+      },
+      {
+        "body": "Dear Customer Support, I am seeking guidance on integrating billing payment functionalities within HubSpot CRM and Cassandra 4.0 analytics. Could you provide comprehensive instructions and resources to accomplish this? I would also appreciate details on compatibility, setup prerequisites, and any potential limitations. If there are specific configurations or workarounds I should be aware of, please inform me. I look forward to your response and to finding a solution that meets our integration ...",
+        "subject": "Billing Support Inquiry",
+        "tags": [
+          "billing_invoices",
+          "documentation_training",
+          "general_support"
+        ],
+        "ticket_id": "T007457"
+      },
+      {
+        "body": "The client has reported unexpected discrepancies in their billing statements. A potential cause might be an error in system integration following the recent upgrade of the analytics platform. An initial assessment has been performed; manual invoice reconciliation was attempted but was unsuccessful. Further investigation is required to resolve this issue. Kindly assist as soon as possible to correct the discrepancies and prevent similar problems in the future.",
+        "subject": "Billing Discrepancy Report",
+        "tags": [
+          "billing_invoices",
+          "data_recovery",
+          "service_outage"
+        ],
+        "ticket_id": "T002520"
+      },
+      {
+        "body": "Facing challenges with the integration of project management software report writing. The software, specifically IBM SPSS Statistics 28 and Laravel 8, is encountering integration difficulties. Despite updates to the software, the issues remain unresolved. I've checked the documentation and forums but haven't found a solution. I would greatly appreciate your assistance in resolving this issue as soon as possible. Please inform me of any additional steps needed for troubleshooting. I am available ...",
+        "subject": "Concerns About Software Integration Tools",
+        "tags": [
+          "customer_feedback",
+          "documentation_training",
+          "feature_requests"
+        ],
+        "ticket_id": "T026051"
+      },
+      {
+        "body": "Customer Support, I hope this message finds you well. I am inquiring about the investment optimization services that utilize data analytics. Could you provide more information on how your team uses data to optimize investment portfolios? Specifically, which data points are analyzed to inform investment decisions? I would greatly appreciate any additional details you can provide about the services. Thank you for your time and assistance. I look forward to hearing back from you soon.",
+        "subject": "Investment Information",
+        "tags": [
+          "customer_feedback",
+          "sales_inquiries"
+        ],
+        "ticket_id": "T022299"
+      }
+    ],
+    "definitions": {
+      "account_access": "Use for account management, login problems and access permissions, including requests to review, adjust or change a customer's account. Typical requests are password or login trouble, permission changes and account updates. It is often paired with billing_invoices when the account is mentioned in a billing matter, but the billing question itself belongs to billing_invoices.",
+      "analytics_data": "Use for questions and issues about data analytics, reporting, data insights, data accuracy and algorithms, such as inaccurate investment insights, data discrepancies or upgrading analytics tools. Typical requests concern how analytics work or why analytical output is wrong. General inquiries or opinions about services, which fit customer_feedback, do not belong here unless the analytics itself is the subject.",
+      "billing_invoices": "Questions about invoices, charges, billing discrepancies, subscriptions and financial statements. This theme also includes payments, refunds and returns.",
+      "bug_reports": "Reports of software defects, errors, crashes and conflicts between software components that make a product behave incorrectly.",
+      "business_strategy": "Strategic and business-development topics such as growth, brand building, investment, digital strategy, workflow, project management and staffing.",
+      "customer_feedback": "Use for tickets where the customer gives or invites feedback, opinions, comments or reviews, or sends a general inquiry that annotators treated as feedback about the company's offerings. Typical examples are comments on a service or an information request about services. Marketing, brand or growth strategy topics belong to business_strategy, and technical problems connecting systems belong to integration_compatibility.",
+      "data_recovery": "Use when the ticket involves backups or recovery: restoring lost, corrupted or inconsistent data or systems, backup setup or failures, and recovery after a problem such as an upgrade or integration fault. Typical requests are to restore data, reconcile or repair data after an incident, or confirm backups exist. Generic calls for help or troubleshooting belong to general_support, and server, caching or performance tuning belongs to infrastructure_performance.",
+      "documentation_training": "Requests for manuals, documentation, how-to guidance, training and best practices.",
+      "feature_requests": "Requests for new features, functionality or improvements to existing products.",
+      "general_support": "Use when the customer simply asks support for assistance, guidance, technical help or troubleshooting, often as a generic request on top of a more specific topic such as product details, billing or integration instructions. Typical wording is 'please assist', 'seeking guidance' or 'need technical support'. Reports that a service is down or disrupted belong to service_outage, and restoring lost data belongs to data_recovery.",
+      "hardware_issues": "Problems and questions about physical devices and their firmware.",
+      "infrastructure_performance": "Use for servers, databases, caching, system configuration, scalability and performance optimization, including slowness or delays, and best-practice setup of search or data stores. Typical requests are tuning performance, configuring a system or planning capacity. Services being fully down or unavailable belong to service_outage, and restoring lost data or backups belongs to data_recovery.",
+      "integration_compatibility": "Connecting products with other systems through APIs, data integration and synchronization, and compatibility questions.",
+      "marketing_campaigns": "Marketing, advertising, social media, content, audience engagement and campaign topics.",
+      "network_connectivity": "Problems or questions about network performance, connections and network protocols.",
+      "privacy_compliance": "Questions about data protection, privacy, confidentiality, encryption, regulatory compliance and the handling of sensitive healthcare data.",
+      "product_information": "Use for general questions about what a product, software, SaaS, cloud platform or technology service is, does or requires, such as options, system requirements and performance guidance for a named product. Opinions, comments or reviews belong to customer_feedback, and asking for new or improved functionality belongs to feature_requests.",
+      "sales_inquiries": "Pre-purchase questions, sales leads, quotes, pricing, discounts and cost enquiries.",
+      "security_incidents": "Reports of data breaches and security incidents, including investigations and the alerts or notifications they trigger.",
+      "security_threats": "Questions and reports about cybersecurity threats such as viruses, malware and vulnerabilities, and about protective measures like firewalls.",
+      "service_outage": "Reports of services being down, interrupted or unavailable.",
+      "updates_maintenance": "Software updates, patches and scheduled maintenance."
+    },
+    "models": [
+      "4.1m",
+      "5.4m",
+      "6L",
+      "6S"
+    ],
+    "weak_tags": [
+      "data_recovery",
+      "general_support",
+      "customer_feedback",
+      "analytics_data",
+      "infrastructure_performance",
+      "product_information",
+      "account_access"
+    ]
+  },
+  "classifier_v3": {
+    "base": "classifier_v2",
+    "changed": {
+      "business_strategy": "Use for strategic and business-development topics such as growth, brand building and expansion, investment, digital strategy, workflow, project management, HR and staffing. Typical requests seek strategic direction or planning for the company's growth or operations. Feedback or reviews on how a campaign or service performed belong to customer_feedback, and requests for new or improved product functionality belong to feature_requests.",
+      "data_recovery": "Use when backups or recovery are part of the issue: restoring lost, corrupted or inconsistent data or systems, setting up or checking backups, and recovering after a fault such as a failed update, integration or security incident. Typical requests are to restore or repair data, reconcile records after an incident, or confirm backups exist. Plain requests for help or troubleshooting with no recovery or backup element belong to general_support, and connection or sync setup questions belong to integration_compatibility.",
+      "general_support": "Use when the customer makes a generic request for assistance, guidance, technical help or troubleshooting, usually layered on a more specific topic such as billing, product details or an integration. Typical wording is 'please assist', 'seeking guidance' or 'need technical support'. A report that a service is down, failing or disrupted belongs to service_outage, and asking for new or improved functionality belongs to feature_requests, even when the customer also asks for help.",
+      "infrastructure_performance": "Use for servers, databases, caching, system configuration, scalability and performance optimization, including slowness, delays, re-indexing and best-practice setup of data stores or hosting. Typical requests are tuning performance, configuring a system or planning capacity. Services being fully down, unavailable or critically disrupted belong to service_outage, and restoring lost data or backups belongs to data_recovery.",
+      "product_information": "Use for general questions about what a named product, software, SaaS, cloud platform or technology service is, does, requires or supports, such as options, system requirements, integration details or best-practice guidance for using it. Opinions, comments or reviews belong to customer_feedback, and requests for new or improved functionality belong to feature_requests."
+    },
+    "contrastive": [
+      {
+        "body": "Our marketing agency's digital campaigns are not performing well across several platforms. We have attempted troubleshooting steps such as auditing platforms, reconnecting accounts, updating software, and adjusting campaign settings, which have resulted in some improvements. We suspect there may be integration errors or misconfigurations. Kindly assist us in resolving this issue to enhance campaign effectiveness.",
+        "subject": "Support Needed for Digital Campaign Performance Issues",
+        "tags": [
+          "data_recovery",
+          "service_outage"
+        ],
+        "ticket_id": "T004809"
+      },
+      {
+        "body": "Customer Support: The digital campaigns managed by our marketing agency have experienced unexpected declines in engagement and conversions, potentially due to recent changes in the platform's algorithms. Our initial troubleshooting steps included modifying ad content, adjusting target demographics, and increasing the budget, but these did not restore previous performance levels. Despite our efforts, the campaigns have not regained their prior success. We are concerned that there may be an ...",
+        "subject": "Assistance with Marketing Agency Campaign Performance Issues",
+        "tags": [
+          "data_recovery",
+          "security_threats",
+          "service_outage"
+        ],
+        "ticket_id": "T001002"
+      },
+      {
+        "body": "Customer Support, I am reaching out to highlight an issue with our financial firm's investment insights, which appear to be inaccurate. Despite our efforts to recalibrate the models and review data sources, the problem remains unresolved. We have tried multiple approaches to fix the issue, but unfortunately, no solution has been found. These inaccurate insights are causing significant disruptions to our business operations, and we are concerned that outdated data models may be the cause. We ...",
+        "subject": "Financial Institution Support Inquiry",
+        "tags": [
+          "analytics_data",
+          "business_strategy",
+          "general_support",
+          "service_outage"
+        ],
+        "ticket_id": "T006139"
+      },
+      {
+        "body": "Dear Customer Support, I am seeking comprehensive details about your product options. Would you be able to supply the relevant information about the services you offer? Your assistance would be greatly appreciated. Thanks in advance.",
+        "subject": "Inquiry for Product Information",
+        "tags": [
+          "customer_feedback",
+          "general_support",
+          "product_information"
+        ],
+        "ticket_id": "T000289"
+      },
+      {
+        "body": "Dear Customer Support, I am seeking guidance on integrating billing payment functionalities within HubSpot CRM and Cassandra 4.0 analytics. Could you provide comprehensive instructions and resources to accomplish this? I would also appreciate details on compatibility, setup prerequisites, and any potential limitations. If there are specific configurations or workarounds I should be aware of, please inform me. I look forward to your response and to finding a solution that meets our integration ...",
+        "subject": "Billing Support Inquiry",
+        "tags": [
+          "billing_invoices",
+          "documentation_training",
+          "general_support"
+        ],
+        "ticket_id": "T007457"
+      },
+      {
+        "body": "The client has reported unexpected discrepancies in their billing statements. A potential cause might be an error in system integration following the recent upgrade of the analytics platform. An initial assessment has been performed; manual invoice reconciliation was attempted but was unsuccessful. Further investigation is required to resolve this issue. Kindly assist as soon as possible to correct the discrepancies and prevent similar problems in the future.",
+        "subject": "Billing Discrepancy Report",
+        "tags": [
+          "billing_invoices",
+          "data_recovery",
+          "service_outage"
+        ],
+        "ticket_id": "T002520"
+      },
+      {
+        "body": "Facing challenges with the integration of project management software report writing. The software, specifically IBM SPSS Statistics 28 and Laravel 8, is encountering integration difficulties. Despite updates to the software, the issues remain unresolved. I've checked the documentation and forums but haven't found a solution. I would greatly appreciate your assistance in resolving this issue as soon as possible. Please inform me of any additional steps needed for troubleshooting. I am available ...",
+        "subject": "Concerns About Software Integration Tools",
+        "tags": [
+          "customer_feedback",
+          "documentation_training",
+          "feature_requests"
+        ],
+        "ticket_id": "T026051"
+      },
+      {
+        "body": "Customer Support, I hope this message finds you well. I am inquiring about the investment optimization services that utilize data analytics. Could you provide more information on how your team uses data to optimize investment portfolios? Specifically, which data points are analyzed to inform investment decisions? I would greatly appreciate any additional details you can provide about the services. Thank you for your time and assistance. I look forward to hearing back from you soon.",
+        "subject": "Investment Information",
+        "tags": [
+          "customer_feedback",
+          "sales_inquiries"
+        ],
+        "ticket_id": "T022299"
+      },
+      {
+        "body": "Customer Support, reporting an issue with data analytics platform investment optimization. Experiencing sporadic delays, possibly linked to recent multi-product updates. Initial troubleshooting included system reboots and network stability checks, efforts to resolve the problem. Diagnostics are required to pinpoint the root cause. We would appreciate your assistance in further investigating this matter. Please provide any additional information that could support our investigation.",
+        "subject": "",
+        "tags": [
+          "data_recovery",
+          "network_connectivity",
+          "service_outage"
+        ],
+        "ticket_id": "T009359"
+      },
+      {
+        "body": "The incident involves unauthorized access attempts to medical data, which may be due to a weak firewall configuration. Measures have been taken to tighten access controls and update security protocols, but ongoing vulnerabilities are still a concern.",
+        "subject": "Unauthorized Access Attempts on Medical Data",
+        "tags": [
+          "bug_reports",
+          "data_recovery",
+          "network_connectivity",
+          "security_threats"
+        ],
+        "ticket_id": "T020906"
+      },
+      {
+        "body": "Recently encountered an unexpected billing error on the latest invoice. This might be due to recent changes in our service agreements. Having already reviewed the invoice and contacted customer support, we would greatly appreciate it if you could look into the matter and provide a revised invoice. Please let us know if there is any additional information needed. We look forward to hearing back from you soon.",
+        "subject": "",
+        "tags": [
+          "account_access",
+          "billing_invoices",
+          "general_support",
+          "security_incidents"
+        ],
+        "ticket_id": "T026637"
+      },
+      {
+        "body": "Customer Support, I am submitting a request to modify the integration of data analytics tools to enhance investment strategies across various software and hardware platforms. The current system's limited capacity to deliver real-time analytics insights impairs our ability to make well-informed investment choices. By integrating advanced data analytics tools, we aim to gain a thorough understanding of market trends, enabling data-driven decisions that can propel business growth. Additionally, ...",
+        "subject": "",
+        "tags": [
+          "analytics_data",
+          "feature_requests",
+          "general_support",
+          "hardware_issues",
+          "infrastructure_performance",
+          "product_information"
+        ],
+        "ticket_id": "T005721"
+      },
+      {
+        "body": "Dear Customer Support, I am reaching out to inquire about billing information, payment options, and services related to the listed tech products. Could you please provide a detailed breakdown of the costs associated with the products and the available payment methods? I would also appreciate it if you could include any applicable discounts or promotions I might be eligible for. Additionally, please inform me of any extra fees or charges that I should be aware of. I look forward to your response ...",
+        "subject": "Requested Billing Details Needed",
+        "tags": [
+          "billing_invoices",
+          "general_support",
+          "marketing_campaigns",
+          "product_information",
+          "sales_inquiries"
+        ],
+        "ticket_id": "T008467"
+      },
+      {
+        "body": "A critical outage has disrupted the investment optimization processes in the fintech firm's data analytics system, occurring unexpectedly. The potential cause is identified as server overload and a software bug.",
+        "subject": "Fintech Firm's Data Analytics System Experiencing Critical Outage",
+        "tags": [
+          "bug_reports",
+          "hardware_issues",
+          "service_outage"
+        ],
+        "ticket_id": "T005465"
+      },
+      {
+        "body": "Seeking advice on safeguarding healthcare information utilizing IBM Cloud Ansible. Kindly share best practices, recommendations, and implementation strategies.",
+        "subject": "Protecting Healthcare Data on IBM Cloud",
+        "tags": [
+          "business_strategy",
+          "documentation_training",
+          "privacy_compliance",
+          "product_information",
+          "security_threats"
+        ],
+        "ticket_id": "T006594"
+      },
+      {
+        "body": "Reporting an issue with the marketing agency's digital tools used for writing reports. The tools are experiencing intermittent failures, which are obstructing efforts to grow the brand. We suspect the problem may be caused by software conflicts or outdated versions. Attempts to resolve the issue by rebooting systems and updating applications have been unsuccessful. We would greatly appreciate your assistance in resolving this problem. Could you please offer guidance on troubleshooting and ...",
+        "subject": "",
+        "tags": [
+          "bug_reports",
+          "general_support",
+          "product_information",
+          "updates_maintenance"
+        ],
+        "ticket_id": "T006281"
+      }
+    ],
+    "definitions": {
+      "account_access": "Use for account management, login problems and access permissions, including requests to review, adjust or change a customer's account. Typical requests are password or login trouble, permission changes and account updates. It is often paired with billing_invoices when the account is mentioned in a billing matter, but the billing question itself belongs to billing_invoices.",
+      "analytics_data": "Use for questions and issues about data analytics, reporting, data insights, data accuracy and algorithms, such as inaccurate investment insights, data discrepancies or upgrading analytics tools. Typical requests concern how analytics work or why analytical output is wrong. General inquiries or opinions about services, which fit customer_feedback, do not belong here unless the analytics itself is the subject.",
+      "billing_invoices": "Questions about invoices, charges, billing discrepancies, subscriptions and financial statements. This theme also includes payments, refunds and returns.",
+      "bug_reports": "Reports of software defects, errors, crashes and conflicts between software components that make a product behave incorrectly.",
+      "business_strategy": "Use for strategic and business-development topics such as growth, brand building and expansion, investment, digital strategy, workflow, project management, HR and staffing. Typical requests seek strategic direction or planning for the company's growth or operations. Feedback or reviews on how a campaign or service performed belong to customer_feedback, and requests for new or improved product functionality belong to feature_requests.",
+      "customer_feedback": "Use for tickets where the customer gives or invites feedback, opinions, comments or reviews, or sends a general inquiry that annotators treated as feedback about the company's offerings. Typical examples are comments on a service or an information request about services. Marketing, brand or growth strategy topics belong to business_strategy, and technical problems connecting systems belong to integration_compatibility.",
+      "data_recovery": "Use when backups or recovery are part of the issue: restoring lost, corrupted or inconsistent data or systems, setting up or checking backups, and recovering after a fault such as a failed update, integration or security incident. Typical requests are to restore or repair data, reconcile records after an incident, or confirm backups exist. Plain requests for help or troubleshooting with no recovery or backup element belong to general_support, and connection or sync setup questions belong to integration_compatibility.",
+      "documentation_training": "Requests for manuals, documentation, how-to guidance, training and best practices.",
+      "feature_requests": "Requests for new features, functionality or improvements to existing products.",
+      "general_support": "Use when the customer makes a generic request for assistance, guidance, technical help or troubleshooting, usually layered on a more specific topic such as billing, product details or an integration. Typical wording is 'please assist', 'seeking guidance' or 'need technical support'. A report that a service is down, failing or disrupted belongs to service_outage, and asking for new or improved functionality belongs to feature_requests, even when the customer also asks for help.",
+      "hardware_issues": "Problems and questions about physical devices and their firmware.",
+      "infrastructure_performance": "Use for servers, databases, caching, system configuration, scalability and performance optimization, including slowness, delays, re-indexing and best-practice setup of data stores or hosting. Typical requests are tuning performance, configuring a system or planning capacity. Services being fully down, unavailable or critically disrupted belong to service_outage, and restoring lost data or backups belongs to data_recovery.",
+      "integration_compatibility": "Connecting products with other systems through APIs, data integration and synchronization, and compatibility questions.",
+      "marketing_campaigns": "Marketing, advertising, social media, content, audience engagement and campaign topics.",
+      "network_connectivity": "Problems or questions about network performance, connections and network protocols.",
+      "privacy_compliance": "Questions about data protection, privacy, confidentiality, encryption, regulatory compliance and the handling of sensitive healthcare data.",
+      "product_information": "Use for general questions about what a named product, software, SaaS, cloud platform or technology service is, does, requires or supports, such as options, system requirements, integration details or best-practice guidance for using it. Opinions, comments or reviews belong to customer_feedback, and requests for new or improved functionality belong to feature_requests.",
+      "sales_inquiries": "Pre-purchase questions, sales leads, quotes, pricing, discounts and cost enquiries.",
+      "security_incidents": "Reports of data breaches and security incidents, including investigations and the alerts or notifications they trigger.",
+      "security_threats": "Questions and reports about cybersecurity threats such as viruses, malware and vulnerabilities, and about protective measures like firewalls.",
+      "service_outage": "Reports of services being down, interrupted or unavailable.",
+      "updates_maintenance": "Software updates, patches and scheduled maintenance."
+    },
+    "models": [
+      "4.1m",
+      "5.4m",
+      "6L",
+      "6S"
+    ],
+    "weak_tags": [
+      "data_recovery",
+      "general_support",
+      "product_information",
+      "infrastructure_performance",
+      "business_strategy"
+    ]
+  }
+}

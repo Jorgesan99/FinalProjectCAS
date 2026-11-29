@@ -1,0 +1,3273 @@
+{
+  "baseline_cv": {
+    "constant_labels": [
+      "aggressive_tone"
+    ],
+    "cv_macro_f1": 0.6646096094693618,
+    "cv_micro_f1": 0.7336300063572792,
+    "features": 52652,
+    "folds": 5,
+    "pool": 10530,
+    "thresholds": {
+      "account_access": 0.8,
+      "aggressive_tone": 0.05,
+      "analytics_data": 0.7,
+      "billing_invoices": 0.45,
+      "bug_reports": 0.65,
+      "business_strategy": 0.75,
+      "customer_feedback": 0.55,
+      "data_recovery": 0.65,
+      "documentation_training": 0.6,
+      "feature_requests": 0.6,
+      "general_support": 0.6,
+      "hardware_issues": 0.7,
+      "infrastructure_performance": 0.55,
+      "integration_compatibility": 0.65,
+      "marketing_campaigns": 0.8,
+      "network_connectivity": 0.6,
+      "other_department": 0.55,
+      "privacy_compliance": 0.8,
+      "product_information": 0.55,
+      "sales_inquiries": 0.65,
+      "security_incidents": 0.65,
+      "security_threats": 0.55,
+      "service_outage": 0.55,
+      "updates_maintenance": 0.7,
+      "urgent": 0.6
+    }
+  },
+  "classifiers": {
+    "4.1m": {
+      "confusion": [
+        {
+          "count": 29,
+          "gold": "bug_reports",
+          "predicted": "general_support"
+        },
+        {
+          "count": 29,
+          "gold": "feature_requests",
+          "predicted": "integration_compatibility"
+        },
+        {
+          "count": 29,
+          "gold": "feature_requests",
+          "predicted": "product_information"
+        },
+        {
+          "count": 29,
+          "gold": "service_outage",
+          "predicted": "general_support"
+        },
+        {
+          "count": 24,
+          "gold": "feature_requests",
+          "predicted": "general_support"
+        }
+      ],
+      "cost_usd_per_email": 0.0007682938496583144,
+      "dev": {
+        "cardinality_gold": 2.84,
+        "cardinality_pred": 3.065,
+        "hamming_loss": 0.13227272727272726,
+        "macro_f1": 0.5062225430470706,
+        "micro_f1": 0.5071972904318375,
+        "micro_precision": 0.48858075040783033,
+        "micro_recall": 0.5272887323943662,
+        "n": 400,
+        "subset_accuracy": 0.03
+      },
+      "dev_a": {
+        "cardinality_pred": 3.07,
+        "hamming_loss": 0.13,
+        "macro_f1": 0.5207678188494722,
+        "micro_f1": 0.5144312393887946,
+        "micro_precision": 0.49348534201954397,
+        "micro_recall": 0.5372340425531915,
+        "subset_accuracy": 0.045
+      },
+      "dev_b": {
+        "cardinality_pred": 3.06,
+        "hamming_loss": 0.13454545454545455,
+        "macro_f1": 0.4913951272051175,
+        "micro_f1": 0.5,
+        "micro_precision": 0.48366013071895425,
+        "micro_recall": 0.5174825174825175,
+        "subset_accuracy": 0.015
+      },
+      "ece": 0.0949602272727273,
+      "effort": null,
+      "label": "GPT-4.1 mini",
+      "latency_ms_median": 0.0,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "processing": "batch",
+      "prompt_version": "classifier_v2",
+      "queue_agreement": 0.3575,
+      "situations": {
+        "aggressive_tone": {
+          "f1": 1.0,
+          "n": 439,
+          "precision": 1.0,
+          "predicted": 39,
+          "recall": 1.0,
+          "support": 39
+        },
+        "other_department": {
+          "f1": 0.08906882591093115,
+          "n": 400,
+          "precision": 0.049107142857142856,
+          "predicted": 224,
+          "recall": 0.4782608695652174,
+          "support": 23
+        },
+        "urgent": {
+          "f1": 0.8584905660377359,
+          "n": 400,
+          "precision": 0.7982456140350878,
+          "predicted": 114,
+          "recall": 0.9285714285714286,
+          "support": 98
+        }
+      },
+      "thresholds": {
+        "dev_a_rows": 200,
+        "dev_a_rows_situations": {
+          "aggressive_tone": 219,
+          "other_department": 200,
+          "urgent": 200
+        },
+        "grid": [
+          0.05,
+          0.95,
+          0.05
+        ],
+        "model": "4.1m",
+        "per_tag_min_positives": 15,
+        "prompt_version": "classifier_v2",
+        "situations": {
+          "aggressive_tone": 0.1,
+          "other_department": 0.05,
+          "urgent": 0.35
+        },
+        "tags_global": 0.05,
+        "tags_global_micro_f1_dev_a": 0.500402252614642,
+        "tags_per_tag": {
+          "account_access": 0.35,
+          "billing_invoices": 0.05,
+          "bug_reports": 0.05,
+          "business_strategy": 0.75,
+          "customer_feedback": 0.35,
+          "data_recovery": 0.05,
+          "documentation_training": 0.05,
+          "feature_requests": 0.05,
+          "general_support": 0.05,
+          "hardware_issues": 0.05,
+          "integration_compatibility": 0.65,
+          "marketing_campaigns": 0.85,
+          "network_connectivity": 0.05,
+          "privacy_compliance": 0.95,
+          "product_information": 0.05,
+          "sales_inquiries": 0.55,
+          "security_threats": 0.05,
+          "service_outage": 0.05
+        }
+      },
+      "validity": {
+        "fallback_baseline": 0,
+        "rows": 439,
+        "valid_after_reask": 0,
+        "valid_first": 439
+      }
+    },
+    "5.4m": {
+      "confusion": [
+        {
+          "count": 41,
+          "gold": "bug_reports",
+          "predicted": "general_support"
+        },
+        {
+          "count": 41,
+          "gold": "feature_requests",
+          "predicted": "product_information"
+        },
+        {
+          "count": 41,
+          "gold": "service_outage",
+          "predicted": "general_support"
+        },
+        {
+          "count": 28,
+          "gold": "bug_reports",
+          "predicted": "updates_maintenance"
+        },
+        {
+          "count": 26,
+          "gold": "customer_feedback",
+          "predicted": "product_information"
+        }
+      ],
+      "cost_usd_per_email": 0.0010726993849658314,
+      "dev": {
+        "cardinality_gold": 2.84,
+        "cardinality_pred": 3.2475,
+        "hamming_loss": 0.1421590909090909,
+        "macro_f1": 0.49541307376767424,
+        "micro_f1": 0.48624229979466116,
+        "micro_precision": 0.45573518090839105,
+        "micro_recall": 0.5211267605633803,
+        "n": 400,
+        "subset_accuracy": 0.0275
+      },
+      "dev_a": {
+        "cardinality_pred": 3.21,
+        "hamming_loss": 0.1368181818181818,
+        "macro_f1": 0.5065310860433281,
+        "micro_f1": 0.5008291873963516,
+        "micro_precision": 0.470404984423676,
+        "micro_recall": 0.5354609929078015,
+        "subset_accuracy": 0.045
+      },
+      "dev_b": {
+        "cardinality_pred": 3.285,
+        "hamming_loss": 0.1475,
+        "macro_f1": 0.48409935844896734,
+        "micro_f1": 0.4719283970707892,
+        "micro_precision": 0.441400304414003,
+        "micro_recall": 0.506993006993007,
+        "subset_accuracy": 0.01
+      },
+      "ece": 0.11805340909090908,
+      "effort": "minimum",
+      "label": "GPT-5.4 mini",
+      "latency_ms_median": 1150.0,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "processing": "flex",
+      "prompt_version": "classifier_v3",
+      "queue_agreement": 0.3425,
+      "situations": {
+        "aggressive_tone": {
+          "f1": 0.9873417721518987,
+          "n": 439,
+          "precision": 0.975,
+          "predicted": 40,
+          "recall": 1.0,
+          "support": 39
+        },
+        "other_department": {
+          "f1": 0.06666666666666667,
+          "n": 400,
+          "precision": 0.14285714285714285,
+          "predicted": 7,
+          "recall": 0.043478260869565216,
+          "support": 23
+        },
+        "urgent": {
+          "f1": 0.8144329896907215,
+          "n": 400,
+          "precision": 0.8229166666666666,
+          "predicted": 96,
+          "recall": 0.8061224489795918,
+          "support": 98
+        }
+      },
+      "thresholds": {
+        "dev_a_rows": 200,
+        "dev_a_rows_situations": {
+          "aggressive_tone": 219,
+          "other_department": 200,
+          "urgent": 200
+        },
+        "grid": [
+          0.05,
+          0.95,
+          0.05
+        ],
+        "model": "5.4m",
+        "per_tag_min_positives": 15,
+        "prompt_version": "classifier_v3",
+        "situations": {
+          "aggressive_tone": 0.1,
+          "other_department": 0.95,
+          "urgent": 0.45
+        },
+        "tags_global": 0.05,
+        "tags_global_micro_f1_dev_a": 0.47399702823179796,
+        "tags_per_tag": {
+          "account_access": 0.05,
+          "billing_invoices": 0.05,
+          "bug_reports": 0.05,
+          "business_strategy": 0.85,
+          "customer_feedback": 0.05,
+          "data_recovery": 0.9,
+          "documentation_training": 0.3,
+          "feature_requests": 0.2,
+          "general_support": 0.35,
+          "hardware_issues": 0.2,
+          "integration_compatibility": 0.95,
+          "marketing_campaigns": 0.85,
+          "network_connectivity": 0.05,
+          "privacy_compliance": 0.95,
+          "product_information": 0.05,
+          "sales_inquiries": 0.55,
+          "security_threats": 0.2,
+          "service_outage": 0.05
+        }
+      },
+      "validity": {
+        "fallback_baseline": 0,
+        "rows": 439,
+        "valid_after_reask": 0,
+        "valid_first": 439
+      }
+    },
+    "6L": {
+      "confusion": [
+        {
+          "count": 32,
+          "gold": "feature_requests",
+          "predicted": "product_information"
+        },
+        {
+          "count": 26,
+          "gold": "feature_requests",
+          "predicted": "integration_compatibility"
+        },
+        {
+          "count": 20,
+          "gold": "feature_requests",
+          "predicted": "analytics_data"
+        },
+        {
+          "count": 18,
+          "gold": "service_outage",
+          "predicted": "updates_maintenance"
+        },
+        {
+          "count": 17,
+          "gold": "network_connectivity",
+          "predicted": "infrastructure_performance"
+        }
+      ],
+      "cost_usd_per_email": 5.6462892938496584e-05,
+      "dev": {
+        "cardinality_gold": 2.84,
+        "cardinality_pred": 3.43,
+        "hamming_loss": 0.13363636363636364,
+        "macro_f1": 0.5178682793433557,
+        "micro_f1": 0.5311004784688995,
+        "micro_precision": 0.48542274052478135,
+        "micro_recall": 0.5862676056338029,
+        "n": 400,
+        "subset_accuracy": 0.0425
+      },
+      "dev_a": {
+        "cardinality_pred": 3.36,
+        "hamming_loss": 0.12545454545454546,
+        "macro_f1": 0.5437193446675647,
+        "micro_f1": 0.5533980582524272,
+        "micro_precision": 0.5089285714285714,
+        "micro_recall": 0.6063829787234043,
+        "subset_accuracy": 0.07
+      },
+      "dev_b": {
+        "cardinality_pred": 3.5,
+        "hamming_loss": 0.14181818181818182,
+        "macro_f1": 0.4938733537091177,
+        "micro_f1": 0.5094339622641509,
+        "micro_precision": 0.46285714285714286,
+        "micro_recall": 0.5664335664335665,
+        "subset_accuracy": 0.015
+      },
+      "ece": 0.10377386363636365,
+      "effort": "minimum",
+      "label": "GPT-6 Luna",
+      "latency_ms_median": 8972.0,
+      "model": "gpt-6-luna",
+      "processing": "flex",
+      "prompt_version": "classifier_v3",
+      "queue_agreement": 0.3575,
+      "situations": {
+        "aggressive_tone": {
+          "f1": 1.0,
+          "n": 439,
+          "precision": 1.0,
+          "predicted": 39,
+          "recall": 1.0,
+          "support": 39
+        },
+        "other_department": {
+          "f1": 0.11320754716981132,
+          "n": 400,
+          "precision": 0.1,
+          "predicted": 30,
+          "recall": 0.13043478260869565,
+          "support": 23
+        },
+        "urgent": {
+          "f1": 0.7857142857142857,
+          "n": 400,
+          "precision": 0.7857142857142857,
+          "predicted": 98,
+          "recall": 0.7857142857142857,
+          "support": 98
+        }
+      },
+      "thresholds": {
+        "dev_a_rows": 200,
+        "dev_a_rows_situations": {
+          "aggressive_tone": 219,
+          "other_department": 200,
+          "urgent": 200
+        },
+        "grid": [
+          0.05,
+          0.95,
+          0.05
+        ],
+        "model": "6L",
+        "per_tag_min_positives": 15,
+        "prompt_version": "classifier_v3",
+        "situations": {
+          "aggressive_tone": 0.05,
+          "other_department": 0.1,
+          "urgent": 0.15
+        },
+        "tags_global": 0.15,
+        "tags_global_micro_f1_dev_a": 0.5062937062937063,
+        "tags_per_tag": {
+          "account_access": 0.05,
+          "billing_invoices": 0.4,
+          "bug_reports": 0.2,
+          "business_strategy": 0.8,
+          "customer_feedback": 0.15,
+          "data_recovery": 0.05,
+          "documentation_training": 0.5,
+          "feature_requests": 0.05,
+          "general_support": 0.75,
+          "hardware_issues": 0.2,
+          "integration_compatibility": 0.85,
+          "marketing_campaigns": 0.55,
+          "network_connectivity": 0.15,
+          "privacy_compliance": 0.85,
+          "product_information": 0.35,
+          "sales_inquiries": 0.35,
+          "security_threats": 0.05,
+          "service_outage": 0.05
+        }
+      },
+      "validity": {
+        "fallback_baseline": 0,
+        "rows": 439,
+        "valid_after_reask": 0,
+        "valid_first": 439
+      }
+    },
+    "6S": {
+      "confusion": [
+        {
+          "count": 39,
+          "gold": "feature_requests",
+          "predicted": "general_support"
+        },
+        {
+          "count": 30,
+          "gold": "feature_requests",
+          "predicted": "integration_compatibility"
+        },
+        {
+          "count": 27,
+          "gold": "customer_feedback",
+          "predicted": "general_support"
+        },
+        {
+          "count": 27,
+          "gold": "service_outage",
+          "predicted": "general_support"
+        },
+        {
+          "count": 23,
+          "gold": "data_recovery",
+          "predicted": "general_support"
+        }
+      ],
+      "cost_usd_per_email": 0.001633046924829157,
+      "dev": {
+        "cardinality_gold": 2.84,
+        "cardinality_pred": 3.71,
+        "hamming_loss": 0.14227272727272727,
+        "macro_f1": 0.5171916178351826,
+        "micro_f1": 0.5221374045801527,
+        "micro_precision": 0.4609164420485175,
+        "micro_recall": 0.602112676056338,
+        "n": 400,
+        "subset_accuracy": 0.0325
+      },
+      "dev_a": {
+        "cardinality_pred": 3.705,
+        "hamming_loss": 0.13477272727272727,
+        "macro_f1": 0.545083817257234,
+        "micro_f1": 0.5455938697318008,
+        "micro_precision": 0.48043184885290147,
+        "micro_recall": 0.6312056737588653,
+        "subset_accuracy": 0.045
+      },
+      "dev_b": {
+        "cardinality_pred": 3.715,
+        "hamming_loss": 0.14977272727272728,
+        "macro_f1": 0.4909356869088348,
+        "micro_f1": 0.49885931558935365,
+        "micro_precision": 0.4414535666218035,
+        "micro_recall": 0.5734265734265734,
+        "subset_accuracy": 0.02
+      },
+      "ece": 0.11381818181818182,
+      "effort": "default",
+      "label": "GPT-6 Sol",
+      "latency_ms_median": 2295.0,
+      "model": "gpt-6-sol",
+      "processing": "flex",
+      "prompt_version": "classifier_v2",
+      "queue_agreement": 0.3575,
+      "situations": {
+        "aggressive_tone": {
+          "f1": 1.0,
+          "n": 439,
+          "precision": 1.0,
+          "predicted": 39,
+          "recall": 1.0,
+          "support": 39
+        },
+        "other_department": {
+          "f1": 0.16901408450704225,
+          "n": 400,
+          "precision": 0.125,
+          "predicted": 48,
+          "recall": 0.2608695652173913,
+          "support": 23
+        },
+        "urgent": {
+          "f1": 0.8446601941747574,
+          "n": 400,
+          "precision": 0.8055555555555556,
+          "predicted": 108,
+          "recall": 0.8877551020408163,
+          "support": 98
+        }
+      },
+      "thresholds": {
+        "dev_a_rows": 200,
+        "dev_a_rows_situations": {
+          "aggressive_tone": 219,
+          "other_department": 200,
+          "urgent": 200
+        },
+        "grid": [
+          0.05,
+          0.95,
+          0.05
+        ],
+        "model": "6S",
+        "per_tag_min_positives": 15,
+        "prompt_version": "classifier_v2",
+        "situations": {
+          "aggressive_tone": 0.05,
+          "other_department": 0.15,
+          "urgent": 0.4
+        },
+        "tags_global": 0.25,
+        "tags_global_micro_f1_dev_a": 0.49584278155706724,
+        "tags_per_tag": {
+          "account_access": 0.3,
+          "billing_invoices": 0.05,
+          "bug_reports": 0.35,
+          "business_strategy": 0.9,
+          "customer_feedback": 0.05,
+          "data_recovery": 0.4,
+          "documentation_training": 0.6,
+          "feature_requests": 0.35,
+          "general_support": 0.2,
+          "hardware_issues": 0.15,
+          "integration_compatibility": 0.9,
+          "marketing_campaigns": 0.7,
+          "network_connectivity": 0.05,
+          "privacy_compliance": 0.95,
+          "product_information": 0.3,
+          "sales_inquiries": 0.1,
+          "security_threats": 0.05,
+          "service_outage": 0.05
+        }
+      },
+      "validity": {
+        "fallback_baseline": 0,
+        "rows": 439,
+        "valid_after_reask": 0,
+        "valid_first": 439
+      }
+    },
+    "baseline": {
+      "confusion": [
+        {
+          "count": 7,
+          "gold": "bug_reports",
+          "predicted": "service_outage"
+        },
+        {
+          "count": 5,
+          "gold": "business_strategy",
+          "predicted": "feature_requests"
+        },
+        {
+          "count": 5,
+          "gold": "hardware_issues",
+          "predicted": "data_recovery"
+        },
+        {
+          "count": 5,
+          "gold": "network_connectivity",
+          "predicted": "service_outage"
+        },
+        {
+          "count": 4,
+          "gold": "business_strategy",
+          "predicted": "customer_feedback"
+        }
+      ],
+      "dev": {
+        "cardinality_gold": 2.84,
+        "cardinality_pred": 3.0575,
+        "hamming_loss": 0.07420454545454545,
+        "macro_f1": 0.6992625618982743,
+        "micro_f1": 0.7231877914370497,
+        "micro_precision": 0.6974652493867539,
+        "micro_recall": 0.7508802816901409,
+        "n": 400,
+        "subset_accuracy": 0.2125
+      },
+      "dev_a": {
+        "cardinality_pred": 3.04,
+        "hamming_loss": 0.07454545454545454,
+        "macro_f1": 0.7023759394342088,
+        "micro_f1": 0.720136518771331,
+        "micro_precision": 0.694078947368421,
+        "micro_recall": 0.74822695035461,
+        "subset_accuracy": 0.205
+      },
+      "dev_b": {
+        "cardinality_pred": 3.075,
+        "hamming_loss": 0.07386363636363637,
+        "macro_f1": 0.6945761357817487,
+        "micro_f1": 0.7262005054759899,
+        "micro_precision": 0.7008130081300813,
+        "micro_recall": 0.7534965034965035,
+        "subset_accuracy": 0.22
+      },
+      "ece": 0.08265498449417236,
+      "label": "Baseline (TF-IDF + LR)",
+      "queue_agreement": 0.3525,
+      "situations": {
+        "aggressive_tone": {
+          "f1": 0.0,
+          "n": 439,
+          "precision": 0.0,
+          "predicted": 0,
+          "recall": 0.0,
+          "support": 39
+        },
+        "other_department": {
+          "f1": 0.37499999999999994,
+          "n": 400,
+          "precision": 0.36,
+          "predicted": 25,
+          "recall": 0.391304347826087,
+          "support": 23
+        },
+        "urgent": {
+          "f1": 0.8102564102564104,
+          "n": 400,
+          "precision": 0.8144329896907216,
+          "predicted": 97,
+          "recall": 0.8061224489795918,
+          "support": 98
+        }
+      }
+    }
+  },
+  "config": {
+    "attempts": 3,
+    "baseline": {
+      "char_max_features": 60000,
+      "cv_folds": 5,
+      "min_df": 3,
+      "word_max_features": 40000
+    },
+    "concurrency": 24,
+    "effort": {
+      "6S": "default"
+    },
+    "fewshot": 8,
+    "fewshot_body_chars": [
+      150,
+      700
+    ],
+    "fewshot_situations": {
+      "none": 2,
+      "other_department": 2,
+      "urgent": 2
+    },
+    "max_fallback_share": 0.01,
+    "min_seconds_per_round": 60,
+    "per_tag_threshold_min_positives": 15,
+    "reasoning_cap": 4000,
+    "refine": {
+      "contrastive_examples": 8,
+      "example_chars": 500,
+      "macro_margin": 0.05,
+      "macro_tags": 4,
+      "max_tags": 8,
+      "output_cap": 3000,
+      "tag_f1_min": 0.3
+    },
+    "repeat_emails": 20,
+    "router": {
+      "max_tag_sections": 4,
+      "recall_margin": 0.02
+    },
+    "threshold_grid": [
+      0.05,
+      0.95,
+      0.05
+    ]
+  },
+  "determinism": {
+    "floor": 0.75,
+    "min_rate": 0.5,
+    "models": {
+      "4.1m": {
+        "identical": 16,
+        "pairs": 20,
+        "rate": 0.8,
+        "version": "classifier_v2"
+      },
+      "5.4m": {
+        "identical": 10,
+        "pairs": 20,
+        "rate": 0.5,
+        "version": "classifier_v3"
+      },
+      "6L": {
+        "identical": 14,
+        "pairs": 20,
+        "rate": 0.7,
+        "version": "classifier_v3"
+      },
+      "6S": {
+        "identical": 13,
+        "pairs": 20,
+        "rate": 0.65,
+        "version": "classifier_v2"
+      }
+    },
+    "status": "fail",
+    "target": 0.9
+  },
+  "dev_b": {
+    "A-4.1m": {
+      "all_candidates": {
+        "baseline": {
+          "classification_cost_usd": 0.0,
+          "emails": 220,
+          "recall": 0.9511024514896242,
+          "recall_routable": 0.8040635698723935,
+          "tokens": 1484.1545454545455
+        },
+        "llm": {
+          "classification_cost_usd": 0.0007678418181818182,
+          "emails": 220,
+          "recall": 0.942770453797227,
+          "recall_routable": 0.7039643635231871,
+          "tokens": 1659.15
+        },
+        "union": {
+          "classification_cost_usd": 0.0007678418181818182,
+          "emails": 220,
+          "recall": 0.9761782851963685,
+          "recall_routable": 0.89369942421413,
+          "tokens": 1866.6272727272728
+        }
+      },
+      "emails": 220,
+      "recall": 0.9761782851963685,
+      "recall_routable": 0.89369942421413,
+      "routed_tags_macro_f1": 0.6311393182892915,
+      "routed_tags_micro_f1": 0.6459909228441755,
+      "router": "union",
+      "tokens": 1866.6272727272728
+    },
+    "A-5.4m": {
+      "all_candidates": {
+        "baseline": {
+          "classification_cost_usd": 0.0,
+          "emails": 220,
+          "recall": 0.9511024514896242,
+          "recall_routable": 0.8040635698723935,
+          "tokens": 1484.1545454545455
+        },
+        "llm": {
+          "classification_cost_usd": 0.001064495,
+          "emails": 220,
+          "recall": 0.9338413919203041,
+          "recall_routable": 0.655952380952381,
+          "tokens": 1584.8
+        },
+        "union": {
+          "classification_cost_usd": 0.001064495,
+          "emails": 220,
+          "recall": 0.9721572646245459,
+          "recall_routable": 0.8763460939931528,
+          "tokens": 1770.0954545454545
+        }
+      },
+      "emails": 220,
+      "recall": 0.9721572646245459,
+      "recall_routable": 0.8763460939931528,
+      "routed_tags_macro_f1": 0.6234154717757737,
+      "routed_tags_micro_f1": 0.6314199395770392,
+      "router": "union",
+      "tokens": 1770.0954545454545
+    },
+    "A-6L": {
+      "all_candidates": {
+        "baseline": {
+          "classification_cost_usd": 0.0,
+          "emails": 220,
+          "recall": 0.9511024514896242,
+          "recall_routable": 0.8040635698723935,
+          "tokens": 1484.1545454545455
+        },
+        "llm": {
+          "classification_cost_usd": 5.511500000000001e-05,
+          "emails": 220,
+          "recall": 0.9432321764180405,
+          "recall_routable": 0.7208333333333334,
+          "tokens": 1642.540909090909
+        },
+        "union": {
+          "classification_cost_usd": 5.511500000000001e-05,
+          "emails": 220,
+          "recall": 0.9742459561617667,
+          "recall_routable": 0.8850937597261126,
+          "tokens": 1786.4272727272728
+        }
+      },
+      "emails": 220,
+      "recall": 0.9742459561617667,
+      "recall_routable": 0.8850937597261126,
+      "routed_tags_macro_f1": 0.6123365755417614,
+      "routed_tags_micro_f1": 0.6363636363636365,
+      "router": "union",
+      "tokens": 1786.4272727272728
+    },
+    "A-6S": {
+      "all_candidates": {
+        "baseline": {
+          "classification_cost_usd": 0.0,
+          "emails": 220,
+          "recall": 0.9511024514896242,
+          "recall_routable": 0.8040635698723935,
+          "tokens": 1484.1545454545455
+        },
+        "llm": {
+          "classification_cost_usd": 0.0015808681818181816,
+          "emails": 220,
+          "recall": 0.9478806087937456,
+          "recall_routable": 0.7325319016495487,
+          "tokens": 1673.4818181818182
+        },
+        "union": {
+          "classification_cost_usd": 0.0015808681818181816,
+          "emails": 220,
+          "recall": 0.9736721000564935,
+          "recall_routable": 0.8845860566448803,
+          "tokens": 1805.9636363636364
+        }
+      },
+      "emails": 220,
+      "recall": 0.9478806087937456,
+      "recall_routable": 0.7325319016495487,
+      "routed_tags_macro_f1": 0.4786938604257495,
+      "routed_tags_micro_f1": 0.48666127728375097,
+      "router": "llm",
+      "tokens": 1673.4818181818182
+    }
+  },
+  "dev_rows": {
+    "dev": 400,
+    "dev_a": 200,
+    "dev_b": 200,
+    "dev_stress": 39
+  },
+  "fewshot": {
+    "examples": [
+      {
+        "body": "Dear Customer Support Team,\n\nI am urgently reporting an incident currently affecting the software systems of healthcare devices. The issue critically impacts the functionality and reliability of devices vital for patient care. Symptoms include intermittent connectivity issues, software failures, and delays in data processing, which may pose risks to patient safety and clinical outcomes.\n\nImmediate investigation and resolution are essential. Please prioritize this matter and assist in mitigating the impact.",
+        "situations": [
+          "other_department",
+          "urgent"
+        ],
+        "subject": "Critical Incident Notification",
+        "tags": [
+          "bug_reports",
+          "data_recovery",
+          "hardware_issues",
+          "network_connectivity",
+          "security_threats",
+          "service_outage"
+        ],
+        "ticket_id": "T000720"
+      },
+      {
+        "body": "I am reaching out to inquire about digital strategies that can boost brand development through Salesforce CRM and Adobe Illustrator CC 2021. Could you please share detailed information on this? I am especially interested in learning about the tools integrated within these platforms that can enhance customer interaction and propel business expansion. Your guidance and any relevant information would be highly valued. Thank you for your time and support.",
+        "situations": [
+          "other_department"
+        ],
+        "subject": "Support Request Regarding Salesforce CRM Today",
+        "tags": [
+          "business_strategy",
+          "documentation_training",
+          "general_support",
+          "integration_compatibility",
+          "marketing_campaigns",
+          "product_information"
+        ],
+        "ticket_id": "T003531"
+      },
+      {
+        "body": "Customer Support, I am submitting a request to update our current data analytics software integration. The existing system is outdated, which impacts the accuracy of our investment optimization reports. I would like to request an upgrade to the latest software version, which includes new features such as machine learning algorithms and real-time data processing. This will help us make better-informed investment decisions and enhance overall performance. Your prompt attention to this matter would be highly appreciated.",
+        "situations": [
+          "urgent"
+        ],
+        "subject": "Urgent Request for Immediate Data Analytics Tools Update",
+        "tags": [
+          "analytics_data",
+          "feature_requests",
+          "infrastructure_performance",
+          "product_information",
+          "updates_maintenance"
+        ],
+        "ticket_id": "T007584"
+      },
+      {
+        "body": "Hello Customer Support, I am reaching out to request support in adjusting the billing for various digital products. My goal is to enhance our brand's growth by optimizing our marketing strategies through appropriate pricing. I believe that the right pricing will better cater to our target audience and increase our market share. I would greatly appreciate it if you could review our current billing and provide recommendations for adjustments. This would greatly support our efforts to expand and improve our brand's online presence. I look forward to hearing from you soon to discuss this matter further.",
+        "situations": [],
+        "subject": "Asking for Support in Adjusting Billing for Digital Products",
+        "tags": [
+          "account_access",
+          "billing_invoices",
+          "customer_feedback",
+          "marketing_campaigns",
+          "sales_inquiries"
+        ],
+        "ticket_id": "T022869"
+      },
+      {
+        "body": "I am seeking information regarding the security features of healthcare solutions. Could you supply detailed details on how sensitive medical information is protected? I am interested in understanding the measures implemented to prevent data breaches and ensure the confidentiality, integrity, and availability of patient data. This includes access controls, encryption techniques, and incident response strategies. I am particularly keen on learning about compliance with industry standards and regulations such as HIPAA. Please provide a comprehensive overview of your security features.",
+        "situations": [],
+        "subject": "Healthcare Solutions Security Inquiry",
+        "tags": [
+          "account_access",
+          "privacy_compliance",
+          "security_incidents",
+          "security_threats",
+          "service_outage"
+        ],
+        "ticket_id": "T005676"
+      },
+      {
+        "body": "The marketing campaign has encountered a sharp decline in engagement metrics, which may be related to recent changes in social media algorithms. Despite efforts to adjust the content strategy and boost posts, the results have not improved. An investigation is required to address this issue.",
+        "situations": [],
+        "subject": "Marketing Campaign Engagement Decline Investigation Necessary",
+        "tags": [
+          "customer_feedback",
+          "documentation_training"
+        ],
+        "ticket_id": "T016724"
+      },
+      {
+        "body": "A security breach has been detected in our systems, which may have exposed patient data. Additional firewalls have been implemented, and user permissions have been re-evaluated as initial steps to address the issue.",
+        "situations": [
+          "urgent"
+        ],
+        "subject": "Detected Security Breach in Systems",
+        "tags": [
+          "security_incidents",
+          "security_threats"
+        ],
+        "ticket_id": "T017658"
+      },
+      {
+        "body": "Detected a discrepancy in the projected investment returns within the analytics report, which may be due to data integration errors. The source data has been validated and the analytical models have been recalibrated.",
+        "situations": [],
+        "subject": "Investigation into Variance of Projected Investment Returns",
+        "tags": [
+          "bug_reports",
+          "documentation_training"
+        ],
+        "ticket_id": "T016367"
+      }
+    ],
+    "situation_counts": {
+      "other_department": 2,
+      "urgent": 3
+    },
+    "tags_covered": [
+      "account_access",
+      "analytics_data",
+      "billing_invoices",
+      "bug_reports",
+      "business_strategy",
+      "customer_feedback",
+      "data_recovery",
+      "documentation_training",
+      "feature_requests",
+      "general_support",
+      "hardware_issues",
+      "infrastructure_performance",
+      "integration_compatibility",
+      "marketing_campaigns",
+      "network_connectivity",
+      "privacy_compliance",
+      "product_information",
+      "sales_inquiries",
+      "security_incidents",
+      "security_threats",
+      "service_outage",
+      "updates_maintenance"
+    ]
+  },
+  "figure": "report/figures/phase03_calibration.png",
+  "per_tag": [
+    {
+      "4.1m": 0.5512820512820512,
+      "5.4m": 0.5061728395061729,
+      "6L": 0.638095238095238,
+      "6S": 0.5762711864406779,
+      "baseline": 0.780952380952381,
+      "code": "FDBK",
+      "name": "Customer Feedback",
+      "support_dev": 97,
+      "tag_id": "customer_feedback"
+    },
+    {
+      "4.1m": 0.6629213483146067,
+      "5.4m": 0.5764705882352941,
+      "6L": 0.7081339712918661,
+      "6S": 0.73,
+      "baseline": 0.8078817733990148,
+      "code": "BUG",
+      "name": "Bugs and Crashes",
+      "support_dev": 107,
+      "tag_id": "bug_reports"
+    },
+    {
+      "4.1m": 0.5641025641025641,
+      "5.4m": 0.4782608695652174,
+      "6L": 0.6097560975609755,
+      "6S": 0.6263736263736264,
+      "baseline": 0.7565217391304347,
+      "code": "OUTAGE",
+      "name": "Service Outages and Disruptions",
+      "support_dev": 105,
+      "tag_id": "service_outage"
+    },
+    {
+      "4.1m": 0.3934426229508197,
+      "5.4m": 0.3220338983050848,
+      "6L": 0.36065573770491804,
+      "6S": 0.3414634146341463,
+      "baseline": 0.7894736842105263,
+      "code": "FEAT",
+      "name": "Feature Requests and Improvements",
+      "support_dev": 95,
+      "tag_id": "feature_requests"
+    },
+    {
+      "4.1m": 0.9425287356321839,
+      "5.4m": 0.9302325581395348,
+      "6L": 0.9613259668508287,
+      "6S": 0.9613259668508287,
+      "baseline": 0.9438202247191013,
+      "code": "SECTHR",
+      "name": "Security Threats and Protection",
+      "support_dev": 91,
+      "tag_id": "security_threats"
+    },
+    {
+      "4.1m": 0.5581395348837209,
+      "5.4m": 0.6027397260273972,
+      "6L": 0.563758389261745,
+      "6S": 0.5660377358490566,
+      "baseline": 0.6380368098159509,
+      "code": "DOCS",
+      "name": "Documentation and Training",
+      "support_dev": 74,
+      "tag_id": "documentation_training"
+    },
+    {
+      "4.1m": 0.356687898089172,
+      "5.4m": 0.34782608695652173,
+      "6L": 0.3414634146341463,
+      "6S": 0.3111111111111111,
+      "baseline": 0.5714285714285713,
+      "code": "PROD",
+      "name": "Product and Software Information",
+      "support_dev": 65,
+      "tag_id": "product_information"
+    },
+    {
+      "4.1m": 0.64,
+      "5.4m": 0.6233766233766234,
+      "6L": 0.6578947368421053,
+      "6S": 0.6521739130434783,
+      "baseline": 0.8125,
+      "code": "NETW",
+      "name": "Network and Connectivity",
+      "support_dev": 49,
+      "tag_id": "network_connectivity"
+    },
+    {
+      "4.1m": 0.40909090909090906,
+      "5.4m": 0.45614035087719296,
+      "6L": 0.46428571428571425,
+      "6S": 0.4931506849315069,
+      "baseline": 0.7088607594936709,
+      "code": "SALES",
+      "name": "Sales and Pricing Inquiries",
+      "support_dev": 34,
+      "tag_id": "sales_inquiries"
+    },
+    {
+      "4.1m": 0.11538461538461539,
+      "5.4m": 0.052631578947368425,
+      "6L": 0.14545454545454545,
+      "6S": 0.08888888888888889,
+      "baseline": 0.5376344086021506,
+      "code": "RECOV",
+      "name": "Recovery and Backup",
+      "support_dev": 37,
+      "tag_id": "data_recovery"
+    },
+    {
+      "4.1m": 0.34108527131782945,
+      "5.4m": 0.31417624521072796,
+      "6L": 0.3120567375886525,
+      "6S": 0.3238095238095238,
+      "baseline": 0.6518518518518519,
+      "code": "SUPP",
+      "name": "General Support and Troubleshooting",
+      "support_dev": 60,
+      "tag_id": "general_support"
+    },
+    {
+      "4.1m": 0.9333333333333333,
+      "5.4m": 0.9666666666666666,
+      "6L": 0.967741935483871,
+      "6S": 0.967741935483871,
+      "baseline": 0.9508196721311476,
+      "code": "BILL",
+      "name": "Billing and Subscriptions",
+      "support_dev": 31,
+      "tag_id": "billing_invoices"
+    },
+    {
+      "4.1m": 0.5263157894736842,
+      "5.4m": 0.6229508196721312,
+      "6L": 0.5483870967741935,
+      "6S": 0.6229508196721312,
+      "baseline": 0.6440677966101696,
+      "code": "HW",
+      "name": "Hardware and Firmware",
+      "support_dev": 33,
+      "tag_id": "hardware_issues"
+    },
+    {
+      "4.1m": 0.591549295774648,
+      "5.4m": 0.55,
+      "6L": 0.5631067961165048,
+      "6S": 0.6041666666666666,
+      "baseline": 0.7241379310344829,
+      "code": "MKTG",
+      "name": "Marketing and Campaigns",
+      "support_dev": 29,
+      "tag_id": "marketing_campaigns"
+    },
+    {
+      "4.1m": 0.4444444444444445,
+      "5.4m": 0.417910447761194,
+      "6L": 0.4333333333333333,
+      "6S": 0.4444444444444445,
+      "baseline": 0.5957446808510638,
+      "code": "STRAT",
+      "name": "Business Strategy, Brand and Operations",
+      "support_dev": 29,
+      "tag_id": "business_strategy"
+    },
+    {
+      "4.1m": 0.3956043956043956,
+      "5.4m": 0.3283582089552239,
+      "6L": 0.35211267605633806,
+      "6S": 0.38095238095238093,
+      "baseline": 0.6785714285714286,
+      "code": "UPDT",
+      "name": "Updates and Maintenance",
+      "support_dev": 28,
+      "tag_id": "updates_maintenance"
+    },
+    {
+      "4.1m": 0.48571428571428577,
+      "5.4m": 0.49230769230769234,
+      "6L": 0.45714285714285713,
+      "6S": 0.4776119402985075,
+      "baseline": 0.5925925925925926,
+      "code": "SECINC",
+      "name": "Breaches and Security Incidents",
+      "support_dev": 27,
+      "tag_id": "security_incidents"
+    },
+    {
+      "4.1m": 0.28,
+      "5.4m": 0.26,
+      "6L": 0.2522522522522523,
+      "6S": 0.2962962962962963,
+      "baseline": 0.5151515151515151,
+      "code": "INFRA",
+      "name": "Infrastructure and Performance",
+      "support_dev": 27,
+      "tag_id": "infrastructure_performance"
+    },
+    {
+      "4.1m": 0.41379310344827586,
+      "5.4m": 0.38636363636363635,
+      "6L": 0.41818181818181815,
+      "6S": 0.396694214876033,
+      "baseline": 0.6027397260273972,
+      "code": "INTEG",
+      "name": "Integration and Compatibility",
+      "support_dev": 33,
+      "tag_id": "integration_compatibility"
+    },
+    {
+      "4.1m": 0.5490196078431373,
+      "5.4m": 0.6122448979591837,
+      "6L": 0.5757575757575758,
+      "6S": 0.5454545454545454,
+      "baseline": 0.7346938775510204,
+      "code": "ACCT",
+      "name": "Account and Login Access",
+      "support_dev": 30,
+      "tag_id": "account_access"
+    },
+    {
+      "4.1m": 0.6666666666666666,
+      "5.4m": 0.7246376811594202,
+      "6L": 0.7671232876712328,
+      "6S": 0.6749999999999999,
+      "baseline": 0.7931034482758621,
+      "code": "PRIV",
+      "name": "Privacy, Compliance and Healthcare Data",
+      "support_dev": 31,
+      "tag_id": "privacy_compliance"
+    },
+    {
+      "4.1m": 0.31578947368421056,
+      "5.4m": 0.3275862068965517,
+      "6L": 0.2950819672131148,
+      "6S": 0.2962962962962963,
+      "baseline": 0.5531914893617021,
+      "code": "ANLY",
+      "name": "Analytics and Data",
+      "support_dev": 24,
+      "tag_id": "analytics_data"
+    }
+  ],
+  "refinement": {
+    "v1": {
+      "baseline": {
+        "macro_f1": 0.7023759394342088,
+        "micro_f1": 0.720136518771331
+      },
+      "models": {
+        "4.1m": {
+          "confusion": [
+            {
+              "count": 22,
+              "gold": "service_outage",
+              "predicted": "general_support"
+            },
+            {
+              "count": 19,
+              "gold": "feature_requests",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 16,
+              "gold": "customer_feedback",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 15,
+              "gold": "customer_feedback",
+              "predicted": "product_information"
+            },
+            {
+              "count": 14,
+              "gold": "feature_requests",
+              "predicted": "product_information"
+            },
+            {
+              "count": 14,
+              "gold": "service_outage",
+              "predicted": "infrastructure_performance"
+            },
+            {
+              "count": 13,
+              "gold": "data_recovery",
+              "predicted": "general_support"
+            },
+            {
+              "count": 12,
+              "gold": "service_outage",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 11,
+              "gold": "customer_feedback",
+              "predicted": "analytics_data"
+            },
+            {
+              "count": 11,
+              "gold": "network_connectivity",
+              "predicted": "general_support"
+            },
+            {
+              "count": 10,
+              "gold": "data_recovery",
+              "predicted": "infrastructure_performance"
+            },
+            {
+              "count": 9,
+              "gold": "customer_feedback",
+              "predicted": "business_strategy"
+            },
+            {
+              "count": 9,
+              "gold": "feature_requests",
+              "predicted": "general_support"
+            },
+            {
+              "count": 9,
+              "gold": "network_connectivity",
+              "predicted": "infrastructure_performance"
+            },
+            {
+              "count": 9,
+              "gold": "service_outage",
+              "predicted": "bug_reports"
+            }
+          ],
+          "failed": 0,
+          "low_tags": [
+            "analytics_data",
+            "data_recovery"
+          ],
+          "macro_f1": 0.4888034594554162,
+          "micro_f1": 0.4926184926184926,
+          "min_tag_f1": 0.09090909090909091,
+          "n": 200,
+          "per_tag_f1": {
+            "account_access": 0.5333333333333333,
+            "analytics_data": 0.28571428571428575,
+            "billing_invoices": 0.9285714285714286,
+            "bug_reports": 0.7115384615384616,
+            "business_strategy": 0.37209302325581395,
+            "customer_feedback": 0.43478260869565216,
+            "data_recovery": 0.09090909090909091,
+            "documentation_training": 0.6176470588235293,
+            "feature_requests": 0.3728813559322034,
+            "general_support": 0.3304347826086957,
+            "hardware_issues": 0.6896551724137931,
+            "infrastructure_performance": 0.33333333333333337,
+            "integration_compatibility": 0.35555555555555557,
+            "marketing_campaigns": 0.5263157894736842,
+            "network_connectivity": 0.611111111111111,
+            "privacy_compliance": 0.5384615384615385,
+            "product_information": 0.39999999999999997,
+            "sales_inquiries": 0.4166666666666667,
+            "security_incidents": 0.4864864864864865,
+            "security_threats": 0.9565217391304347,
+            "service_outage": 0.3823529411764706,
+            "updates_maintenance": 0.37931034482758624
+          },
+          "reasons": [
+            "macro F1 0.489 < baseline 0.702 - 0.05",
+            "tags with F1 < 0.3: analytics_data, data_recovery"
+          ],
+          "threshold": 0.05,
+          "trigger": true,
+          "version": "classifier_v1"
+        },
+        "5.4m": {
+          "confusion": [
+            {
+              "count": 30,
+              "gold": "service_outage",
+              "predicted": "general_support"
+            },
+            {
+              "count": 23,
+              "gold": "customer_feedback",
+              "predicted": "business_strategy"
+            },
+            {
+              "count": 22,
+              "gold": "feature_requests",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 20,
+              "gold": "feature_requests",
+              "predicted": "business_strategy"
+            },
+            {
+              "count": 17,
+              "gold": "data_recovery",
+              "predicted": "general_support"
+            },
+            {
+              "count": 17,
+              "gold": "feature_requests",
+              "predicted": "general_support"
+            },
+            {
+              "count": 17,
+              "gold": "service_outage",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 16,
+              "gold": "customer_feedback",
+              "predicted": "analytics_data"
+            },
+            {
+              "count": 16,
+              "gold": "customer_feedback",
+              "predicted": "general_support"
+            },
+            {
+              "count": 16,
+              "gold": "customer_feedback",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 16,
+              "gold": "customer_feedback",
+              "predicted": "product_information"
+            },
+            {
+              "count": 15,
+              "gold": "service_outage",
+              "predicted": "infrastructure_performance"
+            },
+            {
+              "count": 14,
+              "gold": "service_outage",
+              "predicted": "updates_maintenance"
+            },
+            {
+              "count": 12,
+              "gold": "customer_feedback",
+              "predicted": "marketing_campaigns"
+            },
+            {
+              "count": 12,
+              "gold": "feature_requests",
+              "predicted": "product_information"
+            }
+          ],
+          "failed": 0,
+          "low_tags": [
+            "customer_feedback",
+            "data_recovery",
+            "general_support"
+          ],
+          "macro_f1": 0.4696486230239771,
+          "micro_f1": 0.45428156748911463,
+          "min_tag_f1": 0.09090909090909091,
+          "n": 200,
+          "per_tag_f1": {
+            "account_access": 0.48,
+            "analytics_data": 0.3050847457627119,
+            "billing_invoices": 0.9285714285714286,
+            "bug_reports": 0.7326732673267325,
+            "business_strategy": 0.3287671232876712,
+            "customer_feedback": 0.25806451612903225,
+            "data_recovery": 0.09090909090909091,
+            "documentation_training": 0.6024096385542169,
+            "feature_requests": 0.31578947368421056,
+            "general_support": 0.24836601307189543,
+            "hardware_issues": 0.7096774193548386,
+            "infrastructure_performance": 0.3050847457627119,
+            "integration_compatibility": 0.32323232323232326,
+            "marketing_campaigns": 0.5555555555555556,
+            "network_connectivity": 0.6842105263157894,
+            "privacy_compliance": 0.5,
+            "product_information": 0.37894736842105264,
+            "sales_inquiries": 0.5,
+            "security_incidents": 0.47058823529411764,
+            "security_threats": 0.9176470588235294,
+            "service_outage": 0.34375000000000006,
+            "updates_maintenance": 0.35294117647058826
+          },
+          "reasons": [
+            "macro F1 0.470 < baseline 0.702 - 0.05",
+            "tags with F1 < 0.3: customer_feedback, data_recovery, general_support"
+          ],
+          "threshold": 0.05,
+          "trigger": true,
+          "version": "classifier_v1"
+        },
+        "6L": {
+          "confusion": [
+            {
+              "count": 24,
+              "gold": "service_outage",
+              "predicted": "general_support"
+            },
+            {
+              "count": 20,
+              "gold": "customer_feedback",
+              "predicted": "business_strategy"
+            },
+            {
+              "count": 19,
+              "gold": "feature_requests",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 17,
+              "gold": "feature_requests",
+              "predicted": "business_strategy"
+            },
+            {
+              "count": 16,
+              "gold": "service_outage",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 14,
+              "gold": "customer_feedback",
+              "predicted": "analytics_data"
+            },
+            {
+              "count": 14,
+              "gold": "data_recovery",
+              "predicted": "general_support"
+            },
+            {
+              "count": 14,
+              "gold": "service_outage",
+              "predicted": "infrastructure_performance"
+            },
+            {
+              "count": 13,
+              "gold": "customer_feedback",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 13,
+              "gold": "customer_feedback",
+              "predicted": "product_information"
+            },
+            {
+              "count": 12,
+              "gold": "feature_requests",
+              "predicted": "product_information"
+            },
+            {
+              "count": 12,
+              "gold": "service_outage",
+              "predicted": "updates_maintenance"
+            },
+            {
+              "count": 11,
+              "gold": "product_information",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 11,
+              "gold": "service_outage",
+              "predicted": "bug_reports"
+            },
+            {
+              "count": 10,
+              "gold": "customer_feedback",
+              "predicted": "documentation_training"
+            }
+          ],
+          "failed": 0,
+          "low_tags": [
+            "analytics_data",
+            "data_recovery",
+            "general_support"
+          ],
+          "macro_f1": 0.4803238074083712,
+          "micro_f1": 0.47353361945636624,
+          "min_tag_f1": 0.17391304347826086,
+          "n": 200,
+          "per_tag_f1": {
+            "account_access": 0.3225806451612903,
+            "analytics_data": 0.2857142857142857,
+            "billing_invoices": 0.9655172413793104,
+            "bug_reports": 0.7457627118644068,
+            "business_strategy": 0.32000000000000006,
+            "customer_feedback": 0.3333333333333333,
+            "data_recovery": 0.17391304347826086,
+            "documentation_training": 0.6024096385542169,
+            "feature_requests": 0.360655737704918,
+            "general_support": 0.2878787878787879,
+            "hardware_issues": 0.7857142857142857,
+            "infrastructure_performance": 0.30000000000000004,
+            "integration_compatibility": 0.326530612244898,
+            "marketing_campaigns": 0.5263157894736842,
+            "network_connectivity": 0.6829268292682927,
+            "privacy_compliance": 0.5084745762711865,
+            "product_information": 0.35,
+            "sales_inquiries": 0.4615384615384615,
+            "security_incidents": 0.5000000000000001,
+            "security_threats": 0.9438202247191012,
+            "service_outage": 0.45070422535211263,
+            "updates_maintenance": 0.33333333333333326
+          },
+          "reasons": [
+            "macro F1 0.480 < baseline 0.702 - 0.05",
+            "tags with F1 < 0.3: analytics_data, data_recovery, general_support"
+          ],
+          "threshold": 0.25,
+          "trigger": true,
+          "version": "classifier_v1"
+        },
+        "6S": {
+          "confusion": [
+            {
+              "count": 23,
+              "gold": "service_outage",
+              "predicted": "general_support"
+            },
+            {
+              "count": 19,
+              "gold": "feature_requests",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 18,
+              "gold": "customer_feedback",
+              "predicted": "business_strategy"
+            },
+            {
+              "count": 15,
+              "gold": "customer_feedback",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 14,
+              "gold": "customer_feedback",
+              "predicted": "analytics_data"
+            },
+            {
+              "count": 14,
+              "gold": "customer_feedback",
+              "predicted": "marketing_campaigns"
+            },
+            {
+              "count": 12,
+              "gold": "data_recovery",
+              "predicted": "general_support"
+            },
+            {
+              "count": 12,
+              "gold": "service_outage",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 10,
+              "gold": "customer_feedback",
+              "predicted": "product_information"
+            },
+            {
+              "count": 10,
+              "gold": "network_connectivity",
+              "predicted": "general_support"
+            },
+            {
+              "count": 10,
+              "gold": "product_information",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 10,
+              "gold": "service_outage",
+              "predicted": "infrastructure_performance"
+            },
+            {
+              "count": 9,
+              "gold": "customer_feedback",
+              "predicted": "documentation_training"
+            },
+            {
+              "count": 9,
+              "gold": "customer_feedback",
+              "predicted": "general_support"
+            },
+            {
+              "count": 9,
+              "gold": "feature_requests",
+              "predicted": "product_information"
+            }
+          ],
+          "failed": 0,
+          "low_tags": [
+            "account_access",
+            "customer_feedback",
+            "data_recovery",
+            "general_support",
+            "infrastructure_performance",
+            "product_information"
+          ],
+          "macro_f1": 0.46051615551336184,
+          "micro_f1": 0.4668769716088328,
+          "min_tag_f1": 0.15384615384615383,
+          "n": 200,
+          "per_tag_f1": {
+            "account_access": 0.21621621621621623,
+            "analytics_data": 0.3050847457627119,
+            "billing_invoices": 0.9285714285714286,
+            "bug_reports": 0.7818181818181819,
+            "business_strategy": 0.37499999999999994,
+            "customer_feedback": 0.15384615384615383,
+            "data_recovery": 0.18181818181818182,
+            "documentation_training": 0.6341463414634146,
+            "feature_requests": 0.36666666666666664,
+            "general_support": 0.23214285714285715,
+            "hardware_issues": 0.7142857142857143,
+            "infrastructure_performance": 0.25000000000000006,
+            "integration_compatibility": 0.34782608695652173,
+            "marketing_campaigns": 0.5263157894736842,
+            "network_connectivity": 0.611111111111111,
+            "privacy_compliance": 0.5357142857142857,
+            "product_information": 0.253968253968254,
+            "sales_inquiries": 0.48484848484848486,
+            "security_incidents": 0.48484848484848486,
+            "security_threats": 0.9047619047619048,
+            "service_outage": 0.4285714285714286,
+            "updates_maintenance": 0.41379310344827586
+          },
+          "reasons": [
+            "macro F1 0.461 < baseline 0.702 - 0.05",
+            "tags with F1 < 0.3: account_access, customer_feedback, data_recovery, general_support, infrastructure_performance, product_information"
+          ],
+          "threshold": 0.5,
+          "trigger": true,
+          "version": "classifier_v1"
+        }
+      },
+      "version": "classifier_v1"
+    },
+    "v2": {
+      "baseline": {
+        "macro_f1": 0.7023759394342088,
+        "micro_f1": 0.720136518771331
+      },
+      "models": {
+        "4.1m": {
+          "confusion": [
+            {
+              "count": 22,
+              "gold": "service_outage",
+              "predicted": "general_support"
+            },
+            {
+              "count": 17,
+              "gold": "feature_requests",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 14,
+              "gold": "customer_feedback",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 13,
+              "gold": "bug_reports",
+              "predicted": "general_support"
+            },
+            {
+              "count": 12,
+              "gold": "feature_requests",
+              "predicted": "product_information"
+            },
+            {
+              "count": 11,
+              "gold": "customer_feedback",
+              "predicted": "product_information"
+            },
+            {
+              "count": 11,
+              "gold": "data_recovery",
+              "predicted": "general_support"
+            },
+            {
+              "count": 11,
+              "gold": "feature_requests",
+              "predicted": "general_support"
+            },
+            {
+              "count": 11,
+              "gold": "service_outage",
+              "predicted": "infrastructure_performance"
+            },
+            {
+              "count": 10,
+              "gold": "customer_feedback",
+              "predicted": "analytics_data"
+            },
+            {
+              "count": 10,
+              "gold": "service_outage",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 9,
+              "gold": "customer_feedback",
+              "predicted": "general_support"
+            },
+            {
+              "count": 9,
+              "gold": "network_connectivity",
+              "predicted": "general_support"
+            },
+            {
+              "count": 8,
+              "gold": "bug_reports",
+              "predicted": "marketing_campaigns"
+            },
+            {
+              "count": 8,
+              "gold": "data_recovery",
+              "predicted": "infrastructure_performance"
+            }
+          ],
+          "failed": 0,
+          "low_tags": [
+            "data_recovery",
+            "infrastructure_performance"
+          ],
+          "macro_f1": 0.4977529649466691,
+          "micro_f1": 0.500402252614642,
+          "min_tag_f1": 0.15384615384615385,
+          "n": 200,
+          "per_tag_f1": {
+            "account_access": 0.42857142857142855,
+            "analytics_data": 0.3050847457627119,
+            "billing_invoices": 0.9285714285714286,
+            "bug_reports": 0.6739130434782609,
+            "business_strategy": 0.43243243243243246,
+            "customer_feedback": 0.55,
+            "data_recovery": 0.15384615384615385,
+            "documentation_training": 0.6153846153846154,
+            "feature_requests": 0.43333333333333335,
+            "general_support": 0.3333333333333333,
+            "hardware_issues": 0.6428571428571429,
+            "infrastructure_performance": 0.2978723404255319,
+            "integration_compatibility": 0.3488372093023256,
+            "marketing_campaigns": 0.5599999999999999,
+            "network_connectivity": 0.6486486486486487,
+            "privacy_compliance": 0.5714285714285714,
+            "product_information": 0.375,
+            "sales_inquiries": 0.4166666666666667,
+            "security_incidents": 0.4571428571428571,
+            "security_threats": 0.9545454545454545,
+            "service_outage": 0.45945945945945943,
+            "updates_maintenance": 0.36363636363636365
+          },
+          "reasons": [
+            "macro F1 0.498 < baseline 0.702 - 0.05",
+            "tags with F1 < 0.3: data_recovery, infrastructure_performance"
+          ],
+          "threshold": 0.05,
+          "trigger": true,
+          "version": "classifier_v2"
+        },
+        "5.4m": {
+          "confusion": [
+            {
+              "count": 29,
+              "gold": "service_outage",
+              "predicted": "general_support"
+            },
+            {
+              "count": 20,
+              "gold": "bug_reports",
+              "predicted": "general_support"
+            },
+            {
+              "count": 20,
+              "gold": "feature_requests",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 17,
+              "gold": "feature_requests",
+              "predicted": "general_support"
+            },
+            {
+              "count": 16,
+              "gold": "service_outage",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 15,
+              "gold": "data_recovery",
+              "predicted": "general_support"
+            },
+            {
+              "count": 13,
+              "gold": "bug_reports",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 13,
+              "gold": "customer_feedback",
+              "predicted": "business_strategy"
+            },
+            {
+              "count": 13,
+              "gold": "customer_feedback",
+              "predicted": "general_support"
+            },
+            {
+              "count": 13,
+              "gold": "customer_feedback",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 12,
+              "gold": "bug_reports",
+              "predicted": "updates_maintenance"
+            },
+            {
+              "count": 12,
+              "gold": "customer_feedback",
+              "predicted": "product_information"
+            },
+            {
+              "count": 12,
+              "gold": "feature_requests",
+              "predicted": "product_information"
+            },
+            {
+              "count": 12,
+              "gold": "service_outage",
+              "predicted": "infrastructure_performance"
+            },
+            {
+              "count": 10,
+              "gold": "customer_feedback",
+              "predicted": "marketing_campaigns"
+            }
+          ],
+          "failed": 0,
+          "low_tags": [
+            "data_recovery",
+            "general_support",
+            "product_information"
+          ],
+          "macro_f1": 0.48182947547028443,
+          "micro_f1": 0.4620107444359171,
+          "min_tag_f1": 0.08695652173913043,
+          "n": 200,
+          "per_tag_f1": {
+            "account_access": 0.5384615384615385,
+            "analytics_data": 0.3,
+            "billing_invoices": 0.9285714285714286,
+            "bug_reports": 0.6352941176470589,
+            "business_strategy": 0.36363636363636365,
+            "customer_feedback": 0.43478260869565216,
+            "data_recovery": 0.08695652173913043,
+            "documentation_training": 0.6842105263157895,
+            "feature_requests": 0.360655737704918,
+            "general_support": 0.2838709677419355,
+            "hardware_issues": 0.7333333333333334,
+            "infrastructure_performance": 0.3333333333333333,
+            "integration_compatibility": 0.3125,
+            "marketing_campaigns": 0.5306122448979592,
+            "network_connectivity": 0.611111111111111,
+            "privacy_compliance": 0.5263157894736842,
+            "product_information": 0.29999999999999993,
+            "sales_inquiries": 0.5517241379310345,
+            "security_incidents": 0.48484848484848486,
+            "security_threats": 0.891566265060241,
+            "service_outage": 0.36363636363636365,
+            "updates_maintenance": 0.3448275862068965
+          },
+          "reasons": [
+            "macro F1 0.482 < baseline 0.702 - 0.05",
+            "tags with F1 < 0.3: data_recovery, general_support, product_information"
+          ],
+          "threshold": 0.2,
+          "trigger": true,
+          "version": "classifier_v2"
+        },
+        "6L": {
+          "confusion": [
+            {
+              "count": 22,
+              "gold": "service_outage",
+              "predicted": "general_support"
+            },
+            {
+              "count": 19,
+              "gold": "feature_requests",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 16,
+              "gold": "feature_requests",
+              "predicted": "general_support"
+            },
+            {
+              "count": 15,
+              "gold": "service_outage",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 14,
+              "gold": "data_recovery",
+              "predicted": "general_support"
+            },
+            {
+              "count": 12,
+              "gold": "feature_requests",
+              "predicted": "business_strategy"
+            },
+            {
+              "count": 12,
+              "gold": "service_outage",
+              "predicted": "infrastructure_performance"
+            },
+            {
+              "count": 12,
+              "gold": "service_outage",
+              "predicted": "updates_maintenance"
+            },
+            {
+              "count": 11,
+              "gold": "feature_requests",
+              "predicted": "product_information"
+            },
+            {
+              "count": 11,
+              "gold": "service_outage",
+              "predicted": "customer_feedback"
+            },
+            {
+              "count": 10,
+              "gold": "network_connectivity",
+              "predicted": "general_support"
+            },
+            {
+              "count": 10,
+              "gold": "product_information",
+              "predicted": "general_support"
+            },
+            {
+              "count": 10,
+              "gold": "product_information",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 9,
+              "gold": "data_recovery",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 9,
+              "gold": "product_information",
+              "predicted": "updates_maintenance"
+            }
+          ],
+          "failed": 0,
+          "low_tags": [
+            "business_strategy",
+            "data_recovery"
+          ],
+          "macro_f1": 0.49997612961103177,
+          "micro_f1": 0.4969366916269571,
+          "min_tag_f1": 0.14814814814814814,
+          "n": 200,
+          "per_tag_f1": {
+            "account_access": 0.4864864864864865,
+            "analytics_data": 0.31578947368421056,
+            "billing_invoices": 0.9655172413793104,
+            "bug_reports": 0.7407407407407407,
+            "business_strategy": 0.2727272727272727,
+            "customer_feedback": 0.6271186440677966,
+            "data_recovery": 0.14814814814814814,
+            "documentation_training": 0.6329113924050633,
+            "feature_requests": 0.3870967741935483,
+            "general_support": 0.3144654088050315,
+            "hardware_issues": 0.6666666666666667,
+            "infrastructure_performance": 0.3571428571428571,
+            "integration_compatibility": 0.326530612244898,
+            "marketing_campaigns": 0.5172413793103449,
+            "network_connectivity": 0.6153846153846154,
+            "privacy_compliance": 0.5084745762711865,
+            "product_information": 0.3376623376623376,
+            "sales_inquiries": 0.5161290322580646,
+            "security_incidents": 0.4736842105263159,
+            "security_threats": 0.945054945054945,
+            "service_outage": 0.4931506849315068,
+            "updates_maintenance": 0.35135135135135137
+          },
+          "reasons": [
+            "macro F1 0.500 < baseline 0.702 - 0.05",
+            "tags with F1 < 0.3: business_strategy, data_recovery"
+          ],
+          "threshold": 0.05,
+          "trigger": true,
+          "version": "classifier_v2"
+        },
+        "6S": {
+          "confusion": [
+            {
+              "count": 21,
+              "gold": "service_outage",
+              "predicted": "general_support"
+            },
+            {
+              "count": 19,
+              "gold": "feature_requests",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 18,
+              "gold": "customer_feedback",
+              "predicted": "general_support"
+            },
+            {
+              "count": 16,
+              "gold": "feature_requests",
+              "predicted": "general_support"
+            },
+            {
+              "count": 15,
+              "gold": "customer_feedback",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 13,
+              "gold": "customer_feedback",
+              "predicted": "business_strategy"
+            },
+            {
+              "count": 13,
+              "gold": "customer_feedback",
+              "predicted": "marketing_campaigns"
+            },
+            {
+              "count": 13,
+              "gold": "service_outage",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 12,
+              "gold": "data_recovery",
+              "predicted": "general_support"
+            },
+            {
+              "count": 12,
+              "gold": "feature_requests",
+              "predicted": "product_information"
+            },
+            {
+              "count": 11,
+              "gold": "network_connectivity",
+              "predicted": "general_support"
+            },
+            {
+              "count": 11,
+              "gold": "service_outage",
+              "predicted": "infrastructure_performance"
+            },
+            {
+              "count": 10,
+              "gold": "customer_feedback",
+              "predicted": "analytics_data"
+            },
+            {
+              "count": 10,
+              "gold": "product_information",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 9,
+              "gold": "product_information",
+              "predicted": "general_support"
+            }
+          ],
+          "failed": 0,
+          "low_tags": [
+            "data_recovery"
+          ],
+          "macro_f1": 0.49776949901119694,
+          "micro_f1": 0.49584278155706724,
+          "min_tag_f1": 0.16666666666666666,
+          "n": 200,
+          "per_tag_f1": {
+            "account_access": 0.45161290322580644,
+            "analytics_data": 0.3018867924528301,
+            "billing_invoices": 0.9285714285714286,
+            "bug_reports": 0.7818181818181819,
+            "business_strategy": 0.42857142857142855,
+            "customer_feedback": 0.33333333333333337,
+            "data_recovery": 0.16666666666666666,
+            "documentation_training": 0.611764705882353,
+            "feature_requests": 0.3809523809523809,
+            "general_support": 0.32679738562091504,
+            "hardware_issues": 0.6666666666666666,
+            "infrastructure_performance": 0.36000000000000004,
+            "integration_compatibility": 0.3404255319148936,
+            "marketing_campaigns": 0.5357142857142857,
+            "network_connectivity": 0.6285714285714286,
+            "privacy_compliance": 0.5555555555555556,
+            "product_information": 0.33333333333333337,
+            "sales_inquiries": 0.5294117647058824,
+            "security_incidents": 0.48484848484848486,
+            "security_threats": 0.9176470588235294,
+            "service_outage": 0.48,
+            "updates_maintenance": 0.4067796610169491
+          },
+          "reasons": [
+            "macro F1 0.498 < baseline 0.702 - 0.05",
+            "tags with F1 < 0.3: data_recovery"
+          ],
+          "threshold": 0.25,
+          "trigger": true,
+          "version": "classifier_v2"
+        }
+      },
+      "version": "classifier_v2"
+    },
+    "v3": {
+      "baseline": {
+        "macro_f1": 0.7023759394342088,
+        "micro_f1": 0.720136518771331
+      },
+      "models": {
+        "4.1m": {
+          "confusion": [
+            {
+              "count": 19,
+              "gold": "service_outage",
+              "predicted": "general_support"
+            },
+            {
+              "count": 18,
+              "gold": "feature_requests",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 13,
+              "gold": "bug_reports",
+              "predicted": "general_support"
+            },
+            {
+              "count": 13,
+              "gold": "customer_feedback",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 12,
+              "gold": "customer_feedback",
+              "predicted": "product_information"
+            },
+            {
+              "count": 12,
+              "gold": "data_recovery",
+              "predicted": "general_support"
+            },
+            {
+              "count": 12,
+              "gold": "feature_requests",
+              "predicted": "product_information"
+            },
+            {
+              "count": 12,
+              "gold": "network_connectivity",
+              "predicted": "general_support"
+            },
+            {
+              "count": 10,
+              "gold": "feature_requests",
+              "predicted": "general_support"
+            },
+            {
+              "count": 9,
+              "gold": "customer_feedback",
+              "predicted": "analytics_data"
+            },
+            {
+              "count": 9,
+              "gold": "documentation_training",
+              "predicted": "general_support"
+            },
+            {
+              "count": 9,
+              "gold": "network_connectivity",
+              "predicted": "infrastructure_performance"
+            },
+            {
+              "count": 9,
+              "gold": "product_information",
+              "predicted": "general_support"
+            },
+            {
+              "count": 8,
+              "gold": "data_recovery",
+              "predicted": "infrastructure_performance"
+            },
+            {
+              "count": 7,
+              "gold": "bug_reports",
+              "predicted": "updates_maintenance"
+            }
+          ],
+          "failed": 0,
+          "low_tags": [
+            "analytics_data",
+            "data_recovery",
+            "infrastructure_performance"
+          ],
+          "macro_f1": 0.4970067278382473,
+          "micro_f1": 0.49474535165723516,
+          "min_tag_f1": 0.11764705882352941,
+          "n": 200,
+          "per_tag_f1": {
+            "account_access": 0.4827586206896552,
+            "analytics_data": 0.2641509433962264,
+            "billing_invoices": 0.9285714285714286,
+            "bug_reports": 0.6736842105263158,
+            "business_strategy": 0.37209302325581395,
+            "customer_feedback": 0.575,
+            "data_recovery": 0.11764705882352941,
+            "documentation_training": 0.6129032258064515,
+            "feature_requests": 0.4067796610169491,
+            "general_support": 0.3206106870229008,
+            "hardware_issues": 0.6896551724137931,
+            "infrastructure_performance": 0.27906976744186046,
+            "integration_compatibility": 0.36585365853658536,
+            "marketing_campaigns": 0.5116279069767441,
+            "network_connectivity": 0.5882352941176471,
+            "privacy_compliance": 0.6341463414634146,
+            "product_information": 0.3614457831325301,
+            "sales_inquiries": 0.4166666666666667,
+            "security_incidents": 0.5142857142857143,
+            "security_threats": 0.9176470588235294,
+            "service_outage": 0.5263157894736843,
+            "updates_maintenance": 0.37499999999999994
+          },
+          "reasons": [
+            "macro F1 0.497 < baseline 0.702 - 0.05",
+            "tags with F1 < 0.3: analytics_data, data_recovery, infrastructure_performance"
+          ],
+          "threshold": 0.05,
+          "trigger": false,
+          "version": "classifier_v3"
+        },
+        "5.4m": {
+          "confusion": [
+            {
+              "count": 27,
+              "gold": "service_outage",
+              "predicted": "general_support"
+            },
+            {
+              "count": 22,
+              "gold": "bug_reports",
+              "predicted": "general_support"
+            },
+            {
+              "count": 19,
+              "gold": "feature_requests",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 14,
+              "gold": "customer_feedback",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 14,
+              "gold": "data_recovery",
+              "predicted": "general_support"
+            },
+            {
+              "count": 14,
+              "gold": "feature_requests",
+              "predicted": "product_information"
+            },
+            {
+              "count": 14,
+              "gold": "service_outage",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 13,
+              "gold": "bug_reports",
+              "predicted": "updates_maintenance"
+            },
+            {
+              "count": 12,
+              "gold": "customer_feedback",
+              "predicted": "business_strategy"
+            },
+            {
+              "count": 12,
+              "gold": "feature_requests",
+              "predicted": "business_strategy"
+            },
+            {
+              "count": 11,
+              "gold": "bug_reports",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 11,
+              "gold": "service_outage",
+              "predicted": "infrastructure_performance"
+            },
+            {
+              "count": 10,
+              "gold": "customer_feedback",
+              "predicted": "product_information"
+            },
+            {
+              "count": 10,
+              "gold": "feature_requests",
+              "predicted": "general_support"
+            },
+            {
+              "count": 10,
+              "gold": "network_connectivity",
+              "predicted": "general_support"
+            }
+          ],
+          "failed": 0,
+          "low_tags": [
+            "business_strategy",
+            "data_recovery",
+            "general_support",
+            "infrastructure_performance"
+          ],
+          "macro_f1": 0.4857643618402035,
+          "micro_f1": 0.47399702823179796,
+          "min_tag_f1": 0.09090909090909091,
+          "n": 200,
+          "per_tag_f1": {
+            "account_access": 0.5,
+            "analytics_data": 0.31578947368421056,
+            "billing_invoices": 0.9285714285714286,
+            "bug_reports": 0.6046511627906976,
+            "business_strategy": 0.29850746268656714,
+            "customer_feedback": 0.5301204819277109,
+            "data_recovery": 0.09090909090909091,
+            "documentation_training": 0.6493506493506495,
+            "feature_requests": 0.360655737704918,
+            "general_support": 0.2937062937062937,
+            "hardware_issues": 0.75,
+            "infrastructure_performance": 0.2916666666666667,
+            "integration_compatibility": 0.34408602150537637,
+            "marketing_campaigns": 0.5306122448979592,
+            "network_connectivity": 0.6285714285714286,
+            "privacy_compliance": 0.5084745762711865,
+            "product_information": 0.40816326530612246,
+            "sales_inquiries": 0.5,
+            "security_incidents": 0.48484848484848486,
+            "security_threats": 0.9425287356321839,
+            "service_outage": 0.41791044776119407,
+            "updates_maintenance": 0.3076923076923077
+          },
+          "reasons": [
+            "macro F1 0.486 < baseline 0.702 - 0.05",
+            "tags with F1 < 0.3: business_strategy, data_recovery, general_support, infrastructure_performance"
+          ],
+          "threshold": 0.05,
+          "trigger": false,
+          "version": "classifier_v3"
+        },
+        "6L": {
+          "confusion": [
+            {
+              "count": 19,
+              "gold": "feature_requests",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 19,
+              "gold": "service_outage",
+              "predicted": "general_support"
+            },
+            {
+              "count": 18,
+              "gold": "feature_requests",
+              "predicted": "general_support"
+            },
+            {
+              "count": 14,
+              "gold": "data_recovery",
+              "predicted": "general_support"
+            },
+            {
+              "count": 12,
+              "gold": "feature_requests",
+              "predicted": "product_information"
+            },
+            {
+              "count": 11,
+              "gold": "service_outage",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 10,
+              "gold": "feature_requests",
+              "predicted": "business_strategy"
+            },
+            {
+              "count": 10,
+              "gold": "service_outage",
+              "predicted": "infrastructure_performance"
+            },
+            {
+              "count": 10,
+              "gold": "service_outage",
+              "predicted": "updates_maintenance"
+            },
+            {
+              "count": 9,
+              "gold": "network_connectivity",
+              "predicted": "general_support"
+            },
+            {
+              "count": 9,
+              "gold": "product_information",
+              "predicted": "general_support"
+            },
+            {
+              "count": 9,
+              "gold": "product_information",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 8,
+              "gold": "bug_reports",
+              "predicted": "general_support"
+            },
+            {
+              "count": 8,
+              "gold": "customer_feedback",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 8,
+              "gold": "data_recovery",
+              "predicted": "infrastructure_performance"
+            }
+          ],
+          "failed": 0,
+          "low_tags": [
+            "business_strategy",
+            "data_recovery"
+          ],
+          "macro_f1": 0.507614770308524,
+          "micro_f1": 0.5062937062937063,
+          "min_tag_f1": 0.16,
+          "n": 200,
+          "per_tag_f1": {
+            "account_access": 0.5142857142857143,
+            "analytics_data": 0.3103448275862069,
+            "billing_invoices": 0.9333333333333333,
+            "bug_reports": 0.7428571428571428,
+            "business_strategy": 0.2962962962962963,
+            "customer_feedback": 0.6407766990291263,
+            "data_recovery": 0.16,
+            "documentation_training": 0.6419753086419753,
+            "feature_requests": 0.36666666666666664,
+            "general_support": 0.3184713375796178,
+            "hardware_issues": 0.6875,
+            "infrastructure_performance": 0.3076923076923077,
+            "integration_compatibility": 0.3404255319148936,
+            "marketing_campaigns": 0.5263157894736842,
+            "network_connectivity": 0.7027027027027027,
+            "privacy_compliance": 0.5084745762711865,
+            "product_information": 0.3529411764705882,
+            "sales_inquiries": 0.5,
+            "security_incidents": 0.4571428571428571,
+            "security_threats": 0.9555555555555556,
+            "service_outage": 0.5750000000000001,
+            "updates_maintenance": 0.32876712328767127
+          },
+          "reasons": [
+            "macro F1 0.508 < baseline 0.702 - 0.05",
+            "tags with F1 < 0.3: business_strategy, data_recovery"
+          ],
+          "threshold": 0.15,
+          "trigger": false,
+          "version": "classifier_v3"
+        },
+        "6S": {
+          "confusion": [
+            {
+              "count": 19,
+              "gold": "feature_requests",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 19,
+              "gold": "service_outage",
+              "predicted": "general_support"
+            },
+            {
+              "count": 15,
+              "gold": "customer_feedback",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 15,
+              "gold": "feature_requests",
+              "predicted": "general_support"
+            },
+            {
+              "count": 13,
+              "gold": "data_recovery",
+              "predicted": "general_support"
+            },
+            {
+              "count": 12,
+              "gold": "feature_requests",
+              "predicted": "product_information"
+            },
+            {
+              "count": 11,
+              "gold": "customer_feedback",
+              "predicted": "general_support"
+            },
+            {
+              "count": 11,
+              "gold": "service_outage",
+              "predicted": "infrastructure_performance"
+            },
+            {
+              "count": 10,
+              "gold": "network_connectivity",
+              "predicted": "general_support"
+            },
+            {
+              "count": 10,
+              "gold": "service_outage",
+              "predicted": "integration_compatibility"
+            },
+            {
+              "count": 9,
+              "gold": "product_information",
+              "predicted": "general_support"
+            },
+            {
+              "count": 8,
+              "gold": "customer_feedback",
+              "predicted": "analytics_data"
+            },
+            {
+              "count": 8,
+              "gold": "customer_feedback",
+              "predicted": "business_strategy"
+            },
+            {
+              "count": 8,
+              "gold": "customer_feedback",
+              "predicted": "marketing_campaigns"
+            },
+            {
+              "count": 8,
+              "gold": "customer_feedback",
+              "predicted": "product_information"
+            }
+          ],
+          "failed": 0,
+          "low_tags": [
+            "data_recovery"
+          ],
+          "macro_f1": 0.49447422763237137,
+          "micro_f1": 0.4984939759036145,
+          "min_tag_f1": 0.15384615384615385,
+          "n": 200,
+          "per_tag_f1": {
+            "account_access": 0.32,
+            "analytics_data": 0.30769230769230765,
+            "billing_invoices": 0.9285714285714286,
+            "bug_reports": 0.8113207547169811,
+            "business_strategy": 0.38095238095238093,
+            "customer_feedback": 0.4788732394366197,
+            "data_recovery": 0.15384615384615385,
+            "documentation_training": 0.6341463414634146,
+            "feature_requests": 0.3870967741935483,
+            "general_support": 0.3129251700680272,
+            "hardware_issues": 0.7142857142857143,
+            "infrastructure_performance": 0.3137254901960784,
+            "integration_compatibility": 0.35555555555555557,
+            "marketing_campaigns": 0.5263157894736842,
+            "network_connectivity": 0.611111111111111,
+            "privacy_compliance": 0.5263157894736842,
+            "product_information": 0.3116883116883117,
+            "sales_inquiries": 0.48484848484848486,
+            "security_incidents": 0.48484848484848486,
+            "security_threats": 0.9176470588235294,
+            "service_outage": 0.55,
+            "updates_maintenance": 0.36666666666666664
+          },
+          "reasons": [
+            "macro F1 0.494 < baseline 0.702 - 0.05",
+            "tags with F1 < 0.3: data_recovery"
+          ],
+          "threshold": 0.2,
+          "trigger": false,
+          "version": "classifier_v3"
+        }
+      },
+      "version": "classifier_v3"
+    }
+  },
+  "routers": {
+    "configs": {
+      "A-4.1m": {
+        "chosen": "union",
+        "model": "4.1m",
+        "stats": {
+          "baseline": {
+            "classification_cost_usd": 0.0,
+            "emails": 219,
+            "recall": 0.9416153547128143,
+            "recall_routable": 0.7676729703045491,
+            "tokens": 1462.9817351598174
+          },
+          "llm": {
+            "classification_cost_usd": 0.0007687479452054795,
+            "emails": 219,
+            "recall": 0.9486933095005958,
+            "recall_routable": 0.7400698716488191,
+            "tokens": 1661.4429223744291
+          },
+          "union": {
+            "classification_cost_usd": 0.0007687479452054795,
+            "emails": 219,
+            "recall": 0.9749242630434581,
+            "recall_routable": 0.8797941824257614,
+            "tokens": 1849.662100456621
+          }
+        }
+      },
+      "A-5.4m": {
+        "chosen": "union",
+        "model": "5.4m",
+        "stats": {
+          "baseline": {
+            "classification_cost_usd": 0.0,
+            "emails": 219,
+            "recall": 0.9416153547128143,
+            "recall_routable": 0.7676729703045491,
+            "tokens": 1462.9817351598174
+          },
+          "llm": {
+            "classification_cost_usd": 0.0010809412328767125,
+            "emails": 219,
+            "recall": 0.9390446254011291,
+            "recall_routable": 0.6942963469279259,
+            "tokens": 1574.3150684931506
+          },
+          "union": {
+            "classification_cost_usd": 0.0010809412328767125,
+            "emails": 219,
+            "recall": 0.9740196471710744,
+            "recall_routable": 0.885091516670464,
+            "tokens": 1753.3424657534247
+          }
+        }
+      },
+      "A-6L": {
+        "chosen": "union",
+        "model": "6L",
+        "stats": {
+          "baseline": {
+            "classification_cost_usd": 0.0,
+            "emails": 219,
+            "recall": 0.9416153547128143,
+            "recall_routable": 0.7676729703045491,
+            "tokens": 1462.9817351598174
+          },
+          "llm": {
+            "classification_cost_usd": 5.7816940639269414e-05,
+            "emails": 219,
+            "recall": 0.9518156868224724,
+            "recall_routable": 0.7626224652540441,
+            "tokens": 1630.1187214611873
+          },
+          "union": {
+            "classification_cost_usd": 5.7816940639269414e-05,
+            "emails": 219,
+            "recall": 0.9766495298976532,
+            "recall_routable": 0.8935558593453331,
+            "tokens": 1769.7762557077626
+          }
+        }
+      },
+      "A-6S": {
+        "chosen": "llm",
+        "model": "6S",
+        "stats": {
+          "baseline": {
+            "classification_cost_usd": 0.0,
+            "emails": 219,
+            "recall": 0.9416153547128143,
+            "recall_routable": 0.7676729703045491,
+            "tokens": 1462.9817351598174
+          },
+          "llm": {
+            "classification_cost_usd": 0.0016854639269406394,
+            "emails": 219,
+            "recall": 0.9591002077451884,
+            "recall_routable": 0.7977367661578187,
+            "tokens": 1679.5890410958905
+          },
+          "union": {
+            "classification_cost_usd": 0.0016854639269406394,
+            "emails": 219,
+            "recall": 0.9777247022258474,
+            "recall_routable": 0.8961874382927013,
+            "tokens": 1790.5890410958905
+          }
+        }
+      }
+    },
+    "rule": {
+      "candidates": [
+        "llm",
+        "baseline",
+        "union"
+      ],
+      "max_tag_sections": 4,
+      "recall_margin": 0.02
+    }
+  },
+  "selection": {
+    "4.1m": {
+      "candidates": {
+        "classifier_v1": 0.4888034594554162,
+        "classifier_v2": 0.4977529649466691,
+        "classifier_v3": 0.4970067278382473
+      },
+      "dev_a_macro_f1": 0.4977529649466691,
+      "version": "classifier_v2"
+    },
+    "5.4m": {
+      "candidates": {
+        "classifier_v1": 0.4696486230239771,
+        "classifier_v2": 0.48182947547028443,
+        "classifier_v3": 0.4857643618402035
+      },
+      "dev_a_macro_f1": 0.4857643618402035,
+      "version": "classifier_v3"
+    },
+    "6L": {
+      "candidates": {
+        "classifier_v1": 0.4803238074083712,
+        "classifier_v2": 0.49997612961103177,
+        "classifier_v3": 0.507614770308524
+      },
+      "dev_a_macro_f1": 0.507614770308524,
+      "version": "classifier_v3"
+    },
+    "6S": {
+      "candidates": {
+        "classifier_v1": 0.46051615551336184,
+        "classifier_v2": 0.49776949901119694,
+        "classifier_v3": 0.49447422763237137
+      },
+      "dev_a_macro_f1": 0.49776949901119694,
+      "version": "classifier_v2"
+    }
+  },
+  "spend_usd": {
+    "anthropic": 11.925964849999984,
+    "openai": 3.626308559999998
+  },
+  "versions": {
+    "classifier_v2": {
+      "base": "classifier_v1",
+      "changed": {
+        "account_access": "Use for account management, login problems and access permissions, including requests to review, adjust or change a customer's account. Typical requests are password or login trouble, permission changes and account updates. It is often paired with billing_invoices when the account is mentioned in a billing matter, but the billing question itself belongs to billing_invoices.",
+        "analytics_data": "Use for questions and issues about data analytics, reporting, data insights, data accuracy and algorithms, such as inaccurate investment insights, data discrepancies or upgrading analytics tools. Typical requests concern how analytics work or why analytical output is wrong. General inquiries or opinions about services, which fit customer_feedback, do not belong here unless the analytics itself is the subject.",
+        "customer_feedback": "Use for tickets where the customer gives or invites feedback, opinions, comments or reviews, or sends a general inquiry that annotators treated as feedback about the company's offerings. Typical examples are comments on a service or an information request about services. Marketing, brand or growth strategy topics belong to business_strategy, and technical problems connecting systems belong to integration_compatibility.",
+        "data_recovery": "Use when the ticket involves backups or recovery: restoring lost, corrupted or inconsistent data or systems, backup setup or failures, and recovery after a problem such as an upgrade or integration fault. Typical requests are to restore data, reconcile or repair data after an incident, or confirm backups exist. Generic calls for help or troubleshooting belong to general_support, and server, caching or performance tuning belongs to infrastructure_performance.",
+        "general_support": "Use when the customer simply asks support for assistance, guidance, technical help or troubleshooting, often as a generic request on top of a more specific topic such as product details, billing or integration instructions. Typical wording is 'please assist', 'seeking guidance' or 'need technical support'. Reports that a service is down or disrupted belong to service_outage, and restoring lost data belongs to data_recovery.",
+        "infrastructure_performance": "Use for servers, databases, caching, system configuration, scalability and performance optimization, including slowness or delays, and best-practice setup of search or data stores. Typical requests are tuning performance, configuring a system or planning capacity. Services being fully down or unavailable belong to service_outage, and restoring lost data or backups belongs to data_recovery.",
+        "product_information": "Use for general questions about what a product, software, SaaS, cloud platform or technology service is, does or requires, such as options, system requirements and performance guidance for a named product. Opinions, comments or reviews belong to customer_feedback, and asking for new or improved functionality belongs to feature_requests."
+      },
+      "contrastive": [
+        {
+          "body": "Our marketing agency's digital campaigns are not performing well across several platforms. We have attempted troubleshooting steps such as auditing platforms, reconnecting accounts, updating software, and adjusting campaign settings, which have resulted in some improvements. We suspect there may be integration errors or misconfigurations. Kindly assist us in resolving this issue to enhance campaign effectiveness.",
+          "subject": "Support Needed for Digital Campaign Performance Issues",
+          "tags": [
+            "data_recovery",
+            "service_outage"
+          ],
+          "ticket_id": "T004809"
+        },
+        {
+          "body": "Customer Support: The digital campaigns managed by our marketing agency have experienced unexpected declines in engagement and conversions, potentially due to recent changes in the platform's algorithms. Our initial troubleshooting steps included modifying ad content, adjusting target demographics, and increasing the budget, but these did not restore previous performance levels. Despite our efforts, the campaigns have not regained their prior success. We are concerned that there may be an ...",
+          "subject": "Assistance with Marketing Agency Campaign Performance Issues",
+          "tags": [
+            "data_recovery",
+            "security_threats",
+            "service_outage"
+          ],
+          "ticket_id": "T001002"
+        },
+        {
+          "body": "Customer Support, I am reaching out to highlight an issue with our financial firm's investment insights, which appear to be inaccurate. Despite our efforts to recalibrate the models and review data sources, the problem remains unresolved. We have tried multiple approaches to fix the issue, but unfortunately, no solution has been found. These inaccurate insights are causing significant disruptions to our business operations, and we are concerned that outdated data models may be the cause. We ...",
+          "subject": "Financial Institution Support Inquiry",
+          "tags": [
+            "analytics_data",
+            "business_strategy",
+            "general_support",
+            "service_outage"
+          ],
+          "ticket_id": "T006139"
+        },
+        {
+          "body": "Dear Customer Support, I am seeking comprehensive details about your product options. Would you be able to supply the relevant information about the services you offer? Your assistance would be greatly appreciated. Thanks in advance.",
+          "subject": "Inquiry for Product Information",
+          "tags": [
+            "customer_feedback",
+            "general_support",
+            "product_information"
+          ],
+          "ticket_id": "T000289"
+        },
+        {
+          "body": "Dear Customer Support, I am seeking guidance on integrating billing payment functionalities within HubSpot CRM and Cassandra 4.0 analytics. Could you provide comprehensive instructions and resources to accomplish this? I would also appreciate details on compatibility, setup prerequisites, and any potential limitations. If there are specific configurations or workarounds I should be aware of, please inform me. I look forward to your response and to finding a solution that meets our integration ...",
+          "subject": "Billing Support Inquiry",
+          "tags": [
+            "billing_invoices",
+            "documentation_training",
+            "general_support"
+          ],
+          "ticket_id": "T007457"
+        },
+        {
+          "body": "The client has reported unexpected discrepancies in their billing statements. A potential cause might be an error in system integration following the recent upgrade of the analytics platform. An initial assessment has been performed; manual invoice reconciliation was attempted but was unsuccessful. Further investigation is required to resolve this issue. Kindly assist as soon as possible to correct the discrepancies and prevent similar problems in the future.",
+          "subject": "Billing Discrepancy Report",
+          "tags": [
+            "billing_invoices",
+            "data_recovery",
+            "service_outage"
+          ],
+          "ticket_id": "T002520"
+        },
+        {
+          "body": "Facing challenges with the integration of project management software report writing. The software, specifically IBM SPSS Statistics 28 and Laravel 8, is encountering integration difficulties. Despite updates to the software, the issues remain unresolved. I've checked the documentation and forums but haven't found a solution. I would greatly appreciate your assistance in resolving this issue as soon as possible. Please inform me of any additional steps needed for troubleshooting. I am available ...",
+          "subject": "Concerns About Software Integration Tools",
+          "tags": [
+            "customer_feedback",
+            "documentation_training",
+            "feature_requests"
+          ],
+          "ticket_id": "T026051"
+        },
+        {
+          "body": "Customer Support, I hope this message finds you well. I am inquiring about the investment optimization services that utilize data analytics. Could you provide more information on how your team uses data to optimize investment portfolios? Specifically, which data points are analyzed to inform investment decisions? I would greatly appreciate any additional details you can provide about the services. Thank you for your time and assistance. I look forward to hearing back from you soon.",
+          "subject": "Investment Information",
+          "tags": [
+            "customer_feedback",
+            "sales_inquiries"
+          ],
+          "ticket_id": "T022299"
+        }
+      ],
+      "definitions": {
+        "account_access": "Use for account management, login problems and access permissions, including requests to review, adjust or change a customer's account. Typical requests are password or login trouble, permission changes and account updates. It is often paired with billing_invoices when the account is mentioned in a billing matter, but the billing question itself belongs to billing_invoices.",
+        "analytics_data": "Use for questions and issues about data analytics, reporting, data insights, data accuracy and algorithms, such as inaccurate investment insights, data discrepancies or upgrading analytics tools. Typical requests concern how analytics work or why analytical output is wrong. General inquiries or opinions about services, which fit customer_feedback, do not belong here unless the analytics itself is the subject.",
+        "billing_invoices": "Questions about invoices, charges, billing discrepancies, subscriptions and financial statements. This theme also includes payments, refunds and returns.",
+        "bug_reports": "Reports of software defects, errors, crashes and conflicts between software components that make a product behave incorrectly.",
+        "business_strategy": "Strategic and business-development topics such as growth, brand building, investment, digital strategy, workflow, project management and staffing.",
+        "customer_feedback": "Use for tickets where the customer gives or invites feedback, opinions, comments or reviews, or sends a general inquiry that annotators treated as feedback about the company's offerings. Typical examples are comments on a service or an information request about services. Marketing, brand or growth strategy topics belong to business_strategy, and technical problems connecting systems belong to integration_compatibility.",
+        "data_recovery": "Use when the ticket involves backups or recovery: restoring lost, corrupted or inconsistent data or systems, backup setup or failures, and recovery after a problem such as an upgrade or integration fault. Typical requests are to restore data, reconcile or repair data after an incident, or confirm backups exist. Generic calls for help or troubleshooting belong to general_support, and server, caching or performance tuning belongs to infrastructure_performance.",
+        "documentation_training": "Requests for manuals, documentation, how-to guidance, training and best practices.",
+        "feature_requests": "Requests for new features, functionality or improvements to existing products.",
+        "general_support": "Use when the customer simply asks support for assistance, guidance, technical help or troubleshooting, often as a generic request on top of a more specific topic such as product details, billing or integration instructions. Typical wording is 'please assist', 'seeking guidance' or 'need technical support'. Reports that a service is down or disrupted belong to service_outage, and restoring lost data belongs to data_recovery.",
+        "hardware_issues": "Problems and questions about physical devices and their firmware.",
+        "infrastructure_performance": "Use for servers, databases, caching, system configuration, scalability and performance optimization, including slowness or delays, and best-practice setup of search or data stores. Typical requests are tuning performance, configuring a system or planning capacity. Services being fully down or unavailable belong to service_outage, and restoring lost data or backups belongs to data_recovery.",
+        "integration_compatibility": "Connecting products with other systems through APIs, data integration and synchronization, and compatibility questions.",
+        "marketing_campaigns": "Marketing, advertising, social media, content, audience engagement and campaign topics.",
+        "network_connectivity": "Problems or questions about network performance, connections and network protocols.",
+        "privacy_compliance": "Questions about data protection, privacy, confidentiality, encryption, regulatory compliance and the handling of sensitive healthcare data.",
+        "product_information": "Use for general questions about what a product, software, SaaS, cloud platform or technology service is, does or requires, such as options, system requirements and performance guidance for a named product. Opinions, comments or reviews belong to customer_feedback, and asking for new or improved functionality belongs to feature_requests.",
+        "sales_inquiries": "Pre-purchase questions, sales leads, quotes, pricing, discounts and cost enquiries.",
+        "security_incidents": "Reports of data breaches and security incidents, including investigations and the alerts or notifications they trigger.",
+        "security_threats": "Questions and reports about cybersecurity threats such as viruses, malware and vulnerabilities, and about protective measures like firewalls.",
+        "service_outage": "Reports of services being down, interrupted or unavailable.",
+        "updates_maintenance": "Software updates, patches and scheduled maintenance."
+      },
+      "models": [
+        "4.1m",
+        "5.4m",
+        "6L",
+        "6S"
+      ],
+      "weak_tags": [
+        "data_recovery",
+        "general_support",
+        "customer_feedback",
+        "analytics_data",
+        "infrastructure_performance",
+        "product_information",
+        "account_access"
+      ]
+    },
+    "classifier_v3": {
+      "base": "classifier_v2",
+      "changed": {
+        "business_strategy": "Use for strategic and business-development topics such as growth, brand building and expansion, investment, digital strategy, workflow, project management, HR and staffing. Typical requests seek strategic direction or planning for the company's growth or operations. Feedback or reviews on how a campaign or service performed belong to customer_feedback, and requests for new or improved product functionality belong to feature_requests.",
+        "data_recovery": "Use when backups or recovery are part of the issue: restoring lost, corrupted or inconsistent data or systems, setting up or checking backups, and recovering after a fault such as a failed update, integration or security incident. Typical requests are to restore or repair data, reconcile records after an incident, or confirm backups exist. Plain requests for help or troubleshooting with no recovery or backup element belong to general_support, and connection or sync setup questions belong to integration_compatibility.",
+        "general_support": "Use when the customer makes a generic request for assistance, guidance, technical help or troubleshooting, usually layered on a more specific topic such as billing, product details or an integration. Typical wording is 'please assist', 'seeking guidance' or 'need technical support'. A report that a service is down, failing or disrupted belongs to service_outage, and asking for new or improved functionality belongs to feature_requests, even when the customer also asks for help.",
+        "infrastructure_performance": "Use for servers, databases, caching, system configuration, scalability and performance optimization, including slowness, delays, re-indexing and best-practice setup of data stores or hosting. Typical requests are tuning performance, configuring a system or planning capacity. Services being fully down, unavailable or critically disrupted belong to service_outage, and restoring lost data or backups belongs to data_recovery.",
+        "product_information": "Use for general questions about what a named product, software, SaaS, cloud platform or technology service is, does, requires or supports, such as options, system requirements, integration details or best-practice guidance for using it. Opinions, comments or reviews belong to customer_feedback, and requests for new or improved functionality belong to feature_requests."
+      },
+      "contrastive": [
+        {
+          "body": "Our marketing agency's digital campaigns are not performing well across several platforms. We have attempted troubleshooting steps such as auditing platforms, reconnecting accounts, updating software, and adjusting campaign settings, which have resulted in some improvements. We suspect there may be integration errors or misconfigurations. Kindly assist us in resolving this issue to enhance campaign effectiveness.",
+          "subject": "Support Needed for Digital Campaign Performance Issues",
+          "tags": [
+            "data_recovery",
+            "service_outage"
+          ],
+          "ticket_id": "T004809"
+        },
+        {
+          "body": "Customer Support: The digital campaigns managed by our marketing agency have experienced unexpected declines in engagement and conversions, potentially due to recent changes in the platform's algorithms. Our initial troubleshooting steps included modifying ad content, adjusting target demographics, and increasing the budget, but these did not restore previous performance levels. Despite our efforts, the campaigns have not regained their prior success. We are concerned that there may be an ...",
+          "subject": "Assistance with Marketing Agency Campaign Performance Issues",
+          "tags": [
+            "data_recovery",
+            "security_threats",
+            "service_outage"
+          ],
+          "ticket_id": "T001002"
+        },
+        {
+          "body": "Customer Support, I am reaching out to highlight an issue with our financial firm's investment insights, which appear to be inaccurate. Despite our efforts to recalibrate the models and review data sources, the problem remains unresolved. We have tried multiple approaches to fix the issue, but unfortunately, no solution has been found. These inaccurate insights are causing significant disruptions to our business operations, and we are concerned that outdated data models may be the cause. We ...",
+          "subject": "Financial Institution Support Inquiry",
+          "tags": [
+            "analytics_data",
+            "business_strategy",
+            "general_support",
+            "service_outage"
+          ],
+          "ticket_id": "T006139"
+        },
+        {
+          "body": "Dear Customer Support, I am seeking comprehensive details about your product options. Would you be able to supply the relevant information about the services you offer? Your assistance would be greatly appreciated. Thanks in advance.",
+          "subject": "Inquiry for Product Information",
+          "tags": [
+            "customer_feedback",
+            "general_support",
+            "product_information"
+          ],
+          "ticket_id": "T000289"
+        },
+        {
+          "body": "Dear Customer Support, I am seeking guidance on integrating billing payment functionalities within HubSpot CRM and Cassandra 4.0 analytics. Could you provide comprehensive instructions and resources to accomplish this? I would also appreciate details on compatibility, setup prerequisites, and any potential limitations. If there are specific configurations or workarounds I should be aware of, please inform me. I look forward to your response and to finding a solution that meets our integration ...",
+          "subject": "Billing Support Inquiry",
+          "tags": [
+            "billing_invoices",
+            "documentation_training",
+            "general_support"
+          ],
+          "ticket_id": "T007457"
+        },
+        {
+          "body": "The client has reported unexpected discrepancies in their billing statements. A potential cause might be an error in system integration following the recent upgrade of the analytics platform. An initial assessment has been performed; manual invoice reconciliation was attempted but was unsuccessful. Further investigation is required to resolve this issue. Kindly assist as soon as possible to correct the discrepancies and prevent similar problems in the future.",
+          "subject": "Billing Discrepancy Report",
+          "tags": [
+            "billing_invoices",
+            "data_recovery",
+            "service_outage"
+          ],
+          "ticket_id": "T002520"
+        },
+        {
+          "body": "Facing challenges with the integration of project management software report writing. The software, specifically IBM SPSS Statistics 28 and Laravel 8, is encountering integration difficulties. Despite updates to the software, the issues remain unresolved. I've checked the documentation and forums but haven't found a solution. I would greatly appreciate your assistance in resolving this issue as soon as possible. Please inform me of any additional steps needed for troubleshooting. I am available ...",
+          "subject": "Concerns About Software Integration Tools",
+          "tags": [
+            "customer_feedback",
+            "documentation_training",
+            "feature_requests"
+          ],
+          "ticket_id": "T026051"
+        },
+        {
+          "body": "Customer Support, I hope this message finds you well. I am inquiring about the investment optimization services that utilize data analytics. Could you provide more information on how your team uses data to optimize investment portfolios? Specifically, which data points are analyzed to inform investment decisions? I would greatly appreciate any additional details you can provide about the services. Thank you for your time and assistance. I look forward to hearing back from you soon.",
+          "subject": "Investment Information",
+          "tags": [
+            "customer_feedback",
+            "sales_inquiries"
+          ],
+          "ticket_id": "T022299"
+        },
+        {
+          "body": "Customer Support, reporting an issue with data analytics platform investment optimization. Experiencing sporadic delays, possibly linked to recent multi-product updates. Initial troubleshooting included system reboots and network stability checks, efforts to resolve the problem. Diagnostics are required to pinpoint the root cause. We would appreciate your assistance in further investigating this matter. Please provide any additional information that could support our investigation.",
+          "subject": "",
+          "tags": [
+            "data_recovery",
+            "network_connectivity",
+            "service_outage"
+          ],
+          "ticket_id": "T009359"
+        },
+        {
+          "body": "The incident involves unauthorized access attempts to medical data, which may be due to a weak firewall configuration. Measures have been taken to tighten access controls and update security protocols, but ongoing vulnerabilities are still a concern.",
+          "subject": "Unauthorized Access Attempts on Medical Data",
+          "tags": [
+            "bug_reports",
+            "data_recovery",
+            "network_connectivity",
+            "security_threats"
+          ],
+          "ticket_id": "T020906"
+        },
+        {
+          "body": "Recently encountered an unexpected billing error on the latest invoice. This might be due to recent changes in our service agreements. Having already reviewed the invoice and contacted customer support, we would greatly appreciate it if you could look into the matter and provide a revised invoice. Please let us know if there is any additional information needed. We look forward to hearing back from you soon.",
+          "subject": "",
+          "tags": [
+            "account_access",
+            "billing_invoices",
+            "general_support",
+            "security_incidents"
+          ],
+          "ticket_id": "T026637"
+        },
+        {
+          "body": "Customer Support, I am submitting a request to modify the integration of data analytics tools to enhance investment strategies across various software and hardware platforms. The current system's limited capacity to deliver real-time analytics insights impairs our ability to make well-informed investment choices. By integrating advanced data analytics tools, we aim to gain a thorough understanding of market trends, enabling data-driven decisions that can propel business growth. Additionally, ...",
+          "subject": "",
+          "tags": [
+            "analytics_data",
+            "feature_requests",
+            "general_support",
+            "hardware_issues",
+            "infrastructure_performance",
+            "product_information"
+          ],
+          "ticket_id": "T005721"
+        },
+        {
+          "body": "Dear Customer Support, I am reaching out to inquire about billing information, payment options, and services related to the listed tech products. Could you please provide a detailed breakdown of the costs associated with the products and the available payment methods? I would also appreciate it if you could include any applicable discounts or promotions I might be eligible for. Additionally, please inform me of any extra fees or charges that I should be aware of. I look forward to your response ...",
+          "subject": "Requested Billing Details Needed",
+          "tags": [
+            "billing_invoices",
+            "general_support",
+            "marketing_campaigns",
+            "product_information",
+            "sales_inquiries"
+          ],
+          "ticket_id": "T008467"
+        },
+        {
+          "body": "A critical outage has disrupted the investment optimization processes in the fintech firm's data analytics system, occurring unexpectedly. The potential cause is identified as server overload and a software bug.",
+          "subject": "Fintech Firm's Data Analytics System Experiencing Critical Outage",
+          "tags": [
+            "bug_reports",
+            "hardware_issues",
+            "service_outage"
+          ],
+          "ticket_id": "T005465"
+        },
+        {
+          "body": "Seeking advice on safeguarding healthcare information utilizing IBM Cloud Ansible. Kindly share best practices, recommendations, and implementation strategies.",
+          "subject": "Protecting Healthcare Data on IBM Cloud",
+          "tags": [
+            "business_strategy",
+            "documentation_training",
+            "privacy_compliance",
+            "product_information",
+            "security_threats"
+          ],
+          "ticket_id": "T006594"
+        },
+        {
+          "body": "Reporting an issue with the marketing agency's digital tools used for writing reports. The tools are experiencing intermittent failures, which are obstructing efforts to grow the brand. We suspect the problem may be caused by software conflicts or outdated versions. Attempts to resolve the issue by rebooting systems and updating applications have been unsuccessful. We would greatly appreciate your assistance in resolving this problem. Could you please offer guidance on troubleshooting and ...",
+          "subject": "",
+          "tags": [
+            "bug_reports",
+            "general_support",
+            "product_information",
+            "updates_maintenance"
+          ],
+          "ticket_id": "T006281"
+        }
+      ],
+      "definitions": {
+        "account_access": "Use for account management, login problems and access permissions, including requests to review, adjust or change a customer's account. Typical requests are password or login trouble, permission changes and account updates. It is often paired with billing_invoices when the account is mentioned in a billing matter, but the billing question itself belongs to billing_invoices.",
+        "analytics_data": "Use for questions and issues about data analytics, reporting, data insights, data accuracy and algorithms, such as inaccurate investment insights, data discrepancies or upgrading analytics tools. Typical requests concern how analytics work or why analytical output is wrong. General inquiries or opinions about services, which fit customer_feedback, do not belong here unless the analytics itself is the subject.",
+        "billing_invoices": "Questions about invoices, charges, billing discrepancies, subscriptions and financial statements. This theme also includes payments, refunds and returns.",
+        "bug_reports": "Reports of software defects, errors, crashes and conflicts between software components that make a product behave incorrectly.",
+        "business_strategy": "Use for strategic and business-development topics such as growth, brand building and expansion, investment, digital strategy, workflow, project management, HR and staffing. Typical requests seek strategic direction or planning for the company's growth or operations. Feedback or reviews on how a campaign or service performed belong to customer_feedback, and requests for new or improved product functionality belong to feature_requests.",
+        "customer_feedback": "Use for tickets where the customer gives or invites feedback, opinions, comments or reviews, or sends a general inquiry that annotators treated as feedback about the company's offerings. Typical examples are comments on a service or an information request about services. Marketing, brand or growth strategy topics belong to business_strategy, and technical problems connecting systems belong to integration_compatibility.",
+        "data_recovery": "Use when backups or recovery are part of the issue: restoring lost, corrupted or inconsistent data or systems, setting up or checking backups, and recovering after a fault such as a failed update, integration or security incident. Typical requests are to restore or repair data, reconcile records after an incident, or confirm backups exist. Plain requests for help or troubleshooting with no recovery or backup element belong to general_support, and connection or sync setup questions belong to integration_compatibility.",
+        "documentation_training": "Requests for manuals, documentation, how-to guidance, training and best practices.",
+        "feature_requests": "Requests for new features, functionality or improvements to existing products.",
+        "general_support": "Use when the customer makes a generic request for assistance, guidance, technical help or troubleshooting, usually layered on a more specific topic such as billing, product details or an integration. Typical wording is 'please assist', 'seeking guidance' or 'need technical support'. A report that a service is down, failing or disrupted belongs to service_outage, and asking for new or improved functionality belongs to feature_requests, even when the customer also asks for help.",
+        "hardware_issues": "Problems and questions about physical devices and their firmware.",
+        "infrastructure_performance": "Use for servers, databases, caching, system configuration, scalability and performance optimization, including slowness, delays, re-indexing and best-practice setup of data stores or hosting. Typical requests are tuning performance, configuring a system or planning capacity. Services being fully down, unavailable or critically disrupted belong to service_outage, and restoring lost data or backups belongs to data_recovery.",
+        "integration_compatibility": "Connecting products with other systems through APIs, data integration and synchronization, and compatibility questions.",
+        "marketing_campaigns": "Marketing, advertising, social media, content, audience engagement and campaign topics.",
+        "network_connectivity": "Problems or questions about network performance, connections and network protocols.",
+        "privacy_compliance": "Questions about data protection, privacy, confidentiality, encryption, regulatory compliance and the handling of sensitive healthcare data.",
+        "product_information": "Use for general questions about what a named product, software, SaaS, cloud platform or technology service is, does, requires or supports, such as options, system requirements, integration details or best-practice guidance for using it. Opinions, comments or reviews belong to customer_feedback, and requests for new or improved functionality belong to feature_requests.",
+        "sales_inquiries": "Pre-purchase questions, sales leads, quotes, pricing, discounts and cost enquiries.",
+        "security_incidents": "Reports of data breaches and security incidents, including investigations and the alerts or notifications they trigger.",
+        "security_threats": "Questions and reports about cybersecurity threats such as viruses, malware and vulnerabilities, and about protective measures like firewalls.",
+        "service_outage": "Reports of services being down, interrupted or unavailable.",
+        "updates_maintenance": "Software updates, patches and scheduled maintenance."
+      },
+      "models": [
+        "4.1m",
+        "5.4m",
+        "6L",
+        "6S"
+      ],
+      "weak_tags": [
+        "data_recovery",
+        "general_support",
+        "product_information",
+        "infrastructure_performance",
+        "business_strategy"
+      ]
+    }
+  }
+}

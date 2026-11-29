@@ -1,0 +1,24 @@
+{
+  "baseline_model_sha256": "57d979174855fc940deb8de5b547abceec824bca31547ef8530d354a5dfbfabf",
+  "fewshot_sha256": "2546027805ed402fcf8c7519eac2783ab0c0a6c72e06fef8f2821c96b2879066",
+  "prompts": {
+    "classifier_refine_v1": "ea0485bb3421fbbe6f401151302fbe13ae4505afc3be3641ad3e2b1adfe3814a",
+    "classifier_v1": "63bb7424aa3008efdf3154309f14e0ba49f30d6b58cfb6b249774dea648f0931",
+    "classifier_v2": "c7dfce5d968e89092ffe2a1d502f705ef850de6ccb7f3475ff4ec7920c6f8fda",
+    "classifier_v3": "f47ba19b176c78a44b280645b3987081c4d21a84b75d7113b0495060431dd5ae"
+  },
+  "routers_sha256": "c5187af1e93581e4d77d123752227e79dd14b5e2a911d1a830e1b3ca8b789091",
+  "selected": {
+    "4.1m": "classifier_v2",
+    "5.4m": "classifier_v3",
+    "6L": "classifier_v3",
+    "6S": "classifier_v2"
+  },
+  "thresholds": {
+    "4.1m": "9b2a42fdfcab86501f13e747b9b047c78dce225f6a2c14346c7ad514661659b7",
+    "5.4m": "fe037bc86ddff2c2370721c7cab2abf8cdfb96249376289d3be219815d2a8084",
+    "6L": "04b44b47e1c026719469cc095b483e03b27afde1b993fdeb05662850bf09f13b",
+    "6S": "e667943b0410164a522cd35ab3bd496d7338577267cfae142fa21f54bc917407"
+  },
+  "versions_sha256": "c1acc86ad4c4ec486a7e216a26854818a5c5051686fbc31481582f36d5d661f5"
+}

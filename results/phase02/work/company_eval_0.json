@@ -1,0 +1,59 @@
+{
+  "company": {
+    "attempt": 0,
+    "parsed": {
+      "channels": [
+        "E-mail",
+        "Phone",
+        "Web portal",
+        "Live chat"
+      ],
+      "departments": [
+        {
+          "name": "Customer Support",
+          "scope": "Handles the queues Billing and Payments, Customer Service, General Inquiry, IT Support, Product Support, Returns and Exchanges, Service Outages and Maintenance, and Technical Support."
+        },
+        {
+          "name": "Human Resources",
+          "scope": "Handles internal people matters such as recruitment, employment questions, team organisation and workplace communication."
+        },
+        {
+          "name": "Sales and Pre-Sales",
+          "scope": "Handles pre-purchase questions on product and service scope, pricing and plans, discounts, trials, demos, case studies and onboarding."
+        }
+      ],
+      "name": "Quillmere Digital Solutions",
+      "one_line_profile": "Quillmere Digital Solutions sells SaaS, analytics, marketing, healthcare IT, networking and security products and services to business and consumer customers.",
+      "opening_hours": "Monday to Friday, 08:00 to 18:00 CET (Central European Time), closed on public holidays; critical outage and security incidents can be reported through the web portal at any time.",
+      "product_lines": [
+        {
+          "description": "A scalable SaaS project management platform with dashboards, team collaboration features and integrations with common developer, database and business tools.",
+          "name": "Taskwell Cloud"
+        },
+        {
+          "description": "Data analytics, machine learning and investment optimization tools with visualization, reporting and data pipeline connectors.",
+          "name": "Insightforge Analytics"
+        },
+        {
+          "description": "Digital marketing and brand growth services plus marketing automation, email marketing and social media management platforms.",
+          "name": "Campaign Lift"
+        },
+        {
+          "description": "Healthcare IT offerings including electronic medical record and imaging integration, secure medical data storage and compliance tooling.",
+          "name": "MedBridge Secure"
+        },
+        {
+          "description": "Networking and security products such as routers, mesh Wi-Fi systems, switches, firewalls, VPN and antivirus software.",
+          "name": "NetGuard Edge"
+        },
+        {
+          "description": "Consumer and office hardware such as projectors, VR headsets, sound cards, smart home devices and IoT sensors.",
+          "name": "Quillmere Devices"
+        }
+      ],
+      "profile_markdown": "# Quillmere Digital Solutions\n\n## Sector\nTechnology products and IT services: software, cloud and SaaS, hardware, networking and security, for business and consumer customers. Many customers work in healthcare, finance and marketing.\n\n## Product lines\n- **Taskwell Cloud**: a scalable SaaS project management platform with dashboards and integrations.\n- **Insightforge Analytics**: data analytics, machine learning and investment optimization tools.\n- **Campaign Lift**: digital marketing and brand growth services, marketing automation and email marketing.\n- **MedBridge Secure**: healthcare IT, including medical record and imaging integration and secure medical data storage.\n- **NetGuard Edge**: routers, mesh Wi-Fi, switches, firewalls, VPN and antivirus software.\n- **Quillmere Devices**: projectors, VR headsets, sound cards, smart home devices and IoT sensors.\n\n## Departments\n- **Customer Support**: handles Billing and Payments, Customer Service, General Inquiry, IT Support, Product Support, Returns and Exchanges, Service Outages and Maintenance, and Technical Support.\n- **Human Resources**: handles recruitment, employment questions, team organisation and workplace communication.\n- **Sales and Pre-Sales**: handles pre-purchase questions on scope, pricing, plans, discounts, trials, demos, case studies and onboarding.\n\n## Support channels\nE-mail, phone, web portal and live chat.\n\n## Opening hours\nMonday to Friday, 08:00 to 18:00 CET (Central European Time), closed on public holidays. Critical outage and security incidents can be reported through the web portal at any time.",
+      "sector": "Technology products and IT services (software, cloud and SaaS, hardware, networking and security)"
+    },
+    "problems": []
+  }
+}

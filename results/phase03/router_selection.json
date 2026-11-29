@@ -1,0 +1,121 @@
+{
+  "configs": {
+    "A-4.1m": {
+      "chosen": "union",
+      "model": "4.1m",
+      "stats": {
+        "baseline": {
+          "classification_cost_usd": 0.0,
+          "emails": 219,
+          "recall": 0.9416153547128143,
+          "recall_routable": 0.7676729703045491,
+          "tokens": 1462.9817351598174
+        },
+        "llm": {
+          "classification_cost_usd": 0.0007687479452054795,
+          "emails": 219,
+          "recall": 0.9486933095005958,
+          "recall_routable": 0.7400698716488191,
+          "tokens": 1661.4429223744291
+        },
+        "union": {
+          "classification_cost_usd": 0.0007687479452054795,
+          "emails": 219,
+          "recall": 0.9749242630434581,
+          "recall_routable": 0.8797941824257614,
+          "tokens": 1849.662100456621
+        }
+      }
+    },
+    "A-5.4m": {
+      "chosen": "union",
+      "model": "5.4m",
+      "stats": {
+        "baseline": {
+          "classification_cost_usd": 0.0,
+          "emails": 219,
+          "recall": 0.9416153547128143,
+          "recall_routable": 0.7676729703045491,
+          "tokens": 1462.9817351598174
+        },
+        "llm": {
+          "classification_cost_usd": 0.0010809412328767125,
+          "emails": 219,
+          "recall": 0.9390446254011291,
+          "recall_routable": 0.6942963469279259,
+          "tokens": 1574.3150684931506
+        },
+        "union": {
+          "classification_cost_usd": 0.0010809412328767125,
+          "emails": 219,
+          "recall": 0.9740196471710744,
+          "recall_routable": 0.885091516670464,
+          "tokens": 1753.3424657534247
+        }
+      }
+    },
+    "A-6L": {
+      "chosen": "union",
+      "model": "6L",
+      "stats": {
+        "baseline": {
+          "classification_cost_usd": 0.0,
+          "emails": 219,
+          "recall": 0.9416153547128143,
+          "recall_routable": 0.7676729703045491,
+          "tokens": 1462.9817351598174
+        },
+        "llm": {
+          "classification_cost_usd": 5.7816940639269414e-05,
+          "emails": 219,
+          "recall": 0.9518156868224724,
+          "recall_routable": 0.7626224652540441,
+          "tokens": 1630.1187214611873
+        },
+        "union": {
+          "classification_cost_usd": 5.7816940639269414e-05,
+          "emails": 219,
+          "recall": 0.9766495298976532,
+          "recall_routable": 0.8935558593453331,
+          "tokens": 1769.7762557077626
+        }
+      }
+    },
+    "A-6S": {
+      "chosen": "llm",
+      "model": "6S",
+      "stats": {
+        "baseline": {
+          "classification_cost_usd": 0.0,
+          "emails": 219,
+          "recall": 0.9416153547128143,
+          "recall_routable": 0.7676729703045491,
+          "tokens": 1462.9817351598174
+        },
+        "llm": {
+          "classification_cost_usd": 0.0016854639269406394,
+          "emails": 219,
+          "recall": 0.9591002077451884,
+          "recall_routable": 0.7977367661578187,
+          "tokens": 1679.5890410958905
+        },
+        "union": {
+          "classification_cost_usd": 0.0016854639269406394,
+          "emails": 219,
+          "recall": 0.9777247022258474,
+          "recall_routable": 0.8961874382927013,
+          "tokens": 1790.5890410958905
+        }
+      }
+    }
+  },
+  "rule": {
+    "candidates": [
+      "llm",
+      "baseline",
+      "union"
+    ],
+    "max_tag_sections": 4,
+    "recall_margin": 0.02
+  }
+}

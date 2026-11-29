@@ -7,14 +7,27 @@
       "tests": 18
     },
     {
-      "passed": 11,
+      "passed": 12,
       "phase": 1,
       "status": "pass",
-      "tests": 11
+      "tests": 12
+    },
+    {
+      "passed": 13,
+      "phase": 2,
+      "status": "fail",
+      "tests": 14
     }
   ],
   "prompts": [
+    "applicability_refine_v1.md",
+    "applicability_v1.md",
     "caching_probe_v1.md",
+    "company_profile_v1.md",
+    "layer_consistency_v1.md",
+    "layer_repair_v1.md",
+    "layer_trace_v1.md",
+    "layer_v1.md",
     "ping_v1.md",
     "situation_labels_v1.md",
     "stress_check_v1.md",
@@ -24,11 +37,17 @@
     "stress_rewrite_v3.md",
     "taxonomy_group_v1.md",
     "taxonomy_longtail_v1.md",
-    "taxonomy_qtypes_v1.md"
+    "taxonomy_qtypes_v1.md",
+    "td_coverage_v1.md",
+    "td_facts_v1.md",
+    "td_outline_v1.md",
+    "td_section_v1.md",
+    "td_style_check_v1.md",
+    "topic_profile_v1.md"
   ],
-  "rendered_by_phase": 1,
+  "rendered_by_phase": 2,
   "spend": {
-    "anthropic": 1.7127623999999977,
+    "anthropic": 11.905561099999984,
     "openai": 0.00231223
   },
   "usage": [
@@ -51,13 +70,13 @@
       "tokens_out": 18
     },
     {
-      "calls": 689,
-      "cost_usd": 1.157406199999999,
+      "calls": 1771,
+      "cost_usd": 11.350204899999985,
       "model": "claude-sonnet-5-5",
       "provider": "anthropic",
       "role": "utility",
-      "tokens_in": 563563,
-      "tokens_out": 162946
+      "tokens_in": 8461040,
+      "tokens_out": 964211
     },
     {
       "calls": 1,

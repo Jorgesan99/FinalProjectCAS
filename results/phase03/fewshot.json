@@ -1,0 +1,138 @@
+{
+  "examples": [
+    {
+      "body": "Dear Customer Support Team,\n\nI am urgently reporting an incident currently affecting the software systems of healthcare devices. The issue critically impacts the functionality and reliability of devices vital for patient care. Symptoms include intermittent connectivity issues, software failures, and delays in data processing, which may pose risks to patient safety and clinical outcomes.\n\nImmediate investigation and resolution are essential. Please prioritize this matter and assist in mitigating the impact.",
+      "situations": [
+        "other_department",
+        "urgent"
+      ],
+      "subject": "Critical Incident Notification",
+      "tags": [
+        "bug_reports",
+        "data_recovery",
+        "hardware_issues",
+        "network_connectivity",
+        "security_threats",
+        "service_outage"
+      ],
+      "ticket_id": "T000720"
+    },
+    {
+      "body": "I am reaching out to inquire about digital strategies that can boost brand development through Salesforce CRM and Adobe Illustrator CC 2021. Could you please share detailed information on this? I am especially interested in learning about the tools integrated within these platforms that can enhance customer interaction and propel business expansion. Your guidance and any relevant information would be highly valued. Thank you for your time and support.",
+      "situations": [
+        "other_department"
+      ],
+      "subject": "Support Request Regarding Salesforce CRM Today",
+      "tags": [
+        "business_strategy",
+        "documentation_training",
+        "general_support",
+        "integration_compatibility",
+        "marketing_campaigns",
+        "product_information"
+      ],
+      "ticket_id": "T003531"
+    },
+    {
+      "body": "Customer Support, I am submitting a request to update our current data analytics software integration. The existing system is outdated, which impacts the accuracy of our investment optimization reports. I would like to request an upgrade to the latest software version, which includes new features such as machine learning algorithms and real-time data processing. This will help us make better-informed investment decisions and enhance overall performance. Your prompt attention to this matter would be highly appreciated.",
+      "situations": [
+        "urgent"
+      ],
+      "subject": "Urgent Request for Immediate Data Analytics Tools Update",
+      "tags": [
+        "analytics_data",
+        "feature_requests",
+        "infrastructure_performance",
+        "product_information",
+        "updates_maintenance"
+      ],
+      "ticket_id": "T007584"
+    },
+    {
+      "body": "Hello Customer Support, I am reaching out to request support in adjusting the billing for various digital products. My goal is to enhance our brand's growth by optimizing our marketing strategies through appropriate pricing. I believe that the right pricing will better cater to our target audience and increase our market share. I would greatly appreciate it if you could review our current billing and provide recommendations for adjustments. This would greatly support our efforts to expand and improve our brand's online presence. I look forward to hearing from you soon to discuss this matter further.",
+      "situations": [],
+      "subject": "Asking for Support in Adjusting Billing for Digital Products",
+      "tags": [
+        "account_access",
+        "billing_invoices",
+        "customer_feedback",
+        "marketing_campaigns",
+        "sales_inquiries"
+      ],
+      "ticket_id": "T022869"
+    },
+    {
+      "body": "I am seeking information regarding the security features of healthcare solutions. Could you supply detailed details on how sensitive medical information is protected? I am interested in understanding the measures implemented to prevent data breaches and ensure the confidentiality, integrity, and availability of patient data. This includes access controls, encryption techniques, and incident response strategies. I am particularly keen on learning about compliance with industry standards and regulations such as HIPAA. Please provide a comprehensive overview of your security features.",
+      "situations": [],
+      "subject": "Healthcare Solutions Security Inquiry",
+      "tags": [
+        "account_access",
+        "privacy_compliance",
+        "security_incidents",
+        "security_threats",
+        "service_outage"
+      ],
+      "ticket_id": "T005676"
+    },
+    {
+      "body": "The marketing campaign has encountered a sharp decline in engagement metrics, which may be related to recent changes in social media algorithms. Despite efforts to adjust the content strategy and boost posts, the results have not improved. An investigation is required to address this issue.",
+      "situations": [],
+      "subject": "Marketing Campaign Engagement Decline Investigation Necessary",
+      "tags": [
+        "customer_feedback",
+        "documentation_training"
+      ],
+      "ticket_id": "T016724"
+    },
+    {
+      "body": "A security breach has been detected in our systems, which may have exposed patient data. Additional firewalls have been implemented, and user permissions have been re-evaluated as initial steps to address the issue.",
+      "situations": [
+        "urgent"
+      ],
+      "subject": "Detected Security Breach in Systems",
+      "tags": [
+        "security_incidents",
+        "security_threats"
+      ],
+      "ticket_id": "T017658"
+    },
+    {
+      "body": "Detected a discrepancy in the projected investment returns within the analytics report, which may be due to data integration errors. The source data has been validated and the analytical models have been recalibrated.",
+      "situations": [],
+      "subject": "Investigation into Variance of Projected Investment Returns",
+      "tags": [
+        "bug_reports",
+        "documentation_training"
+      ],
+      "ticket_id": "T016367"
+    }
+  ],
+  "situation_counts": {
+    "other_department": 2,
+    "urgent": 3
+  },
+  "tags_covered": [
+    "account_access",
+    "analytics_data",
+    "billing_invoices",
+    "bug_reports",
+    "business_strategy",
+    "customer_feedback",
+    "data_recovery",
+    "documentation_training",
+    "feature_requests",
+    "general_support",
+    "hardware_issues",
+    "infrastructure_performance",
+    "integration_compatibility",
+    "marketing_campaigns",
+    "network_connectivity",
+    "privacy_compliance",
+    "product_information",
+    "sales_inquiries",
+    "security_incidents",
+    "security_threats",
+    "service_outage",
+    "updates_maintenance"
+  ]
+}

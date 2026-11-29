@@ -1,0 +1,398 @@
+{
+  "attempt": 0,
+  "facts": [
+    {
+      "description": "Legal and trading name of the company.",
+      "key": "company_name",
+      "type": "other",
+      "value": "Quillmere Digital Solutions"
+    },
+    {
+      "description": "Customer Support general mailbox for all technical, product and service requests.",
+      "key": "support_email",
+      "type": "email",
+      "value": "support@quillmere.example"
+    },
+    {
+      "description": "Customer Support phone line, available during opening hours.",
+      "key": "support_phone",
+      "type": "phone",
+      "value": "+1-555-0110"
+    },
+    {
+      "description": "Billing and Payments team mailbox within Customer Support.",
+      "key": "billing_email",
+      "type": "email",
+      "value": "billing@quillmere.example"
+    },
+    {
+      "description": "Sales and Pre-Sales mailbox for quotes, demos and plan questions.",
+      "key": "sales_email",
+      "type": "email",
+      "value": "sales@quillmere.example"
+    },
+    {
+      "description": "Sales and Pre-Sales phone line.",
+      "key": "sales_phone",
+      "type": "phone",
+      "value": "+1-555-0120"
+    },
+    {
+      "description": "Human Resources mailbox for recruitment, employment and team organisation matters.",
+      "key": "hr_email",
+      "type": "email",
+      "value": "hr@quillmere.example"
+    },
+    {
+      "description": "Human Resources phone line.",
+      "key": "hr_phone",
+      "type": "phone",
+      "value": "+1-555-0130"
+    },
+    {
+      "description": "Security team mailbox for incidents and vulnerability reports; critical incidents also go through the web portal.",
+      "key": "security_email",
+      "type": "email",
+      "value": "security@quillmere.example"
+    },
+    {
+      "description": "Data protection officer mailbox for privacy, compliance and data subject requests.",
+      "key": "privacy_email",
+      "type": "email",
+      "value": "privacy@quillmere.example"
+    },
+    {
+      "description": "Web portal for tickets; critical outage and security incidents can be submitted here at any time.",
+      "key": "support_portal_url",
+      "type": "url",
+      "value": "https://support.quillmere.example"
+    },
+    {
+      "description": "Public status page for outages and planned maintenance.",
+      "key": "status_page_url",
+      "type": "url",
+      "value": "https://status.quillmere.example"
+    },
+    {
+      "description": "Product documentation, integration guides and tutorials.",
+      "key": "docs_url",
+      "type": "url",
+      "value": "https://docs.quillmere.example"
+    },
+    {
+      "description": "Standard support hours in Central European Time; closed on public holidays.",
+      "key": "opening_hours",
+      "type": "opening_hours",
+      "value": "Monday to Friday, 08:00 to 18:00 CET"
+    },
+    {
+      "description": "Critical outage and security incidents can be reported through the web portal outside opening hours.",
+      "key": "critical_reporting_hours",
+      "type": "opening_hours",
+      "value": "24/7 via web portal"
+    },
+    {
+      "description": "All customer contact channels.",
+      "key": "support_channels",
+      "type": "channel",
+      "value": "E-mail, phone, web portal, live chat"
+    },
+    {
+      "description": "First-response target for high-priority tickets (critical outages, security incidents, healthcare systems down); measured within opening hours unless reported via portal as critical.",
+      "key": "first_response_high",
+      "type": "duration",
+      "value": "1 hour"
+    },
+    {
+      "description": "First-response target for medium-priority tickets (degraded service, workaround available).",
+      "key": "first_response_medium",
+      "type": "duration",
+      "value": "4 business hours"
+    },
+    {
+      "description": "First-response target for low-priority tickets (general questions, minor issues).",
+      "key": "first_response_low",
+      "type": "duration",
+      "value": "1 business day"
+    },
+    {
+      "description": "Resolution or workaround target for high-priority tickets.",
+      "key": "resolution_high",
+      "type": "duration",
+      "value": "8 hours"
+    },
+    {
+      "description": "Resolution target for medium-priority tickets.",
+      "key": "resolution_medium",
+      "type": "duration",
+      "value": "3 business days"
+    },
+    {
+      "description": "Resolution target for low-priority tickets.",
+      "key": "resolution_low",
+      "type": "duration",
+      "value": "7 business days"
+    },
+    {
+      "description": "Escalation rule applied to high-priority tickets.",
+      "key": "escalation_trigger",
+      "type": "named_procedure",
+      "value": "High-priority ticket unresolved after 4 hours is escalated to the Tier 2 lead"
+    },
+    {
+      "description": "Monthly uptime commitment for Taskwell Cloud Business and Enterprise plans and for MedBridge Secure.",
+      "key": "uptime_sla",
+      "type": "percentage",
+      "value": "99.9%"
+    },
+    {
+      "description": "Period after first purchase or annual renewal in which software subscriptions can be refunded.",
+      "key": "refund_period_subscriptions",
+      "type": "duration",
+      "value": "30 days"
+    },
+    {
+      "description": "Period in which unused or defective hardware can be returned or exchanged.",
+      "key": "return_period_hardware",
+      "type": "duration",
+      "value": "30 days from delivery"
+    },
+    {
+      "description": "Time to credit an approved refund to the original payment method after the returned item or request is approved.",
+      "key": "refund_processing_time",
+      "type": "duration",
+      "value": "10 business days"
+    },
+    {
+      "description": "Mandatory procedure for hardware returns, exchanges and warranty repairs.",
+      "key": "rma_procedure",
+      "type": "named_procedure",
+      "value": "RMA (Return Merchandise Authorisation) number issued by Customer Support before any shipment"
+    },
+    {
+      "description": "Warranty period for NetGuard Edge and Quillmere Devices hardware from delivery date, covering manufacturing defects.",
+      "key": "hardware_warranty",
+      "type": "duration",
+      "value": "24 months"
+    },
+    {
+      "description": "Standard payment terms for invoiced customers.",
+      "key": "payment_terms",
+      "type": "deadline",
+      "value": "Invoices due within 30 days of invoice date"
+    },
+    {
+      "description": "Accepted payment methods.",
+      "key": "payment_methods",
+      "type": "other",
+      "value": "Credit card, SEPA direct debit, bank transfer"
+    },
+    {
+      "description": "Taskwell Cloud plan names and monthly prices per user.",
+      "key": "taskwell_plans",
+      "type": "amount",
+      "value": "Starter EUR 9, Business EUR 19, Enterprise custom quote (per user per month)"
+    },
+    {
+      "description": "Discount for paying annually instead of monthly.",
+      "key": "annual_discount",
+      "type": "percentage",
+      "value": "15%"
+    },
+    {
+      "description": "Volume discount for large teams on Taskwell Cloud.",
+      "key": "large_team_discount",
+      "type": "percentage",
+      "value": "10% for 100 or more seats"
+    },
+    {
+      "description": "Free trial length for Taskwell Cloud and Campaign Lift; demos are arranged through Sales and Pre-Sales.",
+      "key": "free_trial",
+      "type": "duration",
+      "value": "14 days"
+    },
+    {
+      "description": "Standard planned maintenance window.",
+      "key": "maintenance_window",
+      "type": "other",
+      "value": "Sundays 02:00 to 06:00 CET"
+    },
+    {
+      "description": "Minimum advance notice for planned maintenance, published on the status page and sent by e-mail.",
+      "key": "maintenance_notice",
+      "type": "deadline",
+      "value": "5 business days in advance"
+    },
+    {
+      "description": "Internal deadline for employees to report a suspected security incident, following the Incident Response Procedure.",
+      "key": "security_incident_internal_deadline",
+      "type": "deadline",
+      "value": "Report to the security team within 1 hour of detection"
+    },
+    {
+      "description": "Deadline to notify affected customers and, where required, authorities of a confirmed personal data breach.",
+      "key": "breach_notification_deadline",
+      "type": "deadline",
+      "value": "72 hours from confirmation"
+    },
+    {
+      "description": "Retention period for standard daily backups of hosted customer data.",
+      "key": "backup_retention",
+      "type": "duration",
+      "value": "35 days"
+    }
+  ],
+  "problems": [],
+  "sections": [
+    {
+      "covers_tags": [
+        "business_strategy"
+      ],
+      "purpose": "Introduces Quillmere Digital Solutions, its sectors, customer base and departments, and explains how employees should use this handbook. Sets out the strategic context for business and operations questions.",
+      "target_tokens": 500,
+      "td_section": "TD-01",
+      "title": "Company Overview and Document Scope"
+    },
+    {
+      "covers_tags": [
+        "customer_feedback",
+        "feature_requests",
+        "product_information"
+      ],
+      "purpose": "Describes the six product lines (Taskwell Cloud, Insightforge Analytics, Campaign Lift, MedBridge Secure, NetGuard Edge, Quillmere Devices) with features, specifications, scalability and supported integrations. Serves as the reference for general product, feature and feedback questions.",
+      "target_tokens": 1000,
+      "td_section": "TD-02",
+      "title": "Product Catalogue and Specifications"
+    },
+    {
+      "covers_tags": [
+        "sales_inquiries"
+      ],
+      "purpose": "Documents plan names, prices, discounts, trials and demos, and how Sales and Pre-Sales handles quotes, case studies and onboarding questions. Explains how to route requests that arrive as sales questions but belong elsewhere.",
+      "target_tokens": 800,
+      "td_section": "TD-03",
+      "title": "Plans, Pricing and Pre-Sales Procedures"
+    },
+    {
+      "covers_tags": [
+        "general_support"
+      ],
+      "purpose": "Lists the contact channels, opening hours and time zone, and the scope, e-mail and phone of Customer Support, Human Resources, Sales and Pre-Sales and specialist teams. Gives general routing rules for requests that do not fit one topic.",
+      "target_tokens": 900,
+      "td_section": "TD-04",
+      "title": "Support Channels, Opening Hours and Department Directory"
+    },
+    {
+      "covers_tags": [
+        "general_support",
+        "service_outage"
+      ],
+      "purpose": "Defines high, medium and low priority with first-response and resolution targets, uptime commitments and the escalation path. Explains how to reclassify misclassified or mishandled tickets.",
+      "target_tokens": 900,
+      "td_section": "TD-05",
+      "title": "Service Levels, Priorities and Escalation"
+    },
+    {
+      "covers_tags": [
+        "billing_invoices"
+      ],
+      "purpose": "Covers invoicing, payment terms, accepted payment methods, billing detail updates, failed payments and renewals, and the investigation of disputed or duplicate charges. Includes how corrected and itemised invoices are issued.",
+      "target_tokens": 900,
+      "td_section": "TD-06",
+      "title": "Billing and Payments Procedures"
+    },
+    {
+      "covers_tags": [
+        "billing_invoices",
+        "hardware_issues"
+      ],
+      "purpose": "Documents refund, return and exchange periods, the RMA procedure, refund processing times and the hardware warranty policy. Describes how to handle stuck refunds and returns.",
+      "target_tokens": 800,
+      "td_section": "TD-07",
+      "title": "Refunds, Returns, Exchanges and Warranty"
+    },
+    {
+      "covers_tags": [
+        "account_access"
+      ],
+      "purpose": "Describes procedures for login failures, password and multi-factor resets, permission changes, locked accounts and loss of access after updates. Covers identity verification and suspected account compromise.",
+      "target_tokens": 800,
+      "td_section": "TD-08",
+      "title": "Account and Access Management"
+    },
+    {
+      "covers_tags": [
+        "bug_reports",
+        "documentation_training",
+        "feature_requests",
+        "integration_compatibility"
+      ],
+      "purpose": "Provides a diagnostic workflow for bugs, crashes, post-update failures and integration or compatibility conflicts across the SaaS products, APIs and third-party tools. Points to integration documentation and training resources.",
+      "target_tokens": 900,
+      "td_section": "TD-09",
+      "title": "Troubleshooting Software Defects and Integrations"
+    },
+    {
+      "covers_tags": [
+        "hardware_issues",
+        "infrastructure_performance",
+        "network_connectivity"
+      ],
+      "purpose": "Covers connectivity faults, router, switch, VPN and firewall problems, device and firmware issues, and server capacity and performance tuning. Includes first-line checks and escalation criteria.",
+      "target_tokens": 900,
+      "td_section": "TD-10",
+      "title": "Network, Hardware and Infrastructure Performance"
+    },
+    {
+      "covers_tags": [
+        "service_outage",
+        "updates_maintenance"
+      ],
+      "purpose": "Documents how outages are reported, triaged and communicated, how maintenance windows and update notices work, and how rollbacks are handled. Includes status-page use and on-site dispatch for critical healthcare systems.",
+      "target_tokens": 900,
+      "td_section": "TD-11",
+      "title": "Service Outages, Updates and Maintenance"
+    },
+    {
+      "covers_tags": [
+        "security_incidents",
+        "security_threats"
+      ],
+      "purpose": "Describes the response to malware, vulnerabilities, suspected breaches and unauthorised access, including containment, internal reporting deadlines and customer notification. Lists hardening recommendations for customers.",
+      "target_tokens": 900,
+      "td_section": "TD-12",
+      "title": "Security Threats and Incident Response"
+    },
+    {
+      "covers_tags": [
+        "data_recovery"
+      ],
+      "purpose": "Explains backup schedules and retention, restoration procedures after data loss, and how access, export and erasure requests are handled within their deadlines.",
+      "target_tokens": 700,
+      "td_section": "TD-13",
+      "title": "Data Recovery, Backups and Data Requests"
+    },
+    {
+      "covers_tags": [
+        "privacy_compliance"
+      ],
+      "purpose": "States the privacy and data protection policies, encryption and access control standards, and compliance posture (GDPR, HIPAA, ISO 27001) for sensitive healthcare data. Explains what documentation can be shared with customers.",
+      "target_tokens": 800,
+      "td_section": "TD-14",
+      "title": "Privacy, Data Protection and Compliance"
+    },
+    {
+      "covers_tags": [
+        "analytics_data",
+        "business_strategy",
+        "customer_feedback",
+        "documentation_training",
+        "marketing_campaigns"
+      ],
+      "purpose": "Guides handling of Insightforge Analytics data problems and Campaign Lift campaign, reporting and strategy requests, including when to refer to Sales or consultants. Covers feedback and training resources on analytics and marketing.",
+      "target_tokens": 800,
+      "td_section": "TD-15",
+      "title": "Analytics, Marketing and Strategy Requests"
+    }
+  ]
+}

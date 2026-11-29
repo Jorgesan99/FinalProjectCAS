@@ -1,0 +1,25 @@
+{
+  "T004285": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-07",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-FEAT-01",
+        "QA-SUPP-04",
+        "QA-PROD-01",
+        "GL-MKTG-01",
+        "GL-DEPT-01",
+        "GL-DEPT-03"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The email asks for brand-growth strategy and for integrating Drupal with Ubiquiti, plus the challenges and benefits seen. Strategy advice goes to Sales and Pre-Sales without giving strategy advice (QA-SUPP-04, GL-DEPT-01, GL-DEPT-03, GL-07). The Drupal and Ubiquiti pairing is a third-party integration question, so only documented guides apply and no compatibility is promised (QA-FEAT-01, QA-PROD-01, GL-03). Results must not be quoted from memory (GL-MKTG-01). General guidelines and the form and language items apply to every response."
+    }
+  }
+}

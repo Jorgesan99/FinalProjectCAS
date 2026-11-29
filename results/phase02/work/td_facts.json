@@ -1,0 +1,1712 @@
+{
+  "TD-01": {
+    "ok": true,
+    "parsed": {
+      "facts": [
+        {
+          "description": "number of Quillmere product lines",
+          "type": "number",
+          "value": "six product lines"
+        },
+        {
+          "description": "product line",
+          "type": "product",
+          "value": "Taskwell Cloud"
+        },
+        {
+          "description": "product line",
+          "type": "product",
+          "value": "Insightforge Analytics"
+        },
+        {
+          "description": "product line",
+          "type": "product",
+          "value": "Campaign Lift"
+        },
+        {
+          "description": "product line",
+          "type": "product",
+          "value": "MedBridge Secure"
+        },
+        {
+          "description": "product line",
+          "type": "product",
+          "value": "NetGuard Edge"
+        },
+        {
+          "description": "product line",
+          "type": "product",
+          "value": "Quillmere Devices"
+        },
+        {
+          "description": "department handling billing and payments, customer service, general inquiries, IT support, product support, returns and exchanges, service outages and maintenance, technical support",
+          "type": "contact",
+          "value": "Customer Support"
+        },
+        {
+          "description": "department handling recruitment, employment questions, team organisation, workplace communication; Quillmere's own staff only",
+          "type": "contact",
+          "value": "Human Resources"
+        },
+        {
+          "description": "department handling pre-purchase questions on scope, pricing, plans, discounts, trials, demos, case studies, onboarding; also consultations for customers' overlapping responsibilities or excluded team members",
+          "type": "contact",
+          "value": "Sales and Pre-Sales"
+        },
+        {
+          "description": "section with contact details and general routing rules",
+          "type": "other",
+          "value": "TD-04"
+        },
+        {
+          "description": "section for strategy services overview, working process, case studies, trials, demos",
+          "type": "other",
+          "value": "TD-03"
+        },
+        {
+          "description": "section for underperforming campaigns, targeting analysis, analytics upgrades, reporting",
+          "type": "other",
+          "value": "TD-15"
+        },
+        {
+          "description": "section for software crashes after OS or system updates, and project management tool, task automation, Microsoft application, e-commerce or storage tool integration or optimisation",
+          "type": "other",
+          "value": "TD-09"
+        },
+        {
+          "description": "section for enterprise device or network problems",
+          "type": "other",
+          "value": "TD-10"
+        }
+      ]
+    }
+  },
+  "TD-02": {
+    "ok": true,
+    "parsed": {
+      "facts": [
+        {
+          "description": "product documentation, integration guides and tutorials",
+          "type": "url",
+          "value": "https://docs.quillmere.example"
+        },
+        {
+          "description": "scalable SaaS project management platform",
+          "type": "product",
+          "value": "Taskwell Cloud"
+        },
+        {
+          "description": "data analytics and machine learning tools",
+          "type": "product",
+          "value": "Insightforge Analytics"
+        },
+        {
+          "description": "digital marketing and brand growth services",
+          "type": "product",
+          "value": "Campaign Lift"
+        },
+        {
+          "description": "healthcare IT product for medical record and imaging integration and secure storage",
+          "type": "product",
+          "value": "MedBridge Secure"
+        },
+        {
+          "description": "network and security hardware and software",
+          "type": "product",
+          "value": "NetGuard Edge"
+        },
+        {
+          "description": "consumer and business devices",
+          "type": "product",
+          "value": "Quillmere Devices"
+        },
+        {
+          "description": "Taskwell Cloud Starter plan price per user per month",
+          "type": "amount",
+          "value": "Starter EUR 9"
+        },
+        {
+          "description": "Taskwell Cloud Business plan price per user per month",
+          "type": "amount",
+          "value": "Business EUR 19"
+        },
+        {
+          "description": "Taskwell Cloud Enterprise plan pricing",
+          "type": "other",
+          "value": "Enterprise custom quote"
+        },
+        {
+          "description": "discount for paying annually instead of monthly",
+          "type": "percentage",
+          "value": "15%"
+        },
+        {
+          "description": "large team discount for 100 or more seats",
+          "type": "percentage",
+          "value": "10%"
+        },
+        {
+          "description": "seat threshold for large team discount",
+          "type": "number",
+          "value": "100 or more seats"
+        },
+        {
+          "description": "free trial length for Taskwell Cloud and Campaign Lift",
+          "type": "duration",
+          "value": "14 days"
+        },
+        {
+          "description": "monthly uptime commitment for Taskwell Cloud Business and Enterprise plans and MedBridge Secure",
+          "type": "percentage",
+          "value": "99.9%"
+        },
+        {
+          "description": "Sales and Pre-Sales contact for Enterprise sizing and custom quotes",
+          "type": "email",
+          "value": "sales@quillmere.example"
+        },
+        {
+          "description": "team for Enterprise sizing, strategy advice, case studies, scoping, budget and goals",
+          "type": "contact",
+          "value": "Sales and Pre-Sales"
+        },
+        {
+          "description": "hardware warranty for manufacturing defects on NetGuard Edge and Quillmere Devices",
+          "type": "duration",
+          "value": "24 months"
+        },
+        {
+          "description": "return or exchange window for unused or defective hardware",
+          "type": "duration",
+          "value": "30 days from delivery"
+        },
+        {
+          "description": "returns and warranty repairs",
+          "type": "named_procedure",
+          "value": "TD-07"
+        },
+        {
+          "description": "connectivity, firmware and device faults; network and hardware fault diagnosis",
+          "type": "named_procedure",
+          "value": "TD-10"
+        },
+        {
+          "description": "software fault diagnosis and errors with existing integrations",
+          "type": "named_procedure",
+          "value": "TD-09"
+        },
+        {
+          "description": "plans, prices and trials",
+          "type": "named_procedure",
+          "value": "TD-03"
+        },
+        {
+          "description": "analytics and marketing guidance, strategy requests",
+          "type": "named_procedure",
+          "value": "TD-15"
+        },
+        {
+          "description": "compliance, encryption and certification questions",
+          "type": "named_procedure",
+          "value": "TD-14"
+        },
+        {
+          "description": "high priority handling of healthcare outages and routing of fault reports",
+          "type": "named_procedure",
+          "value": "TD-05"
+        },
+        {
+          "description": "high priority handling of healthcare system outages",
+          "type": "named_procedure",
+          "value": "TD-11"
+        },
+        {
+          "description": "web portal for logging tickets with feedback and feature requests",
+          "type": "url",
+          "value": "https://support.quillmere.example"
+        },
+        {
+          "description": "channel for logging feedback and feature requests in the ticket",
+          "type": "channel",
+          "value": "web portal"
+        }
+      ]
+    }
+  },
+  "TD-03": {
+    "ok": true,
+    "parsed": {
+      "facts": [
+        {
+          "description": "Sales and Pre-Sales contact email",
+          "type": "email",
+          "value": "sales@quillmere.example"
+        },
+        {
+          "description": "Sales and Pre-Sales phone number",
+          "type": "phone",
+          "value": "+1-555-0120"
+        },
+        {
+          "description": "Sales and Pre-Sales opening hours",
+          "type": "opening_hours",
+          "value": "Monday to Friday, 08:00 to 18:00 CET, closed on public holidays"
+        },
+        {
+          "description": "Taskwell Cloud Starter plan price per user per month",
+          "type": "amount",
+          "value": "EUR 9"
+        },
+        {
+          "description": "Taskwell Cloud Business plan price per user per month",
+          "type": "amount",
+          "value": "EUR 19"
+        },
+        {
+          "description": "Taskwell Cloud Enterprise plan pricing",
+          "type": "other",
+          "value": "Custom quote"
+        },
+        {
+          "description": "monthly uptime commitment for Business and Enterprise plans",
+          "type": "percentage",
+          "value": "99.9%"
+        },
+        {
+          "description": "accepted payment methods",
+          "type": "other",
+          "value": "credit card, SEPA direct debit and bank transfer"
+        },
+        {
+          "description": "payment term for invoiced customers from invoice date, and also quote validity period",
+          "type": "duration",
+          "value": "30 days"
+        },
+        {
+          "description": "annual payment discount",
+          "type": "percentage",
+          "value": "15%"
+        },
+        {
+          "description": "large team discount for 100 or more seats on Taskwell Cloud",
+          "type": "percentage",
+          "value": "10%"
+        },
+        {
+          "description": "threshold for large team discount",
+          "type": "number",
+          "value": "100 or more seats"
+        },
+        {
+          "description": "free trial length for Taskwell Cloud and Campaign Lift",
+          "type": "duration",
+          "value": "14 days"
+        },
+        {
+          "description": "tutorials and integration guides",
+          "type": "url",
+          "value": "https://docs.quillmere.example"
+        },
+        {
+          "description": "time for Sales to send a quote after receiving details",
+          "type": "deadline",
+          "value": "within 2 business days"
+        },
+        {
+          "description": "product with Starter, Business and Enterprise plans and a free trial",
+          "type": "product",
+          "value": "Taskwell Cloud"
+        },
+        {
+          "description": "product with free trial; services quoted individually",
+          "type": "product",
+          "value": "Campaign Lift"
+        },
+        {
+          "description": "product quoted individually",
+          "type": "product",
+          "value": "Insightforge Analytics"
+        },
+        {
+          "description": "product quoted individually",
+          "type": "product",
+          "value": "MedBridge Secure"
+        },
+        {
+          "description": "product whose projects are quoted individually",
+          "type": "product",
+          "value": "NetGuard Edge"
+        },
+        {
+          "description": "handles onboarding questions after purchase",
+          "type": "contact",
+          "value": "Customer Support (see TD-04)"
+        },
+        {
+          "description": "route for underperforming existing campaign and campaign reporting detail",
+          "type": "named_procedure",
+          "value": "TD-15"
+        },
+        {
+          "description": "route for invoice, charge or renewal on an existing account and invoicing details",
+          "type": "named_procedure",
+          "value": "TD-06"
+        },
+        {
+          "description": "route for refund, return or warranty",
+          "type": "named_procedure",
+          "value": "TD-07"
+        },
+        {
+          "description": "route for defect or integration failure in a purchased product",
+          "type": "named_procedure",
+          "value": "TD-09"
+        },
+        {
+          "description": "route for security or compliance questionnaire",
+          "type": "named_procedure",
+          "value": "TD-14"
+        },
+        {
+          "description": "source for feature, security and scalability answers",
+          "type": "named_procedure",
+          "value": "TD-02"
+        },
+        {
+          "description": "route for recruitment or employment requests",
+          "type": "contact",
+          "value": "Human Resources (TD-04)"
+        },
+        {
+          "description": "route for products not in the catalogue",
+          "type": "contact",
+          "value": "General Inquiry via Customer Support (TD-04)"
+        }
+      ]
+    }
+  },
+  "TD-04": {
+    "ok": true,
+    "parsed": {
+      "facts": [
+        {
+          "description": "customer contact channels",
+          "type": "channel",
+          "value": "E-mail, phone, web portal, live chat"
+        },
+        {
+          "description": "Customer Support e-mail",
+          "type": "email",
+          "value": "support@quillmere.example"
+        },
+        {
+          "description": "Customer Support and Billing and Payments phone",
+          "type": "phone",
+          "value": "+1-555-0110"
+        },
+        {
+          "description": "web portal for support",
+          "type": "url",
+          "value": "https://support.quillmere.example"
+        },
+        {
+          "description": "standard support hours",
+          "type": "opening_hours",
+          "value": "Monday to Friday, 08:00 to 18:00 CET"
+        },
+        {
+          "description": "support is closed on public holidays",
+          "type": "other",
+          "value": "closed on public holidays"
+        },
+        {
+          "description": "critical outage and security incident reporting",
+          "type": "opening_hours",
+          "value": "24/7 via web portal"
+        },
+        {
+          "description": "Billing and Payments e-mail",
+          "type": "email",
+          "value": "billing@quillmere.example"
+        },
+        {
+          "description": "Sales and Pre-Sales e-mail",
+          "type": "email",
+          "value": "sales@quillmere.example"
+        },
+        {
+          "description": "Sales and Pre-Sales phone",
+          "type": "phone",
+          "value": "+1-555-0120"
+        },
+        {
+          "description": "Human Resources e-mail",
+          "type": "email",
+          "value": "hr@quillmere.example"
+        },
+        {
+          "description": "Human Resources phone",
+          "type": "phone",
+          "value": "+1-555-0130"
+        },
+        {
+          "description": "Security team e-mail",
+          "type": "email",
+          "value": "security@quillmere.example"
+        },
+        {
+          "description": "Data protection officer e-mail (e-mail only, no phone)",
+          "type": "email",
+          "value": "privacy@quillmere.example"
+        },
+        {
+          "description": "documentation for integration instructions",
+          "type": "url",
+          "value": "https://docs.quillmere.example"
+        },
+        {
+          "description": "status page to check for outages and maintenance",
+          "type": "url",
+          "value": "https://status.quillmere.example"
+        },
+        {
+          "description": "handles security incidents and vulnerability reports",
+          "type": "contact",
+          "value": "Security team"
+        },
+        {
+          "description": "handles privacy, compliance and data subject requests",
+          "type": "contact",
+          "value": "Data protection officer"
+        },
+        {
+          "description": "receives escalations from Customer Support; customers do not contact Tier 2 directly",
+          "type": "contact",
+          "value": "Tier 2 lead"
+        },
+        {
+          "description": "priority definitions, response targets, escalation and ticket reclassification",
+          "type": "named_procedure",
+          "value": "TD-05"
+        },
+        {
+          "description": "billing errors procedure",
+          "type": "named_procedure",
+          "value": "TD-06"
+        },
+        {
+          "description": "integration instructions and persistent faults procedure",
+          "type": "named_procedure",
+          "value": "TD-09"
+        },
+        {
+          "description": "network and device faults procedure",
+          "type": "named_procedure",
+          "value": "TD-10"
+        },
+        {
+          "description": "outages and maintenance procedure",
+          "type": "named_procedure",
+          "value": "TD-11"
+        },
+        {
+          "description": "security concerns procedure",
+          "type": "named_procedure",
+          "value": "TD-12"
+        },
+        {
+          "description": "privacy concerns procedure",
+          "type": "named_procedure",
+          "value": "TD-14"
+        },
+        {
+          "description": "analytics guidance and marketing strategy",
+          "type": "named_procedure",
+          "value": "TD-15"
+        },
+        {
+          "description": "pre-purchase questions procedure",
+          "type": "named_procedure",
+          "value": "TD-03"
+        },
+        {
+          "description": "example integration tools",
+          "type": "product",
+          "value": "Salesforce CRM, Microsoft Dynamics 365, GitHub and IFTTT, Alteryx and MySQL"
+        }
+      ]
+    }
+  },
+  "TD-05": {
+    "ok": true,
+    "parsed": {
+      "facts": [
+        {
+          "description": "High priority first response target",
+          "type": "duration",
+          "value": "1 hour"
+        },
+        {
+          "description": "High priority resolution or workaround target",
+          "type": "duration",
+          "value": "8 hours"
+        },
+        {
+          "description": "Medium priority first response target",
+          "type": "duration",
+          "value": "4 business hours"
+        },
+        {
+          "description": "Medium priority resolution or workaround target",
+          "type": "duration",
+          "value": "3 business days"
+        },
+        {
+          "description": "Low priority first response target",
+          "type": "duration",
+          "value": "1 business day"
+        },
+        {
+          "description": "Low priority resolution or workaround target",
+          "type": "duration",
+          "value": "7 business days"
+        },
+        {
+          "description": "Support opening hours",
+          "type": "opening_hours",
+          "value": "Monday to Friday, 08:00 to 18:00 CET, closed on public holidays"
+        },
+        {
+          "description": "Support web portal",
+          "type": "url",
+          "value": "https://support.quillmere.example"
+        },
+        {
+          "description": "Critical tickets can be submitted through the web portal at any time",
+          "type": "other",
+          "value": "24/7 via web portal"
+        },
+        {
+          "description": "Monthly uptime commitment",
+          "type": "percentage",
+          "value": "99.9%"
+        },
+        {
+          "description": "Plans covered by the uptime commitment",
+          "type": "product",
+          "value": "Taskwell Cloud Business and Enterprise plans"
+        },
+        {
+          "description": "Product covered by the uptime commitment",
+          "type": "product",
+          "value": "MedBridge Secure"
+        },
+        {
+          "description": "Plan not covered by the uptime commitment; do not quote it",
+          "type": "product",
+          "value": "Starter plan"
+        },
+        {
+          "description": "Public status page to check for known incidents",
+          "type": "url",
+          "value": "https://status.quillmere.example"
+        },
+        {
+          "description": "Receives claims that the uptime commitment was missed and escalated tickets",
+          "type": "contact",
+          "value": "Tier 2 lead"
+        },
+        {
+          "description": "High-priority ticket unresolved this long is escalated to the Tier 2 lead",
+          "type": "duration",
+          "value": "after 4 hours"
+        },
+        {
+          "description": "Security team for security incidents",
+          "type": "email",
+          "value": "security@quillmere.example"
+        },
+        {
+          "description": "Customer support e-mail for follow-ups",
+          "type": "email",
+          "value": "support@quillmere.example"
+        },
+        {
+          "description": "Customer support phone number",
+          "type": "phone",
+          "value": "+1-555-0110"
+        },
+        {
+          "description": "Support channels the service levels apply to",
+          "type": "channel",
+          "value": "E-mail, phone, web portal, live chat"
+        }
+      ]
+    }
+  },
+  "TD-06": {
+    "ok": true,
+    "parsed": {
+      "facts": [
+        {
+          "description": "team within Customer Support that owns invoices, charges, payment failures, renewals and billing detail changes",
+          "type": "contact",
+          "value": "Billing and Payments team"
+        },
+        {
+          "description": "billing team e-mail address",
+          "type": "email",
+          "value": "billing@quillmere.example"
+        },
+        {
+          "description": "payment term for invoiced customers from invoice date",
+          "type": "duration",
+          "value": "30 days"
+        },
+        {
+          "description": "accepted payment methods",
+          "type": "other",
+          "value": "credit card, SEPA direct debit and bank transfer"
+        },
+        {
+          "description": "product billed per user per month; free trial 14 days",
+          "type": "product",
+          "value": "Taskwell Cloud"
+        },
+        {
+          "description": "Taskwell Cloud Starter plan price per user per month",
+          "type": "amount",
+          "value": "Starter EUR 9"
+        },
+        {
+          "description": "Taskwell Cloud Business plan price per user per month",
+          "type": "amount",
+          "value": "Business EUR 19"
+        },
+        {
+          "description": "Taskwell Cloud Enterprise plan pricing",
+          "type": "other",
+          "value": "Enterprise custom quote"
+        },
+        {
+          "description": "discount for paying annually",
+          "type": "percentage",
+          "value": "15%"
+        },
+        {
+          "description": "team size threshold for volume discount",
+          "type": "number",
+          "value": "100 or more seats"
+        },
+        {
+          "description": "discount for teams of 100 or more seats",
+          "type": "percentage",
+          "value": "10%"
+        },
+        {
+          "description": "free trial length for Taskwell Cloud and Campaign Lift",
+          "type": "duration",
+          "value": "14 days"
+        },
+        {
+          "description": "product with 14-day free trial",
+          "type": "product",
+          "value": "Campaign Lift"
+        },
+        {
+          "description": "team for plan choice, promotions and custom quotes",
+          "type": "contact",
+          "value": "Sales and Pre-Sales"
+        },
+        {
+          "description": "security team address for suspected unauthorised charges",
+          "type": "email",
+          "value": "security@quillmere.example"
+        },
+        {
+          "description": "refund credit time after approval",
+          "type": "duration",
+          "value": "10 business days"
+        },
+        {
+          "description": "automatic retries of failed renewals before subscription is flagged overdue",
+          "type": "number",
+          "value": "3 attempts"
+        },
+        {
+          "description": "where invoices are available and billing administrators update card details, billing address and automatic payment setup",
+          "type": "channel",
+          "value": "web portal"
+        },
+        {
+          "description": "original invoice cancelled and new one issued with reference to it; only way to change past invoices",
+          "type": "named_procedure",
+          "value": "corrected invoice process"
+        },
+        {
+          "description": "product whose customers get a high-priority ticket when billing or patient payment data is missing after an update",
+          "type": "product",
+          "value": "MedBridge Secure"
+        },
+        {
+          "description": "escalation level for integration faults and missing billing data",
+          "type": "contact",
+          "value": "Tier 2"
+        }
+      ]
+    }
+  },
+  "TD-07": {
+    "ok": true,
+    "parsed": {
+      "facts": [
+        {
+          "description": "software subscription refund period",
+          "type": "duration",
+          "value": "30 days after first purchase or annual renewal"
+        },
+        {
+          "description": "software subscription product",
+          "type": "product",
+          "value": "Taskwell Cloud"
+        },
+        {
+          "description": "software subscription product",
+          "type": "product",
+          "value": "Campaign Lift"
+        },
+        {
+          "description": "hardware product eligible for returns, exchanges and warranty",
+          "type": "product",
+          "value": "NetGuard Edge"
+        },
+        {
+          "description": "hardware product eligible for returns, exchanges and warranty",
+          "type": "product",
+          "value": "Quillmere Devices"
+        },
+        {
+          "description": "hardware return and exchange period",
+          "type": "duration",
+          "value": "within 30 days from delivery"
+        },
+        {
+          "description": "hardware warranty period covering manufacturing defects",
+          "type": "duration",
+          "value": "24 months from delivery date"
+        },
+        {
+          "description": "refund processing time to credit original payment method after approval",
+          "type": "duration",
+          "value": "10 business days"
+        },
+        {
+          "description": "Billing and Payments team email for requests outside stated periods",
+          "type": "email",
+          "value": "billing@quillmere.example"
+        },
+        {
+          "description": "team that decides on out-of-period refund requests and handles failed or pending refunds",
+          "type": "contact",
+          "value": "Billing and Payments team"
+        },
+        {
+          "description": "authorisation number required before any hardware return, exchange or warranty repair shipment",
+          "type": "named_procedure",
+          "value": "RMA (Return Merchandise Authorisation)"
+        },
+        {
+          "description": "escalation contact for items lost in transit",
+          "type": "contact",
+          "value": "Customer Support lead"
+        },
+        {
+          "description": "team that dispatches exchange replacements",
+          "type": "contact",
+          "value": "returns team"
+        },
+        {
+          "description": "section handling invoice corrections and disputed charges",
+          "type": "named_procedure",
+          "value": "TD-06"
+        },
+        {
+          "description": "first-line checks for undiagnosed hardware faults",
+          "type": "named_procedure",
+          "value": "TD-10"
+        },
+        {
+          "description": "verification of account owner or authorised billing contact",
+          "type": "named_procedure",
+          "value": "TD-08"
+        },
+        {
+          "description": "priority assignment",
+          "type": "named_procedure",
+          "value": "TD-05"
+        },
+        {
+          "description": "support portal",
+          "type": "url",
+          "value": "https://support.quillmere.example"
+        },
+        {
+          "description": "support email for customer follow-up",
+          "type": "email",
+          "value": "support@quillmere.example"
+        },
+        {
+          "description": "support phone number for customer follow-up",
+          "type": "phone",
+          "value": "+1-555-0110"
+        }
+      ]
+    }
+  },
+  "TD-08": {
+    "ok": true,
+    "parsed": {
+      "facts": [
+        {
+          "description": "status page to check for active outages",
+          "type": "url",
+          "value": "https://status.quillmere.example"
+        },
+        {
+          "description": "number of failed logins that locks an account",
+          "type": "number",
+          "value": "5 consecutive failed login attempts"
+        },
+        {
+          "description": "validity period of the password reset link",
+          "type": "duration",
+          "value": "60 minutes"
+        },
+        {
+          "description": "security team address for reporting suspected account compromise",
+          "type": "email",
+          "value": "security@quillmere.example"
+        },
+        {
+          "description": "deadline to report suspected compromise to the security team",
+          "type": "deadline",
+          "value": "within 1 hour of detection"
+        },
+        {
+          "description": "data protection officer address for cases involving patient or medical records",
+          "type": "email",
+          "value": "privacy@quillmere.example"
+        },
+        {
+          "description": "deadline to notify affected customers after a confirmed breach",
+          "type": "deadline",
+          "value": "72 hours from confirmation of a breach"
+        },
+        {
+          "description": "product whose access can only be granted on organisation administrator request",
+          "type": "product",
+          "value": "MedBridge Secure"
+        },
+        {
+          "description": "channel for also submitting critical suspected compromise cases",
+          "type": "channel",
+          "value": "web portal"
+        },
+        {
+          "description": "escalation team for intermittent failures and for roles that cannot be restored",
+          "type": "contact",
+          "value": "Tier 2"
+        },
+        {
+          "description": "team to report suspected account compromise to",
+          "type": "contact",
+          "value": "security team"
+        },
+        {
+          "description": "contact to inform when patient or medical records may be involved",
+          "type": "contact",
+          "value": "data protection officer"
+        },
+        {
+          "description": "principle followed when applying permission changes",
+          "type": "named_procedure",
+          "value": "principle of least privilege"
+        }
+      ]
+    }
+  },
+  "TD-09": {
+    "ok": true,
+    "parsed": {
+      "facts": [
+        {
+          "description": "product covered by this troubleshooting section",
+          "type": "product",
+          "value": "Taskwell Cloud"
+        },
+        {
+          "description": "product covered by this troubleshooting section",
+          "type": "product",
+          "value": "Insightforge Analytics"
+        },
+        {
+          "description": "product covered by this troubleshooting section",
+          "type": "product",
+          "value": "Campaign Lift"
+        },
+        {
+          "description": "product covered by this troubleshooting section",
+          "type": "product",
+          "value": "MedBridge Secure"
+        },
+        {
+          "description": "procedure for hardware and network faults",
+          "type": "named_procedure",
+          "value": "TD-10"
+        },
+        {
+          "description": "procedure for outages affecting many customers",
+          "type": "named_procedure",
+          "value": "TD-11"
+        },
+        {
+          "description": "procedure for suspected breaches or data leaks and unauthorised access",
+          "type": "named_procedure",
+          "value": "TD-12"
+        },
+        {
+          "description": "procedure for login problems",
+          "type": "named_procedure",
+          "value": "TD-08"
+        },
+        {
+          "description": "public status page for incidents and maintenance",
+          "type": "url",
+          "value": "https://status.quillmere.example"
+        },
+        {
+          "description": "procedure for analytics and marketing strategy, best practices and training",
+          "type": "named_procedure",
+          "value": "TD-15"
+        },
+        {
+          "description": "priority-setting procedure",
+          "type": "named_procedure",
+          "value": "TD-05"
+        },
+        {
+          "description": "first-response target for high-priority defects (healthcare system down or critical outage)",
+          "type": "duration",
+          "value": "1 hour"
+        },
+        {
+          "description": "time after which an unresolved high-priority ticket is escalated",
+          "type": "duration",
+          "value": "4 hours"
+        },
+        {
+          "description": "escalation contact for unresolved high-priority tickets",
+          "type": "contact",
+          "value": "Tier 2 lead"
+        },
+        {
+          "description": "product documentation, integration guides and tutorials",
+          "type": "url",
+          "value": "https://docs.quillmere.example"
+        },
+        {
+          "description": "procedure for best practices on securing medical data",
+          "type": "named_procedure",
+          "value": "TD-14"
+        },
+        {
+          "description": "reference for what is currently supported in features and integrations",
+          "type": "named_procedure",
+          "value": "TD-02"
+        },
+        {
+          "description": "procedure for questions about plans or integration charges",
+          "type": "named_procedure",
+          "value": "TD-03"
+        },
+        {
+          "description": "procedure for questions about plans or integration charges",
+          "type": "named_procedure",
+          "value": "TD-06"
+        },
+        {
+          "description": "portal where customers can open tickets",
+          "type": "url",
+          "value": "https://support.quillmere.example"
+        },
+        {
+          "description": "support email address",
+          "type": "email",
+          "value": "support@quillmere.example"
+        }
+      ]
+    }
+  },
+  "TD-10": {
+    "ok": true,
+    "parsed": {
+      "facts": [
+        {
+          "description": "documentation site with guides for customers",
+          "type": "url",
+          "value": "https://docs.quillmere.example"
+        },
+        {
+          "description": "status page to check first for capacity/performance issues",
+          "type": "url",
+          "value": "https://status.quillmere.example"
+        },
+        {
+          "description": "hardware product with 24-month warranty",
+          "type": "product",
+          "value": "NetGuard Edge"
+        },
+        {
+          "description": "hardware product with 24-month warranty",
+          "type": "product",
+          "value": "Quillmere Devices"
+        },
+        {
+          "description": "hosted platform; 99.9% uptime on Business and Enterprise plans",
+          "type": "product",
+          "value": "Taskwell Cloud"
+        },
+        {
+          "description": "hosted platform",
+          "type": "product",
+          "value": "Insightforge Analytics"
+        },
+        {
+          "description": "hosted platform with 99.9% uptime commitment",
+          "type": "product",
+          "value": "MedBridge Secure"
+        },
+        {
+          "description": "planned work window",
+          "type": "opening_hours",
+          "value": "Sundays 02:00 to 06:00 CET"
+        },
+        {
+          "description": "uptime commitment for Taskwell Cloud Business and Enterprise plans and MedBridge Secure",
+          "type": "percentage",
+          "value": "99.9%"
+        },
+        {
+          "description": "Sales and Pre-Sales contact for upgrade requests",
+          "type": "email",
+          "value": "sales@quillmere.example"
+        },
+        {
+          "description": "address for unresolved technical questions",
+          "type": "email",
+          "value": "support@quillmere.example"
+        },
+        {
+          "description": "first response target for high-priority tickets and deadline for reporting suspected security issues to the security team",
+          "type": "duration",
+          "value": "1 hour"
+        },
+        {
+          "description": "resolution or workaround target for high-priority tickets",
+          "type": "duration",
+          "value": "8 hours"
+        },
+        {
+          "description": "high-priority ticket unresolved after this time is escalated to Tier 2 lead",
+          "type": "deadline",
+          "value": "4 hours"
+        },
+        {
+          "description": "return or exchange period from delivery for unused or defective hardware",
+          "type": "duration",
+          "value": "30 days"
+        },
+        {
+          "description": "warranty period from delivery for manufacturing defects on NetGuard Edge and Quillmere Devices",
+          "type": "duration",
+          "value": "24-month"
+        },
+        {
+          "description": "required, issued by Customer Support, before any return, exchange or warranty repair shipment",
+          "type": "named_procedure",
+          "value": "RMA (Return Merchandise Authorisation) number"
+        },
+        {
+          "description": "escalation point for unresolved high-priority tickets",
+          "type": "contact",
+          "value": "Tier 2 lead"
+        },
+        {
+          "description": "receives reports of suspected security issues",
+          "type": "contact",
+          "value": "security team"
+        },
+        {
+          "description": "only accepted channel for configuration export attachments to the ticket",
+          "type": "channel",
+          "value": "web portal"
+        },
+        {
+          "description": "procedure for hosted platform issues affecting several customers or sites",
+          "type": "other",
+          "value": "TD-11"
+        },
+        {
+          "description": "security issue procedure",
+          "type": "other",
+          "value": "TD-12"
+        },
+        {
+          "description": "procedure if data may already be lost in storage faults",
+          "type": "other",
+          "value": "TD-13"
+        },
+        {
+          "description": "procedure for integration conflicts after update or new hardware",
+          "type": "other",
+          "value": "TD-09"
+        },
+        {
+          "description": "refund and exchange handling",
+          "type": "other",
+          "value": "TD-07"
+        }
+      ]
+    }
+  },
+  "TD-11": {
+    "ok": true,
+    "parsed": {
+      "facts": [
+        {
+          "description": "channels customers can use to report an outage",
+          "type": "channel",
+          "value": "E-mail, phone, web portal, live chat"
+        },
+        {
+          "description": "standard support hours (closed on public holidays)",
+          "type": "opening_hours",
+          "value": "Monday to Friday, 08:00 to 18:00 CET"
+        },
+        {
+          "description": "web portal for submitting critical outages 24/7",
+          "type": "url",
+          "value": "https://support.quillmere.example"
+        },
+        {
+          "description": "support e-mail, staffed only during opening hours",
+          "type": "email",
+          "value": "support@quillmere.example"
+        },
+        {
+          "description": "support phone, staffed only during opening hours",
+          "type": "phone",
+          "value": "+1-555-0110"
+        },
+        {
+          "description": "public status page for incidents and maintenance",
+          "type": "url",
+          "value": "https://status.quillmere.example"
+        },
+        {
+          "description": "first response time for high priority",
+          "type": "duration",
+          "value": "1 hour"
+        },
+        {
+          "description": "resolution or workaround time for high priority",
+          "type": "duration",
+          "value": "8 hours"
+        },
+        {
+          "description": "first response time for medium priority",
+          "type": "duration",
+          "value": "4 business hours"
+        },
+        {
+          "description": "resolution or workaround time for medium priority",
+          "type": "duration",
+          "value": "3 business days"
+        },
+        {
+          "description": "first response time for low priority",
+          "type": "duration",
+          "value": "1 business day"
+        },
+        {
+          "description": "resolution or workaround time for low priority",
+          "type": "duration",
+          "value": "7 business days"
+        },
+        {
+          "description": "deadline to report unauthorised access or breach to the security team",
+          "type": "deadline",
+          "value": "within 1 hour of detection"
+        },
+        {
+          "description": "security team e-mail for reporting breaches",
+          "type": "email",
+          "value": "security@quillmere.example"
+        },
+        {
+          "description": "high-priority ticket unresolved this long is escalated to the Tier 2 lead",
+          "type": "duration",
+          "value": "4 hours"
+        },
+        {
+          "description": "escalation contact for high-priority tickets, rollbacks, uptime breach questions, customer-specific scheduling and dispatch approval",
+          "type": "contact",
+          "value": "Tier 2 lead"
+        },
+        {
+          "description": "monthly uptime commitment for Taskwell Cloud Business and Enterprise and MedBridge Secure",
+          "type": "percentage",
+          "value": "99.9%"
+        },
+        {
+          "description": "products with a monthly uptime commitment",
+          "type": "product",
+          "value": "Taskwell Cloud Business and Enterprise plans and MedBridge Secure"
+        },
+        {
+          "description": "plan with no uptime commitment",
+          "type": "product",
+          "value": "Taskwell Cloud Starter"
+        },
+        {
+          "description": "standard planned maintenance window",
+          "type": "opening_hours",
+          "value": "Sundays 02:00 to 06:00 CET"
+        },
+        {
+          "description": "minimum notice for planned maintenance, on status page and by e-mail",
+          "type": "deadline",
+          "value": "5 business days in advance"
+        },
+        {
+          "description": "documentation guides for limiting downtime, release notes and integration guides",
+          "type": "url",
+          "value": "https://docs.quillmere.example"
+        },
+        {
+          "description": "Sales and Pre-Sales contact for upgrade or modernisation requests",
+          "type": "email",
+          "value": "sales@quillmere.example"
+        },
+        {
+          "description": "retention of standard daily backups of hosted data",
+          "type": "duration",
+          "value": "35 days"
+        },
+        {
+          "description": "team handling upgrade or modernisation requests",
+          "type": "contact",
+          "value": "Sales and Pre-Sales"
+        },
+        {
+          "description": "team to notify of breaches",
+          "type": "contact",
+          "value": "security team"
+        }
+      ]
+    }
+  },
+  "TD-12": {
+    "ok": true,
+    "parsed": {
+      "facts": [
+        {
+          "description": "first response time for high-priority security incident tickets",
+          "type": "duration",
+          "value": "within 1 hour"
+        },
+        {
+          "description": "resolution or workaround time for high-priority security incident tickets",
+          "type": "duration",
+          "value": "within 8 hours"
+        },
+        {
+          "description": "product handling patient or medical data; incidents involving it are high priority",
+          "type": "product",
+          "value": "MedBridge Secure"
+        },
+        {
+          "description": "security team address for reporting suspected security incidents",
+          "type": "email",
+          "value": "security@quillmere.example"
+        },
+        {
+          "description": "procedure to follow when reporting a suspected security incident internally",
+          "type": "named_procedure",
+          "value": "Incident Response Procedure"
+        },
+        {
+          "description": "web portal for customers to submit critical incidents 24/7",
+          "type": "url",
+          "value": "https://support.quillmere.example"
+        },
+        {
+          "description": "support opening hours",
+          "type": "opening_hours",
+          "value": "Monday to Friday, 08:00 to 18:00 CET, closed on public holidays"
+        },
+        {
+          "description": "channel for customer critical incident reports; the only monitored path outside opening hours",
+          "type": "channel",
+          "value": "24/7 via web portal"
+        },
+        {
+          "description": "time after which an unresolved ticket is escalated to the Tier 2 lead",
+          "type": "duration",
+          "value": "4 hours"
+        },
+        {
+          "description": "escalation contact for tickets unresolved after 4 hours",
+          "type": "contact",
+          "value": "Tier 2 lead"
+        },
+        {
+          "description": "owns the investigation and directs containment",
+          "type": "contact",
+          "value": "security team"
+        },
+        {
+          "description": "owns customer contact during a security incident",
+          "type": "contact",
+          "value": "Customer Support"
+        },
+        {
+          "description": "retention period of standard daily backups",
+          "type": "duration",
+          "value": "35 days"
+        },
+        {
+          "description": "deadline to notify affected customers and authorities of a confirmed personal data breach",
+          "type": "deadline",
+          "value": "within 72 hours from confirmation"
+        },
+        {
+          "description": "data protection officer/privacy mailbox for breach notification decisions, regulator questions and compliance documentation requests",
+          "type": "email",
+          "value": "privacy@quillmere.example"
+        },
+        {
+          "description": "Sales and Pre-Sales contact for quotes on security reviews, audits and training",
+          "type": "email",
+          "value": "sales@quillmere.example"
+        },
+        {
+          "description": "product documentation and integration guides",
+          "type": "url",
+          "value": "https://docs.quillmere.example"
+        }
+      ]
+    }
+  },
+  "TD-13": {
+    "ok": true,
+    "parsed": {
+      "facts": [
+        {
+          "description": "hosted product covered by standard daily backups",
+          "type": "product",
+          "value": "Taskwell Cloud"
+        },
+        {
+          "description": "hosted product covered by standard daily backups",
+          "type": "product",
+          "value": "Insightforge Analytics"
+        },
+        {
+          "description": "hosted product covered by standard daily backups",
+          "type": "product",
+          "value": "Campaign Lift"
+        },
+        {
+          "description": "hosted product covered by standard daily backups; any data loss is high priority",
+          "type": "product",
+          "value": "MedBridge Secure"
+        },
+        {
+          "description": "backup retention period",
+          "type": "duration",
+          "value": "35 days"
+        },
+        {
+          "description": "backup frequency for hosted customer data",
+          "type": "other",
+          "value": "standard daily backups"
+        },
+        {
+          "description": "backup and encryption guidance for customer-managed systems",
+          "type": "url",
+          "value": "https://docs.quillmere.example"
+        },
+        {
+          "description": "status page to check for related outage or maintenance",
+          "type": "url",
+          "value": "https://status.quillmere.example"
+        },
+        {
+          "description": "address to report suspected breaches",
+          "type": "email",
+          "value": "security@quillmere.example"
+        },
+        {
+          "description": "deadline to report a suspected breach to security",
+          "type": "deadline",
+          "value": "within 1 hour of detection"
+        },
+        {
+          "description": "deadline to notify affected customers of a personal data breach",
+          "type": "deadline",
+          "value": "within 72 hours from confirmation"
+        },
+        {
+          "description": "address to forward access, export and erasure requests",
+          "type": "email",
+          "value": "privacy@quillmere.example"
+        },
+        {
+          "description": "deadline for forwarding data requests to the data protection officer",
+          "type": "deadline",
+          "value": "the same business day"
+        },
+        {
+          "description": "deadline for access, export and erasure requests",
+          "type": "deadline",
+          "value": "30 days from verified request"
+        },
+        {
+          "description": "handles access, export and erasure requests",
+          "type": "contact",
+          "value": "data protection officer"
+        },
+        {
+          "description": "team that performs data restoration",
+          "type": "contact",
+          "value": "Tier 2"
+        },
+        {
+          "description": "procedure for setting ticket priority",
+          "type": "named_procedure",
+          "value": "TD-05"
+        },
+        {
+          "description": "procedure for verifying account owner or administrator",
+          "type": "named_procedure",
+          "value": "TD-08"
+        },
+        {
+          "description": "route for inaccessible data and recurring slowdowns or crashes",
+          "type": "named_procedure",
+          "value": "TD-09"
+        },
+        {
+          "description": "route for inaccessible data and recurring slowdowns or crashes",
+          "type": "named_procedure",
+          "value": "TD-10"
+        },
+        {
+          "description": "procedure for linking ticket to an outage",
+          "type": "named_procedure",
+          "value": "TD-11"
+        },
+        {
+          "description": "breach handling and database encryption/security questions",
+          "type": "named_procedure",
+          "value": "TD-12"
+        },
+        {
+          "description": "source for questions about encrypting and securing databases",
+          "type": "named_procedure",
+          "value": "TD-14"
+        },
+        {
+          "description": "invoices that must be kept by law, excluded from erasure",
+          "type": "named_procedure",
+          "value": "TD-06"
+        }
+      ]
+    }
+  },
+  "TD-14": {
+    "ok": true,
+    "parsed": {
+      "facts": [
+        {
+          "description": "Data protection officer (DPO) contact address",
+          "type": "email",
+          "value": "privacy@quillmere.example"
+        },
+        {
+          "description": "retention of standard daily backups for hosted customer data",
+          "type": "duration",
+          "value": "35 days"
+        },
+        {
+          "description": "encryption standard for data at rest (MedBridge Secure storage, hosted backups)",
+          "type": "other",
+          "value": "AES-256 encryption"
+        },
+        {
+          "description": "encryption standard for data in transit (portal, APIs, integrations)",
+          "type": "other",
+          "value": "TLS 1.2 or higher"
+        },
+        {
+          "description": "monthly uptime availability commitment for MedBridge Secure",
+          "type": "percentage",
+          "value": "99.9%"
+        },
+        {
+          "description": "Quillmere product hosting/processing sensitive healthcare data",
+          "type": "product",
+          "value": "MedBridge Secure"
+        },
+        {
+          "description": "firewall network protection option (with VPN), described in TD-02 and TD-10",
+          "type": "product",
+          "value": "NetGuard Edge"
+        },
+        {
+          "description": "frameworks Quillmere aligns its handling of sensitive healthcare data with",
+          "type": "other",
+          "value": "GDPR, HIPAA and ISO 27001"
+        },
+        {
+          "description": "public product documentation and integration guides",
+          "type": "url",
+          "value": "https://docs.quillmere.example"
+        },
+        {
+          "description": "security team contact for security protocol reviews",
+          "type": "email",
+          "value": "security@quillmere.example"
+        },
+        {
+          "description": "customer support web portal, available 24/7",
+          "type": "url",
+          "value": "https://support.quillmere.example"
+        },
+        {
+          "description": "availability of the support portal",
+          "type": "opening_hours",
+          "value": "24/7 via web portal"
+        },
+        {
+          "description": "deadline to report a suspected breach to the security team",
+          "type": "deadline",
+          "value": "within 1 hour of detection"
+        },
+        {
+          "description": "deadline to notify affected customers and authorities after a confirmed personal data breach",
+          "type": "deadline",
+          "value": "within 72 hours from confirmation"
+        },
+        {
+          "description": "data protection officer, authority on privacy and compliance statements and data subject requests",
+          "type": "contact",
+          "value": "DPO"
+        },
+        {
+          "description": "team for service overview and consulting requests and case study approval",
+          "type": "contact",
+          "value": "Sales and Pre-Sales"
+        },
+        {
+          "description": "security incident procedure for suspected breach or repeated unauthorised access",
+          "type": "named_procedure",
+          "value": "TD-12"
+        }
+      ]
+    }
+  },
+  "TD-15": {
+    "ok": true,
+    "parsed": {
+      "facts": [
+        {
+          "description": "Product covering data analytics, machine learning, investment optimization",
+          "type": "product",
+          "value": "Insightforge Analytics"
+        },
+        {
+          "description": "Product for digital marketing, marketing automation, email marketing",
+          "type": "product",
+          "value": "Campaign Lift"
+        },
+        {
+          "description": "Billing and Payments contact for pricing, invoices, payment options, billing detail changes",
+          "type": "email",
+          "value": "billing@quillmere.example"
+        },
+        {
+          "description": "Sales and Pre-Sales email for referrals",
+          "type": "email",
+          "value": "sales@quillmere.example"
+        },
+        {
+          "description": "Sales and Pre-Sales phone number",
+          "type": "phone",
+          "value": "+1-555-0120"
+        },
+        {
+          "description": "Contact for compliance questions",
+          "type": "email",
+          "value": "privacy@quillmere.example"
+        },
+        {
+          "description": "Trial length for Taskwell Cloud and Campaign Lift",
+          "type": "duration",
+          "value": "14 days"
+        },
+        {
+          "description": "Product with a 14-day trial",
+          "type": "product",
+          "value": "Taskwell Cloud"
+        },
+        {
+          "description": "Team handling pre-purchase and commercial questions, strategy referrals, upgrades and demos",
+          "type": "contact",
+          "value": "Sales and Pre-Sales"
+        },
+        {
+          "description": "Team handling technical and data faults, documentation and training, feedback",
+          "type": "contact",
+          "value": "Customer Support"
+        },
+        {
+          "description": "Team handling pricing, invoices, payment options, billing detail changes",
+          "type": "contact",
+          "value": "Billing and Payments"
+        },
+        {
+          "description": "Escalation level for root cause analysis when the cause is not found at Tier 1",
+          "type": "named_procedure",
+          "value": "Tier 2"
+        },
+        {
+          "description": "Source for integration guides, tutorials and best-practice material",
+          "type": "other",
+          "value": "docs_url"
+        },
+        {
+          "description": "Place to check for open incidents or maintenance",
+          "type": "other",
+          "value": "status_page_url"
+        },
+        {
+          "description": "Priority a time-sensitive analytics problem with a documented deadline may be raised to",
+          "type": "other",
+          "value": "medium"
+        }
+      ]
+    }
+  }
+}

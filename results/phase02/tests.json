@@ -1,0 +1,70 @@
+{
+  "status": "pass",
+  "tests": {
+    "test_applicability": {
+      "file": "tests.phase02.test_phase02",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_catalogue_recall": {
+      "file": "tests.phase02.test_phase02",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_company_profile": {
+      "file": "tests.phase02.test_phase02",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_facts_catalogue": {
+      "file": "tests.phase02.test_phase02",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_layer_consistency": {
+      "file": "tests.phase02.test_phase02",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_layer_coverage": {
+      "file": "tests.phase02.test_phase02",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_layer_regex": {
+      "file": "tests.phase02.test_phase02",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_layer_schema": {
+      "file": "tests.phase02.test_phase02",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_layer_token_budget": {
+      "file": "tests.phase02.test_phase02",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_no_test_data": {
+      "file": "tests.phase02.test_phase02",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_td_applicability": {
+      "file": "tests.phase02.test_phase02",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_td_structure": {
+      "file": "tests.phase02.test_phase02",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_traceability": {
+      "file": "tests.phase02.test_phase02",
+      "message": "",
+      "outcome": "passed"
+    }
+  }
+}

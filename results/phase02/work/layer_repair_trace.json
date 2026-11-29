@@ -1,0 +1,408 @@
+{
+  "tag:feature_requests": {
+    "ok": true,
+    "parsed": {
+      "claims": [
+        {
+          "claim": "Integration guides are available at https://docs.quillmere.example",
+          "evidence": "Supported integrations are only those documented in the integration guides at https://docs.quillmere.example.",
+          "item_id": "QA-FEAT-01",
+          "supported": true,
+          "td_section": "TD-02"
+        },
+        {
+          "claim": "If a pairing with a third-party tool is not documented, do not promise compatibility",
+          "evidence": "If it is not documented, do not promise compatibility; record it as a feature request.",
+          "item_id": "QA-FEAT-01",
+          "supported": true,
+          "td_section": "TD-02"
+        },
+        {
+          "claim": "An undocumented pairing is recorded as a feature request",
+          "evidence": "If it is not documented, do not promise compatibility; record it as a feature request.",
+          "item_id": "QA-FEAT-01",
+          "supported": true,
+          "td_section": "TD-02"
+        },
+        {
+          "claim": "Taskwell Cloud capabilities are dashboards, task tracking, workflows, real-time reporting and integrations",
+          "evidence": "Taskwell Cloud | Scalable SaaS project management platform | Dashboards, task tracking, workflows, real-time reporting, integrations",
+          "item_id": "QA-FEAT-02",
+          "supported": true,
+          "td_section": "TD-02"
+        },
+        {
+          "claim": "Do not state that a specific feature or chart type exists unless confirmed in the documentation or by Sales and Pre-Sales",
+          "evidence": "Do not state that a specific feature, such as a particular chart type or reporting view, exists on a given plan unless it is confirmed in the documentation or by Sales and Pre-Sales.",
+          "item_id": "QA-FEAT-02",
+          "supported": true,
+          "td_section": "TD-02"
+        },
+        {
+          "claim": "Taskwell Cloud is designed to grow from small teams to large organisations",
+          "evidence": "The platform is designed to grow from small teams to large organisations.",
+          "item_id": "QA-FEAT-02",
+          "supported": true,
+          "td_section": "TD-02"
+        },
+        {
+          "claim": "Enterprise sizing is sent to sales@quillmere.example",
+          "evidence": "Enterprise sizing is handled by Sales and Pre-Sales through a custom quote (sales@quillmere.example).",
+          "item_id": "QA-FEAT-02",
+          "supported": true,
+          "td_section": "TD-02"
+        },
+        {
+          "claim": "Feature requests and integration improvements are logged as product feedback in the ticket through the web portal at https://support.quillmere.example",
+          "evidence": "log it in the ticket through the web portal at https://support.quillmere.example. Suggestions such as ... new integrations are logged as product feedback with the product tag",
+          "item_id": "QA-FEAT-03",
+          "supported": true,
+          "td_section": "TD-02"
+        },
+        {
+          "claim": "No delivery dates are promised",
+          "evidence": "Employees do not promise delivery dates.",
+          "item_id": "QA-FEAT-03",
+          "supported": true,
+          "td_section": "TD-02"
+        }
+      ]
+    }
+  },
+  "tag:general_support": {
+    "ok": true,
+    "parsed": {
+      "claims": [
+        {
+          "claim": "The public status page at https://status.quillmere.example should be checked for a known incident first.",
+          "evidence": "Diagnostic workflow step 1: \"Check the public status page (https://status.quillmere.example) for an active incident or recent maintenance.\"",
+          "item_id": "QA-SUPP-02",
+          "supported": true,
+          "td_section": "TD-09"
+        },
+        {
+          "claim": "Persistent faults (crashes, slowdowns, sync failures) go to Technical Support via a ticket.",
+          "evidence": "Routing rule 2: \"Persistent faults (crashes, slowdowns, sync failures, data discrepancies after basic troubleshooting failed): Technical Support, following TD-09.\"",
+          "item_id": "QA-SUPP-02",
+          "supported": true,
+          "td_section": "TD-04"
+        },
+        {
+          "claim": "Duplicate or unexpected charges are routed to Billing and Payments at billing@quillmere.example.",
+          "evidence": "Routing rule 3: \"Billing errors (duplicate or unexpected charges...): Billing and Payments, following TD-06\"; directory lists billing@quillmere.example.",
+          "item_id": "QA-SUPP-03",
+          "supported": true,
+          "td_section": "TD-04"
+        },
+        {
+          "claim": "The charge is checked against the invoice and the subscription record.",
+          "evidence": "\"Compare the invoice against the subscription record: plan, seat count, billing cycle and discounts.\"",
+          "item_id": "QA-SUPP-03",
+          "supported": true,
+          "td_section": "TD-06"
+        },
+        {
+          "claim": "No refund or reversal is promised before the check is done.",
+          "evidence": "Investigation comes first (verify requester, compare invoice and record, then request correction if wrong); for unrecognised charges \"Do not reverse it before the security team decides.\"",
+          "item_id": "QA-SUPP-03",
+          "supported": true,
+          "td_section": "TD-06"
+        },
+        {
+          "claim": "Unrecognised charges that match no subscription, colleague purchase or renewal are escalated to security@quillmere.example.",
+          "evidence": "\"treat it as suspected unauthorised activity. Escalate it to the security team at security@quillmere.example\"",
+          "item_id": "QA-SUPP-03",
+          "supported": true,
+          "td_section": "TD-06"
+        },
+        {
+          "claim": "No strategy advice is given as support advice.",
+          "evidence": "\"Strategy consulting is not part of standard support, so do not give strategy recommendations as support advice.\"",
+          "item_id": "QA-SUPP-04",
+          "supported": true,
+          "td_section": "TD-15"
+        },
+        {
+          "claim": "Support first rules out a technical cause for the underperforming campaign.",
+          "evidence": "\"Support first rules out a technical cause (broken tracking, a stopped integration, a platform outage) and, if none is found, refers the customer\"",
+          "item_id": "QA-SUPP-04",
+          "supported": true,
+          "td_section": "TD-15"
+        },
+        {
+          "claim": "The customer is then referred to Sales and Pre-Sales at sales@quillmere.example.",
+          "evidence": "\"Refer to Sales and Pre-Sales (sales@quillmere.example, +1-555-0120) when the customer wants a campaign or targeting review\"",
+          "item_id": "QA-SUPP-04",
+          "supported": true,
+          "td_section": "TD-15"
+        },
+        {
+          "claim": "Integration guides are available at https://docs.quillmere.example.",
+          "evidence": "\"Supported integrations are only those documented in the integration guides at https://docs.quillmere.example.\"",
+          "item_id": "QA-SUPP-05",
+          "supported": true,
+          "td_section": "TD-02"
+        },
+        {
+          "claim": "Compatibility is not promised for pairings that are not documented.",
+          "evidence": "Step 4: \"If it is not documented, do not promise compatibility; record it as a feature request.\"",
+          "item_id": "QA-SUPP-05",
+          "supported": true,
+          "td_section": "TD-02"
+        }
+      ]
+    }
+  },
+  "tag:infrastructure_performance": {
+    "ok": true,
+    "parsed": {
+      "claims": [
+        {
+          "claim": "For customer-hosted systems the documentation provides scaling and tuning guidance such as caching, database indexing and adding capacity.",
+          "evidence": "For customer-hosted systems, point to the scaling and tuning guidance in the documentation, such as caching, database indexing and adding capacity.",
+          "item_id": "QA-INFRA-01",
+          "supported": true,
+          "td_section": "TD-10"
+        },
+        {
+          "claim": "Upgrade requests for more processing power go to Sales and Pre-Sales (sales@quillmere.example) together with the collected metrics.",
+          "evidence": "Requests for hardware or software upgrades to gain processing power or analytics capability go to Sales and Pre-Sales (sales@quillmere.example) together with the collected metrics.",
+          "item_id": "QA-INFRA-01",
+          "supported": true,
+          "td_section": "TD-10"
+        },
+        {
+          "claim": "Customer-owned servers, databases, Kubernetes clusters and third-party equipment are supported on a diagnostic and guidance basis only.",
+          "evidence": "Customer-owned servers, databases, Kubernetes clusters and third-party equipment are supported on a diagnostic and guidance basis only.",
+          "item_id": "QA-INFRA-04",
+          "supported": true,
+          "td_section": "TD-10"
+        },
+        {
+          "claim": "Employees never change a customer's environment.",
+          "evidence": "Employees gather data and point to the guides ... but never change a customer environment.",
+          "item_id": "QA-INFRA-04",
+          "supported": true,
+          "td_section": "TD-10"
+        },
+        {
+          "claim": "Do not advise a storage rebuild until the customer confirms a current backup.",
+          "evidence": "Do not advise a rebuild, reinitialisation or drive swap until the customer confirms a current backup.",
+          "item_id": "QA-INFRA-04",
+          "supported": true,
+          "td_section": "TD-10"
+        },
+        {
+          "claim": "Check the status page https://status.quillmere.example first for a hosted platform that is slow or unavailable at peak usage.",
+          "evidence": "Check https://status.quillmere.example first.",
+          "item_id": "QA-INFRA-05",
+          "supported": true,
+          "td_section": "TD-10"
+        },
+        {
+          "claim": "Planned maintenance runs in the window Sundays 02:00 to 06:00 CET, which should be checked first.",
+          "evidence": "Planned work runs in the window Sundays 02:00 to 06:00 CET, so check it before attributing a fault to the customer's setup.",
+          "item_id": "QA-INFRA-05",
+          "supported": true,
+          "td_section": "TD-10"
+        },
+        {
+          "claim": "If a hosted platform is affected for several customers, it is handled under TD-11.",
+          "evidence": "If a hosted platform is affected for several customers, handle it under TD-11.",
+          "item_id": "QA-INFRA-05",
+          "supported": true,
+          "td_section": "TD-10"
+        },
+        {
+          "claim": "Integration guides are published at https://docs.quillmere.example.",
+          "evidence": "Supported integrations are only those documented in the integration guides at https://docs.quillmere.example.",
+          "item_id": "QA-INFRA-06",
+          "supported": true,
+          "td_section": "TD-02"
+        },
+        {
+          "claim": "If a pairing is not documented, do not promise compatibility; record it as a feature request.",
+          "evidence": "If it is not documented, do not promise compatibility; record it as a feature request.",
+          "item_id": "QA-INFRA-06",
+          "supported": true,
+          "td_section": "TD-02"
+        }
+      ]
+    }
+  },
+  "tag:sales_inquiries": {
+    "ok": true,
+    "parsed": {
+      "claims": [
+        {
+          "claim": "Accepted payment methods for Taskwell Cloud are credit card, SEPA direct debit and bank transfer",
+          "evidence": "Accepted payment methods are credit card, SEPA direct debit and bank transfer.",
+          "item_id": "QA-SALES-01",
+          "supported": true,
+          "td_section": "TD-03"
+        },
+        {
+          "claim": "Invoiced customers pay within 30 days of the invoice date",
+          "evidence": "Invoiced customers pay within 30 days of the invoice date.",
+          "item_id": "QA-SALES-01",
+          "supported": true,
+          "td_section": "TD-03"
+        },
+        {
+          "claim": "A 15% discount applies for paying annually",
+          "evidence": "Annual payment: 15% for paying annually instead of monthly.",
+          "item_id": "QA-SALES-02",
+          "supported": true,
+          "td_section": "TD-03"
+        },
+        {
+          "claim": "A 10% discount applies for 100 or more seats",
+          "evidence": "Large teams: 10% for 100 or more seats on Taskwell Cloud.",
+          "item_id": "QA-SALES-02",
+          "supported": true,
+          "td_section": "TD-03"
+        },
+        {
+          "claim": "The free trial lasts 14 days for Taskwell Cloud and Campaign Lift",
+          "evidence": "Taskwell Cloud and Campaign Lift have a 14 days free trial.",
+          "item_id": "QA-SALES-02",
+          "supported": true,
+          "td_section": "TD-03"
+        },
+        {
+          "claim": "Any other discount or promotion request goes to Sales without any promise being made",
+          "evidence": "No other promotion or long-term commitment discount is documented. Requests for these go to Sales, and the employee does not promise any.",
+          "item_id": "QA-SALES-02",
+          "supported": true,
+          "td_section": "TD-03"
+        },
+        {
+          "claim": "Support staff never issue quotes",
+          "evidence": "Support staff never issue quotes themselves.",
+          "item_id": "QA-SALES-03",
+          "supported": true,
+          "td_section": "TD-03"
+        },
+        {
+          "claim": "The lead is handed to Sales and Pre-Sales at sales@quillmere.example",
+          "evidence": "Contact points are sales@quillmere.example and +1-555-0120... They collect the details below and hand the lead over.",
+          "item_id": "QA-SALES-03",
+          "supported": true,
+          "td_section": "TD-03"
+        },
+        {
+          "claim": "Sales sends a quote within 2 business days of receiving the details",
+          "evidence": "Sales sends a quote within 2 business days of receiving the details above.",
+          "item_id": "QA-SALES-03",
+          "supported": true,
+          "td_section": "TD-03"
+        },
+        {
+          "claim": "Only case studies approved by Sales may be shared",
+          "evidence": "Only case studies approved by Sales may be shared.",
+          "item_id": "QA-SALES-03",
+          "supported": true,
+          "td_section": "TD-03"
+        }
+      ]
+    }
+  },
+  "tag:security_incidents": {
+    "ok": true,
+    "parsed": {
+      "claims": [
+        {
+          "claim": "Escalate a charge that matches no other subscription, colleague's purchase or renewal (or where the payment method may have been misused) as suspected unauthorised activity",
+          "evidence": "\"If it matches none of these, or the payment method may have been misused, treat it as suspected unauthorised activity.\"",
+          "item_id": "QA-SECINC-01",
+          "supported": true,
+          "td_section": "TD-06"
+        },
+        {
+          "claim": "Escalate to security@quillmere.example",
+          "evidence": "\"Escalate it to the security team at security@quillmere.example\"",
+          "item_id": "QA-SECINC-01",
+          "supported": true,
+          "td_section": "TD-06"
+        },
+        {
+          "claim": "Tell the customer the charge is under review",
+          "evidence": "\"tell the customer that the charge is under review\"",
+          "item_id": "QA-SECINC-01",
+          "supported": true,
+          "td_section": "TD-06"
+        },
+        {
+          "claim": "Do not reverse the charge before the security team decides",
+          "evidence": "\"Do not reverse it before the security team decides.\"",
+          "item_id": "QA-SECINC-01",
+          "supported": true,
+          "td_section": "TD-06"
+        },
+        {
+          "claim": "Logins from unfamiliar locations and unexpected permission changes are indicators of suspected account compromise",
+          "evidence": "\"Indicators include logins from unfamiliar locations, unexpected permission changes and unexplained data exports.\"",
+          "item_id": "QA-SECINC-02",
+          "supported": true,
+          "td_section": "TD-08"
+        },
+        {
+          "claim": "Classify the ticket as high priority",
+          "evidence": "\"Classify the ticket as high priority (see TD-05).\"",
+          "item_id": "QA-SECINC-02",
+          "supported": true,
+          "td_section": "TD-08"
+        },
+        {
+          "claim": "Report to security@quillmere.example within 1 hour of detection",
+          "evidence": "\"Report to the security team at security@quillmere.example. ... Report to the security team within 1 hour of detection.\"",
+          "item_id": "QA-SECINC-02",
+          "supported": true,
+          "td_section": "TD-08"
+        },
+        {
+          "claim": "Do not reset credentials until the security team agrees",
+          "evidence": "\"Do not reset credentials until the security team agrees.\"",
+          "item_id": "QA-SECINC-02",
+          "supported": true,
+          "td_section": "TD-08"
+        },
+        {
+          "claim": "A suspected breach involving patient records is set to high priority",
+          "evidence": "\"A report is also high priority when patient or medical data may be exposed\"",
+          "item_id": "QA-SECINC-05",
+          "supported": true,
+          "td_section": "TD-12"
+        },
+        {
+          "claim": "Report to security@quillmere.example within 1 hour of detection",
+          "evidence": "\"Report any suspected security incident to the security team (security@quillmere.example) within 1 hour of detection\"",
+          "item_id": "QA-SECINC-05",
+          "supported": true,
+          "td_section": "TD-12"
+        },
+        {
+          "claim": "Pass details of earlier actions (patches, password resets) to the security team instead of repeating them",
+          "evidence": "\"Do not repeat those steps; pass the details of the earlier actions to the security team.\"",
+          "item_id": "QA-SECINC-05",
+          "supported": true,
+          "td_section": "TD-12"
+        },
+        {
+          "claim": "Do not confirm or rule out a breach, or give its scope, before the security team has released it",
+          "evidence": "\"Support staff do not give a root cause, scope or breach confirmation to the customer before the security team has released it.\" and \"Support staff never confirm or rule out a breach\"",
+          "item_id": "QA-SECINC-06",
+          "supported": true,
+          "td_section": "TD-12"
+        },
+        {
+          "claim": "Refer documentation and compliance questions to privacy@quillmere.example",
+          "evidence": "\"Requests for documentation of encryption, access controls and breach notification procedures are routed to the privacy mailbox\"; the privacy mailbox is privacy@quillmere.example (TD-04, TD-14)",
+          "item_id": "QA-SECINC-06",
+          "supported": true,
+          "td_section": "TD-12"
+        }
+      ]
+    }
+  }
+}

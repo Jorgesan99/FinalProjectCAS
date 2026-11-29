@@ -1,0 +1,110 @@
+{
+  "layer": {
+    "ok": true,
+    "parsed": {
+      "issues": [
+        {
+          "confidence": "high",
+          "description": "Both cover the same case: patches, scans and password resets did not help. Both say not to repeat the steps and to pass the earlier actions to the security team.",
+          "item_ids": [
+            "QA-SECTHR-02",
+            "QA-SECINC-02"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "high",
+          "description": "GL-03 already says never to rule that the uptime commitment was missed and to refer it to the Tier 2 lead. GL-OUTAGE-01 repeats this.",
+          "item_ids": [
+            "GL-03",
+            "GL-OUTAGE-01"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "high",
+          "description": "Both handle a campaign engagement or performance drop with the same answer: no strategy advice, rule out a technical cause, then refer to Sales and Pre-Sales.",
+          "item_ids": [
+            "QA-FDBK-01",
+            "QA-DOCS-03"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "medium",
+          "description": "Both cover a suspected breach with patient records involved. Both say to treat it as high priority and report to the security team within 1 hour.",
+          "item_ids": [
+            "QA-SECTHR-01",
+            "QA-SECINC-01"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "medium",
+          "description": "Both give the Taskwell Cloud plans and prices. QA-SALES-01 only adds the payment methods.",
+          "item_ids": [
+            "QA-PROD-02",
+            "QA-SALES-01"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "medium",
+          "description": "Both cover slowness or failure at peak times with the same answer: check the status page and the Sunday maintenance window, medium priority, escalate if it persists.",
+          "item_ids": [
+            "QA-NETW-01",
+            "QA-INFRA-01"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "medium",
+          "description": "GL-03 already forbids promising rollbacks. QA-UPDT-02 also covers rollbacks. GL-INTEG-01 repeats the rule.",
+          "item_ids": [
+            "GL-03",
+            "GL-INTEG-01"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "medium",
+          "description": "Both say not to advise a rebuild, reinitialisation or drive swap until a current backup is confirmed. QA-INFRA-04 repeats it as well.",
+          "item_ids": [
+            "QA-HW-02",
+            "GL-RECOV-01"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "medium",
+          "description": "The item says to 'confirm no specific feature on a plan'. The documentation says not to state that a feature exists on a plan unless it is confirmed in the documentation or by Sales. It must not tell the customer that a feature is absent or present.",
+          "item_ids": [
+            "QA-FEAT-02"
+          ],
+          "type": "contradiction"
+        },
+        {
+          "confidence": "medium",
+          "description": "All five answer the same third-party integration question: point to the guides at docs.quillmere.example, otherwise promise no compatibility and log a feature request. The same questions are only asked in different topics.",
+          "item_ids": [
+            "QA-FEAT-01",
+            "QA-PROD-01",
+            "QA-DOCS-01",
+            "QA-INTEG-01",
+            "QA-INFRA-02"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "low",
+          "description": "Both handle a feature or improvement suggestion by logging it as product feedback and promising no delivery dates.",
+          "item_ids": [
+            "QA-FEAT-03",
+            "QA-FDBK-04"
+          ],
+          "type": "duplicate"
+        }
+      ]
+    }
+  }
+}

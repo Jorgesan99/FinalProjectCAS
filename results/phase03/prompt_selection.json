@@ -1,0 +1,38 @@
+{
+  "4.1m": {
+    "candidates": {
+      "classifier_v1": 0.4888034594554162,
+      "classifier_v2": 0.4977529649466691,
+      "classifier_v3": 0.4970067278382473
+    },
+    "dev_a_macro_f1": 0.4977529649466691,
+    "version": "classifier_v2"
+  },
+  "5.4m": {
+    "candidates": {
+      "classifier_v1": 0.4696486230239771,
+      "classifier_v2": 0.48182947547028443,
+      "classifier_v3": 0.4857643618402035
+    },
+    "dev_a_macro_f1": 0.4857643618402035,
+    "version": "classifier_v3"
+  },
+  "6L": {
+    "candidates": {
+      "classifier_v1": 0.4803238074083712,
+      "classifier_v2": 0.49997612961103177,
+      "classifier_v3": 0.507614770308524
+    },
+    "dev_a_macro_f1": 0.507614770308524,
+    "version": "classifier_v3"
+  },
+  "6S": {
+    "candidates": {
+      "classifier_v1": 0.46051615551336184,
+      "classifier_v2": 0.49776949901119694,
+      "classifier_v3": 0.49447422763237137
+    },
+    "dev_a_macro_f1": 0.49776949901119694,
+    "version": "classifier_v2"
+  }
+}

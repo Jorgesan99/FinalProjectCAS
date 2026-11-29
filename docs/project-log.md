@@ -1,0 +1,346 @@
+# CAS Final Project — Daily Log
+
+**Project:** Generative AI Architecture for Classifying and Responding to Business Emails
+**Programme:** CAS in Artificial Intelligence (Lugano)
+**Author:** Jorge de Santiago
+
+This log records, day by day, the work done, progress made and key points. It is the raw material for the final report.
+
+---
+
+## Project summary (reference)
+
+- **Hypothesis:** The usefulness and efficiency of a business AI solution do not depend only on model power. An architecture with specific knowledge, classification and human review can give more consistent responses and a better quality/cost balance.
+- **Prototype:** Processes English business emails from a public support dataset (Tobi-Bueck/customer-support-tickets), assigns multiple thematic tags and situation labels per message, and drafts responses with GPT models for a simulated company.
+- **Comparison:** every configuration receives the same technical document of the company. The document-only baseline (D) is compared with the architecture (A: classification + routed structured response layer) and with the whole layer without classification (F), across three small GPT models; GPT-6 Sol with the document only is the strong comparator; a configuration without company knowledge (D0-6L) keeps the proposal's original comparison as a reference.
+- **Components:** data preparation · technical document and structured response layer · classification of topics and situations · response generation · automated evaluation (a Claude reviewer program and deterministic checks, in place of manual human review) · layer revision loop · analysis · dashboard · report, memoria and presentation.
+- **Evaluation:** dev-A / dev-B for revisions and measurement; locked test set in nested blocks; primary endpoint and test size chosen on dev data by pre-written rules; pre-registered hypotheses H1–H7 with Holm correction; judge-independent checks; cost per acceptable response with a cost model that includes review time.
+- **Assessment:** the grade is based on the live presentation, with questions from the examiners; the CAS has no rules restricting the use of AI to design, build or write the project.
+- **Expected deliverables:** reproducible prototype, prepared dataset, documented knowledge base, evaluation dashboard, report and memoria, presentation deck with speaker notes, question bank and demo script.
+- **Business implications (theoretical):** automatic sending when the system is confident; an orchestrator with several knowledge sources and APIs; information control based on the sender.
+
+---
+
+## Log
+
+### 2026-10-20 (Tue)
+
+**Done**
+- Uploaded the final project proposal (PDF) to the project.
+- Set the working language: user may write in English or Spanish; all responses and report documents are in English.
+- Created this daily log.
+
+**Progress**
+- Project scope, hypothesis, objectives, components and evaluation methodology are defined in the proposal.
+
+**Key points**
+- The central idea is to compare *system architectures*, not models in isolation.
+- Overfitting is controlled by keeping the test set separate from knowledge-document revisions.
+- Cost will be estimated from token usage.
+
+**Open questions / decisions pending**
+- Choice of public email dataset.
+- Choice of language model(s) and tooling for the prototype and dashboard.
+
+### 2026-11-23 (Mon)
+
+**Done**
+- Connected the working session to the local development PC (Windows, "asus-tuf-pc") through the Claude desktop app.
+- Granted access to the Documents folder and created the project workspace: `C:\Users\jorge\Documents\CAS Final Project`.
+- Confirmed the dataset choice: **Customer Support Tickets** (`Tobi-Bueck/customer-support-tickets`, Hugging Face), previously reviewed and analysed by the author.
+- Downloaded all raw files at a fixed revision (commit `ddf1c81a`) to `data/raw/customer-support-tickets/` and recorded provenance, licence, row counts and SHA-256 checksums in `SOURCE.md`.
+- Wrote the **action plan** (v1.0) for the whole project: `docs/action-plan.md` on the PC and `claude/action-plan.md` in the project documents. It has 11 phases: setup, data preparation, simulated company and knowledge, classification, generation, automated evaluation, knowledge revision loop, final test evaluation, dashboard, analysis, report.
+- Evening: reviewed LLM provider options and the current OpenAI model lifecycle to choose the models for the experiment.
+- Late evening: wrote the **detailed, self-sufficient action plan v2.0**, which replaces v1.0. v1.0 is kept as `docs/action-plan-v1.md` on the PC. For every phase it defines entry requirements, steps, considerations, success criteria, outputs (each matching the next phase's requirements) and automated validation tests with an exit gate.
+
+**Dataset facts**
+- Synthetic helpdesk tickets with customer email (`subject`, `body`) and a support reply (`answer`); English and German; licence CC BY-NC 4.0.
+- Largest version (`aa_dataset-tickets-multi-lang-5-2-50-version.csv`): 28,587 tickets, of which 16,338 in English.
+- Labels: `type` (4 values), `queue` (10 departments), `priority` (3 levels) and up to 8 free-text tags per ticket (`tag_1`–`tag_8`).
+- Older version (`dataset-tickets-multi-lang-4-20k.csv`): 20,000 tickets, 11,923 in English, same structure without `version`. A third file is German only and has no tags or answers.
+
+**Key points**
+- Decision: all project files and code are created and stored on the local PC, in the project workspace folder.
+- Rationale for the dataset: it is the closest public match to the target scenario — real-looking business support emails with multiple tags per message and a reference answer, which supports both multi-label classification and response generation.
+- Raw files are kept unmodified; cleaned and split data will go in `data/processed/` for reproducibility.
+- The non-commercial licence suits academic use; it must be cited in the report.
+- **Key design decision — full automation:** the author has no time for manual review, so every step is automated. The "human evaluation" from the proposal (1–5 rating, error log, corrected response) is performed by an automated LLM reviewer agent with a fixed rubric, from a different model family than the generator where possible. Its reliability will be measured (self-consistency, agreement with a second reviewer model, bias checks) and stated as a limitation in the report.
+- A classical TF-IDF + logistic regression baseline is added for classification, to show the cost/benefit of using an LLM for tagging.
+- The CAS project guide was not found in the project or on the PC; a standard academic report structure is used unless a guide is added.
+
+**Decisions confirmed (evening)**
+- **Deadline:** around the end of December 2026 (no exact date yet), so roughly five weeks of work remain.
+- **Base file confirmed:** `aa_dataset-tickets-multi-lang-5-2-50-version.csv`, English rows only.
+
+**Model selection — findings**
+- The author prefers OpenAI GPT models over Claude for generation: Claude performs so well that it would leave little room to measure the effect of the architecture (ceiling effect). Goal: compare model generations (GPT-4, GPT-5, GPT-6).
+- OpenAI model lifecycle as of November 2026:
+  - Original GPT-4 was removed from the API on 23 Oct 2026.
+  - GPT-4o, GPT-4o mini, GPT-4.1 and GPT-4.1 mini shut down on 14 Jan 2027: usable before the deadline, but they cannot be re-run after that date (to note as a reproducibility limitation).
+  - Original GPT-5, GPT-5 mini and GPT-5 nano shut down on 11 Dec 2026, which is before the deadline, so they are excluded. Later GPT-5.x models (e.g. GPT-5.4 mini, GPT-5.5) remain active.
+  - GPT-6 family: Luna (low cost), Sol (balanced), Astra (frontier).
+- Access: a personal OpenAI API account with prepaid credit (API billing is separate from ChatGPT subscriptions). The company Azure (Microsoft Foundry) is an alternative only with the employer's permission.
+
+**Action plan v2.0 — key design decisions**
+- **Self-sufficient execution:** the only author input is the API keys (written by the author in `.env`). All former approvals (taxonomy, knowledge v1, budget) are replaced by automated quality gates. Each phase writes `results/gates/phaseNN.json`, and the next phase starts only if all earlier gates passed. Failed gates trigger bounded auto-fix loops; only a persistent failure notifies the author.
+- **Configurations:**
+  - Direct (D): GPT-4.1 mini, GPT-5.4 mini, GPT-6 Luna, GPT-6 Sol.
+  - Architecture (A: same-model classification + knowledge routed by predicted tags): GPT-4.1 mini, GPT-5.4 mini, GPT-6 Luna.
+  - Full knowledge (F): GPT-6 Luna.
+  - Optional: A-6S.
+  - The knowledge revision loop runs on GPT-6 Luna only, to save cost.
+- **Pre-registered hypotheses (H1–H5):** small model + architecture vs GPT-6 Sol alone; A vs D per model; final vs v1 knowledge; routed vs full knowledge; generation effect vs architecture effect.
+- **Reviewer reliability without humans:** perturbation test (known defects injected into good responses), self-consistency, correction re-scoring and cross-judge agreement. *(Reviewer model choice superseded on 2026-11-24, see below.)*
+- **Overfitting controls:**
+  - 20% test candidate pool held out before building the tag taxonomy;
+  - dev split into dev-A (200, source of revisions) and dev-B (100, measurement only);
+  - generality tests on new rules; test-set lock with an access log;
+  - analysis plan written before the test is opened.
+- **Knowledge document:** JSON as the source of truth with stable rule IDs (`G-NN`, `R-<TAG>-NN`), types, severities and optional regex checks; token budget ≤ 6,000 tokens.
+- **Timeline:**
+  - Week 1 (24–30 Nov): Phases 0–2.
+  - Week 2: Phases 3–5.
+  - Week 3: Phase 6.
+  - Week 4: Phases 7–8.
+  - Week 5 (22–31 Dec): Phases 9–10 and buffer.
+  - All GPT-4.1 runs finish before 21 Dec.
+- **Environment check:** from the PC's Linux shell, the OpenAI and Anthropic APIs, PyPI and Hugging Face are reachable; about 94 GB of disk space is free. The virtual environment is kept outside the project folder.
+
+### 2026-11-24 (Tue)
+
+**Done**
+- Reviewed how OpenAI API billing works and every available way to lower the API cost.
+- Updated the action plan to **v2.1 (minimum budget)**, **v2.2 (fully executable project)** and **v2.3 (project memoria)**, on the PC (`docs/action-plan.md`) and in the project documents.
+  - In the project, the plan is now split in two: `claude/action-plan.md` holds the principles, conventions, budgets, memoria rules, risks and author actions; `claude/action-plan-phases.md` holds the detailed phase plans.
+- Checked the PC's tools for document generation: pandoc and LibreOffice are installed in the Linux shell, so Word and PDF files can be built automatically.
+- Carried out a **methodological review** of the proposal and plan v2.3: whether the design can give results that actually answer the hypothesis. Full review in `claude/plan-review.md`.
+- Discussed the review with the author, who redesigned the knowledge component in two steps (a two-document split, then a technical document plus a structured response layer) and asked for a scalable sample size (see "Decisions by the author after the review").
+- Wrote **action plan v2.4** with the confirmed design (see "Decisions (plan v2.4)"). The phase plans grew too long for one document, so they are now split in two: `claude/action-plan-phases.md` (Phases 0–5) and `claude/action-plan-phases-2.md` (Phases 6–10); `claude/action-plan.md` keeps the principles and conventions.
+
+**Findings on API billing (November 2026)**
+- The OpenAI API has no subscription: it is billed per token (input, cached input, output), from prepaid credit. Credits expire after one year and are non-refundable; the minimum automatic recharge is USD 5.
+- A ChatGPT subscription does not fund the API.
+  - Plus and Go include no API credit.
+  - Since 28 Oct 2026, ChatGPT Pro (USD 100/200/500 per month) and Business seats include monthly API credits equal to their price tier; free trials do not qualify.
+  - One month of Pro 100 would therefore give USD 100 of credit for USD 100, which is more than this project needs. Buying prepaid credit directly is cheaper.
+- OpenAI's complimentary daily tokens for organisations that share API data are most likely not available: the data-sharing setting is not offered to organisations based in the EU, Switzerland or the UK.
+- Discounts that do apply:
+  - Batch API: 50% off, results within 24 h.
+  - Flex processing: Batch prices with a normal request flow; beta, limited models (including GPT-6 Luna).
+  - Prompt caching: up to 90% off repeated input.
+- Anthropic: since 7 Oct 2026, Claude Max includes USD 100 and Ultra USD 200 of monthly API credit (claimed by linking a Claude Console organization); Pro includes none. The author has Claude Ultra.
+
+**Decisions (plan v2.1, minimum budget)**
+- Flex processing (or Batch API where Flex is not supported) is the default for all non-interactive calls.
+- Prompts are ordered with the static part first, to benefit from caching.
+- The reviewer is chosen by a gate, cheapest first: the first candidate that passes the blocking reliability tests becomes the primary reviewer. This applies the project's hypothesis to the evaluation too: a cheaper model is accepted when the surrounding structure makes it reliable enough.
+- Corrected responses: generated for all non-acceptable dev responses, but only for a 25% sample of non-acceptable test responses.
+- Reduction ladder: drop A-6S → smaller cross-judge subset → 2 knowledge iterations → test 300.
+
+**Decisions (plan v2.2, fully executable project) — supersede the v2.1 reviewer and budget choices**
+- **Everything is code and can be re-run.** No step of the project is done by hand or in a chat; every result, including taxonomy building, knowledge drafting and revision, scoring and the report, comes from a function run through the project's CLI. Aim: a complete project that shows every step from start to end, which anyone can run and check.
+- **Model roles split by provider:**
+  - OpenAI GPT models only for the system under test: response generation, plus the classification step inside the architecture configurations (part of the system being evaluated).
+  - Anthropic Claude models, called through the API, for every evaluation and utility task: reviewer, secondary reviewer, taxonomy grouping, knowledge drafting and revision, perturbation generation, findings and report drafting. Covered by the Ultra plan's monthly API credit.
+- **Reviewer:** selected by gate among `claude-haiku-5-5` → `claude-sonnet-5-5` → `claude-opus-5-5`; secondary reviewer `claude-opus-5-5`. Because no GPT model judges GPT output, there is no self-preference bias.
+- **Two run modes:** `live` (calls the APIs and caches every response) and `replay` (re-runs the whole pipeline offline from the shipped cache and must reproduce every output hash). A third party can verify every number without API keys.
+- The manual dataset download of 2026-11-23 becomes a script (`src/data/download.py`) with checksum verification.
+- **Git history** from the first step (one permission prompt to allow file deletion, needed by git); the daily log is also copied to `docs/project-log.md` in the project folder.
+- Report numbers, tables and figures are filled in by `build_report.py` from the result files, never typed by hand; references are kept in `report/references.bib` and checked automatically.
+- **Budgets:** OpenAI cap USD 20 (projected USD 10–15, generation and classification only); Anthropic cap USD 150 per month, within the USD 200 monthly credit.
+
+**Decisions (plan v2.3, project memoria)**
+- **Every phase creates or updates the project memoria:** a Word (.docx) and PDF document that explains how each part of the project works (objective, method, inputs and outputs, decisions, results, validation, limitations).
+  - It is organised by part, not by date: chronology stays in this log.
+  - Anyone reading it should understand the whole project.
+- **Twelve sections plus appendices,** each owned by the phase that creates it. Later phases update earlier sections where needed: Phase 6 updates the knowledge section with versions, and Phase 7 adds test results to the classification, generation and evaluation sections. Sections of phases not yet run appear as "planned", so the document is complete at every stage.
+- **Generated by code** (`src/report/memoria.py`, `update(phase)` and `build()`, called by the CLI at the end of every phase):
+  - versioned Jinja2 templates hold the explanatory text, written with each phase's code;
+  - all numbers, tables and figures are filled from result files, and interpretive sentences come from rules;
+  - Word is built with pandoc and a style template, PDF with LibreOffice headless.
+- **Reproducibility:** the rendered Markdown is hashed in the manifests; the .docx/.pdf are checked by build success and content. A common gate test `test_memoria` is added to every phase, so a phase cannot pass with an outdated memoria.
+- **Relation to the final report:** the memoria is the backbone of the final report. In Phase 10, its sections provide the technical content, and only the framing sections (abstract, introduction, related work, discussion, conclusion) are drafted separately. The final memoria is also delivered on its own as the technical documentation.
+
+**Methodological review of the plan — key findings**
+- **Overall:** the idea and the control machinery (splits, test lock, pre-registration, paired statistics, reviewer reliability study, rule-level error attribution) are solid, but as designed the central comparison does not test the hypothesis.
+- **Circular baseline:** the direct configurations are judged against the company's rules without ever seeing them, so A beats D, and A-small beats D-6S, by construction. This measures access to information, not architecture versus model power.
+- **Unmeasured parts of the hypothesis:** the consistency of the system's responses is not measured, and human review is replaced by an LLM reviewer that also drives the revision loop (risk of fitting the knowledge to the judge).
+- **H3 partly by construction:** all test responses are judged against the final knowledge, so v1 responses are penalised for rules added later.
+- **Underpowered analyses:** per-tag value classes (CI about ±25 pp at 15 emails per tag), automatic sending (a Wilson lower bound ≥ 90% per tag needs at least 35/35 acceptable) and the revision stopping rule (dev-B of 100 emails, CI about ±9 pp).
+- **Routing vs caching:** with a 6,000-token knowledge document and prompt caching, the full-knowledge configuration (F) may cost as little as routed knowledge (A) while avoiding routing errors.
+- **Cost:** API cost per email is negligible next to human review time; the quality–cost claim needs a cost model that includes review effort.
+- **Main recommendations:**
+  - add F-6S (GPT-6 Sol with the same final knowledge) as the real comparator for H1, dropping A-6S;
+  - a fair direct prompt and the same output schema for all configurations;
+  - two-layer scoring: knowledge-independent quality and policy compliance;
+  - consistency as a new hypothesis H6;
+  - H3 measured on rules shared by v1 and the final version, plus the deterministic checks;
+  - a cost model with review time, a common price basis and reasoning effort fixed per configuration;
+  - query types defined in advance by knowledge dependence, a non-inferiority margin for H1 and mutually exclusive value classes;
+  - an optional human calibration sample of 60 responses (about 1.5 h).
+- A sharper, falsifiable reformulation of the hypothesis is proposed in the review.
+
+**Decisions by the author after the review**
+- *First proposal (superseded later the same morning):* two documents, a question-and-answer knowledge base identical for every configuration and response guidelines as the component under test. The author dropped it because a shared question-and-answer document would make the answers of all models almost identical, whatever else is added.
+- **Refined design: technical document vs structured response layer.** It replaces the single knowledge document of plan v2.3, and review recommendations 1 and 3 (the F-6S comparator and the two-layer scoring based on missing knowledge).
+  - **Technical document (every configuration):** the company's formal documentation in Markdown, holding the technical knowledge its employees have (products, procedures, policies, contacts). It is written for people, not organised as questions and answers. Many companies give only such a document to an AI and let it look up the answer to each query. This is the baseline, and the practice the project questions: the document alone gives no response guidance and no control.
+  - **Structured response layer (architecture configurations only):** question-and-answer entries ("if asked A, answer B"), response guidelines (for example, redirecting a request that belongs to another department, or staying courteous with an aggressive customer), response forms and language.
+  - **Question tested:** does adding the structured layer on top of the same technical document improve response quality, and can it let a cheaper model match a stronger one?
+- **Sample size:** more than 25 emails per tag. Start with a small sample to measure the real cost, then scale up as far as needed if the cost is low.
+
+**Decisions (plan v2.4, confirmed by the author)**
+- The author confirmed the design and accepted the three validity conditions. Plan v2.4 replaces v2.3 in `claude/action-plan.md`, `claude/action-plan-phases.md` and `claude/action-plan-phases-2.md`.
+- **Knowledge component:**
+  - **Technical document** (`technical_doc.md`): realistic company documentation organised by product and department, 10–15k tokens, generated from pool data only, frozen after Phase 2 and given whole to every configuration as a cached prefix. A fact catalogue extracted from it supports the deterministic checks.
+  - **Structured response layer** (`response_layer_vN.json`): question-and-answer entries, response guidelines (global, per tag and per situation) and forms and language. Each item is either `good_practice` or `company_convention`. Only the architecture configurations receive it, and it is the only artifact the revision loop changes.
+- **Validity condition 1:** the structured layer adds no facts; an automatic traceability test runs on every layer version.
+- **Validity condition 2 — the reviewer:** a Claude program that judges truth only against the technical document, and also rates precision, courtesy, professionalism, completeness and handling with a general rubric written without the layer. It never sees the layer, the tags, the configuration or the dataset's reference answer. Company conventions are checked deterministically and reported separately.
+- **Validity condition 3:** the document is realistic and given whole, so the document-only baseline is as strong as possible.
+- **Configurations:** document-only (D: GPT-4.1 mini, GPT-5.4 mini, GPT-6 Luna, GPT-6 Sol); architecture (A: the three small models, with classification of topics and situations and the routed layer); whole layer (F: GPT-6 Luna); A-6S as an expansion item. The same base prompt and output schema for all.
+- **Hypotheses H1–H7:** H1 non-inferiority of a small model with the architecture versus GPT-6 Sol with the document only (margin −5 pp), at a lower cost per acceptable response; H2 architecture vs document only; H3 layer revision; H4 routing; H5 shrinking of the gap between models; H6 consistency; H7 query types and situations (secondary).
+- **Situations:** `urgent` (from priority), `other_department` (from queue), `aggressive_tone` (silver label); a stress set of rewritten emails if aggressive emails are rare.
+- **Sample size:** 30% test hold-out ordered in nested blocks (≥ 25, 50, 75, 100 emails per tag); dev of 400 (dev-A 200, dev-B 200). After the pilot, an expansion ladder picks the largest affordable block, fixed before the test set is opened; a reduction ladder applies only if the base level does not fit.
+- **Analysis:** cost model with review time and sensitivity, a common price basis, the break-even layer size for routing, automatic sending per query type with a combined signal, mutually exclusive value classes.
+- **Deviation from the proposal:** the direct configuration now has the technical document; the report states this and its reason.
+- `claude/plan-review.md` now opens with a status note listing which recommendations v2.4 adopted.
+
+**Open questions / decisions pending**
+- Author: OpenAI API key with USD 20 of prepaid credit (no automatic recharge).
+- Author: claim the Ultra plan's API credit in the Claude Console and create an Anthropic API key.
+- CAS project guide (optional).
+- Optional: raise a budget cap after the pilot if a larger test block is wanted; rate the 60-response human calibration sample (about 1.5 h).
+
+### 2026-11-28 (Sat)
+
+**Done**
+- Reviewed the whole action plan v2.4 (Phases 0–10) against the proposal, the earlier methodological review and this log, to check whether the work answers the premise and can give promising results for a CAS final project. Full review in `claude/plan-review-v2.4.md`.
+- Checked the project folder on the PC: it contains only `data/` and `docs/`, so the Phase 0 code has not been started yet (the timeline placed Phases 0–2 in 24–30 Nov).
+- Evening: reviewed every phase (0–10) for what only the author can do, problems between phases, possible improvements and risks to the whole project. Full review in `claude/phase-review-v2.4.md`.
+- Night: wrote action plan v2.5, resolving every finding of both reviews. At the author's request the calendar is left out; only the GPT-4.1 shutdown constraint is kept.
+- Later the same night, at the author's request, **rewrote the plan as a clean baseline** that describes the design directly, as if written from scratch: no version history, no resolution matrix and no references to the reviews (`claude/action-plan.md`, `claude/action-plan-phases.md`, `claude/action-plan-phases-2.md`). The review documents stay in the project as the record of the process.
+- **Set up the automated execution** (see "Automated execution" below): API keys and GitHub settings in `.env`, a scheduled task that advances the project every two hours, and a private GitHub repository for the commits.
+
+**Key findings (design review)**
+- v2.4 tests the premise: every configuration has the same technical document and the layer adds no facts, so differences can only come from structure, classification and the review loop. The circularity of v2.3 is resolved.
+- Most likely outcome: a nuanced, "partly supported" verdict. Clear gains for GPT-4.1 mini, for consistency (H6) and for procedure/policy and situation emails; small or null effects for the newest models and for the layer revision (H3); routing (A) probably no better than the whole layer (F) at this size. The strongest story is H5: the architecture reduces the dependence on model power.
+- Remaining risks: ceiling effect; H1 passing without the architecture contributing; same-family judging; D-6S at minimum reasoning effort; no configuration without company knowledge; budget; schedule.
+
+**Key findings (phase-by-phase review)**
+- **Author actions:** API keys and credit (and OpenAI organisation verification if required); keeping the PC on; the presentation.
+- **Three critical problems:** the response cache would serve deliberate repetitions from the cache; long batch runs do not fit one shell call; Phase 5 could stop the whole project.
+- **Problems between phases:** ladder decided before the reviewer price was known; corrected-response rule; no coverage labels; layer budget without room for revisions; fact-check false positives; dashboard before the analysis; thresholds on the whole dev set; no A-6S thresholds; automatic sending only possible for A-6L.
+
+**Decisions by the author (night)**
+- **The same-family style effect is not a concern** (the structured layer is written by Claude and the responses are judged by Claude): no cross-family check with a GPT judge, and no stripping of greetings and closings before the review. The design keeps GPT models as the only systems under test and Claude as the only judge.
+- **CAS rules:** there are no restrictions on using AI to design, build or write the project. The grade is based on the live presentation, with questions from the examiners, not on the written project itself. The report is therefore drafted automatically, and the presentation material becomes a main deliverable.
+- **The plan is written as a clean design** without problem–solution references; code, comments, prompts and documents also describe the design directly (writing convention in §2.8 of the plan).
+
+**Design in the current plan (main points)**
+- **Execution model:** resumable steps with state files; time-boxed `run` calls that exit with done / call again / waiting for batches / failed; batches submitted once, then polled and collected.
+- **File handling that never deletes** in the connected folder: outputs are new files or overwritten in place; SQLite in journal mode `PERSIST`; tools with lock or temporary files run in a scratch directory; git through `git-sync` in sessions with deletion permission, with run manifests as the primary traceability.
+- **Cache** keyed with `sample_index`, so repetitions are real calls; it stores responses and request hashes.
+- **Account limits and caching** read and measured in Phase 0; batch chunking with halving; Flex falls back to Batch.
+- **Configurations:** D0-6L (no company knowledge, reference), D-4.1m, D-5.4m, D-6L, D-6S (GPT-6 Sol at default effort, the strong comparator), D-6S-min, A-4.1m, A-5.4m, A-6L, F-6L, and A-6S through the expansion ladder; a shared base prompt with one grounding sentence; dev-B calibration runs for D-6S, D-4.1m and A-4.1m.
+- **Endpoints:** `acceptable`, `defect_free` and a quality index; the primary endpoint is chosen on dev data before the test; strict top anchors; six perturbation types; judge-independent fact, handling and privacy checks with a robustness label.
+- **Reviewer selection** with targets and floors (degraded mode between them).
+- **Hypotheses:** 10 confirmatory tests with Holm correction; H1 verdict with a model-power-gap condition and the gap-closure ratio; overall verdict rule; GEE clustered by ticket.
+- **Sample size** decided at the end of Phase 5 from measured costs and dev-B discordance (95% CI half-width of 4 pp).
+- **Knowledge and classification:** technical document section by section; fact catalogue recall ≥ 98%; layer budget scaled to the number of tags, v1 at ≤ 75%; applicability labeller; thresholds on dev-A; router per model chosen by routing recall.
+- **Phases 8 and 9:** analysis before the dashboard; every input in `results.sqlite`.
+- **Phase 10:** report drafted automatically; presentation deck (.pptx and PDF, about 13 slides with speaker notes), a question bank of 30–40 likely examiner questions with traceable answers, and a demo script for the static dashboard and case explorer.
+
+**Automated execution (night)**
+- **Credentials:** the author wrote the OpenAI and Anthropic API keys, the GitHub repository name and a GitHub access token in `.env` at the project root. The code runs in the Linux VM of the Claude desktop app, which does not see Windows environment variables and whose home is erased after each session, so `.env` in the project folder is how the keys reach the code: the program loads it into environment variables at start. `.env` is excluded from git and from the shareable package, and never opened, printed or logged by Claude.
+- **Scheduled task "CAS Final Project: siguiente fase":** runs every two hours (at minute 8) on the author's PC, with automatic approval and access to the project folder only. Each run takes a lock, verifies the completed phases, continues the phase in progress or implements and runs the next one (at most one new phase per run), builds the memoria, appends to this log, commits and pushes, and notifies the author in Spanish only when a phase is completed, the project stops or an author action is needed. The plan's stop cases remain the only reasons to stop. It needs the PC on with the Claude app open.
+- **Environment design for the runs** (to be written into the plan in Phase 0): each shell call in the VM lasts at most 180 seconds, so `run` is time-boxed to about 150 seconds per call; the virtual environment is rebuilt at the start of each run from a wheelhouse of the pinned packages kept in the project folder (`vendor/wheels/`).
+- **Git:** a repository in the project folder with the author's identity (Jorge de Santiago, jorgedesan99@gmail.com); one commit per run that changes files; pushes to the author's private GitHub repository, with the token passed to git at run time from the environment and a secret scan before every push. `.gitignore` excludes `.env`, the virtual environment, the wheelhouse, the raw data and any file larger than 90 MB.
+
+**Open questions / decisions pending**
+- Recommended: tell the CAS supervisor about the methodological choices that differ from the proposal (automated evaluation; the company document given to the main baseline).
+- Recommended: replace the two API keys that were shared in the chat with new ones.
+- Optional: human calibration sample, cost-model assumptions, CAS guide (presentation length and format).
+
+### 2026-11-28 (Sat) — scheduled run, 21:09 CET
+
+**Done**
+- First run of the scheduled task "CAS Final Project: siguiente fase". The four plan documents were read from the Project.
+- The project folder was not connected to the run, so the run lock, the status check, Phase 0, the `docs/` copies, the memoria build and the git sync could not be done. Access to the folder was requested on the PC; the request was still waiting for approval at the end of the run (checked again after 15 minutes).
+- Nothing was changed in the project folder. The `docs/project-log.md` copy is brought up to date by the next run that has access.
+
+**Status**
+- Phase reached: none completed; Phase 0 not started. No gate written.
+- API spend: OpenAI USD 0; Anthropic USD 0 (no project calls yet).
+
+**Author action**
+- On the PC, approve the folder-access prompt of the Claude app for `C:\Users\jorge\Documents\CAS Final Project`. The approval applies to the current and every later run of the task. Notified on 2026-11-28 at 21:09 CET; later runs that find the same block send no further reminder today.
+
+### 2026-11-29 (Sun) — scheduled run, 01:09 CET, continued at 11:48 CET
+
+**Status found at the start**
+- The project folder was connected. The run lock showed the previous run (started 2026-11-28, 23:10 CET) as not finished; it was older than 110 minutes, so this run took the lock.
+- That run had built and completed **Phase 0** (gate `pass`, 23:38 CET), but it stopped before its save step: no log entry, no `docs/` copies, no git commit and no notification. This entry records its results.
+
+**Phase 0 — Setup (completed by the previous run, verified by this one)**
+- Environment, configuration files, LLM wrapper with cache and budget guard, resumable runner, file handling that never deletes, test-set guard, version-control module, dataset download check and memoria pipeline (sections 1, 2 and the appendices, Word and PDF).
+- Roles resolved to their default models: GPT-4.1 mini (`gpt-4.1-mini-2025-04-14`), GPT-5.4 mini (`gpt-5.4-mini-2026-03-17`), GPT-6 Luna and GPT-6 Sol; Claude Sonnet 5.5 (utility), Claude Haiku 5.5 (bulk labelling, first reviewer candidate), Claude Opus 5.5 (secondary reviewer). A first model-resolution attempt reported no Anthropic model for the utility role; the automatic retry one minute later succeeded.
+- Flex processing is supported by GPT-5.4 mini, GPT-6 Luna and GPT-6 Sol, not by GPT-4.1 mini (it uses the Batch API). Measured cached-token shares on a repeated 2,000-token prefix: OpenAI Flex 0.98, Anthropic Message Batches 0.99, OpenAI Batch 0.00. Account rate limits are recorded in `configs/models.yaml`.
+- All 18 validation tests passed. This run rebuilt the virtual environment from the wheelhouse (88 packages, 37 s) and re-ran the Phase 0 validation in replay mode: 18/18 tests, manifest hashes unchanged.
+- The `docs/` copies of the three plan documents were refreshed from the Project.
+
+**Phase 1 — Data preparation (completed, gate `pass`)**
+- Code: `src/data/prepare.py` (loading, cleaning, language filter, deduplication, hold-out, raw tag statistics), `src/data/taxonomy.py` (grouping, long-tail mapping, merge rules, quality criteria, codes), `src/data/splits.py` (dev quotas, dev-A/dev-B, nested test blocks, block weights), `src/data/eda.py` (figures), `src/phases/phase01.py` (44 resumable steps), versioned prompts, 12 validation tests and the memoria template of section 3.
+- Shared execution code added for this and later phases: batch tasks submitted chunk by chunk with the chunk list saved after each submission (a time limit never causes a re-submission), followed by a retry step for failed items with a larger output cap; a minimum remaining time for long local steps (tests, memoria, gate), so that no shell call exceeds its limit; batch results cached and logged once per chunk; prompt templates compiled once per process; table outputs hashed by content; memoria files verified against the manifest of the latest phase that rebuilt them.
+- **Dry run:** before any live call, the whole of Phase 1 ran end to end in a scratch copy outside the project folder with a simulated provider (every step, the tests, the memoria and the gate). It revealed two defects, fixed before the live run: the re-check of a regenerated stress rewrite could be served from the cache, and the batch call log did not create its folder.
+- **Cleaning:** 28,587 rows → 16,338 English → 320 bodies under 50 characters removed (none over 4,000) → 66 rows below English probability 0.90 removed → 0 exact and 226 near-duplicates (200 clusters, cosine ≥ 0.90) removed → **15,726 clean emails**. Placeholders turned into tokens: [PHONE_NUMBER] 180, [ACCOUNT_NUMBER] 39, [NAME] 8, [EMAIL] 2.
+- **Hold-out:** 4,718 emails (30%) set aside as the test candidate pool before the taxonomy; the taxonomy uses the other 11,008.
+- **Raw tags:** 736 distinct; non-informative (in more than 40% of the emails): `tech support`, `it`, `performance`; 116 head tags cover 95% of the informative occurrences; 617 long-tail tags.
+- **Taxonomy:** grouping attempt 1 met every criterion (attempts 2 and 3 not needed). Claude Sonnet 5.5 proposed 23 themes; the merge rule joined `payments_refunds` into `billing_invoices` (co-occurrence Jaccard 0.82) → **22 themes**. Coverage of informative tag occurrences 99.3%; 99.3% of the emails have a theme; 2.58 themes per labelled email; largest Jaccard between themes 0.38; supports from 3.1% (analytics) to 29.9% (customer feedback). Query types: technical 12 themes, general_info 7, procedure_policy 3 (billing, account access, privacy and compliance). 109 emails without a theme dropped → 15,617 labelled.
+- **Situations:** `urgent` = silver label "explicit urgency" (decision by rule, high priority 39.0% > 30%): 4,002 emails (25.6%); `other_department` (Human Resources, Sales and Pre-Sales): 812; `aggressive_tone`: **0 natural emails** — the synthetic emails are uniformly polite, so this situation exists only in the stress sets, as the plan foresees.
+- **Situation labelling:** 10,929 of 15,726 first answers of Claude Haiku 5.5 were valid; 4,797 were cut at the 60-token output limit (the model used the budget before answering). The retry, with sample index 1 and a 1,024-token cap, labelled all 4,797. A first retry batch submitted with the old cap was cancelled before it was collected.
+- **Stress sets:** the first two rewrite/check prompt pairs conflicted. The rewrite asked for demands and threats that the check then counted as new requests (97/100 failed), and the second rewrite still implied earlier contacts (75/100 passed). `stress_rewrite_v3` writes the email as the customer's first message about the matter and is checked with `stress_check_v2`: 91 passed at the first round, 3 after one regeneration, 6 left out; 97% of the rewrites keep every request of the original (target ≥ 95%). Final sets: **55 test and 39 dev** rewrites, flagged synthetic. The earlier rounds are kept in `results/phase01/work/*_prompt_v1_round.json` and `*_prompt_v2_round.json`.
+- **Splits:** pool 10,530; dev 400 (dev-A 200, dev-B 200; at least 12 emails per tag in each half and 24 in the dev set, 98 urgent and 23 other-department); locked test pool 4,687 in four nested blocks of **261, 370, 525 and 731** emails (smallest tag count 28, 50, 75, 100; block 1 has 86 urgent and 30 other-department emails; every queue within 5 points of its share). The stratifier gave dev-A 202 emails at first; the split now moves the surplus to reach exactly 200/200, which changed 5 of the 40 dev stress candidates.
+- **Exploratory analysis:** 8 figures and `report/eda/eda_summary.json`; memoria section 3 rendered and the memoria rebuilt (Word and PDF).
+- **Validation:** 12/12 tests passed; gate `pass`. Replay validation of Phases 0 and 1: 18/18 and 12/12, manifests unchanged.
+
+**Spend so far:** OpenAI USD 0.0023; Anthropic USD 1.71 (situation labels, taxonomy and the stress sets, including the superseded stress rounds).
+
+**Git:** deletion was allowed in this session; first commit `8e3028c` ("Phase 0 setup and Phase 1 data preparation (gates pass)", 171 files) pushed to the private repository `Jorgesan99/FinalProjectCAS`; the secret scan flagged nothing; `.env`, the raw data and the wheelhouse are excluded.
+
+**Interruption:** the connection to the PC dropped at 01:38 CET, after the first batches were submitted, and was restored at 11:48 CET at the author's request; the run then continued with the PC connected.
+
+**Next:** Phase 2 — simulated company: company profile, technical document and fact catalogue, structured response layer v1, traceability and consistency checks, applicability labels on the dev set.
+
+### 2026-11-29 (Sun) — scheduled run, 17:09 CET
+
+**Status found at the start**
+- The run lock showed the previous run (started 15:09 CET) as not finished and older than 110 minutes, so this run took the lock.
+- That run had built and completed **Phase 2** (gate `pass`, 16:35 CET) but stopped before its save step: no log entry, no git commit and no notification. This entry records its results.
+- The virtual environment was rebuilt from the wheelhouse (88 packages, 36 s). The VM home had less than 2.5 GB free, so the environment and the scratch directory live in the VM's `/tmp`, as described in §2.9 of the plan.
+- Replay validation of the completed phases: Phase 0 18/18, Phase 1 12/12, Phase 2 14/14 tests passed, manifests unchanged; every required output present; the test access log is empty. The `docs/` copies of the plan documents matched the Project versions.
+
+**Phase 2 — Simulated company and knowledge (completed by the previous run, verified by this one)**
+- Company: **Quillmere Digital Solutions**, technology products and IT services (software, cloud and SaaS, hardware, networking and security).
+- Technical document: 15 sections, 14,742 tokens (target 10,000–15,000); every section was regenerated once under the generation rules; a relevant section for 50/50 dev-A emails (coverage 100%).
+- Fact catalogue: 324 facts (321 from the model extraction, 3 from patterns); recall of the values found by pattern in the document 100% (target ≥ 98%).
+- Structured response layer v1: 91 items (66 question-and-answer entries, 21 guidelines, 4 forms; 78 good practice, 13 company conventions; 27 critical, 58 major, 6 minor), 7,089 tokens, within the v1 limit of 8,175 (75% of the total budget of 10,900). Traceability: 295 factual claims checked, 0 unsupported, 0 high-confidence contradictions after the fix loops; 10 items removed; repairs accepted in 5 tag sections (feature requests, general support, infrastructure and performance, sales inquiries, security incidents).
+- Applicability labels for all 439 dev and dev stress emails with `applicability_v1` (no refinement needed): repeat agreement on `has_applicable_qa` 0.96 and mean Jaccard 0.959 on 50 repeated emails (targets 0.90 and 0.75); on average 12.5 applicable items of 22.2 candidates; 89.5% of the emails have an applicable question-and-answer entry.
+- The gate step first failed twice on `test_memoria`; after the memoria was rebuilt the gate passed with 14/14 tests.
+- Phase 2 spend: Anthropic about USD 10.20.
+
+**Phase 3 — Multi-label classification and router selection (started; stopped at the validation tests)**
+- Code: `src/classify/` (`baseline.py`, `llm_classifier.py`, `metrics.py`, `router.py`), `src/phases/phase03.py` (103 resumable steps), prompts `classifier_v1` and `classifier_refine_v1`, 9 validation tests, the memoria template of section 5 and a `classification` block in `configs/experiments.yaml`.
+- **Dry run** in a scratch copy with a simulated provider before any live call: every step, the tests and the section 5 template ran end to end. It revealed that concurrent Flex calls used the response-cache connection from worker threads (now one shared connection under a lock) and that each request re-read the configuration file (now cached). In the live run, concurrent calls were limited to the default six worker threads; they now get one thread per concurrent call. These are shared changes in `src/llm.py` and `src/io_safe.py`; the Phase 0 replay validation still passes.
+- **Classical baseline:** TF-IDF with 52,652 features (word 1–2-grams and character 3–5-grams) and one logistic regression per label, trained on the 10,530 pool emails; 5-fold cross-validated micro F1 0.734 and macro F1 0.665 on the pool. `aggressive_tone` has no pool positive and is never predicted by the baseline.
+- **LLM classifiers:** 8 fixed few-shot pool examples covering all 22 tags (3 urgent, 2 other-department). Every answer was valid at the first attempt (no re-ask, no baseline fallback). GPT-4.1 mini used the Batch API (temperature 0); GPT-5.4 mini, GPT-6 Luna (minimum effort) and GPT-6 Sol (default effort) used Flex. GPT-5.4 mini received no cached input tokens in Flex (about 2,200 input tokens per call, 0 cached), unlike GPT-6 Luna and GPT-6 Sol (about 2,000–2,100 cached).
+- **Prompt refinement (rule on dev-A):** with v1 every model was below the baseline's dev-A macro F1 (0.702) minus 0.05 (v1: 0.461–0.489) and had tags with F1 < 0.30, so two rounds ran. `classifier_v2` clarified 7 definitions (data recovery, general support, customer feedback, analytics, infrastructure and performance, product information, account access) and added 8 contrastive pool examples; `classifier_v3` clarified 5 definitions again (data recovery, general support, product information, infrastructure and performance, business strategy) and has 16 contrastive examples. Selected by dev-A macro F1: GPT-4.1 mini v2 (0.498), GPT-5.4 mini v3 (0.486), GPT-6 Luna v3 (0.508), GPT-6 Sol v2 (0.498).
+- **Dev metrics with the final thresholds (tags, natural emails):** micro F1 dev-A / dev-B — baseline 0.720 / 0.726; GPT-4.1 mini 0.514 / 0.500; GPT-5.4 mini 0.501 / 0.472; GPT-6 Luna 0.553 / 0.509; GPT-6 Sol 0.546 / 0.499. All LLM classifiers are above the sanity floor of 0.40. The baseline, trained on the same noisy labels, matches the dataset's tagging conventions much better. Situations (F1 on the dev set): `urgent` 0.79–0.86 for the LLMs and 0.81 for the baseline; `other_department` 0.07–0.17 for the LLMs and 0.37 for the baseline; `aggressive_tone` 0.99–1.00 on the stress rewrites for the LLMs. Primary tag = queue agreement 34–36% for every classifier; expected calibration error 0.08 (baseline) to 0.12.
+- **Routers (rule on dev-A):** A-4.1m, A-5.4m and A-6L use the union of the LLM classifier and the baseline (routing recall 0.974–0.977, against 0.939–0.952 for the LLM alone and 0.942 for the baseline); A-6S uses its own LLM classifier (recall 0.959; the union's 0.978 is within 2 points and needs more tokens). Dev-B routing recall: 0.976, 0.972, 0.974 and 0.948.
+- **Stop:** `test_determinism` is below its floor. Over 20 dev emails classified again as real calls (`sample_index = 1`), the share of identical thresholded tag sets is 0.80 (GPT-4.1 mini), 0.50 (GPT-5.4 mini), 0.70 (GPT-6 Luna) and 0.65 (GPT-6 Sol), against a target of 0.90 and a floor of 0.75. In 22 of the 27 differing pairs exactly one tag is added or dropped. The Phase 3 auto-fix rules do not cover determinism, so the gate is not written and Phase 4 cannot start; the stop is recorded in `results/state/phase03.json`. Every other Phase 3 test passed (output validity, metric code, sanity floor, thresholds on dev-A, router rule, pool examples, test lock); the memoria step and the gate have not run.
+- Phase 3 spend: OpenAI USD 3.62 (GPT-4.1 mini 0.77, GPT-5.4 mini 1.06, GPT-6 Luna 0.06, GPT-6 Sol 1.74; 1,098 calls per model) and Anthropic USD 0.02 (two refinement calls).
+
+**Spend so far:** OpenAI USD 3.63 of the USD 20 cap; Anthropic USD 11.93 this month (cap USD 150).
+
+**Author action**
+- Decide how to treat classifier determinism. To accept it as a stated limitation, set `floor` under `gates: classifier_determinism` in `configs/experiments.yaml` to 0.50 or lower: the Phase 3 gate then becomes `degraded` and the next run resets the stopped `tests` step and finishes the phase. Otherwise, give another instruction. Notified on 2026-11-29 at 18:35 CET.
+
+**Next:** Phase 3 memoria and gate once the determinism decision is taken; then Phase 4 — response generation.

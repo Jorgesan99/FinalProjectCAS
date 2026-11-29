@@ -1,0 +1,113 @@
+{
+  "layer": {
+    "ok": true,
+    "parsed": {
+      "issues": [
+        {
+          "confidence": "medium",
+          "description": "All three answer the same question (an underperforming campaign or drop in engagement): rule out a technical cause, give no strategy advice, refer to Sales and Pre-Sales. The wording differs only slightly.",
+          "item_ids": [
+            "QA-FDBK-01",
+            "QA-SUPP-04",
+            "QA-MKTG-01"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "medium",
+          "description": "Both cover a customer suggesting a new feature or integration improvement. Both say to log it as product feedback and promise no delivery date.",
+          "item_ids": [
+            "QA-FDBK-04",
+            "QA-FEAT-03"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "high",
+          "description": "Both cover an unrecognised charge. Both say to escalate to the security team, tell the customer it is under review, and not reverse it.",
+          "item_ids": [
+            "QA-BILL-02",
+            "QA-SECINC-01"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "high",
+          "description": "Both cover a customer needing more capacity or processing power at peak load. Both say to send the upgrade request to Sales and Pre-Sales with the collected metrics and not to quote.",
+          "item_ids": [
+            "QA-INFRA-01",
+            "QA-HW-04"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "medium",
+          "description": "All five give the same procedure for third-party integration questions: point to the guides at docs.quillmere.example, promise no compatibility for undocumented pairings, and log a feature request.",
+          "item_ids": [
+            "QA-FEAT-01",
+            "QA-PROD-01",
+            "QA-SUPP-05",
+            "QA-DOCS-01",
+            "QA-INTEG-01"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "medium",
+          "description": "Both cover suspected unauthorised access to patient or medical records. Both say high priority, report to the security team within 1 hour, and never confirm or rule out a breach.",
+          "item_ids": [
+            "QA-SECTHR-01",
+            "QA-ACCT-02"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "medium",
+          "description": "All three cover a suspected breach or repeated unauthorised access after patches or password resets failed. All say not to repeat those steps and to report to the security team.",
+          "item_ids": [
+            "QA-SECINC-05",
+            "QA-PRIV-04",
+            "QA-SECTHR-02"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "medium",
+          "description": "Both cover integration or sync failures after an update. Both check connector version, authentication and field mappings, and both promise no compatibility.",
+          "item_ids": [
+            "QA-INTEG-02",
+            "QA-ANLY-02"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "medium",
+          "description": "Both cover a hosted platform that is slow or failing at peak usage. Both say to check the status page and the Sunday maintenance window first.",
+          "item_ids": [
+            "QA-NETW-01",
+            "QA-INFRA-05"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "low",
+          "description": "Both cover a product that keeps crashing or failing. Both say to check the status page and open a ticket.",
+          "item_ids": [
+            "QA-SUPP-02",
+            "QA-PROD-03"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "low",
+          "description": "Both cover a router, VPN or wireless connection that keeps failing after restarts. Both have the same first-line checks and escalate to Tier 2 with the data. They also disagree on the Escalate flag: yes for QA-NETW-02, no for QA-HW-01.",
+          "item_ids": [
+            "QA-NETW-02",
+            "QA-HW-01"
+          ],
+          "type": "duplicate"
+        }
+      ]
+    }
+  }
+}

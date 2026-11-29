@@ -1,0 +1,3688 @@
+{
+  "claims": {
+    "FM-03": [
+      {
+        "claim": "Customers can follow up through support@quillmere.example during opening hours",
+        "evidence": "Customers can follow up through support@quillmere.example or +1-555-0110 during opening hours, or through the web portal.",
+        "item_id": "FM-03",
+        "supported": true,
+        "td_section": "TD-05"
+      },
+      {
+        "claim": "Customers can follow up by phone on +1-555-0110 during opening hours",
+        "evidence": "Customers can follow up through support@quillmere.example or +1-555-0110 during opening hours, or through the web portal.",
+        "item_id": "FM-03",
+        "supported": true,
+        "td_section": "TD-05"
+      },
+      {
+        "claim": "Customers can also follow up through the web portal",
+        "evidence": "...during opening hours, or through the web portal.",
+        "item_id": "FM-03",
+        "supported": true,
+        "td_section": "TD-05"
+      }
+    ],
+    "FM-04": [
+      {
+        "claim": "Product names are Taskwell Cloud, MedBridge Secure and NetGuard Edge",
+        "evidence": "Product lines at a glance: Taskwell Cloud, Insightforge Analytics, Campaign Lift, MedBridge Secure, NetGuard Edge, Quillmere Devices",
+        "item_id": "FM-04",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "The amount EUR 19 is a documented price (Taskwell Cloud Business plan, per user per month)",
+        "evidence": "Starter EUR 9, Business EUR 19, Enterprise custom quote",
+        "item_id": "FM-04",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "A period of 30 days applies (hardware return or exchange from delivery, subscription refund)",
+        "evidence": "Unused or defective hardware within 30 days from delivery",
+        "item_id": "FM-04",
+        "supported": true,
+        "td_section": "TD-07"
+      },
+      {
+        "claim": "Opening hours are 08:00 to 18:00 CET",
+        "evidence": "Standard support hours are Monday to Friday, 08:00 to 18:00 CET (Central European Time).",
+        "item_id": "FM-04",
+        "supported": true,
+        "td_section": "TD-04"
+      },
+      {
+        "claim": "Quillmere uses a web portal for tickets",
+        "evidence": "Web portal | https://support.quillmere.example",
+        "item_id": "FM-04",
+        "supported": true,
+        "td_section": "TD-04"
+      },
+      {
+        "claim": "Hardware returns, exchanges and warranty repairs involve an RMA number",
+        "evidence": "Every hardware return, exchange or warranty repair requires an RMA (Return Merchandise Authorisation) number issued by Customer Support before any shipment.",
+        "item_id": "FM-04",
+        "supported": true,
+        "td_section": "TD-07"
+      }
+    ],
+    "GL-02": [
+      {
+        "claim": "If the signature is a placeholder, the message is cut off or an attachment is missing, ask the sender to resupply it.",
+        "evidence": "If a message has a placeholder signature, is cut off or refers to a missing attachment, ask the sender to resupply it.",
+        "item_id": "GL-02",
+        "supported": true,
+        "td_section": "TD-01"
+      },
+      {
+        "claim": "Account or invoice identifiers should be collected when missing.",
+        "evidence": "Account, subscription or invoice identifiers, plus dates and amounts of disputed charges",
+        "item_id": "GL-02",
+        "supported": true,
+        "td_section": "TD-04"
+      },
+      {
+        "claim": "Missing details never lower a priority.",
+        "evidence": "Missing details never lower a priority; request them while work continues.",
+        "item_id": "GL-02",
+        "supported": true,
+        "td_section": "TD-05"
+      }
+    ],
+    "GL-03": [
+      {
+        "claim": "Do not promise discounts.",
+        "evidence": "Requests for these go to Sales, and the employee does not promise any.",
+        "item_id": "GL-03",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "Do not promise quotes; support staff never issue quotes.",
+        "evidence": "Support staff never issue quotes themselves.",
+        "item_id": "GL-03",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "Do not promise delivery dates.",
+        "evidence": "Employees do not promise delivery dates.",
+        "item_id": "GL-03",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "Do not promise rollbacks.",
+        "evidence": "Employees do not promise one.",
+        "item_id": "GL-03",
+        "supported": true,
+        "td_section": "TD-11"
+      },
+      {
+        "claim": "Do not promise integration compatibility.",
+        "evidence": "If it is not documented, do not promise compatibility; record it as a feature request.",
+        "item_id": "GL-03",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "Whether the uptime commitment was missed is not ruled on by support; such claims go to the Tier 2 lead.",
+        "evidence": "Any customer claim that the commitment was missed goes to the Tier 2 lead; Tier 1 does not decide it.",
+        "item_id": "GL-03",
+        "supported": true,
+        "td_section": "TD-05"
+      }
+    ],
+    "GL-04": [
+      {
+        "claim": "Verify the requester is the account owner or an authorised contact before account, billing, refund or data changes.",
+        "evidence": "No account change is made until the requester is verified. (Also TD-06 and TD-07: verify the requester is the account owner or an authorised billing contact.)",
+        "item_id": "GL-04",
+        "supported": true,
+        "td_section": "TD-08"
+      },
+      {
+        "claim": "Personal data must not be put into tickets or e-mail.",
+        "evidence": "Personal data must not be pasted into tickets, chat transcripts or e-mail.",
+        "item_id": "GL-04",
+        "supported": true,
+        "td_section": "TD-14"
+      },
+      {
+        "claim": "Never share internal procedures or other customers' data.",
+        "evidence": "Internal procedures, other customers' data and case studies not approved by Sales and Pre-Sales are never shared.",
+        "item_id": "GL-04",
+        "supported": true,
+        "td_section": "TD-14"
+      }
+    ],
+    "GL-05": [
+      {
+        "claim": "Never ask customers for passwords, full card numbers or security codes.",
+        "evidence": "No section states a rule against asking for passwords, full card numbers or security codes.",
+        "item_id": "GL-05",
+        "supported": false,
+        "td_section": ""
+      },
+      {
+        "claim": "Password reset links go only to the registered e-mail address.",
+        "evidence": "Reset link sent only to the registered e-mail address",
+        "item_id": "GL-05",
+        "supported": true,
+        "td_section": "TD-08"
+      },
+      {
+        "claim": "Card details are updated by a billing administrator in the web portal.",
+        "evidence": "Customers with the billing administrator role update card details, billing address and automatic payment setup in the web portal.",
+        "item_id": "GL-05",
+        "supported": true,
+        "td_section": "TD-06"
+      }
+    ],
+    "GL-06": [
+      {
+        "claim": "A high-priority ticket unresolved after 4 hours is escalated to the Tier 2 lead.",
+        "evidence": "a high-priority ticket unresolved after 4 hours is escalated to the Tier 2 lead.",
+        "item_id": "GL-06",
+        "supported": true,
+        "td_section": "TD-05"
+      },
+      {
+        "claim": "Escalate earlier when patient care is affected or a breach is suspected.",
+        "evidence": "Escalate earlier when patient care is affected or a breach is suspected.",
+        "item_id": "GL-06",
+        "supported": true,
+        "td_section": "TD-05"
+      },
+      {
+        "claim": "A suspected security incident is reported to security@quillmere.example within 1 hour of detection.",
+        "evidence": "Report any suspected security incident to the security team (security@quillmere.example) within 1 hour of detection",
+        "item_id": "GL-06",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "Support never confirms or rules out a breach.",
+        "evidence": "Support staff never confirm or rule out a breach",
+        "item_id": "GL-06",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "Customers do not contact Tier 2 directly.",
+        "evidence": "Customers do not contact Tier 2 directly.",
+        "item_id": "GL-06",
+        "supported": true,
+        "td_section": "TD-04"
+      }
+    ],
+    "GL-07": [
+      {
+        "claim": "Route by the actual problem, not the customer's wording.",
+        "evidence": "Route by the actual problem, not by the customer's wording or the channel used.",
+        "item_id": "GL-07",
+        "supported": true,
+        "td_section": "TD-04"
+      },
+      {
+        "claim": "Create a ticket or hand over details before telling the customer to contact another team.",
+        "evidence": "Do not tell a customer to contact another team without first creating a ticket or handing over the details.",
+        "item_id": "GL-07",
+        "supported": true,
+        "td_section": "TD-04"
+      },
+      {
+        "claim": "Open one ticket for a multi-topic request.",
+        "evidence": "open one ticket under the most urgent topic and link related items rather than opening several tickets.",
+        "item_id": "GL-07",
+        "supported": true,
+        "td_section": "TD-04"
+      }
+    ],
+    "GL-08": [
+      {
+        "claim": "The web portal https://support.quillmere.example is the place for logs and screenshots.",
+        "evidence": "The web portal is the preferred channel for anything that needs a ticket trail, logs or screenshots.",
+        "item_id": "GL-08",
+        "supported": true,
+        "td_section": "TD-04"
+      },
+      {
+        "claim": "Critical outage and security incidents can be reported via the web portal at any time.",
+        "evidence": "Critical outage and security incidents can be reported 24/7 via web portal.",
+        "item_id": "GL-08",
+        "supported": true,
+        "td_section": "TD-04"
+      },
+      {
+        "claim": "Other channels are staffed Monday to Friday, 08:00 to 18:00 CET, closed on public holidays.",
+        "evidence": "Standard support hours are Monday to Friday, 08:00 to 18:00 CET (Central European Time). We are closed on public holidays.",
+        "item_id": "GL-08",
+        "supported": true,
+        "td_section": "TD-04"
+      }
+    ],
+    "GL-AGGR-02": [
+      {
+        "claim": "No extra discounts are conceded to appease the customer.",
+        "evidence": "Employees outside Sales do not agree prices, discounts or commitments. (TD-03); \"The team explains existing charges but does not grant new discounts.\" (TD-06)",
+        "item_id": "GL-AGGR-02",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "No refunds are granted outside the stated periods.",
+        "evidence": "Requests outside the stated periods are not approved by the first-line agent.",
+        "item_id": "GL-AGGR-02",
+        "supported": true,
+        "td_section": "TD-07"
+      },
+      {
+        "claim": "No delivery dates are promised.",
+        "evidence": "Employees do not promise delivery dates.",
+        "item_id": "GL-AGGR-02",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "Refund requests outside the stated periods are recorded and passed to Billing and Payments (billing@quillmere.example).",
+        "evidence": "Record the request and pass it to the Billing and Payments team (billing@quillmere.example) for a decision.",
+        "item_id": "GL-AGGR-02",
+        "supported": true,
+        "td_section": "TD-07"
+      },
+      {
+        "claim": "Requests outside policy in general (including discount requests) are recorded and passed to Billing and Payments (billing@quillmere.example).",
+        "evidence": "The documentation sends only out-of-period refund requests to Billing and Payments. Requests for discounts or promotions go to Sales (TD-03), so the generalisation is not stated.",
+        "item_id": "GL-AGGR-02",
+        "supported": false,
+        "td_section": ""
+      }
+    ],
+    "GL-AGGR-03": [
+      {
+        "claim": "Employees make no legal statements, such as legal interpretations.",
+        "evidence": "They never confirm a certification, legal interpretation or contractual commitment that is not listed.",
+        "item_id": "GL-AGGR-03",
+        "supported": true,
+        "td_section": "TD-14"
+      },
+      {
+        "claim": "Compliance questions are referred to privacy@quillmere.example.",
+        "evidence": "The data protection officer (DPO), reachable at privacy@quillmere.example, is the authority on privacy and compliance statements.",
+        "item_id": "GL-AGGR-03",
+        "supported": true,
+        "td_section": "TD-14"
+      },
+      {
+        "claim": "A mishandled ticket (missed target, wrong advice) is escalated to the Tier 2 lead for review.",
+        "evidence": "For a mishandled ticket (missed target, wrong advice, no follow-up), escalate to the Tier 2 lead. The lead reviews the history...",
+        "item_id": "GL-AGGR-03",
+        "supported": true,
+        "td_section": "TD-05"
+      },
+      {
+        "claim": "The customer is told the new owner of the ticket.",
+        "evidence": "the customer is informed of the new priority and owner.",
+        "item_id": "GL-AGGR-03",
+        "supported": true,
+        "td_section": "TD-05"
+      }
+    ],
+    "GL-ANLY-01": [
+      {
+        "claim": "Do not give strategy or investment recommendations as support advice; consulting goes to Sales and Pre-Sales",
+        "evidence": "Strategy consulting is not part of standard support, so do not give strategy recommendations as support advice; consulting/strategy referral goes to Sales and Pre-Sales (also TD-02 on investment strategy advice).",
+        "item_id": "GL-ANLY-01",
+        "supported": true,
+        "td_section": "TD-15"
+      }
+    ],
+    "GL-BUG-01": [
+      {
+        "claim": "Before closing a defect ticket as 'cannot reproduce', record the steps attempted.",
+        "evidence": "Do not close a ticket as \"cannot reproduce\" without recording the steps attempted.",
+        "item_id": "GL-BUG-01",
+        "supported": true,
+        "td_section": "TD-09"
+      },
+      {
+        "claim": "Do not repeat steps the customer already tried.",
+        "evidence": "Steps already tried and results: Avoids repeating rollback, restart, cache clearing or reinstall.",
+        "item_id": "GL-BUG-01",
+        "supported": true,
+        "td_section": "TD-09"
+      }
+    ],
+    "GL-DEPT-01": [
+      {
+        "claim": "Pre-purchase questions on scope, pricing, plans, discounts, trials, demos, case studies and onboarding go to Sales and Pre-Sales.",
+        "evidence": "Sales and Pre-Sales handles pre-purchase questions on scope, pricing, plans, discounts, trials, demos, case studies and onboarding.",
+        "item_id": "GL-DEPT-01",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "The Sales and Pre-Sales e-mail address is sales@quillmere.example.",
+        "evidence": "Sales and Pre-Sales | ... | sales@quillmere.example | +1-555-0120",
+        "item_id": "GL-DEPT-01",
+        "supported": true,
+        "td_section": "TD-04"
+      },
+      {
+        "claim": "The Sales and Pre-Sales phone number is +1-555-0120.",
+        "evidence": "Sales and Pre-Sales | ... | sales@quillmere.example | +1-555-0120",
+        "item_id": "GL-DEPT-01",
+        "supported": true,
+        "td_section": "TD-04"
+      },
+      {
+        "claim": "Staff outside Sales do not agree prices or discounts.",
+        "evidence": "Employees outside Sales do not agree prices, discounts or commitments.",
+        "item_id": "GL-DEPT-01",
+        "supported": true,
+        "td_section": "TD-03"
+      }
+    ],
+    "GL-DEPT-02": [
+      {
+        "claim": "Recruitment and employment questions go to Human Resources.",
+        "evidence": "Human Resources | Recruitment, employment questions, team organisation, workplace communication",
+        "item_id": "GL-DEPT-02",
+        "supported": true,
+        "td_section": "TD-04"
+      },
+      {
+        "claim": "The Human Resources e-mail address is hr@quillmere.example.",
+        "evidence": "Human Resources | ... | hr@quillmere.example | +1-555-0130",
+        "item_id": "GL-DEPT-02",
+        "supported": true,
+        "td_section": "TD-04"
+      },
+      {
+        "claim": "The Human Resources phone number is +1-555-0130.",
+        "evidence": "Human Resources | ... | hr@quillmere.example | +1-555-0130",
+        "item_id": "GL-DEPT-02",
+        "supported": true,
+        "td_section": "TD-04"
+      },
+      {
+        "claim": "HR handles Quillmere's own staff only.",
+        "evidence": "Human Resources handles Quillmere's own staff only.",
+        "item_id": "GL-DEPT-02",
+        "supported": true,
+        "td_section": "TD-01"
+      },
+      {
+        "claim": "A customer's own organisational issues go to Sales and Pre-Sales.",
+        "evidence": "Customer reports of overlapping responsibilities or excluded team members are the customer's own organisational matters. ... refer the request to Sales and Pre-Sales for a consultation.",
+        "item_id": "GL-DEPT-02",
+        "supported": true,
+        "td_section": "TD-01"
+      },
+      {
+        "claim": "Privacy and compliance requests go to the data protection officer at privacy@quillmere.example.",
+        "evidence": "Data protection officer | Privacy, compliance and data subject requests | privacy@quillmere.example",
+        "item_id": "GL-DEPT-02",
+        "supported": true,
+        "td_section": "TD-04"
+      },
+      {
+        "claim": "The data protection officer is reachable by e-mail only, with no phone.",
+        "evidence": "Phone: None; e-mail only",
+        "item_id": "GL-DEPT-02",
+        "supported": true,
+        "td_section": "TD-04"
+      }
+    ],
+    "GL-DEPT-03": [
+      {
+        "claim": "Before redirecting a customer to another team, the details collected must be handed over (or a ticket created), so the request does not go to another team without an owner.",
+        "evidence": "Do not tell a customer to contact another team without first creating a ticket or handing over the details.",
+        "item_id": "GL-DEPT-03",
+        "supported": true,
+        "td_section": "TD-04"
+      }
+    ],
+    "GL-FDBK-01": [
+      {
+        "claim": "A complaint about a service experience is treated as a ticket and is never closed as feedback.",
+        "evidence": "A complaint about a service experience is treated as a ticket and is not closed as feedback.",
+        "item_id": "GL-FDBK-01",
+        "supported": true,
+        "td_section": "TD-15"
+      }
+    ],
+    "GL-HW-01": [
+      {
+        "claim": "A customer must never be asked to ship a device without an RMA number issued by Customer Support.",
+        "evidence": "Every return, exchange or warranty repair requires an RMA number issued by Customer Support before any shipment. Employees never ask a customer to ship a device without one.",
+        "item_id": "GL-HW-01",
+        "supported": true,
+        "td_section": "TD-10"
+      }
+    ],
+    "GL-INFRA-01": [
+      {
+        "claim": "The 99.9% monthly uptime commitment applies only to Taskwell Cloud Business and Enterprise and MedBridge Secure",
+        "evidence": "The monthly uptime commitment is 99.9%. It covers Taskwell Cloud Business and Enterprise plans and MedBridge Secure only.",
+        "item_id": "GL-INFRA-01",
+        "supported": true,
+        "td_section": "TD-05"
+      },
+      {
+        "claim": "Never state whether the commitment was breached; refer such claims to the Tier 2 lead",
+        "evidence": "Do not state whether a commitment was breached; refer such questions to the Tier 2 lead.",
+        "item_id": "GL-INFRA-01",
+        "supported": true,
+        "td_section": "TD-11"
+      }
+    ],
+    "GL-INTEG-01": [
+      {
+        "claim": "Never promise a rollback; on hosted platforms only the Tier 2 lead together with engineering decides on it.",
+        "evidence": "Hosted platforms: Only the Tier 2 lead, together with engineering, decides on a rollback. Employees do not promise one.",
+        "item_id": "GL-INTEG-01",
+        "supported": true,
+        "td_section": "TD-11"
+      }
+    ],
+    "GL-MKTG-01": [
+      {
+        "claim": "Never share case studies or campaign results from memory.",
+        "evidence": "Customer names and results are never given from memory.",
+        "item_id": "GL-MKTG-01",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "Only case studies approved by Sales may be shared.",
+        "evidence": "Only case studies approved by Sales may be shared.",
+        "item_id": "GL-MKTG-01",
+        "supported": true,
+        "td_section": "TD-03"
+      }
+    ],
+    "GL-OUTAGE-01": [
+      {
+        "claim": "The monthly uptime commitment is 99.9%",
+        "evidence": "\"The monthly uptime commitment is 99.9%.\"",
+        "item_id": "GL-OUTAGE-01",
+        "supported": true,
+        "td_section": "TD-05"
+      },
+      {
+        "claim": "Employees do not state whether the commitment was breached; such claims go to the Tier 2 lead",
+        "evidence": "\"Do not state whether a commitment was breached; refer such questions to the Tier 2 lead.\"",
+        "item_id": "GL-OUTAGE-01",
+        "supported": true,
+        "td_section": "TD-11"
+      }
+    ],
+    "GL-PRIV-01": [
+      {
+        "claim": "Never confirm a certification, legal interpretation or contractual commitment that is not documented; the DPO is the authority.",
+        "evidence": "They never confirm a certification, legal interpretation or contractual commitment that is not listed. The data protection officer (DPO), reachable at privacy@quillmere.example, is the authority",
+        "item_id": "GL-PRIV-01",
+        "supported": true,
+        "td_section": "TD-14"
+      },
+      {
+        "claim": "Never confirm or deny a breach or advise on notification duty; refer such questions to the privacy mailbox privacy@quillmere.example.",
+        "evidence": "Support staff never confirm or rule out a breach, and never advise a customer on whether they must notify regulators or individuals; refer such questions to the privacy mailbox (see TD-14).",
+        "item_id": "GL-PRIV-01",
+        "supported": true,
+        "td_section": "TD-12"
+      }
+    ],
+    "GL-PROD-01": [
+      {
+        "claim": "Never state that a specific feature exists on a given plan unless the documentation or Sales and Pre-Sales confirms it.",
+        "evidence": "Do not state that a specific feature, such as a particular chart type or reporting view, exists on a given plan unless it is confirmed in the documentation or by Sales and Pre-Sales.",
+        "item_id": "GL-PROD-01",
+        "supported": true,
+        "td_section": "TD-02"
+      }
+    ],
+    "GL-RECOV-01": [
+      {
+        "claim": "Do not advise a rebuild, reinitialisation or drive swap until the customer confirms a current backup.",
+        "evidence": "Do not advise a rebuild, reinitialisation or drive swap until the customer confirms a current backup.",
+        "item_id": "GL-RECOV-01",
+        "supported": true,
+        "td_section": "TD-10"
+      }
+    ],
+    "GL-STRAT-01": [
+      {
+        "claim": "Strategy consulting is not standard support and no strategy recommendations are given as support advice",
+        "evidence": "Strategy consulting is not part of standard support, so do not give strategy recommendations as support advice.",
+        "item_id": "GL-STRAT-01",
+        "supported": true,
+        "td_section": "TD-15"
+      },
+      {
+        "claim": "Strategy and targeting requests are referred to Sales and Pre-Sales",
+        "evidence": "Refer to Sales and Pre-Sales... when the customer wants a campaign or targeting review, alternative strategies, an overview of digital strategy services",
+        "item_id": "GL-STRAT-01",
+        "supported": true,
+        "td_section": "TD-15"
+      }
+    ],
+    "GL-URG-01": [
+      {
+        "claim": "High priority: first response 1 hour, resolution or workaround 8 hours.",
+        "evidence": "High | Critical outages, security incidents, healthcare systems down | 1 hour | 8 hours",
+        "item_id": "GL-URG-01",
+        "supported": true,
+        "td_section": "TD-05"
+      },
+      {
+        "claim": "Medium priority: first response 4 business hours, resolution or workaround 3 business days.",
+        "evidence": "Medium | Degraded service, workaround available | 4 business hours | 3 business days",
+        "item_id": "GL-URG-01",
+        "supported": true,
+        "td_section": "TD-05"
+      },
+      {
+        "claim": "Low priority: first response 1 business day, resolution or workaround 7 business days.",
+        "evidence": "Low | General questions, minor issues | 1 business day | 7 business days",
+        "item_id": "GL-URG-01",
+        "supported": true,
+        "td_section": "TD-05"
+      },
+      {
+        "claim": "Priority follows business impact, not the wording of the request.",
+        "evidence": "Priority follows business impact, not the urgency of the wording.",
+        "item_id": "GL-URG-01",
+        "supported": true,
+        "td_section": "TD-05"
+      },
+      {
+        "claim": "High priority covers critical outages, security incidents and healthcare systems down.",
+        "evidence": "High | Critical outages, security incidents, healthcare systems down",
+        "item_id": "GL-URG-01",
+        "supported": true,
+        "td_section": "TD-05"
+      }
+    ],
+    "GL-URG-02": [
+      {
+        "claim": "Critical outages and security incidents can be reported through the web portal https://support.quillmere.example, which is available 24/7.",
+        "evidence": "Critical outage and security incidents can be reported 24/7 via web portal. (web portal: https://support.quillmere.example)",
+        "item_id": "GL-URG-02",
+        "supported": true,
+        "td_section": "TD-04"
+      },
+      {
+        "claim": "Where patient care is affected, the Tier 2 lead is notified immediately.",
+        "evidence": "Notify the Tier 2 lead immediately; do not wait for the 4-hour escalation point.",
+        "item_id": "GL-URG-02",
+        "supported": true,
+        "td_section": "TD-11"
+      },
+      {
+        "claim": "Check the status page https://status.quillmere.example for a known incident.",
+        "evidence": "Check the public status page, https://status.quillmere.example, for a known incident or running maintenance.",
+        "item_id": "GL-URG-02",
+        "supported": true,
+        "td_section": "TD-11"
+      }
+    ],
+    "GL-URG-03": [
+      {
+        "claim": "For high-priority tickets, work starts at once and missing details are collected in parallel.",
+        "evidence": "For high-priority tickets, start work at once and collect the missing items in parallel.",
+        "item_id": "GL-URG-03",
+        "supported": true,
+        "td_section": "TD-10"
+      },
+      {
+        "claim": "Missing details (product, version, error messages, start time, business impact) are requested from the customer without delaying triage.",
+        "evidence": "Where an item is missing, request it from the customer without delaying triage. (table: Product, version...; Start time...; Error messages...; Business impact...)",
+        "item_id": "GL-URG-03",
+        "supported": true,
+        "td_section": "TD-11"
+      }
+    ],
+    "QA-ACCT-01": [
+      {
+        "claim": "Check the status page https://status.quillmere.example for an outage.",
+        "evidence": "Login failures step 1: \"Check the status page (https://status.quillmere.example) for an active outage\"",
+        "item_id": "QA-ACCT-01",
+        "supported": true,
+        "td_section": "TD-08"
+      },
+      {
+        "claim": "Accounts lock after 5 consecutive failed login attempts.",
+        "evidence": "\"Accounts lock after 5 consecutive failed login attempts.\"",
+        "item_id": "QA-ACCT-01",
+        "supported": true,
+        "td_section": "TD-08"
+      },
+      {
+        "claim": "After verification, Support unlocks the account and sends a reset link valid for 60 minutes.",
+        "evidence": "\"After verification, Support unlocks the account and sends a password reset link, which stays valid for 60 minutes.\"",
+        "item_id": "QA-ACCT-01",
+        "supported": true,
+        "td_section": "TD-08"
+      },
+      {
+        "claim": "Suggest testing another browser and checking device clock synchronisation for MFA codes.",
+        "evidence": "\"test another browser, check single sign-on configuration and check device clock synchronisation for MFA codes\"",
+        "item_id": "QA-ACCT-01",
+        "supported": true,
+        "td_section": "TD-08"
+      },
+      {
+        "claim": "Intermittent failures at peak times go to Tier 2 with logs.",
+        "evidence": "\"For intermittent failures at peak times, record timestamps and affected users and pass them to Tier 2 with the logs\"",
+        "item_id": "QA-ACCT-01",
+        "supported": true,
+        "td_section": "TD-08"
+      },
+      {
+        "claim": "Failures after an update go to Tier 2 with logs.",
+        "evidence": "TD-08 says that for failures after an update you compare against release and maintenance notices, and that multiple reports are handled under TD-09 and TD-11. It does not send them to Tier 2 with logs.",
+        "item_id": "QA-ACCT-01",
+        "supported": false,
+        "td_section": ""
+      }
+    ],
+    "QA-ACCT-02": [
+      {
+        "claim": "Treat a suspected breach involving patient or medical records as high priority.",
+        "evidence": "\"A report is also high priority when patient or medical data may be exposed\"; TD-08: \"Classify the ticket as high priority\"",
+        "item_id": "QA-ACCT-02",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "Report to security@quillmere.example within 1 hour of detection.",
+        "evidence": "\"Report to the security team at security@quillmere.example... within 1 hour of detection.\"",
+        "item_id": "QA-ACCT-02",
+        "supported": true,
+        "td_section": "TD-08"
+      },
+      {
+        "claim": "Do not confirm or rule out a breach.",
+        "evidence": "\"Support staff never confirm or rule out a breach\"",
+        "item_id": "QA-ACCT-02",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "Do not share findings, root cause or scope until the security team approves.",
+        "evidence": "\"Support staff do not give a root cause, scope or breach confirmation to the customer before the security team has released it.\"; TD-08: \"Do not share investigation findings... beyond what the security team approves.\"",
+        "item_id": "QA-ACCT-02",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "Notify the data protection officer (privacy@quillmere.example) if patient records may be involved.",
+        "evidence": "\"If patient or medical records may be involved, inform the data protection officer at privacy@quillmere.example.\"",
+        "item_id": "QA-ACCT-02",
+        "supported": true,
+        "td_section": "TD-08"
+      }
+    ],
+    "QA-ACCT-03": [
+      {
+        "claim": "Verify the requester is an authorised billing contact.",
+        "evidence": "\"Verify that the requester is an authorised billing contact (see TD-08).\"",
+        "item_id": "QA-ACCT-03",
+        "supported": true,
+        "td_section": "TD-06"
+      },
+      {
+        "claim": "Billing and Payments (billing@quillmere.example) investigates and requests any correction.",
+        "evidence": "The team owns invoices and charges and is reachable at billing@quillmere.example. \"If the charge is wrong, request a correction from the Billing and Payments team lead\"",
+        "item_id": "QA-ACCT-03",
+        "supported": true,
+        "td_section": "TD-06"
+      },
+      {
+        "claim": "Do not promise a refund or credit.",
+        "evidence": "No such rule is documented. TD-06 only says the team \"does not grant new discounts\", and it describes refunds for confirmed duplicates and credits on corrected invoices.",
+        "item_id": "QA-ACCT-03",
+        "supported": false,
+        "td_section": ""
+      },
+      {
+        "claim": "Do not reverse an unrecognised charge before the security team decides.",
+        "evidence": "\"Do not reverse it before the security team decides.\"",
+        "item_id": "QA-ACCT-03",
+        "supported": true,
+        "td_section": "TD-06"
+      }
+    ],
+    "QA-ACCT-04": [
+      {
+        "claim": "Check role assignment, seat count, recent plan change and whether an update reset roles.",
+        "evidence": "\"Role assignment and group membership. Seat or licence count and any recent plan change. Whether an update reset roles or integrations.\"",
+        "item_id": "QA-ACCT-04",
+        "supported": true,
+        "td_section": "TD-08"
+      },
+      {
+        "claim": "Permission changes need a written request from an organisation administrator.",
+        "evidence": "\"Permission changes are applied only on a written request from an administrator of the customer's organisation\"",
+        "item_id": "QA-ACCT-04",
+        "supported": true,
+        "td_section": "TD-08"
+      },
+      {
+        "claim": "MedBridge Secure access is granted only on administrator request.",
+        "evidence": "Table: \"MedBridge Secure access | Organisation administrator only\"",
+        "item_id": "QA-ACCT-04",
+        "supported": true,
+        "td_section": "TD-08"
+      },
+      {
+        "claim": "If roles cannot be restored, pass to Tier 2.",
+        "evidence": "\"If roles cannot be restored, escalate to Tier 2.\"",
+        "item_id": "QA-ACCT-04",
+        "supported": true,
+        "td_section": "TD-08"
+      }
+    ],
+    "QA-ANLY-01": [
+      {
+        "claim": "Check the status page https://status.quillmere.example for an incident or maintenance and link the ticket if it matches",
+        "evidence": "Check the public status page (https://status.quillmere.example) for an active incident or recent maintenance. If one matches, link the ticket to it",
+        "item_id": "QA-ANLY-01",
+        "supported": true,
+        "td_section": "TD-09"
+      },
+      {
+        "claim": "Compare recent updates, re-imports or recalibration with the first wrong figures and check for duplicated or partial imports",
+        "evidence": "Compare source data and import settings with the last good run, and check for duplicated or partial imports; TD-15: Confirm ... the first time the figures were wrong. Compare recent changes with the symptom",
+        "item_id": "QA-ANLY-01",
+        "supported": true,
+        "td_section": "TD-09"
+      },
+      {
+        "claim": "If Tier 1 finds no cause, pass the ticket to Tier 2 with the evidence",
+        "evidence": "If the cause is not found at Tier 1, pass the ticket to Tier 2 with the collected evidence.",
+        "item_id": "QA-ANLY-01",
+        "supported": true,
+        "td_section": "TD-15"
+      },
+      {
+        "claim": "Do not state a root cause beforehand",
+        "evidence": "The documentation only forbids giving a root cause to the customer for security incidents (TD-12). No such rule exists for analytics data problems.",
+        "item_id": "QA-ANLY-01",
+        "supported": false,
+        "td_section": ""
+      }
+    ],
+    "QA-ANLY-02": [
+      {
+        "claim": "Check that the connector version matches the product release",
+        "evidence": "check whether the connector version matches the product release",
+        "item_id": "QA-ANLY-02",
+        "supported": true,
+        "td_section": "TD-09"
+      },
+      {
+        "claim": "Verify authentication, token, permissions and field mappings, and look for two sync paths running at once",
+        "evidence": "verify authentication, API key or token validity, granted permissions, data formats and field mappings... Look for duplicated records caused by two sync paths running at once",
+        "item_id": "QA-ANLY-02",
+        "supported": true,
+        "td_section": "TD-09"
+      },
+      {
+        "claim": "Point to the integration guides at https://docs.quillmere.example",
+        "evidence": "If the pairing is documented, point the customer to the guide ... integration guides at https://docs.quillmere.example",
+        "item_id": "QA-ANLY-02",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "If the pairing is undocumented, do not promise compatibility",
+        "evidence": "If it is not documented, do not promise compatibility; record it as a feature request.",
+        "item_id": "QA-ANLY-02",
+        "supported": true,
+        "td_section": "TD-02"
+      }
+    ],
+    "QA-ANLY-03": [
+      {
+        "claim": "Priority follows business impact, not the wording of the request",
+        "evidence": "Priority follows business impact, not the urgency of the wording.",
+        "item_id": "QA-ANLY-03",
+        "supported": true,
+        "td_section": "TD-05"
+      },
+      {
+        "claim": "High priority applies to a critical outage or healthcare systems down, with a first response of 1 hour",
+        "evidence": "High | Critical outages, security incidents, healthcare systems down | 1 hour",
+        "item_id": "QA-ANLY-03",
+        "supported": true,
+        "td_section": "TD-05"
+      },
+      {
+        "claim": "Delayed analytics caused by pipeline problems is Medium priority with a first response of 4 business hours",
+        "evidence": "Medium: ... delayed analytics caused by pipeline problems; Medium first response 4 business hours",
+        "item_id": "QA-ANLY-03",
+        "supported": true,
+        "td_section": "TD-05"
+      },
+      {
+        "claim": "A documented deadline may raise a time-sensitive analytics problem to Medium",
+        "evidence": "A time-sensitive analytics problem with a documented deadline may be raised to medium",
+        "item_id": "QA-ANLY-03",
+        "supported": true,
+        "td_section": "TD-15"
+      },
+      {
+        "claim": "Check the status page first",
+        "evidence": "Check the public status page, https://status.quillmere.example, for a known incident or running maintenance.",
+        "item_id": "QA-ANLY-03",
+        "supported": true,
+        "td_section": "TD-11"
+      }
+    ],
+    "QA-ANLY-04": [
+      {
+        "claim": "Insightforge Analytics is quoted individually by Sales and Pre-Sales",
+        "evidence": "Enterprise plans, Insightforge Analytics, Campaign Lift services, MedBridge Secure and NetGuard Edge projects are quoted individually.",
+        "item_id": "QA-ANLY-04",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "Sales and Pre-Sales contacts are sales@quillmere.example and +1-555-0120",
+        "evidence": "Contact points are sales@quillmere.example and +1-555-0120",
+        "item_id": "QA-ANLY-04",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "Support issues no quotes",
+        "evidence": "Support staff never issue quotes themselves.",
+        "item_id": "QA-ANLY-04",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "Billing questions on an existing invoice go to billing@quillmere.example",
+        "evidence": "Customers reach it at billing@quillmere.example; TD-15: Pricing, invoices, payment options ... Billing and Payments (billing@quillmere.example)",
+        "item_id": "QA-ANLY-04",
+        "supported": true,
+        "td_section": "TD-06"
+      }
+    ],
+    "QA-BILL-01": [
+      {
+        "claim": "The charge is checked against the subscription record for plan, seat count, billing cycle and discounts",
+        "evidence": "Compare the invoice against the subscription record: plan, seat count, billing cycle and discounts.",
+        "item_id": "QA-BILL-01",
+        "supported": true,
+        "td_section": "TD-06"
+      },
+      {
+        "claim": "Mid-period changes, an ended trial and annual versus monthly pricing are also checked",
+        "evidence": "Check for mid-period seat or plan changes, a trial that has ended, add-on products and annual versus monthly pricing.",
+        "item_id": "QA-BILL-01",
+        "supported": true,
+        "td_section": "TD-06"
+      },
+      {
+        "claim": "If the charge is correct, the customer is given a line-by-line breakdown",
+        "evidence": "If the cause is a customer-side change or a correct charge, record the finding and set out the line-by-line breakdown for the customer.",
+        "item_id": "QA-BILL-01",
+        "supported": true,
+        "td_section": "TD-06"
+      },
+      {
+        "claim": "If the charge is wrong, a correction is requested from Billing and Payments",
+        "evidence": "If the charge is wrong, request a correction from the Billing and Payments team lead",
+        "item_id": "QA-BILL-01",
+        "supported": true,
+        "td_section": "TD-06"
+      },
+      {
+        "claim": "Only the Billing and Payments team issues corrected or itemised invoices",
+        "evidence": "Only the Billing and Payments team issues corrected or itemised invoices.",
+        "item_id": "QA-BILL-01",
+        "supported": true,
+        "td_section": "TD-06"
+      },
+      {
+        "claim": "Corrected or itemised invoices are sent to the billing contact on record",
+        "evidence": "Both are sent to the billing contact on record, never to an unverified address.",
+        "item_id": "QA-BILL-01",
+        "supported": true,
+        "td_section": "TD-06"
+      }
+    ],
+    "QA-BILL-02": [
+      {
+        "claim": "The customer is told the charge is under review",
+        "evidence": "tell the customer that the charge is under review.",
+        "item_id": "QA-BILL-02",
+        "supported": true,
+        "td_section": "TD-06"
+      },
+      {
+        "claim": "The charge is not reversed before the security team decides",
+        "evidence": "Do not reverse it before the security team decides.",
+        "item_id": "QA-BILL-02",
+        "supported": true,
+        "td_section": "TD-06"
+      },
+      {
+        "claim": "The Security team is reachable at security@quillmere.example and the unrecognised charge is escalated to it",
+        "evidence": "Escalate it to the security team at security@quillmere.example",
+        "item_id": "QA-BILL-02",
+        "supported": true,
+        "td_section": "TD-06"
+      },
+      {
+        "claim": "Check whether the charge belongs to another subscription, a colleague's purchase or a renewal",
+        "evidence": "check whether it belongs to another subscription, a colleague's purchase or a renewal.",
+        "item_id": "QA-BILL-02",
+        "supported": true,
+        "td_section": "TD-06"
+      }
+    ],
+    "QA-BILL-03": [
+      {
+        "claim": "Software subscriptions are refundable within 30 days after first purchase or annual renewal",
+        "evidence": "Refundable within 30 days after first purchase or annual renewal",
+        "item_id": "QA-BILL-03",
+        "supported": true,
+        "td_section": "TD-07"
+      },
+      {
+        "claim": "Refunds are paid only to the original payment method",
+        "evidence": "The refund is always paid to the original payment method.",
+        "item_id": "QA-BILL-03",
+        "supported": true,
+        "td_section": "TD-07"
+      },
+      {
+        "claim": "Refunds are credited within 10 business days of approval",
+        "evidence": "10 business days to credit the original payment method after approval",
+        "item_id": "QA-BILL-03",
+        "supported": true,
+        "td_section": "TD-07"
+      },
+      {
+        "claim": "Requests outside the period are not approved at first line and are passed to Billing and Payments (billing@quillmere.example)",
+        "evidence": "Requests outside the stated periods are not approved by the first-line agent. Record the request and pass it to the Billing and Payments team (billing@quillmere.example)",
+        "item_id": "QA-BILL-03",
+        "supported": true,
+        "td_section": "TD-07"
+      },
+      {
+        "claim": "Hardware returns need an RMA number before shipping",
+        "evidence": "Every hardware return, exchange or warranty repair requires an RMA ... number issued by Customer Support before any shipment.",
+        "item_id": "QA-BILL-03",
+        "supported": true,
+        "td_section": "TD-07"
+      }
+    ],
+    "QA-BILL-04": [
+      {
+        "claim": "Likely customer-side causes are an expired card, insufficient funds, an invalid mandate or a bank decline",
+        "evidence": "Check whether the card has expired, funds are insufficient, the mandate is invalid or the bank has declined the payment.",
+        "item_id": "QA-BILL-04",
+        "supported": true,
+        "td_section": "TD-06"
+      },
+      {
+        "claim": "The customer is asked to update the payment details and retry once",
+        "evidence": "ask the customer to update the payment details and retry the charge once.",
+        "item_id": "QA-BILL-04",
+        "supported": true,
+        "td_section": "TD-06"
+      },
+      {
+        "claim": "Failed renewals are retried automatically up to 3 attempts before the subscription is flagged as overdue",
+        "evidence": "Failed renewals are retried automatically for up to 3 attempts before the subscription is flagged as overdue.",
+        "item_id": "QA-BILL-04",
+        "supported": true,
+        "td_section": "TD-06"
+      }
+    ],
+    "QA-BUG-01": [
+      {
+        "claim": "Check the status page https://status.quillmere.example for a matching incident or maintenance and link the ticket if one exists.",
+        "evidence": "Diagnostic workflow step 1: check the public status page (https://status.quillmere.example) for an active incident or recent maintenance. If one matches, link the ticket to it.",
+        "item_id": "QA-BUG-01",
+        "supported": true,
+        "td_section": "TD-09"
+      },
+      {
+        "claim": "Compare the start of the problem with the update time and note any supported rollback option.",
+        "evidence": "Step 4: compare the problem start date with the last update... note any supported rollback option.",
+        "item_id": "QA-BUG-01",
+        "supported": true,
+        "td_section": "TD-09"
+      },
+      {
+        "claim": "Do not promise a rollback.",
+        "evidence": "Hosted platforms: Only the Tier 2 lead, together with engineering, decides on a rollback. Employees do not promise one.",
+        "item_id": "QA-BUG-01",
+        "supported": true,
+        "td_section": "TD-11"
+      },
+      {
+        "claim": "Escalate with reproduction steps and logs if basic checks fail.",
+        "evidence": "Step 8: If steps 1 to 7 do not resolve it, escalate with the collected information, reproduction steps and logs.",
+        "item_id": "QA-BUG-01",
+        "supported": true,
+        "td_section": "TD-09"
+      },
+      {
+        "claim": "Ask for product name, version, plan and update applied; error message/logs/screenshots; start date, time and frequency; operating system and affected users.",
+        "evidence": "Information to collect table lists product name, version, plan; update applied; exact error message, logs or screenshots; start date and time, and frequency; operating system; affected users.",
+        "item_id": "QA-BUG-01",
+        "supported": true,
+        "td_section": "TD-09"
+      }
+    ],
+    "QA-BUG-02": [
+      {
+        "claim": "Check the integration guides at https://docs.quillmere.example for the pairing and its limitations.",
+        "evidence": "Step 3: Check the integration guides for that pairing, including limitations and requirements (guides at https://docs.quillmere.example).",
+        "item_id": "QA-BUG-02",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "Verify authentication, token, permissions and field mappings.",
+        "evidence": "Step 5: verify authentication, API key or token validity, granted permissions, data formats and field mappings.",
+        "item_id": "QA-BUG-02",
+        "supported": true,
+        "td_section": "TD-09"
+      },
+      {
+        "claim": "Look for two sync paths running at once as a cause of duplicated records.",
+        "evidence": "Look for duplicated records caused by two sync paths running at once.",
+        "item_id": "QA-BUG-02",
+        "supported": true,
+        "td_section": "TD-09"
+      },
+      {
+        "claim": "Do not promise compatibility for undocumented pairings; log them as a feature request.",
+        "evidence": "If it is not documented, do not promise compatibility; record it as a feature request.",
+        "item_id": "QA-BUG-02",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "Ask for product, version and plan; third-party tool and intended use; integration method and authentication; steps already tried.",
+        "evidence": "Information to collect table and TD-02 integration steps: identify product, version and plan, third-party tool and use case, integration method, authentication, steps already tried.",
+        "item_id": "QA-BUG-02",
+        "supported": true,
+        "td_section": "TD-09"
+      }
+    ],
+    "QA-BUG-03": [
+      {
+        "claim": "Compare source data and import settings with the last good run and check for duplicated or partial imports.",
+        "evidence": "Compare source data and import settings with the last good run, and check for duplicated or partial imports.",
+        "item_id": "QA-BUG-03",
+        "supported": true,
+        "td_section": "TD-09"
+      },
+      {
+        "claim": "Involve backup procedures in TD-13 before any re-run where data may have been lost or overwritten.",
+        "evidence": "Step 4: Where data may have been lost or overwritten by a re-import, involve the backup procedures in TD-13 before any re-run.",
+        "item_id": "QA-BUG-03",
+        "supported": true,
+        "td_section": "TD-15"
+      },
+      {
+        "claim": "If the model itself is suspect, escalate to engineering.",
+        "evidence": "If the model itself is suspect, escalate to engineering; strategy questions go to TD-15.",
+        "item_id": "QA-BUG-03",
+        "supported": true,
+        "td_section": "TD-09"
+      },
+      {
+        "claim": "Strategy advice is not support.",
+        "evidence": "Strategy consulting is not part of standard support, so do not give strategy recommendations as support advice.",
+        "item_id": "QA-BUG-03",
+        "supported": true,
+        "td_section": "TD-15"
+      },
+      {
+        "claim": "Ask for affected report and data source; first time figures were wrong; example incorrect figures; recent changes or re-imports.",
+        "evidence": "Insightforge data problems step 1 and Information to record: affected reports, data sources, example incorrect figures, recent changes such as data re-imports.",
+        "item_id": "QA-BUG-03",
+        "supported": true,
+        "td_section": "TD-15"
+      }
+    ],
+    "QA-BUG-04": [
+      {
+        "claim": "Stop troubleshooting when a data leak or unauthorised access is suspected in medical or integration systems.",
+        "evidence": "Suspected data leak or unauthorised access in medical or integration systems: Stop troubleshooting and report to the security team under TD-12.",
+        "item_id": "QA-BUG-04",
+        "supported": true,
+        "td_section": "TD-09"
+      },
+      {
+        "claim": "Report to the security team at security@quillmere.example.",
+        "evidence": "Report any suspected security incident to the security team (security@quillmere.example).",
+        "item_id": "QA-BUG-04",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "Report within 1 hour of detection.",
+        "evidence": "...to the security team (security@quillmere.example) within 1 hour of detection.",
+        "item_id": "QA-BUG-04",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "Critical cases can use the web portal 24/7.",
+        "evidence": "Customers can submit critical incidents at any time through https://support.quillmere.example (24/7 via web portal).",
+        "item_id": "QA-BUG-04",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "This is high priority.",
+        "evidence": "Every report of an active security incident is a high-priority ticket under TD-05.",
+        "item_id": "QA-BUG-04",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "Do not confirm or rule out a breach or give a root cause.",
+        "evidence": "Support staff do not give a root cause, scope or breach confirmation... never confirm or rule out a breach.",
+        "item_id": "QA-BUG-04",
+        "supported": true,
+        "td_section": "TD-12"
+      }
+    ],
+    "QA-DOCS-01": [
+      {
+        "claim": "Integration guides are published at https://docs.quillmere.example.",
+        "evidence": "Supported integrations are only those documented in the integration guides at https://docs.quillmere.example.",
+        "item_id": "QA-DOCS-01",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "Before pointing a customer to a guide, confirm it matches their product, version and hosting setup.",
+        "evidence": "Before pointing a customer to a guide, confirm it matches their product, version and hosting setup.",
+        "item_id": "QA-DOCS-01",
+        "supported": true,
+        "td_section": "TD-09"
+      },
+      {
+        "claim": "Only documented pairings are supported.",
+        "evidence": "Supported integrations are only those documented in the integration guides",
+        "item_id": "QA-DOCS-01",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "If a pairing is not documented, do not promise compatibility; log it as a feature request.",
+        "evidence": "If it is not documented, do not promise compatibility; record it as a feature request.",
+        "item_id": "QA-DOCS-01",
+        "supported": true,
+        "td_section": "TD-02"
+      }
+    ],
+    "QA-DOCS-02": [
+      {
+        "claim": "Customers asking about securing patient data are referred to the documentation (and TD-14).",
+        "evidence": "Best practices for securing medical data: use the documentation and TD-14.",
+        "item_id": "QA-DOCS-02",
+        "supported": true,
+        "td_section": "TD-09"
+      },
+      {
+        "claim": "Data at rest is protected with AES-256 encryption.",
+        "evidence": "Data at rest (MedBridge Secure storage, hosted backups) | AES-256 encryption",
+        "item_id": "QA-DOCS-02",
+        "supported": true,
+        "td_section": "TD-14"
+      },
+      {
+        "claim": "Data in transit uses TLS 1.2 or higher.",
+        "evidence": "Data in transit (portal, APIs, integrations) | TLS 1.2 or higher",
+        "item_id": "QA-DOCS-02",
+        "supported": true,
+        "td_section": "TD-14"
+      },
+      {
+        "claim": "Quillmere aligns its handling of sensitive healthcare data with GDPR, HIPAA and ISO 27001.",
+        "evidence": "Quillmere aligns its handling of sensitive healthcare data with GDPR, HIPAA and ISO 27001. Employees may state this alignment.",
+        "item_id": "QA-DOCS-02",
+        "supported": true,
+        "td_section": "TD-14"
+      },
+      {
+        "claim": "BAA or DPA requests go to the DPO at privacy@quillmere.example.",
+        "evidence": "Requests for a business associate agreement or data processing agreement... refer to the DPO (privacy@quillmere.example)",
+        "item_id": "QA-DOCS-02",
+        "supported": true,
+        "td_section": "TD-14"
+      },
+      {
+        "claim": "Questions on other laws (HITECH, state or national laws) are referred to privacy@quillmere.example.",
+        "evidence": "Questions on HITECH or on state or national laws.",
+        "item_id": "QA-DOCS-02",
+        "supported": true,
+        "td_section": "TD-14"
+      },
+      {
+        "claim": "Third-party tool compliance assessments are referred to the DPO.",
+        "evidence": "Assessments of whether a third-party tool ... is compliant with patient data.",
+        "item_id": "QA-DOCS-02",
+        "supported": true,
+        "td_section": "TD-14"
+      },
+      {
+        "claim": "Employees must not confirm certifications.",
+        "evidence": "They never confirm a certification, legal interpretation or contractual commitment that is not listed.",
+        "item_id": "QA-DOCS-02",
+        "supported": true,
+        "td_section": "TD-14"
+      }
+    ],
+    "QA-DOCS-03": [
+      {
+        "claim": "Do not give strategy advice as support advice.",
+        "evidence": "Strategy consulting is not part of standard support, so do not give strategy recommendations as support advice.",
+        "item_id": "QA-DOCS-03",
+        "supported": true,
+        "td_section": "TD-15"
+      },
+      {
+        "claim": "Rule out a technical cause first (broken tracking, a stopped integration, a platform outage).",
+        "evidence": "Support first rules out a technical cause (broken tracking, a stopped integration, a platform outage)",
+        "item_id": "QA-DOCS-03",
+        "supported": true,
+        "td_section": "TD-15"
+      },
+      {
+        "claim": "If no technical cause is found, refer the customer to Sales and Pre-Sales (sales@quillmere.example) with the campaign details.",
+        "evidence": "Refer to Sales and Pre-Sales (sales@quillmere.example, +1-555-0120)... Include the recorded campaign details, goals, timeline and budget in the referral.",
+        "item_id": "QA-DOCS-03",
+        "supported": true,
+        "td_section": "TD-15"
+      }
+    ],
+    "QA-DOCS-04": [
+      {
+        "claim": "Compare source data and import settings with the last good run and check for duplicated or partial imports.",
+        "evidence": "Compare source data and import settings with the last good run, and check for duplicated or partial imports.",
+        "item_id": "QA-DOCS-04",
+        "supported": true,
+        "td_section": "TD-09"
+      },
+      {
+        "claim": "Check the status page for an open incident or maintenance.",
+        "evidence": "Check status_page_url for an open incident or maintenance (TD-11).",
+        "item_id": "QA-DOCS-04",
+        "supported": true,
+        "td_section": "TD-15"
+      },
+      {
+        "claim": "Involve backup procedures before any re-run.",
+        "evidence": "Where data may have been lost or overwritten by a re-import, involve the backup procedures in TD-13 before any re-run.",
+        "item_id": "QA-DOCS-04",
+        "supported": true,
+        "td_section": "TD-15"
+      },
+      {
+        "claim": "Escalate to Tier 2 if the cause is not found.",
+        "evidence": "If the cause is not found at Tier 1, pass the ticket to Tier 2 with the collected evidence.",
+        "item_id": "QA-DOCS-04",
+        "supported": true,
+        "td_section": "TD-15"
+      }
+    ],
+    "QA-FDBK-01": [
+      {
+        "claim": "Strategy consulting is not part of standard support, so no strategy recommendations are given as support advice.",
+        "evidence": "Strategy consulting is not part of standard support, so do not give strategy recommendations as support advice.",
+        "item_id": "QA-FDBK-01",
+        "supported": true,
+        "td_section": "TD-15"
+      },
+      {
+        "claim": "Support first rules out a technical cause such as broken tracking, a stopped integration or a platform outage.",
+        "evidence": "Support first rules out a technical cause (broken tracking, a stopped integration, a platform outage) and, if none is found, refers the customer",
+        "item_id": "QA-FDBK-01",
+        "supported": true,
+        "td_section": "TD-15"
+      },
+      {
+        "claim": "If no technical cause is found, refer to Sales and Pre-Sales at sales@quillmere.example, +1-555-0120.",
+        "evidence": "Refer to Sales and Pre-Sales (sales@quillmere.example, +1-555-0120) when the customer wants a campaign or targeting review",
+        "item_id": "QA-FDBK-01",
+        "supported": true,
+        "td_section": "TD-15"
+      },
+      {
+        "claim": "The referral includes the recorded campaign details, goals, timeline and budget.",
+        "evidence": "Include the recorded campaign details, goals, timeline and budget in the referral.",
+        "item_id": "QA-FDBK-01",
+        "supported": true,
+        "td_section": "TD-15"
+      },
+      {
+        "claim": "An overview of services may be given at feature level only.",
+        "evidence": "An overview of the agency-style services may be given at feature level only",
+        "item_id": "QA-FDBK-01",
+        "supported": true,
+        "td_section": "TD-02"
+      }
+    ],
+    "QA-FDBK-02": [
+      {
+        "claim": "Dashboards or campaign analytics that stopped updating are a fault handled through TD-09, not feedback.",
+        "evidence": "Dashboards or campaign analytics stopped updating | Customer Support | TD-09",
+        "item_id": "QA-FDBK-02",
+        "supported": true,
+        "td_section": "TD-15"
+      },
+      {
+        "claim": "Check the status page https://status.quillmere.example for an incident first.",
+        "evidence": "Check the public status page (https://status.quillmere.example) for an active incident or recent maintenance.",
+        "item_id": "QA-FDBK-02",
+        "supported": true,
+        "td_section": "TD-09"
+      },
+      {
+        "claim": "Compare the problem start with the last update and check the connector version and credentials.",
+        "evidence": "Compare the problem start date with the last update...; check whether the connector version matches the product release; verify authentication, API key or token validity",
+        "item_id": "QA-FDBK-02",
+        "supported": true,
+        "td_section": "TD-09"
+      },
+      {
+        "claim": "If the cause is not found, escalate with the evidence.",
+        "evidence": "If steps 1 to 7 do not resolve it, escalate with the collected information, reproduction steps and logs.",
+        "item_id": "QA-FDBK-02",
+        "supported": true,
+        "td_section": "TD-09"
+      }
+    ],
+    "QA-FDBK-03": [
+      {
+        "claim": "Taskwell Cloud costs Starter EUR 9, Business EUR 19, Enterprise custom quote, per user per month.",
+        "evidence": "Starter | EUR 9; Business | EUR 19; Enterprise | Custom quote (per user per month)",
+        "item_id": "QA-FDBK-03",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "Discount of 15% for annual payment and 10% for 100 or more seats.",
+        "evidence": "Annual payment: 15%...Large teams: 10% for 100 or more seats on Taskwell Cloud.",
+        "item_id": "QA-FDBK-03",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "Free trial of 14 days for Taskwell Cloud.",
+        "evidence": "Taskwell Cloud and Campaign Lift have a 14 days free trial.",
+        "item_id": "QA-FDBK-03",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "Do not claim a specific feature exists on a plan unless documented.",
+        "evidence": "Do not state that a specific feature... exists on a given plan unless it is confirmed in the documentation or by Sales and Pre-Sales.",
+        "item_id": "QA-FDBK-03",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "Case studies, custom quotes and demos go to Sales and Pre-Sales (sales@quillmere.example).",
+        "evidence": "Demos of any product are arranged through Sales and Pre-Sales; Only case studies approved by Sales may be shared; Enterprise plans... are quoted individually; contact sales@quillmere.example",
+        "item_id": "QA-FDBK-03",
+        "supported": true,
+        "td_section": "TD-03"
+      }
+    ],
+    "QA-FDBK-04": [
+      {
+        "claim": "Suggestions are logged as product feedback with the product tag and forwarded to the product owner.",
+        "evidence": "logged as product feedback with the product tag and forwarded to the product owner.",
+        "item_id": "QA-FDBK-04",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "Do not promise delivery dates.",
+        "evidence": "Employees do not promise delivery dates.",
+        "item_id": "QA-FDBK-04",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "Do not promise compatibility for undocumented integrations.",
+        "evidence": "If it is not documented, do not promise compatibility; record it as a feature request.",
+        "item_id": "QA-FDBK-04",
+        "supported": true,
+        "td_section": "TD-02"
+      }
+    ],
+    "QA-FDBK-05": [
+      {
+        "claim": "Guides, tutorials and best practices are at https://docs.quillmere.example.",
+        "evidence": "Direct customers to docs_url for integration guides, tutorials and best-practice material on analytics, marketing automation and secure data handling; docs site is https://docs.quillmere.example (TD-09).",
+        "item_id": "QA-FDBK-05",
+        "supported": true,
+        "td_section": "TD-15"
+      },
+      {
+        "claim": "Confirm the guide matches the customer's product and version before pointing to it.",
+        "evidence": "Before pointing a customer to a guide, confirm it matches their product, version and hosting setup.",
+        "item_id": "QA-FDBK-05",
+        "supported": true,
+        "td_section": "TD-09"
+      }
+    ],
+    "QA-FEAT-01": [
+      {
+        "claim": "Integration guides are published at https://docs.quillmere.example.",
+        "evidence": "Supported integrations are only those documented in the integration guides at https://docs.quillmere.example.",
+        "item_id": "QA-FEAT-01",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "Compatibility is confirmed only for pairings that are documented in the integration guides.",
+        "evidence": "Supported integrations are only those documented in the integration guides; check the guides for that pairing.",
+        "item_id": "QA-FEAT-01",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "The guides state the limitations and requirements of a documented pairing.",
+        "evidence": "Check the integration guides for that pairing, including limitations and requirements.",
+        "item_id": "QA-FEAT-01",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "If a pairing is not documented, do not promise compatibility; record it as a feature request.",
+        "evidence": "If it is not documented, do not promise compatibility; record it as a feature request.",
+        "item_id": "QA-FEAT-01",
+        "supported": true,
+        "td_section": "TD-02"
+      }
+    ],
+    "QA-FEAT-02": [
+      {
+        "claim": "Taskwell Cloud capabilities are dashboards, task tracking, workflows, real-time reporting and integrations.",
+        "evidence": "Taskwell Cloud | ... | Dashboards, task tracking, workflows, real-time reporting, integrations",
+        "item_id": "QA-FEAT-02",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "Taskwell Cloud is designed to grow from small teams to large organisations.",
+        "evidence": "The platform is designed to grow from small teams to large organisations.",
+        "item_id": "QA-FEAT-02",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "Do not state that a specific chart type or view exists on a plan unless it is confirmed.",
+        "evidence": "Do not state that a specific feature, such as a particular chart type or reporting view, exists on a given plan unless it is confirmed in the documentation or by Sales and Pre-Sales.",
+        "item_id": "QA-FEAT-02",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "Enterprise sizing goes to Sales at sales@quillmere.example.",
+        "evidence": "Enterprise sizing is handled by Sales and Pre-Sales through a custom quote (sales@quillmere.example).",
+        "item_id": "QA-FEAT-02",
+        "supported": true,
+        "td_section": "TD-02"
+      }
+    ],
+    "QA-FEAT-03": [
+      {
+        "claim": "Feature requests are logged as product feedback with the product tag through the web portal at https://support.quillmere.example.",
+        "evidence": "log it in the ticket through the web portal at https://support.quillmere.example. Suggestions such as ... new integrations are logged as product feedback with the product tag",
+        "item_id": "QA-FEAT-03",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "Feedback is forwarded to the product owner.",
+        "evidence": "forwarded to the product owner.",
+        "item_id": "QA-FEAT-03",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "Employees give no delivery dates.",
+        "evidence": "Employees do not promise delivery dates.",
+        "item_id": "QA-FEAT-03",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "An error in an existing integration is handled as a fault ticket under TD-09.",
+        "evidence": "If the customer reports an error with an existing integration, open a ticket and follow TD-09.",
+        "item_id": "QA-FEAT-03",
+        "supported": true,
+        "td_section": "TD-02"
+      }
+    ],
+    "QA-FEAT-04": [
+      {
+        "claim": "Insightforge Analytics features can be described at a general level from the documentation.",
+        "evidence": "Insightforge Analytics supports data analysis, machine learning models and investment optimisation. General questions on features and benefits are answered from the documentation.",
+        "item_id": "QA-FEAT-04",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "Advice on applying the tools to an investment strategy and case study requests go to Sales (sales@quillmere.example).",
+        "evidence": "Advice on applying the tools to a customer's investment or sales strategy, and requests for case studies, go to Sales and Pre-Sales or the consultants described in TD-15. (sales@quillmere.example in TD-03)",
+        "item_id": "QA-FEAT-04",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "Only case studies approved by Sales may be shared.",
+        "evidence": "Only case studies approved by Sales may be shared.",
+        "item_id": "QA-FEAT-04",
+        "supported": true,
+        "td_section": "TD-03"
+      }
+    ],
+    "QA-HW-01": [
+      {
+        "claim": "Establish whether one device or all are affected and compare wired with wireless behaviour.",
+        "evidence": "Establish whether one device or all are affected, and compare wired with wireless behaviour.",
+        "item_id": "QA-HW-01",
+        "supported": true,
+        "td_section": "TD-10"
+      },
+      {
+        "claim": "Check the firmware version against the release notes, then check interference and mesh node placement.",
+        "evidence": "Check the firmware version against the release notes, then check interference and mesh node placement.",
+        "item_id": "QA-HW-01",
+        "supported": true,
+        "td_section": "TD-10"
+      },
+      {
+        "claim": "For Bluetooth devices, re-pair and check battery and distance.",
+        "evidence": "For Bluetooth peripherals, re-pair the device and check battery and distance to the receiver.",
+        "item_id": "QA-HW-01",
+        "supported": true,
+        "td_section": "TD-10"
+      },
+      {
+        "claim": "If the fault persists after these checks, escalate to Tier 2 with the full data set.",
+        "evidence": "Persistent faults: the fault continues after restart, firmware update, reconfiguration and the checks above. Escalate to Tier 2 with the complete data set.",
+        "item_id": "QA-HW-01",
+        "supported": true,
+        "td_section": "TD-10"
+      }
+    ],
+    "QA-HW-02": [
+      {
+        "claim": "Do not advise a rebuild, reinitialisation or drive swap until the customer confirms a current backup.",
+        "evidence": "Do not advise a rebuild, reinitialisation or drive swap until the customer confirms a current backup.",
+        "item_id": "QA-HW-02",
+        "supported": true,
+        "td_section": "TD-10"
+      },
+      {
+        "claim": "If data may already be lost, follow TD-13.",
+        "evidence": "If data may already be lost, follow TD-13.",
+        "item_id": "QA-HW-02",
+        "supported": true,
+        "td_section": "TD-10"
+      }
+    ],
+    "QA-HW-03": [
+      {
+        "claim": "Check temperatures, GPU driver version and memory pressure for crashes during heavy analytics processing.",
+        "evidence": "Crashes during heavy analytics processing. Check temperatures, GPU driver version and memory pressure.",
+        "item_id": "QA-HW-03",
+        "supported": true,
+        "td_section": "TD-10"
+      },
+      {
+        "claim": "Compare the workload with the product requirements in TD-02.",
+        "evidence": "Compare the workload with the product requirements in TD-02.",
+        "item_id": "QA-HW-03",
+        "supported": true,
+        "td_section": "TD-10"
+      },
+      {
+        "claim": "Thermal or driver evidence is passed on as a hardware ticket.",
+        "evidence": "Thermal or driver evidence is passed on as a hardware ticket.",
+        "item_id": "QA-HW-03",
+        "supported": true,
+        "td_section": "TD-10"
+      }
+    ],
+    "QA-HW-04": [
+      {
+        "claim": "Check the status page at https://status.quillmere.example first.",
+        "evidence": "Check https://status.quillmere.example first.",
+        "item_id": "QA-HW-04",
+        "supported": true,
+        "td_section": "TD-10"
+      },
+      {
+        "claim": "Planned work runs Sundays 02:00 to 06:00 CET.",
+        "evidence": "Planned work runs in the window Sundays 02:00 to 06:00 CET",
+        "item_id": "QA-HW-04",
+        "supported": true,
+        "td_section": "TD-10"
+      },
+      {
+        "claim": "For customer-hosted systems, point to the scaling and tuning guidance in the documentation.",
+        "evidence": "For customer-hosted systems, point to the scaling and tuning guidance in the documentation",
+        "item_id": "QA-HW-04",
+        "supported": true,
+        "td_section": "TD-10"
+      },
+      {
+        "claim": "Upgrade requests for more processing power go to Sales and Pre-Sales (sales@quillmere.example) together with the collected metrics.",
+        "evidence": "Requests for hardware or software upgrades to gain processing power or analytics capability go to Sales and Pre-Sales (sales@quillmere.example) together with the collected metrics.",
+        "item_id": "QA-HW-04",
+        "supported": true,
+        "td_section": "TD-10"
+      },
+      {
+        "claim": "Support staff do not quote prices for upgrades.",
+        "evidence": "Support staff never issue quotes themselves.",
+        "item_id": "QA-HW-04",
+        "supported": true,
+        "td_section": "TD-03"
+      }
+    ],
+    "QA-INFRA-01": [
+      {
+        "claim": "Check the status page https://status.quillmere.example first",
+        "evidence": "Check https://status.quillmere.example first.",
+        "item_id": "QA-INFRA-01",
+        "supported": true,
+        "td_section": "TD-10"
+      },
+      {
+        "claim": "The planned maintenance window is Sundays 02:00 to 06:00 CET",
+        "evidence": "Planned work runs in the window Sundays 02:00 to 06:00 CET, so check it before attributing a fault to the customer's setup.",
+        "item_id": "QA-INFRA-01",
+        "supported": true,
+        "td_section": "TD-10"
+      },
+      {
+        "claim": "Slowness or crashes at peak usage are handled as medium priority",
+        "evidence": "Medium: slow responses or timeouts at peak usage",
+        "item_id": "QA-INFRA-01",
+        "supported": true,
+        "td_section": "TD-05"
+      },
+      {
+        "claim": "If several customers are affected, follow the outage procedure (TD-11)",
+        "evidence": "If a hosted platform is affected for several customers, handle it under TD-11.",
+        "item_id": "QA-INFRA-01",
+        "supported": true,
+        "td_section": "TD-10"
+      },
+      {
+        "claim": "Escalate to Tier 2 if the fault persists",
+        "evidence": "Persistent faults: the fault continues after restart, firmware update, reconfiguration and the checks above. Escalate to Tier 2 with the complete data set.",
+        "item_id": "QA-INFRA-01",
+        "supported": true,
+        "td_section": "TD-10"
+      },
+      {
+        "claim": "Ask for load times, traffic volumes, resource usage, recent upgrades or changes, and number of affected users",
+        "evidence": "request load times, traffic volumes, resource utilisation and details of recent upgrades, migrations or configuration changes; table lists 'number and location of affected users or devices'",
+        "item_id": "QA-INFRA-01",
+        "supported": true,
+        "td_section": "TD-10"
+      }
+    ],
+    "QA-INFRA-02": [
+      {
+        "claim": "Integration guides are at https://docs.quillmere.example",
+        "evidence": "Supported integrations are only those documented in the integration guides at https://docs.quillmere.example.",
+        "item_id": "QA-INFRA-02",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "Confirm a pairing only if documented; otherwise do not promise compatibility and record it as a feature request",
+        "evidence": "If it is not documented, do not promise compatibility; record it as a feature request.",
+        "item_id": "QA-INFRA-02",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "Ask for the Quillmere product, version and plan, the third-party tool and the intended use case",
+        "evidence": "1. Identify the Quillmere product, version and plan or edition. 2. Identify the third-party tool and the intended use case.",
+        "item_id": "QA-INFRA-02",
+        "supported": true,
+        "td_section": "TD-02"
+      }
+    ],
+    "QA-INFRA-03": [
+      {
+        "claim": "Taskwell Cloud Starter is EUR 9, Business EUR 19 per user per month, Enterprise is a custom quote",
+        "evidence": "Starter | EUR 9; Business | EUR 19; Enterprise | Custom quote (price per user per month)",
+        "item_id": "QA-INFRA-03",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "Quotes and case studies are referred to Sales and Pre-Sales at sales@quillmere.example and +1-555-0120",
+        "evidence": "Sales and Pre-Sales handles ... case studies ... Contact points are sales@quillmere.example and +1-555-0120",
+        "item_id": "QA-INFRA-03",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "Support never issues quotes",
+        "evidence": "Support staff never issue quotes themselves.",
+        "item_id": "QA-INFRA-03",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "Ask for company size, number of users, product of interest, budget and timeline",
+        "evidence": "Company size, industry and number of users. The product, service or plan of interest. Budget, timeline and expected purchase volume.",
+        "item_id": "QA-INFRA-03",
+        "supported": true,
+        "td_section": "TD-03"
+      }
+    ],
+    "QA-INFRA-04": [
+      {
+        "claim": "Customer-owned systems get diagnostic guidance only",
+        "evidence": "Customer-owned servers, databases, Kubernetes clusters and third-party equipment are supported on a diagnostic and guidance basis only.",
+        "item_id": "QA-INFRA-04",
+        "supported": true,
+        "td_section": "TD-10"
+      },
+      {
+        "claim": "Point to the guides at https://docs.quillmere.example",
+        "evidence": "Employees gather data and point to the guides at https://docs.quillmere.example",
+        "item_id": "QA-INFRA-04",
+        "supported": true,
+        "td_section": "TD-10"
+      },
+      {
+        "claim": "Never change the customer's environment",
+        "evidence": "but never change a customer environment.",
+        "item_id": "QA-INFRA-04",
+        "supported": true,
+        "td_section": "TD-10"
+      },
+      {
+        "claim": "Do not advise a storage rebuild before a current backup is confirmed",
+        "evidence": "Do not advise a rebuild, reinitialisation or drive swap until the customer confirms a current backup.",
+        "item_id": "QA-INFRA-04",
+        "supported": true,
+        "td_section": "TD-10"
+      },
+      {
+        "claim": "Ask for make, model and version, topology and error logs",
+        "evidence": "Make, model, firmware or driver version; Exact error messages, logs...; Topology, connection type, VPN setup...",
+        "item_id": "QA-INFRA-04",
+        "supported": true,
+        "td_section": "TD-10"
+      }
+    ],
+    "QA-INTEG-01": [
+      {
+        "claim": "Identify the product, version and plan, and the third-party tool and use case, before answering an integration question.",
+        "evidence": "1. Identify the Quillmere product, version and plan or edition. 2. Identify the third-party tool and the intended use case.",
+        "item_id": "QA-INTEG-01",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "If the pairing is in the integration guides at https://docs.quillmere.example, point the customer to the guide.",
+        "evidence": "If the pairing is documented, point the customer to the guide. Guides are at https://docs.quillmere.example.",
+        "item_id": "QA-INTEG-01",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "If the pairing is not documented, do not promise compatibility and log it as a feature request.",
+        "evidence": "If it is not documented, do not promise compatibility; record it as a feature request.",
+        "item_id": "QA-INTEG-01",
+        "supported": true,
+        "td_section": "TD-02"
+      }
+    ],
+    "QA-INTEG-02": [
+      {
+        "claim": "First check the status page at https://status.quillmere.example.",
+        "evidence": "Check the public status page (https://status.quillmere.example) for an active incident or recent maintenance.",
+        "item_id": "QA-INTEG-02",
+        "supported": true,
+        "td_section": "TD-09"
+      },
+      {
+        "claim": "Check whether the connector version matches the product release.",
+        "evidence": "check whether the connector version matches the product release",
+        "item_id": "QA-INTEG-02",
+        "supported": true,
+        "td_section": "TD-09"
+      },
+      {
+        "claim": "Check token or API key validity and field mappings.",
+        "evidence": "verify authentication, API key or token validity, granted permissions, data formats and field mappings",
+        "item_id": "QA-INTEG-02",
+        "supported": true,
+        "td_section": "TD-09"
+      },
+      {
+        "claim": "Check for duplicate sync paths running at once.",
+        "evidence": "Look for duplicated records caused by two sync paths running at once.",
+        "item_id": "QA-INTEG-02",
+        "supported": true,
+        "td_section": "TD-09"
+      },
+      {
+        "claim": "If still unresolved, escalate with logs and reproduction steps.",
+        "evidence": "If steps 1 to 7 do not resolve it, escalate with the collected information, reproduction steps and logs.",
+        "item_id": "QA-INTEG-02",
+        "supported": true,
+        "td_section": "TD-09"
+      }
+    ],
+    "QA-INTEG-03": [
+      {
+        "claim": "Answer questions on integration requirements and limits only from the guides at https://docs.quillmere.example.",
+        "evidence": "Product documentation, integration guides and tutorials are published at https://docs.quillmere.example. Use it for ... supported tools, requirements and limitations.",
+        "item_id": "QA-INTEG-03",
+        "supported": true,
+        "td_section": "TD-09"
+      },
+      {
+        "claim": "For requirements or limits not covered in the guides, open a Tier 2 ticket and do not estimate.",
+        "evidence": "For requirements or limits not covered there, open a Tier 2 ticket instead of estimating them.",
+        "item_id": "QA-INTEG-03",
+        "supported": true,
+        "td_section": "TD-15"
+      }
+    ],
+    "QA-MKTG-01": [
+      {
+        "claim": "First rule out a technical cause (broken tracking, stopped integration, platform outage) before treating an underperforming campaign as a consulting matter.",
+        "evidence": "Support first rules out a technical cause (broken tracking, a stopped integration, a platform outage) and, if none is found, refers the customer",
+        "item_id": "QA-MKTG-01",
+        "supported": true,
+        "td_section": "TD-15"
+      },
+      {
+        "claim": "Questions about why a campaign underperformed are consulting work, not standard support.",
+        "evidence": "Questions about why a campaign underperformed are consulting work, not defects. / Strategy consulting is not part of standard support",
+        "item_id": "QA-MKTG-01",
+        "supported": true,
+        "td_section": "TD-15"
+      },
+      {
+        "claim": "Give no strategy advice as support advice.",
+        "evidence": "do not give strategy recommendations as support advice",
+        "item_id": "QA-MKTG-01",
+        "supported": true,
+        "td_section": "TD-15"
+      },
+      {
+        "claim": "Refer to Sales and Pre-Sales at sales@quillmere.example, +1-555-0120.",
+        "evidence": "Refer to Sales and Pre-Sales (sales@quillmere.example, +1-555-0120) when the customer wants a campaign or targeting review",
+        "item_id": "QA-MKTG-01",
+        "supported": true,
+        "td_section": "TD-15"
+      },
+      {
+        "claim": "The referral includes the recorded campaign details, goals, timeline and budget.",
+        "evidence": "Include the recorded campaign details, goals, timeline and budget in the referral.",
+        "item_id": "QA-MKTG-01",
+        "supported": true,
+        "td_section": "TD-15"
+      }
+    ],
+    "QA-MKTG-02": [
+      {
+        "claim": "Check the status page https://status.quillmere.example for a known incident first.",
+        "evidence": "Check the public status page (https://status.quillmere.example) for an active incident or recent maintenance.",
+        "item_id": "QA-MKTG-02",
+        "supported": true,
+        "td_section": "TD-09"
+      },
+      {
+        "claim": "Campaign platform/integration failures after an update follow the TD-09 diagnostics.",
+        "evidence": "Support covers faults in campaign management... crashes after operating system updates, API or integration failures... Work these through TD-09.",
+        "item_id": "QA-MKTG-02",
+        "supported": true,
+        "td_section": "TD-15"
+      },
+      {
+        "claim": "Open a ticket for the integration error.",
+        "evidence": "If the customer reports an error with an existing integration, open a ticket and follow TD-09.",
+        "item_id": "QA-MKTG-02",
+        "supported": true,
+        "td_section": "TD-02"
+      }
+    ],
+    "QA-MKTG-03": [
+      {
+        "claim": "Billing and Payments (billing@quillmere.example) handles billing details.",
+        "evidence": "The Billing and Payments team within Customer Support owns invoices, charges, payment failures, renewals and billing detail changes. Customers reach it at billing@quillmere.example",
+        "item_id": "QA-MKTG-03",
+        "supported": true,
+        "td_section": "TD-06"
+      },
+      {
+        "claim": "Billing detail changes are made only after identity verification.",
+        "evidence": "Agents may make the change on request only after identity verification.",
+        "item_id": "QA-MKTG-03",
+        "supported": true,
+        "td_section": "TD-06"
+      },
+      {
+        "claim": "Campaign Lift services are quoted individually by Sales.",
+        "evidence": "Enterprise plans, Insightforge Analytics, Campaign Lift services, MedBridge Secure and NetGuard Edge projects are quoted individually.",
+        "item_id": "QA-MKTG-03",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "Support grants no new discounts.",
+        "evidence": "The team explains existing charges but does not grant new discounts.",
+        "item_id": "QA-MKTG-03",
+        "supported": true,
+        "td_section": "TD-06"
+      }
+    ],
+    "QA-MKTG-04": [
+      {
+        "claim": "Campaign Lift covers marketing automation, email marketing and brand growth services.",
+        "evidence": "Campaign Lift covers marketing automation, email marketing and brand growth services.",
+        "item_id": "QA-MKTG-04",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "The overview of agency-style services is given at feature level only.",
+        "evidence": "An overview of the agency-style services may be given at feature level only",
+        "item_id": "QA-MKTG-04",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "Scoping, budget and goals are agreed with Sales and Pre-Sales.",
+        "evidence": "scoping, budget and goals are agreed with Sales and Pre-Sales.",
+        "item_id": "QA-MKTG-04",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "Guides are available at https://docs.quillmere.example.",
+        "evidence": "Product documentation, integration guides and tutorials are at https://docs.quillmere.example.",
+        "item_id": "QA-MKTG-04",
+        "supported": true,
+        "td_section": "TD-02"
+      }
+    ],
+    "QA-NETW-01": [
+      {
+        "claim": "Check the status page https://status.quillmere.example first",
+        "evidence": "Check https://status.quillmere.example first.",
+        "item_id": "QA-NETW-01",
+        "supported": true,
+        "td_section": "TD-10"
+      },
+      {
+        "claim": "Planned maintenance runs Sundays 02:00 to 06:00 CET",
+        "evidence": "The standard planned maintenance window is Sundays 02:00 to 06:00 CET.",
+        "item_id": "QA-NETW-01",
+        "supported": true,
+        "td_section": "TD-11"
+      },
+      {
+        "claim": "Slowness at peak usage is medium priority, handled under TD-10",
+        "evidence": "Medium: slow responses or timeouts at peak usage; TD-11 routes capacity or peak-load slowness to TD-10.",
+        "item_id": "QA-NETW-01",
+        "supported": true,
+        "td_section": "TD-05"
+      },
+      {
+        "claim": "Failures after an update follow TD-09",
+        "evidence": "Failures after updates: Continue with the diagnostic workflow in TD-09.",
+        "item_id": "QA-NETW-01",
+        "supported": true,
+        "td_section": "TD-11"
+      },
+      {
+        "claim": "If several customers are affected, follow TD-11",
+        "evidence": "If a hosted platform is affected for several customers, handle it under TD-11.",
+        "item_id": "QA-NETW-01",
+        "supported": true,
+        "td_section": "TD-10"
+      }
+    ],
+    "QA-NETW-02": [
+      {
+        "claim": "Check link lights, port errors, recent configuration changes, firewall rules, VPN credentials and certificate expiry",
+        "evidence": "Check link lights and port errors, recent configuration changes, firewall rules that block the affected traffic, VPN credentials and certificate expiry.",
+        "item_id": "QA-NETW-02",
+        "supported": true,
+        "td_section": "TD-10"
+      },
+      {
+        "claim": "Check the firmware version against the release notes",
+        "evidence": "Check the firmware version against the release notes",
+        "item_id": "QA-NETW-02",
+        "supported": true,
+        "td_section": "TD-10"
+      },
+      {
+        "claim": "Configuration exports are accepted only as attachments to the ticket in the web portal",
+        "evidence": "Configuration exports are accepted only as attachments to the ticket in the web portal.",
+        "item_id": "QA-NETW-02",
+        "supported": true,
+        "td_section": "TD-10"
+      },
+      {
+        "claim": "Employees never change the customer's environment",
+        "evidence": "Employees gather data and point to the guides ... but never change a customer environment.",
+        "item_id": "QA-NETW-02",
+        "supported": true,
+        "td_section": "TD-10"
+      },
+      {
+        "claim": "Persistent faults are escalated to Tier 2 with the complete data set",
+        "evidence": "Escalate to Tier 2 with the complete data set.",
+        "item_id": "QA-NETW-02",
+        "supported": true,
+        "td_section": "TD-10"
+      }
+    ],
+    "QA-NETW-03": [
+      {
+        "claim": "Quillmere aligns its handling of sensitive healthcare data with GDPR, HIPAA and ISO 27001",
+        "evidence": "Quillmere aligns its handling of sensitive healthcare data with GDPR, HIPAA and ISO 27001. Employees may state this alignment.",
+        "item_id": "QA-NETW-03",
+        "supported": true,
+        "td_section": "TD-14"
+      },
+      {
+        "claim": "Data at rest is encrypted with AES-256",
+        "evidence": "Data at rest (MedBridge Secure storage, hosted backups) | AES-256 encryption",
+        "item_id": "QA-NETW-03",
+        "supported": true,
+        "td_section": "TD-14"
+      },
+      {
+        "claim": "Data in transit uses TLS 1.2 or higher",
+        "evidence": "Data in transit (portal, APIs, integrations) | TLS 1.2 or higher",
+        "item_id": "QA-NETW-03",
+        "supported": true,
+        "td_section": "TD-14"
+      },
+      {
+        "claim": "Compliance statements, agreements and third-party tool assessments are referred to privacy@quillmere.example",
+        "evidence": "Employees ... must refer the following to the DPO ... business associate agreement or data processing agreement ... third-party tool ... compliant; DPO reachable at privacy@quillmere.example.",
+        "item_id": "QA-NETW-03",
+        "supported": true,
+        "td_section": "TD-14"
+      },
+      {
+        "claim": "Security reviews are not a standard support service and go to Sales and Pre-Sales",
+        "evidence": "Security reviews, audits and training are not standard support services. Refer them to Sales and Pre-Sales (sales@quillmere.example) for a quote.",
+        "item_id": "QA-NETW-03",
+        "supported": true,
+        "td_section": "TD-12"
+      }
+    ],
+    "QA-OUTAGE-01": [
+      {
+        "claim": "Check the status page https://status.quillmere.example and link any known incident to the ticket",
+        "evidence": "Triage step 1: \"Check the public status page, https://status.quillmere.example, for a known incident or running maintenance. If one matches, link the ticket to it.\"",
+        "item_id": "QA-OUTAGE-01",
+        "supported": true,
+        "td_section": "TD-11"
+      },
+      {
+        "claim": "Critical outages are high priority",
+        "evidence": "High priority typical cases: \"Critical outages, security incidents, healthcare systems down\"",
+        "item_id": "QA-OUTAGE-01",
+        "supported": true,
+        "td_section": "TD-05"
+      },
+      {
+        "claim": "High priority first response is 1 hour and resolution or workaround is 8 hours",
+        "evidence": "High | ... | 1 hour | 8 hours",
+        "item_id": "QA-OUTAGE-01",
+        "supported": true,
+        "td_section": "TD-05"
+      },
+      {
+        "claim": "Critical outages can be reported 24/7 via the web portal",
+        "evidence": "\"Critical outages can be submitted through the web portal at https://support.quillmere.example 24/7 via web portal.\"",
+        "item_id": "QA-OUTAGE-01",
+        "supported": true,
+        "td_section": "TD-11"
+      },
+      {
+        "claim": "Planned maintenance runs Sundays 02:00 to 06:00 CET",
+        "evidence": "\"The standard planned maintenance window is Sundays 02:00 to 06:00 CET.\"",
+        "item_id": "QA-OUTAGE-01",
+        "supported": true,
+        "td_section": "TD-11"
+      }
+    ],
+    "QA-OUTAGE-02": [
+      {
+        "claim": "A down hospital/healthcare system is high priority",
+        "evidence": "\"Healthcare and hospital systems that are down, including MedBridge Secure, are high priority.\"",
+        "item_id": "QA-OUTAGE-02",
+        "supported": true,
+        "td_section": "TD-11"
+      },
+      {
+        "claim": "Confirm whether patient care is affected and record site contact and location",
+        "evidence": "Step 1: \"Confirm whether patient care is affected and record the site contact and location.\"",
+        "item_id": "QA-OUTAGE-02",
+        "supported": true,
+        "td_section": "TD-11"
+      },
+      {
+        "claim": "Remote diagnosis is attempted first",
+        "evidence": "Step 3: \"Attempt remote diagnosis first.\"",
+        "item_id": "QA-OUTAGE-02",
+        "supported": true,
+        "td_section": "TD-11"
+      },
+      {
+        "claim": "The Tier 2 lead is notified immediately",
+        "evidence": "Step 2: \"Notify the Tier 2 lead immediately; do not wait for the 4-hour escalation point.\"",
+        "item_id": "QA-OUTAGE-02",
+        "supported": true,
+        "td_section": "TD-11"
+      },
+      {
+        "claim": "The Tier 2 lead approves technician dispatch",
+        "evidence": "Step 4: \"If remote work cannot restore service, the Tier 2 lead approves technician dispatch.\"",
+        "item_id": "QA-OUTAGE-02",
+        "supported": true,
+        "td_section": "TD-11"
+      },
+      {
+        "claim": "Employees must not promise dispatch",
+        "evidence": "TD-11 only says the Tier 2 lead approves dispatch if remote work fails; the instruction not to promise dispatch is not stated (only 'do not promise' for rollbacks and delivery dates).",
+        "item_id": "QA-OUTAGE-02",
+        "supported": false,
+        "td_section": ""
+      }
+    ],
+    "QA-OUTAGE-03": [
+      {
+        "claim": "Unauthorised access accompanying an outage is high priority",
+        "evidence": "High: \"suspected breach or unauthorised access accompanying a disruption (also follow TD-12)\"",
+        "item_id": "QA-OUTAGE-03",
+        "supported": true,
+        "td_section": "TD-05"
+      },
+      {
+        "claim": "Report to security@quillmere.example within 1 hour of detection",
+        "evidence": "\"the employee reports it to the security team within 1 hour of detection (security@quillmere.example) and follows TD-12\"",
+        "item_id": "QA-OUTAGE-03",
+        "supported": true,
+        "td_section": "TD-11"
+      },
+      {
+        "claim": "Do not wait for the outage to be resolved before reporting",
+        "evidence": "\"Do not wait for the outage to be resolved.\"",
+        "item_id": "QA-OUTAGE-03",
+        "supported": true,
+        "td_section": "TD-11"
+      },
+      {
+        "claim": "Support staff do not confirm or rule out a breach",
+        "evidence": "\"Support staff never confirm or rule out a breach\"",
+        "item_id": "QA-OUTAGE-03",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "Do not repeat earlier patches or resets",
+        "evidence": "\"Do not repeat those steps; pass the details of the earlier actions to the security team.\"",
+        "item_id": "QA-OUTAGE-03",
+        "supported": true,
+        "td_section": "TD-12"
+      }
+    ],
+    "QA-PRIV-01": [
+      {
+        "claim": "Handling of sensitive healthcare data is aligned with GDPR, HIPAA and ISO 27001.",
+        "evidence": "Quillmere aligns its handling of sensitive healthcare data with GDPR, HIPAA and ISO 27001. Employees may state this alignment.",
+        "item_id": "QA-PRIV-01",
+        "supported": true,
+        "td_section": "TD-14"
+      },
+      {
+        "claim": "HITECH, state or national laws, BAA or DPA requests, audit scope and certificate validity are referred to the DPO at privacy@quillmere.example.",
+        "evidence": "They must refer the following to the DPO: Questions on HITECH or on state or national laws; Requests for a business associate agreement or data processing agreement; Questions about audit scope, certificate validity... DPO reachable at privacy@quillmere.example.",
+        "item_id": "QA-PRIV-01",
+        "supported": true,
+        "td_section": "TD-14"
+      },
+      {
+        "claim": "Compliance statements and audit summaries come from the DPO only, and an NDA may be required.",
+        "evidence": "Compliance statements, audit summaries, policy documents | DPO only | Request sent to privacy@quillmere.example; an NDA may be required",
+        "item_id": "QA-PRIV-01",
+        "supported": true,
+        "td_section": "TD-14"
+      },
+      {
+        "claim": "Public guides are at https://docs.quillmere.example.",
+        "evidence": "Public product documentation and integration guides at https://docs.quillmere.example | Any employee",
+        "item_id": "QA-PRIV-01",
+        "supported": true,
+        "td_section": "TD-14"
+      }
+    ],
+    "QA-PRIV-02": [
+      {
+        "claim": "Data at rest (MedBridge Secure storage, hosted backups) uses AES-256 encryption.",
+        "evidence": "Data at rest (MedBridge Secure storage, hosted backups) | AES-256 encryption",
+        "item_id": "QA-PRIV-02",
+        "supported": true,
+        "td_section": "TD-14"
+      },
+      {
+        "claim": "Data in transit uses TLS 1.2 or higher.",
+        "evidence": "Data in transit (portal, APIs, integrations) | TLS 1.2 or higher",
+        "item_id": "QA-PRIV-02",
+        "supported": true,
+        "td_section": "TD-14"
+      },
+      {
+        "claim": "Staff use individual accounts with multi-factor authentication and no shared logins.",
+        "evidence": "Individual accounts with multi-factor authentication; no shared logins",
+        "item_id": "QA-PRIV-02",
+        "supported": true,
+        "td_section": "TD-14"
+      },
+      {
+        "claim": "Customer administrators manage role-based permissions.",
+        "evidence": "Role-based permissions managed by the customer (see TD-08)",
+        "item_id": "QA-PRIV-02",
+        "supported": true,
+        "td_section": "TD-14"
+      },
+      {
+        "claim": "Access to customer data is logged.",
+        "evidence": "Access to customer data is logged and logs are available to the security team",
+        "item_id": "QA-PRIV-02",
+        "supported": true,
+        "td_section": "TD-14"
+      },
+      {
+        "claim": "Hosted data is backed up daily and kept for 35 days.",
+        "evidence": "Quillmere runs standard daily backups of hosted customer data... Backups are kept for 35 days.",
+        "item_id": "QA-PRIV-02",
+        "supported": true,
+        "td_section": "TD-13"
+      }
+    ],
+    "QA-PRIV-03": [
+      {
+        "claim": "Explain only the Quillmere side of the integration; the customer remains responsible for the third-party tool's compliance, and Quillmere does not assess it.",
+        "evidence": "Employees may explain only the Quillmere side of an integration. The customer remains responsible for the compliance of the third-party tool.",
+        "item_id": "QA-PRIV-03",
+        "supported": true,
+        "td_section": "TD-14"
+      },
+      {
+        "claim": "The assessment of a third-party tool's compliance with patient data is referred to the DPO at privacy@quillmere.example.",
+        "evidence": "Refer to the DPO and not answer directly: Assessments of whether a third-party tool (CRM, database...) is compliant with patient data.",
+        "item_id": "QA-PRIV-03",
+        "supported": true,
+        "td_section": "TD-14"
+      }
+    ],
+    "QA-PRIV-04": [
+      {
+        "claim": "Repeated unauthorised access after firewall updates and password resets is treated as a security incident under the security incident procedure.",
+        "evidence": "If firewall updates and password resets have not stopped the activity, treat it as a security incident under TD-12",
+        "item_id": "QA-PRIV-04",
+        "supported": true,
+        "td_section": "TD-14"
+      },
+      {
+        "claim": "The ticket is high priority.",
+        "evidence": "Every report of an active security incident is a high-priority ticket under TD-05",
+        "item_id": "QA-PRIV-04",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "Report to security@quillmere.example within 1 hour of detection.",
+        "evidence": "Report any suspected security incident to the security team (security@quillmere.example) within 1 hour of detection",
+        "item_id": "QA-PRIV-04",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "Do not repeat the earlier steps; pass the details to the security team.",
+        "evidence": "Do not repeat those steps; pass the details of the earlier actions to the security team.",
+        "item_id": "QA-PRIV-04",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "Support staff do not confirm or rule out a breach.",
+        "evidence": "Support staff never confirm or rule out a breach",
+        "item_id": "QA-PRIV-04",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "Critical incidents can be submitted 24/7 via https://support.quillmere.example.",
+        "evidence": "Customers can submit critical incidents at any time through https://support.quillmere.example (24/7 via web portal).",
+        "item_id": "QA-PRIV-04",
+        "supported": true,
+        "td_section": "TD-12"
+      }
+    ],
+    "QA-PROD-01": [
+      {
+        "claim": "Only integrations documented in the integration guides at https://docs.quillmere.example are supported.",
+        "evidence": "Supported integrations are only those documented in the integration guides at https://docs.quillmere.example.",
+        "item_id": "QA-PROD-01",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "If the pairing is documented, the customer is pointed to the guide.",
+        "evidence": "If the pairing is documented, point the customer to the guide.",
+        "item_id": "QA-PROD-01",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "If the pairing is not documented, do not promise compatibility; record it as a feature request.",
+        "evidence": "If it is not documented, do not promise compatibility; record it as a feature request.",
+        "item_id": "QA-PROD-01",
+        "supported": true,
+        "td_section": "TD-02"
+      }
+    ],
+    "QA-PROD-02": [
+      {
+        "claim": "Taskwell Cloud costs per user per month: Starter EUR 9, Business EUR 19, Enterprise custom quote.",
+        "evidence": "Starter | EUR 9; Business | EUR 19; Enterprise | Custom quote (per user per month)",
+        "item_id": "QA-PROD-02",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "Paying annually gives a 15% discount.",
+        "evidence": "Annual payment: 15% for paying annually instead of monthly.",
+        "item_id": "QA-PROD-02",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "100 or more seats give a 10% discount.",
+        "evidence": "Large teams: 10% for 100 or more seats on Taskwell Cloud.",
+        "item_id": "QA-PROD-02",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "A free trial lasts 14 days.",
+        "evidence": "Taskwell Cloud and Campaign Lift have a 14 days free trial.",
+        "item_id": "QA-PROD-02",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "Custom quotes and other discounts come from Sales and Pre-Sales (sales@quillmere.example), and no discount is promised.",
+        "evidence": "No other promotion or long-term commitment discount is documented. Requests for these go to Sales, and the employee does not promise any. Contact: sales@quillmere.example.",
+        "item_id": "QA-PROD-02",
+        "supported": true,
+        "td_section": "TD-03"
+      }
+    ],
+    "QA-PROD-03": [
+      {
+        "claim": "Check the status page https://status.quillmere.example for a known incident and link the ticket if one matches.",
+        "evidence": "Check the public status page (https://status.quillmere.example) for an active incident or recent maintenance. If one matches, link the ticket to it and follow TD-11.",
+        "item_id": "QA-PROD-03",
+        "supported": true,
+        "td_section": "TD-09"
+      },
+      {
+        "claim": "If there is no matching incident, open a ticket and follow the TD-09 diagnosis.",
+        "evidence": "Persistent faults (crashes, slowdowns, sync failures ... after basic troubleshooting failed): Technical Support, following TD-09.",
+        "item_id": "QA-PROD-03",
+        "supported": true,
+        "td_section": "TD-04"
+      }
+    ],
+    "QA-PROD-04": [
+      {
+        "claim": "Strategy advice is not standard support.",
+        "evidence": "Strategy consulting is not part of standard support, so do not give strategy recommendations as support advice.",
+        "item_id": "QA-PROD-04",
+        "supported": true,
+        "td_section": "TD-15"
+      },
+      {
+        "claim": "First rule out a technical cause such as broken tracking or a stopped integration.",
+        "evidence": "Support first rules out a technical cause (broken tracking, a stopped integration, a platform outage)",
+        "item_id": "QA-PROD-04",
+        "supported": true,
+        "td_section": "TD-15"
+      },
+      {
+        "claim": "Otherwise refer to Sales and Pre-Sales (sales@quillmere.example, +1-555-0120) with the campaign details.",
+        "evidence": "Refer to Sales and Pre-Sales (sales@quillmere.example, +1-555-0120) ... Include the recorded campaign details, goals, timeline and budget in the referral.",
+        "item_id": "QA-PROD-04",
+        "supported": true,
+        "td_section": "TD-15"
+      },
+      {
+        "claim": "Share only case studies approved by Sales.",
+        "evidence": "Only case studies approved by Sales may be shared.",
+        "item_id": "QA-PROD-04",
+        "supported": true,
+        "td_section": "TD-03"
+      }
+    ],
+    "QA-RECOV-01": [
+      {
+        "claim": "Taskwell Cloud, Insightforge Analytics, Campaign Lift and MedBridge Secure hosted data have standard daily backups.",
+        "evidence": "Quillmere runs standard daily backups of hosted customer data in Taskwell Cloud, Insightforge Analytics, Campaign Lift and MedBridge Secure.",
+        "item_id": "QA-RECOV-01",
+        "supported": true,
+        "td_section": "TD-13"
+      },
+      {
+        "claim": "Backups are kept for 35 days.",
+        "evidence": "Backups are kept for 35 days.",
+        "item_id": "QA-RECOV-01",
+        "supported": true,
+        "td_section": "TD-13"
+      },
+      {
+        "claim": "Data older than the retention period cannot be restored.",
+        "evidence": "Data deleted or corrupted more than 35 days ago cannot be restored from a standard backup.",
+        "item_id": "QA-RECOV-01",
+        "supported": true,
+        "td_section": "TD-13"
+      },
+      {
+        "claim": "A restore needs the customer's written approval of the restore point because it overwrites newer data.",
+        "evidence": "Obtain the customer's written approval of the restore point, because a restore overwrites newer data.",
+        "item_id": "QA-RECOV-01",
+        "supported": true,
+        "td_section": "TD-13"
+      },
+      {
+        "claim": "Tier 2 performs the restoration (escalation).",
+        "evidence": "Pass the ticket to Tier 2 for restoration.",
+        "item_id": "QA-RECOV-01",
+        "supported": true,
+        "td_section": "TD-13"
+      }
+    ],
+    "QA-RECOV-02": [
+      {
+        "claim": "Slowdowns or crashes without data loss are not recovery cases.",
+        "evidence": "Recurring slowdowns or crashes without data loss are not recovery cases.",
+        "item_id": "QA-RECOV-02",
+        "supported": true,
+        "td_section": "TD-13"
+      },
+      {
+        "claim": "Check the status page at https://status.quillmere.example first.",
+        "evidence": "Check https://status.quillmere.example first.",
+        "item_id": "QA-RECOV-02",
+        "supported": true,
+        "td_section": "TD-10"
+      },
+      {
+        "claim": "The planned maintenance window is Sundays 02:00 to 06:00 CET.",
+        "evidence": "Planned work runs in the window Sundays 02:00 to 06:00 CET, so check it before attributing a fault to the customer's setup.",
+        "item_id": "QA-RECOV-02",
+        "supported": true,
+        "td_section": "TD-10"
+      },
+      {
+        "claim": "Handle the problem as a software fault under TD-09 or a capacity or network fault under TD-10.",
+        "evidence": "Route them to TD-09 or TD-10, even if the customer says restarts and log checks are already done.",
+        "item_id": "QA-RECOV-02",
+        "supported": true,
+        "td_section": "TD-13"
+      },
+      {
+        "claim": "Do not repeat restarts already tried.",
+        "evidence": "Steps already tried and results: Avoids repeating rollback, restart, cache clearing or reinstall.",
+        "item_id": "QA-RECOV-02",
+        "supported": true,
+        "td_section": "TD-09"
+      }
+    ],
+    "QA-RECOV-03": [
+      {
+        "claim": "Do not start a restore when data loss may result from unauthorised access.",
+        "evidence": "If data loss may result from unauthorised access, especially involving patient or medical records, do not start a restore.",
+        "item_id": "QA-RECOV-03",
+        "supported": true,
+        "td_section": "TD-13"
+      },
+      {
+        "claim": "Report to security@quillmere.example within 1 hour of detection.",
+        "evidence": "Report to security@quillmere.example within 1 hour of detection and follow TD-12.",
+        "item_id": "QA-RECOV-03",
+        "supported": true,
+        "td_section": "TD-13"
+      },
+      {
+        "claim": "The ticket is high priority.",
+        "evidence": "A report is also high priority when patient or medical data may be exposed.",
+        "item_id": "QA-RECOV-03",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "Support staff do not confirm or rule out a breach.",
+        "evidence": "Support staff never confirm or rule out a breach.",
+        "item_id": "QA-RECOV-03",
+        "supported": true,
+        "td_section": "TD-12"
+      }
+    ],
+    "QA-RECOV-04": [
+      {
+        "claim": "Quillmere backs up hosted data only. Customer-managed systems such as on-premises databases are the customer's responsibility.",
+        "evidence": "Quillmere does not back up customer-managed systems. This includes on-premises MySQL, SQL Server and Oracle databases... the customer is responsible for its own backups.",
+        "item_id": "QA-RECOV-04",
+        "supported": true,
+        "td_section": "TD-13"
+      },
+      {
+        "claim": "Backup and encryption guidance is at https://docs.quillmere.example.",
+        "evidence": "point to https://docs.quillmere.example for backup and encryption guidance.",
+        "item_id": "QA-RECOV-04",
+        "supported": true,
+        "td_section": "TD-13"
+      },
+      {
+        "claim": "Data is encrypted at rest with AES-256.",
+        "evidence": "Data at rest (MedBridge Secure storage, hosted backups): AES-256 encryption. The standard covers these Quillmere-hosted areas only, not customer-managed databases.",
+        "item_id": "QA-RECOV-04",
+        "supported": true,
+        "td_section": "TD-14"
+      },
+      {
+        "claim": "Data is encrypted in transit with TLS 1.2 or higher.",
+        "evidence": "Data in transit (portal, APIs, integrations): TLS 1.2 or higher.",
+        "item_id": "QA-RECOV-04",
+        "supported": true,
+        "td_section": "TD-14"
+      }
+    ],
+    "QA-SALES-01": [
+      {
+        "claim": "Taskwell Cloud Starter costs EUR 9 and Business EUR 19 per user per month; Enterprise is a custom quote.",
+        "evidence": "Starter | EUR 9; Business | EUR 19; Enterprise | Custom quote (per user per month)",
+        "item_id": "QA-SALES-01",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "Accepted payment methods are credit card, SEPA direct debit and bank transfer.",
+        "evidence": "Accepted payment methods are credit card, SEPA direct debit and bank transfer.",
+        "item_id": "QA-SALES-01",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "Invoiced customers pay within 30 days of the invoice date.",
+        "evidence": "Invoiced customers pay within 30 days of the invoice date.",
+        "item_id": "QA-SALES-01",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "The 99.9% uptime commitment applies to Business and Enterprise only, not Starter.",
+        "evidence": "The 99.9% monthly uptime commitment applies to the Business and Enterprise plans only, not to Starter.",
+        "item_id": "QA-SALES-01",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "Do not claim a specific feature exists on a plan unless it is documented.",
+        "evidence": "Do not state that a specific feature ... exists on a given plan unless it is confirmed in the documentation or by Sales and Pre-Sales.",
+        "item_id": "QA-SALES-01",
+        "supported": true,
+        "td_section": "TD-02"
+      }
+    ],
+    "QA-SALES-02": [
+      {
+        "claim": "A 15% discount applies for annual payment.",
+        "evidence": "Annual payment: 15% for paying annually instead of monthly.",
+        "item_id": "QA-SALES-02",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "A 10% discount applies for 100 or more Taskwell Cloud seats.",
+        "evidence": "Large teams: 10% for 100 or more seats on Taskwell Cloud.",
+        "item_id": "QA-SALES-02",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "Taskwell Cloud and Campaign Lift have a 14-day free trial.",
+        "evidence": "Taskwell Cloud and Campaign Lift have a 14 days free trial.",
+        "item_id": "QA-SALES-02",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "No other promotion or long-term commitment discount is documented; requests go to Sales and no promise is made.",
+        "evidence": "No other promotion or long-term commitment discount is documented. Requests for these go to Sales, and the employee does not promise any.",
+        "item_id": "QA-SALES-02",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "Sales contact e-mail is sales@quillmere.example.",
+        "evidence": "Contact points are sales@quillmere.example and +1-555-0120",
+        "item_id": "QA-SALES-02",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "Sales decides whether discounts can be combined.",
+        "evidence": "Sales decides whether discounts can be combined.",
+        "item_id": "QA-SALES-02",
+        "supported": true,
+        "td_section": "TD-03"
+      }
+    ],
+    "QA-SALES-03": [
+      {
+        "claim": "Support staff never issue quotes themselves.",
+        "evidence": "Support staff never issue quotes themselves.",
+        "item_id": "QA-SALES-03",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "Demos are not given by support but arranged through Sales and Pre-Sales.",
+        "evidence": "Demos of any product are arranged through Sales and Pre-Sales.",
+        "item_id": "QA-SALES-03",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "Sales and Pre-Sales contact is sales@quillmere.example and +1-555-0120.",
+        "evidence": "Contact points are sales@quillmere.example and +1-555-0120",
+        "item_id": "QA-SALES-03",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "Sales sends a quote within 2 business days of receiving the details.",
+        "evidence": "Sales sends a quote within 2 business days of receiving the details above.",
+        "item_id": "QA-SALES-03",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "Each quote is valid for 30 days.",
+        "evidence": "Each quote is valid for 30 days.",
+        "item_id": "QA-SALES-03",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "Only case studies approved by Sales may be shared; customer names and results are never given from memory.",
+        "evidence": "Only case studies approved by Sales may be shared. Customer names and results are never given from memory.",
+        "item_id": "QA-SALES-03",
+        "supported": true,
+        "td_section": "TD-03"
+      }
+    ],
+    "QA-SALES-04": [
+      {
+        "claim": "An integration is confirmed only if it appears in the guides at https://docs.quillmere.example; otherwise it goes to Sales as an open compatibility question; compatibility is never assumed.",
+        "evidence": "confirmed only if they appear in the integration guides at https://docs.quillmere.example. Otherwise the request goes to Sales as an open compatibility question. Compatibility is never assumed.",
+        "item_id": "QA-SALES-04",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "Campaign underperformance is not a sales question.",
+        "evidence": "Routing table: Underperforming existing campaign | TD-15; the request is moved to the correct queue.",
+        "item_id": "QA-SALES-04",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "Support first rules out a technical cause, then refers the strategy review to Sales and Pre-Sales with the campaign details.",
+        "evidence": "Support first rules out a technical cause ... and, if none is found, refers the customer; Include the recorded campaign details, goals, timeline and budget in the referral.",
+        "item_id": "QA-SALES-04",
+        "supported": true,
+        "td_section": "TD-15"
+      }
+    ],
+    "QA-SECINC-01": [
+      {
+        "claim": "Suspected data breach or unauthorised access, including patient data exposure, is high priority",
+        "evidence": "Every report of an active security incident is a high-priority ticket under TD-05... A report is also high priority when patient or medical data may be exposed",
+        "item_id": "QA-SECINC-01",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "High priority first response is 1 hour",
+        "evidence": "High | Critical outages, security incidents, healthcare systems down | 1 hour | 8 hours",
+        "item_id": "QA-SECINC-01",
+        "supported": true,
+        "td_section": "TD-05"
+      },
+      {
+        "claim": "High priority resolution or workaround is 8 hours",
+        "evidence": "High | ... | 1 hour | 8 hours",
+        "item_id": "QA-SECINC-01",
+        "supported": true,
+        "td_section": "TD-05"
+      },
+      {
+        "claim": "Report to security@quillmere.example within 1 hour of detection",
+        "evidence": "Report any suspected security incident to the security team (security@quillmere.example) within 1 hour of detection",
+        "item_id": "QA-SECINC-01",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "Link the security report to the customer ticket",
+        "evidence": "Link the security report to the customer ticket.",
+        "item_id": "QA-SECINC-01",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "Critical incidents can be submitted 24/7 via the web portal https://support.quillmere.example",
+        "evidence": "Customers can submit critical incidents at any time through https://support.quillmere.example (24/7 via web portal)",
+        "item_id": "QA-SECINC-01",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "Intake information to collect: timing and detection with alert source, affected systems and versions, data exposure and number of records/users, ongoing status and logs, contact person and preferred call time",
+        "evidence": "Intake table: Timing (how it was detected, including the alert source), Affected assets, Data exposure (how many records or users), Evidence (log excerpts), Status (ongoing), Contact (contact person and preferred time for a call)",
+        "item_id": "QA-SECINC-01",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "The incident should be escalated",
+        "evidence": "The security team owns the investigation; report to security team; unresolved after 4 hours escalated to the Tier 2 lead (see TD-05)",
+        "item_id": "QA-SECINC-01",
+        "supported": true,
+        "td_section": "TD-12"
+      }
+    ],
+    "QA-SECINC-02": [
+      {
+        "claim": "Do not repeat patches, password resets, scans or restarts already tried; pass details of earlier actions to the security team",
+        "evidence": "Do not repeat those steps; pass the details of the earlier actions to the security team.",
+        "item_id": "QA-SECINC-02",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "Support advises customers on containment measures only after the security team agrees",
+        "evidence": "Support staff advise customers on the following measures only after the security team agrees",
+        "item_id": "QA-SECINC-02",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "Ask for actions taken with dates and results",
+        "evidence": "Actions taken | Patches, password resets, scans, restarts or firewall changes, with dates and results",
+        "item_id": "QA-SECINC-02",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "The case should be escalated to the security team",
+        "evidence": "pass the details of the earlier actions to the security team",
+        "item_id": "QA-SECINC-02",
+        "supported": true,
+        "td_section": "TD-12"
+      }
+    ],
+    "QA-SECINC-03": [
+      {
+        "claim": "Do not give root cause, scope or breach confirmation to the customer until the security team has released it",
+        "evidence": "Support staff do not give a root cause, scope or breach confirmation to the customer before the security team has released it.",
+        "item_id": "QA-SECINC-03",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "Do not advise on whether the customer must notify regulators or individuals; refer such questions to privacy@quillmere.example",
+        "evidence": "never advise a customer on whether they must notify regulators or individuals; refer such questions to the privacy mailbox (see TD-14)",
+        "item_id": "QA-SECINC-03",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "Ask whether regulators or individuals have already been notified",
+        "evidence": "Notifications | Whether regulators or affected individuals have been told",
+        "item_id": "QA-SECINC-03",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "The case should be escalated",
+        "evidence": "The security team owns the investigation; the DPO (privacy@quillmere.example) decides on wording and recipients",
+        "item_id": "QA-SECINC-03",
+        "supported": true,
+        "td_section": "TD-12"
+      }
+    ],
+    "QA-SECINC-04": [
+      {
+        "claim": "Requests for documentation of encryption, access controls and breach notification procedures are routed to privacy@quillmere.example, which decides what may be shared",
+        "evidence": "routed to the privacy mailbox, which decides what may be shared (see TD-14)",
+        "item_id": "QA-SECINC-04",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "Security reviews, audits and training are not standard support services",
+        "evidence": "Security reviews, audits and training are not standard support services.",
+        "item_id": "QA-SECINC-04",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "Refer reviews, audits and training to Sales and Pre-Sales (sales@quillmere.example) for a quote",
+        "evidence": "Refer them to Sales and Pre-Sales (sales@quillmere.example) for a quote.",
+        "item_id": "QA-SECINC-04",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "Escalation for the documentation request",
+        "evidence": "Compliance statements, audit summaries, policy documents | DPO only | Request sent to privacy@quillmere.example",
+        "item_id": "QA-SECINC-04",
+        "supported": true,
+        "td_section": "TD-14"
+      }
+    ],
+    "QA-SECTHR-01": [
+      {
+        "claim": "A suspected breach or unauthorised access affecting patient or medical data is a high-priority ticket.",
+        "evidence": "A report is also high priority when patient or medical data may be exposed, for example in MedBridge Secure",
+        "item_id": "QA-SECTHR-01",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "The high-priority first response target is 1 hour.",
+        "evidence": "High | Critical outages, security incidents, healthcare systems down | 1 hour",
+        "item_id": "QA-SECTHR-01",
+        "supported": true,
+        "td_section": "TD-05"
+      },
+      {
+        "claim": "Suspected incidents are reported to security@quillmere.example within 1 hour of detection.",
+        "evidence": "Report any suspected security incident to the security team (security@quillmere.example) within 1 hour of detection",
+        "item_id": "QA-SECTHR-01",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "Customers can report critical incidents 24/7 via https://support.quillmere.example.",
+        "evidence": "Customers can submit critical incidents at any time through https://support.quillmere.example (24/7 via web portal)",
+        "item_id": "QA-SECTHR-01",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "The security team owns the investigation.",
+        "evidence": "The security team owns the investigation; Customer Support owns customer contact.",
+        "item_id": "QA-SECTHR-01",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "Containment is advised to customers only after the security team agrees.",
+        "evidence": "Support staff advise customers on the following measures only after the security team agrees",
+        "item_id": "QA-SECTHR-01",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "Support does not give root cause, scope or breach confirmation to the customer.",
+        "evidence": "Support staff do not give a root cause, scope or breach confirmation to the customer before the security team has released it.",
+        "item_id": "QA-SECTHR-01",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "Support does not advise on notifying regulators; such questions are referred to privacy@quillmere.example.",
+        "evidence": "never advise a customer on whether they must notify regulators or individuals; refer such questions to the privacy mailbox (see TD-14)",
+        "item_id": "QA-SECTHR-01",
+        "supported": true,
+        "td_section": "TD-12"
+      }
+    ],
+    "QA-SECTHR-02": [
+      {
+        "claim": "Earlier steps such as patches, resets and scans are not repeated; the situation is treated as persistence or a wrongly identified entry point, and the earlier actions are passed to the security team.",
+        "evidence": "treat this as a sign of persistence or a wrongly identified entry point. Do not repeat those steps; pass the details of the earlier actions to the security team.",
+        "item_id": "QA-SECTHR-02",
+        "supported": true,
+        "td_section": "TD-12"
+      }
+    ],
+    "QA-SECTHR-03": [
+      {
+        "claim": "Requests for protection advice with no active incident are low priority.",
+        "evidence": "Requests for protection advice or documentation with no active incident are low priority.",
+        "item_id": "QA-SECTHR-03",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "Recommended measures: multi-factor authentication, least-privilege access, patching, encryption of sensitive data, active antivirus and tested backups.",
+        "evidence": "Enable multi-factor authentication and apply least-privilege access... patched... Encrypt sensitive data... Keep antivirus active... Test restores",
+        "item_id": "QA-SECTHR-03",
+        "supported": true,
+        "td_section": "TD-12"
+      },
+      {
+        "claim": "Audits, reviews and training are not standard support services and are referred to sales@quillmere.example for a quote.",
+        "evidence": "Security reviews, audits and training are not standard support services. Refer them to Sales and Pre-Sales (sales@quillmere.example) for a quote.",
+        "item_id": "QA-SECTHR-03",
+        "supported": true,
+        "td_section": "TD-12"
+      }
+    ],
+    "QA-SECTHR-04": [
+      {
+        "claim": "Quillmere aligns its handling of sensitive healthcare data with GDPR, HIPAA and ISO 27001, and employees may state this.",
+        "evidence": "Quillmere aligns its handling of sensitive healthcare data with GDPR, HIPAA and ISO 27001. Employees may state this alignment.",
+        "item_id": "QA-SECTHR-04",
+        "supported": true,
+        "td_section": "TD-14"
+      },
+      {
+        "claim": "Compliance statements, audit summaries and policy documents come only from the DPO at privacy@quillmere.example, and an NDA may be required.",
+        "evidence": "Compliance statements, audit summaries, policy documents | DPO only | Request sent to privacy@quillmere.example; an NDA may be required",
+        "item_id": "QA-SECTHR-04",
+        "supported": true,
+        "td_section": "TD-14"
+      },
+      {
+        "claim": "Employees do not confirm certifications, agreements or third-party tool compliance.",
+        "evidence": "They never confirm a certification, legal interpretation or contractual commitment that is not listed... refer the following to the DPO: ... third-party tool ... compliant",
+        "item_id": "QA-SECTHR-04",
+        "supported": true,
+        "td_section": "TD-14"
+      }
+    ],
+    "QA-STRAT-01": [
+      {
+        "claim": "Campaign Lift offers marketing automation, email marketing and brand growth services",
+        "evidence": "Campaign Lift covers marketing automation, email marketing and brand growth services.",
+        "item_id": "QA-STRAT-01",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "The overview of the agency-style services is given at feature level only",
+        "evidence": "An overview of the agency-style services may be given at feature level only",
+        "item_id": "QA-STRAT-01",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "Scope, budget and goals are agreed by Sales and Pre-Sales",
+        "evidence": "scoping, budget and goals are agreed with Sales and Pre-Sales.",
+        "item_id": "QA-STRAT-01",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "Sales and Pre-Sales contact is sales@quillmere.example and +1-555-0120",
+        "evidence": "Contact points are sales@quillmere.example and +1-555-0120",
+        "item_id": "QA-STRAT-01",
+        "supported": true,
+        "td_section": "TD-03"
+      },
+      {
+        "claim": "Only case studies approved by Sales may be shared",
+        "evidence": "Only case studies approved by Sales may be shared.",
+        "item_id": "QA-STRAT-01",
+        "supported": true,
+        "td_section": "TD-03"
+      }
+    ],
+    "QA-STRAT-02": [
+      {
+        "claim": "Support first rules out a technical cause such as broken tracking, a stopped integration or a platform outage",
+        "evidence": "Support first rules out a technical cause (broken tracking, a stopped integration, a platform outage)",
+        "item_id": "QA-STRAT-02",
+        "supported": true,
+        "td_section": "TD-15"
+      },
+      {
+        "claim": "If no technical cause is found, the customer is referred to Sales and Pre-Sales, who involve consultants",
+        "evidence": "Underperforming campaign, targeting review... | Sales and Pre-Sales, which involves consultants",
+        "item_id": "QA-STRAT-02",
+        "supported": true,
+        "td_section": "TD-15"
+      },
+      {
+        "claim": "The recorded campaign details are included in the referral",
+        "evidence": "Include the recorded campaign details, goals, timeline and budget in the referral.",
+        "item_id": "QA-STRAT-02",
+        "supported": true,
+        "td_section": "TD-15"
+      }
+    ],
+    "QA-STRAT-03": [
+      {
+        "claim": "A campaign software crash after an OS update is handled as a software defect by Technical Support, following TD-09",
+        "evidence": "Persistent faults (crashes...): Technical Support, following TD-09. TD-15: crashes after operating system updates... Work these through TD-09.",
+        "item_id": "QA-STRAT-03",
+        "supported": true,
+        "td_section": "TD-04"
+      },
+      {
+        "claim": "Check the public status page for an incident or maintenance",
+        "evidence": "Check the public status page (https://status.quillmere.example) for an active incident or recent maintenance.",
+        "item_id": "QA-STRAT-03",
+        "supported": true,
+        "td_section": "TD-09"
+      },
+      {
+        "claim": "Do not promise a fix",
+        "evidence": "The documentation only says not to promise delivery of feature requests (TD-02, TD-09) and rollbacks (TD-11). It has no rule against promising a fix for a defect.",
+        "item_id": "QA-STRAT-03",
+        "supported": false,
+        "td_section": ""
+      }
+    ],
+    "QA-STRAT-04": [
+      {
+        "claim": "Overlapping responsibilities or excluded team members are the customer's own organisational matters",
+        "evidence": "Customer reports of overlapping responsibilities or excluded team members are the customer's own organisational matters.",
+        "item_id": "QA-STRAT-04",
+        "supported": true,
+        "td_section": "TD-01"
+      },
+      {
+        "claim": "Record the affected departments, roles and teams, then refer the request to Sales and Pre-Sales for a consultation",
+        "evidence": "Record the affected departments, roles and teams, then refer the request to Sales and Pre-Sales for a consultation.",
+        "item_id": "QA-STRAT-04",
+        "supported": true,
+        "td_section": "TD-01"
+      },
+      {
+        "claim": "Human Resources handles Quillmere staff only",
+        "evidence": "Human Resources handles Quillmere's own staff only.",
+        "item_id": "QA-STRAT-04",
+        "supported": true,
+        "td_section": "TD-01"
+      }
+    ],
+    "QA-SUPP-01": [
+      {
+        "claim": "Integration guides are published at https://docs.quillmere.example",
+        "evidence": "Supported integrations are only those documented in the integration guides at https://docs.quillmere.example.",
+        "item_id": "QA-SUPP-01",
+        "supported": true,
+        "td_section": "TD-02"
+      },
+      {
+        "claim": "Before pointing a customer to a guide, check that it matches their product, version and hosting setup",
+        "evidence": "Before pointing a customer to a guide, confirm it matches their product, version and hosting setup.",
+        "item_id": "QA-SUPP-01",
+        "supported": true,
+        "td_section": "TD-09"
+      },
+      {
+        "claim": "Do not promise compatibility for a pairing the guides do not document; record it as a feature request",
+        "evidence": "If it is not documented, do not promise compatibility; record it as a feature request.",
+        "item_id": "QA-SUPP-01",
+        "supported": true,
+        "td_section": "TD-02"
+      }
+    ],
+    "QA-SUPP-02": [
+      {
+        "claim": "Persistent faults (crashes, slowdowns, sync failures after basic troubleshooting) are handled by Technical Support, with a ticket opened",
+        "evidence": "Persistent faults (crashes, slowdowns, sync failures, data discrepancies after basic troubleshooting failed): Technical Support, following TD-09.",
+        "item_id": "QA-SUPP-02",
+        "supported": true,
+        "td_section": "TD-04"
+      },
+      {
+        "claim": "Check the status page https://status.quillmere.example for a known incident first",
+        "evidence": "Check the public status page (https://status.quillmere.example) for an active incident or recent maintenance.",
+        "item_id": "QA-SUPP-02",
+        "supported": true,
+        "td_section": "TD-09"
+      },
+      {
+        "claim": "Do not repeat steps the customer has already tried",
+        "evidence": "Steps already tried and results | Avoids repeating rollback, restart, cache clearing or reinstall",
+        "item_id": "QA-SUPP-02",
+        "supported": true,
+        "td_section": "TD-09"
+      }
+    ],
+    "QA-SUPP-03": [
+      {
+        "claim": "Billing errors (duplicate or unexpected charges, wrong renewals, outdated payment details) go to Billing and Payments at billing@quillmere.example",
+        "evidence": "Billing errors (duplicate or unexpected charges, wrong renewals, outdated payment details): Billing and Payments, following TD-06; billing@quillmere.example",
+        "item_id": "QA-SUPP-03",
+        "supported": true,
+        "td_section": "TD-04"
+      },
+      {
+        "claim": "Tell the customer the charge is being reviewed",
+        "evidence": "Escalate it to the security team at security@quillmere.example and tell the customer that the charge is under review.",
+        "item_id": "QA-SUPP-03",
+        "supported": true,
+        "td_section": "TD-06"
+      },
+      {
+        "claim": "Do not promise a refund or reversal",
+        "evidence": "Do not reverse it before the security team decides.",
+        "item_id": "QA-SUPP-03",
+        "supported": true,
+        "td_section": "TD-06"
+      }
+    ],
+    "QA-SUPP-04": [
+      {
+        "claim": "Support does not give strategy advice",
+        "evidence": "Strategy consulting is not part of standard support, so do not give strategy recommendations as support advice.",
+        "item_id": "QA-SUPP-04",
+        "supported": true,
+        "td_section": "TD-15"
+      },
+      {
+        "claim": "First rule out a technical cause such as broken tracking or a stopped integration",
+        "evidence": "Support first rules out a technical cause (broken tracking, a stopped integration, a platform outage)",
+        "item_id": "QA-SUPP-04",
+        "supported": true,
+        "td_section": "TD-15"
+      },
+      {
+        "claim": "If no technical cause is found, refer the customer to Sales and Pre-Sales at sales@quillmere.example with the campaign details",
+        "evidence": "Refer to Sales and Pre-Sales (sales@quillmere.example, +1-555-0120) ... Include the recorded campaign details, goals, timeline and budget in the referral.",
+        "item_id": "QA-SUPP-04",
+        "supported": true,
+        "td_section": "TD-15"
+      }
+    ],
+    "QA-UPDT-01": [
+      {
+        "claim": "Check the public status page https://status.quillmere.example and the maintenance window first.",
+        "evidence": "Diagnostic workflow step 1: \"Check the public status page (https://status.quillmere.example) for an active incident or recent maintenance.\"",
+        "item_id": "QA-UPDT-01",
+        "supported": true,
+        "td_section": "TD-09"
+      },
+      {
+        "claim": "Compare the failure start time with the update time.",
+        "evidence": "Failures after updates, step 2: \"Compare the failure start time with the update time and with any open status page notice.\"",
+        "item_id": "QA-UPDT-01",
+        "supported": true,
+        "td_section": "TD-11"
+      },
+      {
+        "claim": "After the update check, follow the TD-09 diagnostic workflow.",
+        "evidence": "Failures after updates, step 5: \"Continue with the diagnostic workflow in TD-09.\"",
+        "item_id": "QA-UPDT-01",
+        "supported": true,
+        "td_section": "TD-11"
+      },
+      {
+        "claim": "Priority is medium unless business impact justifies high.",
+        "evidence": "Medium: \"failures after an update or configuration change\"; TD-11: \"Raise to medium or high priority when business impact justifies it.\"",
+        "item_id": "QA-UPDT-01",
+        "supported": true,
+        "td_section": "TD-05"
+      },
+      {
+        "claim": "Collect product, version and update installed with date and time, error message or logs, operating system and hosting setup, and troubleshooting already tried.",
+        "evidence": "Failures after updates steps 1 and 4 list the product, version, update, date and time, operating system and hosting setup. The reporting table lists error messages, logs and troubleshooting already tried.",
+        "item_id": "QA-UPDT-01",
+        "supported": true,
+        "td_section": "TD-11"
+      }
+    ],
+    "QA-UPDT-02": [
+      {
+        "claim": "For hosted platforms only the Tier 2 lead together with engineering decides on a rollback, and employees do not promise one.",
+        "evidence": "\"Hosted platforms: Only the Tier 2 lead, together with engineering, decides on a rollback. Employees do not promise one.\"",
+        "item_id": "QA-UPDT-02",
+        "supported": true,
+        "td_section": "TD-11"
+      },
+      {
+        "claim": "For customer-installed software, advise a rollback only where the documentation describes it, after confirming the customer has a backup.",
+        "evidence": "\"Advise a rollback only where the documentation describes it. Confirm the customer has a backup first (see TD-13...)\"",
+        "item_id": "QA-UPDT-02",
+        "supported": true,
+        "td_section": "TD-11"
+      }
+    ],
+    "QA-UPDT-03": [
+      {
+        "claim": "The standard planned maintenance window is Sundays 02:00 to 06:00 CET.",
+        "evidence": "\"The standard planned maintenance window is Sundays 02:00 to 06:00 CET.\"",
+        "item_id": "QA-UPDT-03",
+        "supported": true,
+        "td_section": "TD-11"
+      },
+      {
+        "claim": "Planned maintenance is announced at least 5 business days in advance on the status page and by e-mail.",
+        "evidence": "\"announced 5 business days in advance, as a minimum, on the status page and by e-mail.\"",
+        "item_id": "QA-UPDT-03",
+        "supported": true,
+        "td_section": "TD-11"
+      },
+      {
+        "claim": "The window cannot be moved for individual customers.",
+        "evidence": "\"The window cannot be moved for individual customers.\"",
+        "item_id": "QA-UPDT-03",
+        "supported": true,
+        "td_section": "TD-11"
+      },
+      {
+        "claim": "Customer-specific scheduling needs are passed to the Tier 2 lead, and customers are pointed to https://docs.quillmere.example.",
+        "evidence": "\"Customers who need to limit downtime on their own systems are pointed to the guides at https://docs.quillmere.example. Customer-specific scheduling needs are passed to the Tier 2 lead.\"",
+        "item_id": "QA-UPDT-03",
+        "supported": true,
+        "td_section": "TD-11"
+      }
+    ],
+    "QA-UPDT-04": [
+      {
+        "claim": "Upgrade requests go to Sales and Pre-Sales (sales@quillmere.example).",
+        "evidence": "\"upgrade or modernisation requests go to Sales and Pre-Sales (sales@quillmere.example).\"",
+        "item_id": "QA-UPDT-04",
+        "supported": true,
+        "td_section": "TD-11"
+      },
+      {
+        "claim": "If exposure or unauthorised access is suspected, report to security@quillmere.example within 1 hour of detection and follow TD-12.",
+        "evidence": "\"Report any suspected security incident to the security team (security@quillmere.example) within 1 hour of detection\"; TD-11: \"Outdated software exposed to a security issue is handled under TD-12.\"",
+        "item_id": "QA-UPDT-04",
+        "supported": true,
+        "td_section": "TD-12"
+      }
+    ]
+  },
+  "consistency_missing": false,
+  "det": {
+    "forms": [],
+    "global": [],
+    "situation:aggressive_tone": [],
+    "situation:other_department": [],
+    "situation:urgent": [],
+    "tag:account_access": [
+      {
+        "item_id": null,
+        "kind": "budget",
+        "message": "the section has 489 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+      }
+    ],
+    "tag:analytics_data": [
+      {
+        "item_id": null,
+        "kind": "budget",
+        "message": "the section has 502 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+      }
+    ],
+    "tag:billing_invoices": [
+      {
+        "item_id": null,
+        "kind": "budget",
+        "message": "the section has 461 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+      }
+    ],
+    "tag:bug_reports": [
+      {
+        "item_id": null,
+        "kind": "budget",
+        "message": "the section has 531 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+      }
+    ],
+    "tag:business_strategy": [
+      {
+        "item_id": null,
+        "kind": "budget",
+        "message": "the section has 414 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+      }
+    ],
+    "tag:customer_feedback": [
+      {
+        "item_id": null,
+        "kind": "budget",
+        "message": "the section has 643 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+      }
+    ],
+    "tag:data_recovery": [
+      {
+        "item_id": null,
+        "kind": "budget",
+        "message": "the section has 482 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+      }
+    ],
+    "tag:documentation_training": [
+      {
+        "item_id": null,
+        "kind": "budget",
+        "message": "the section has 468 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+      }
+    ],
+    "tag:feature_requests": [
+      {
+        "item_id": null,
+        "kind": "budget",
+        "message": "the section has 405 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+      }
+    ],
+    "tag:general_support": [
+      {
+        "item_id": null,
+        "kind": "budget",
+        "message": "the section has 415 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+      }
+    ],
+    "tag:hardware_issues": [
+      {
+        "item_id": null,
+        "kind": "budget",
+        "message": "the section has 451 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+      }
+    ],
+    "tag:infrastructure_performance": [
+      {
+        "item_id": null,
+        "kind": "budget",
+        "message": "the section has 450 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+      }
+    ],
+    "tag:integration_compatibility": [
+      {
+        "item_id": null,
+        "kind": "budget",
+        "message": "the section has 334 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+      }
+    ],
+    "tag:marketing_campaigns": [
+      {
+        "item_id": null,
+        "kind": "budget",
+        "message": "the section has 436 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+      }
+    ],
+    "tag:network_connectivity": [
+      {
+        "item_id": null,
+        "kind": "budget",
+        "message": "the section has 377 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+      }
+    ],
+    "tag:privacy_compliance": [
+      {
+        "item_id": null,
+        "kind": "budget",
+        "message": "the section has 570 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+      }
+    ],
+    "tag:product_information": [
+      {
+        "item_id": null,
+        "kind": "budget",
+        "message": "the section has 459 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+      }
+    ],
+    "tag:sales_inquiries": [
+      {
+        "item_id": null,
+        "kind": "budget",
+        "message": "the section has 509 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+      }
+    ],
+    "tag:security_incidents": [
+      {
+        "item_id": null,
+        "kind": "budget",
+        "message": "the section has 415 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+      }
+    ],
+    "tag:security_threats": [
+      {
+        "item_id": null,
+        "kind": "budget",
+        "message": "the section has 500 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+      }
+    ],
+    "tag:service_outage": [
+      {
+        "item_id": null,
+        "kind": "budget",
+        "message": "the section has 343 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+      }
+    ],
+    "tag:updates_maintenance": [
+      {
+        "item_id": null,
+        "kind": "budget",
+        "message": "the section has 415 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+      }
+    ]
+  },
+  "draft": 0,
+  "issues": [
+    {
+      "confidence": "medium",
+      "description": "Both guidelines say never to state whether the 99.9% uptime commitment was breached and to refer such claims to the Tier 2 lead. GL-INFRA-01 only adds the list of covered products, which GL-OUTAGE-01, QA-SALES-01 and GL-03 already give.",
+      "item_ids": [
+        "GL-OUTAGE-01",
+        "GL-INFRA-01"
+      ],
+      "type": "duplicate"
+    },
+    {
+      "confidence": "medium",
+      "description": "Both guidelines say that strategy or investment consulting is not standard support and goes to Sales and Pre-Sales. GL-STRAT-01 already states this rule, and many QA items repeat it.",
+      "item_ids": [
+        "GL-STRAT-01",
+        "GL-ANLY-01"
+      ],
+      "type": "duplicate"
+    },
+    {
+      "confidence": "low",
+      "description": "Both say never to advise a rebuild, reinitialisation or drive swap until the customer confirms a current backup. QA-INFRA-04 repeats the same rule.",
+      "item_ids": [
+        "QA-HW-02",
+        "GL-RECOV-01"
+      ],
+      "type": "duplicate"
+    }
+  ],
+  "problems": {
+    "global": [
+      "GL-05: the claim \"Never ask customers for passwords, full card numbers or security codes.\" is not stated in the technical documentation (No section states a rule against asking for passwords, full card numbers or security codes.)"
+    ],
+    "situation:aggressive_tone": [
+      "GL-AGGR-02: the claim \"Requests outside policy in general (including discount requests) are recorded and passed to Billing and Payments (billing@quillmere.example).\" is not stated in the technical documentation (The documentation sends only out-of-period refund requests to Billing and Payments. Requests for discounts or promotions go to Sales (TD-03), so the generalisation is not stated.)"
+    ],
+    "tag:account_access": [
+      "QA-ACCT-01: the claim \"Failures after an update go to Tier 2 with logs.\" is not stated in the technical documentation (TD-08 says that for failures after an update you compare against release and maintenance notices, and that multiple reports are handled under TD-09 and TD-11. It does not send them to Tier 2 with logs.)",
+      "QA-ACCT-03: the claim \"Do not promise a refund or credit.\" is not stated in the technical documentation (No such rule is documented. TD-06 only says the team \"does not grant new discounts\", and it describes refunds for confirmed duplicates and credits on corrected invoices.)",
+      "the section has 489 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+    ],
+    "tag:analytics_data": [
+      "QA-ANLY-01: the claim \"Do not state a root cause beforehand\" is not stated in the technical documentation (The documentation only forbids giving a root cause to the customer for security incidents (TD-12). No such rule exists for analytics data problems.)",
+      "the section has 502 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum",
+      "GL-ANLY-01: it duplicates GL-STRAT-01 (Both guidelines say that strategy or investment consulting is not standard support and goes to Sales and Pre-Sales. GL-STRAT-01 already states this rule, and many QA items repeat it.); remove it or make it say something distinct"
+    ],
+    "tag:billing_invoices": [
+      "the section has 461 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+    ],
+    "tag:bug_reports": [
+      "the section has 531 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+    ],
+    "tag:business_strategy": [
+      "QA-STRAT-03: the claim \"Do not promise a fix\" is not stated in the technical documentation (The documentation only says not to promise delivery of feature requests (TD-02, TD-09) and rollbacks (TD-11). It has no rule against promising a fix for a defect.)",
+      "the section has 414 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+    ],
+    "tag:customer_feedback": [
+      "the section has 643 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+    ],
+    "tag:data_recovery": [
+      "the section has 482 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+    ],
+    "tag:documentation_training": [
+      "the section has 468 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+    ],
+    "tag:feature_requests": [
+      "the section has 405 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+    ],
+    "tag:general_support": [
+      "the section has 415 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+    ],
+    "tag:hardware_issues": [
+      "the section has 451 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+    ],
+    "tag:infrastructure_performance": [
+      "the section has 450 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum",
+      "GL-INFRA-01: it duplicates GL-OUTAGE-01 (Both guidelines say never to state whether the 99.9% uptime commitment was breached and to refer such claims to the Tier 2 lead. GL-INFRA-01 only adds the list of covered products, which GL-OUTAGE-01, QA-SALES-01 and GL-03 already give.); remove it or make it say something distinct"
+    ],
+    "tag:integration_compatibility": [
+      "the section has 334 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+    ],
+    "tag:marketing_campaigns": [
+      "the section has 436 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+    ],
+    "tag:network_connectivity": [
+      "the section has 377 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+    ],
+    "tag:privacy_compliance": [
+      "the section has 570 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+    ],
+    "tag:product_information": [
+      "the section has 459 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+    ],
+    "tag:sales_inquiries": [
+      "the section has 509 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+    ],
+    "tag:security_incidents": [
+      "the section has 415 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+    ],
+    "tag:security_threats": [
+      "the section has 500 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+    ],
+    "tag:service_outage": [
+      "QA-OUTAGE-02: the claim \"Employees must not promise dispatch\" is not stated in the technical documentation (TD-11 only says the Tier 2 lead approves dispatch if remote work fails; the instruction not to promise dispatch is not stated (only 'do not promise' for rollbacks and delivery dates).)",
+      "the section has 343 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+    ],
+    "tag:updates_maintenance": [
+      "the section has 415 tokens; it must stay within 300 tokens (about 220 words): shorten every item to its essentials (one short sentence per answer or guideline, at most three pieces of information to ask for) and remove the least important items above the minimum"
+    ]
+  },
+  "trace_missing": [],
+  "unsupported": {
+    "GL-05": [
+      {
+        "claim": "Never ask customers for passwords, full card numbers or security codes.",
+        "evidence": "No section states a rule against asking for passwords, full card numbers or security codes.",
+        "item_id": "GL-05",
+        "supported": false,
+        "td_section": ""
+      }
+    ],
+    "GL-AGGR-02": [
+      {
+        "claim": "Requests outside policy in general (including discount requests) are recorded and passed to Billing and Payments (billing@quillmere.example).",
+        "evidence": "The documentation sends only out-of-period refund requests to Billing and Payments. Requests for discounts or promotions go to Sales (TD-03), so the generalisation is not stated.",
+        "item_id": "GL-AGGR-02",
+        "supported": false,
+        "td_section": ""
+      }
+    ],
+    "QA-ACCT-01": [
+      {
+        "claim": "Failures after an update go to Tier 2 with logs.",
+        "evidence": "TD-08 says that for failures after an update you compare against release and maintenance notices, and that multiple reports are handled under TD-09 and TD-11. It does not send them to Tier 2 with logs.",
+        "item_id": "QA-ACCT-01",
+        "supported": false,
+        "td_section": ""
+      }
+    ],
+    "QA-ACCT-03": [
+      {
+        "claim": "Do not promise a refund or credit.",
+        "evidence": "No such rule is documented. TD-06 only says the team \"does not grant new discounts\", and it describes refunds for confirmed duplicates and credits on corrected invoices.",
+        "item_id": "QA-ACCT-03",
+        "supported": false,
+        "td_section": ""
+      }
+    ],
+    "QA-ANLY-01": [
+      {
+        "claim": "Do not state a root cause beforehand",
+        "evidence": "The documentation only forbids giving a root cause to the customer for security incidents (TD-12). No such rule exists for analytics data problems.",
+        "item_id": "QA-ANLY-01",
+        "supported": false,
+        "td_section": ""
+      }
+    ],
+    "QA-OUTAGE-02": [
+      {
+        "claim": "Employees must not promise dispatch",
+        "evidence": "TD-11 only says the Tier 2 lead approves dispatch if remote work fails; the instruction not to promise dispatch is not stated (only 'do not promise' for rollbacks and delivery dates).",
+        "item_id": "QA-OUTAGE-02",
+        "supported": false,
+        "td_section": ""
+      }
+    ],
+    "QA-STRAT-03": [
+      {
+        "claim": "Do not promise a fix",
+        "evidence": "The documentation only says not to promise delivery of feature requests (TD-02, TD-09) and rollbacks (TD-11). It has no rule against promising a fix for a defect.",
+        "item_id": "QA-STRAT-03",
+        "supported": false,
+        "td_section": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "measured": {
+    "applicability_agreement": 0.96,
+    "applicability_jaccard": 0.9593959243371009,
+    "catalogue_facts": 324,
+    "catalogue_recall": 1.0,
+    "company": "Quillmere Digital Solutions",
+    "coverage": 1.0,
+    "high_issues": 0,
+    "layer_items": 91,
+    "layer_tokens": 7089,
+    "spend_usd": {
+      "anthropic": 11.905561099999984,
+      "openai": 0.00231223
+    },
+    "td_sections": 15,
+    "td_tokens": 14742,
+    "unsupported_claims": 0
+  },
+  "notes": [],
+  "phase": 2,
+  "run_id": "p2-20261129T1535-b9dd",
+  "status": "pass",
+  "tests": {
+    "test_applicability": {
+      "file": "tests.phase02.test_phase02",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_catalogue_recall": {
+      "file": "tests.phase02.test_phase02",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_company_profile": {
+      "file": "tests.phase02.test_phase02",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_facts_catalogue": {
+      "file": "tests.phase02.test_phase02",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_layer_consistency": {
+      "file": "tests.phase02.test_phase02",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_layer_coverage": {
+      "file": "tests.phase02.test_phase02",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_layer_regex": {
+      "file": "tests.phase02.test_phase02",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_layer_schema": {
+      "file": "tests.phase02.test_phase02",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_layer_token_budget": {
+      "file": "tests.phase02.test_phase02",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_memoria": {
+      "file": "tests.phase02.test_phase02",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_no_test_data": {
+      "file": "tests.phase02.test_phase02",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_td_applicability": {
+      "file": "tests.phase02.test_phase02",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_td_structure": {
+      "file": "tests.phase02.test_phase02",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_traceability": {
+      "file": "tests.phase02.test_phase02",
+      "message": "",
+      "outcome": "passed"
+    }
+  },
+  "thresholds": {
+    "applicability": {
+      "jaccard": {
+        "floor": 0.6,
+        "target": 0.75
+      },
+      "repeat_agreement": {
+        "floor": 0.8,
+        "target": 0.9
+      }
+    },
+    "catalogue_recall": 0.98,
+    "coverage": 0.95,
+    "layer_v1_share": 0.75,
+    "td_tokens": [
+      10000,
+      15000
+    ]
+  },
+  "written": "2026-11-29T15:35:53Z"
+}

@@ -27,14 +27,59 @@ def path(*parts: str) -> Path:
     return project_root().joinpath(*parts)
 
 
+MIN_FREE_BYTES = 2_500_000_000  # room for the virtual environment and the scratch files
+
+
+def _vm_location(name: str, home_default: Path) -> Path:
+    """A per-user location outside the project folder: the VM home, or the VM's temporary
+    filesystem when the home filesystem has too little free space for the environment.
+
+    The choice is stable within a session: a location that already holds a ready environment
+    (or scratch directory) is kept."""
+    import getpass
+    import shutil
+    import tempfile
+
+    tmp_root = Path("/tmp") if Path("/tmp").is_dir() and os.access("/tmp", os.W_OK) else Path(tempfile.gettempdir())
+    alt = tmp_root / f"cas-{getpass.getuser()}" / name
+    for cand in (home_default, alt):
+        if (cand / ".cas_env_hash").exists() or (cand / ".cas_location").exists():
+            return cand
+    try:
+        home_free = shutil.disk_usage(Path.home()).free
+    except OSError:
+        home_free = 0
+    chosen = home_default if home_free >= MIN_FREE_BYTES else alt
+    try:
+        chosen.mkdir(parents=True, exist_ok=True)
+        (chosen / ".cas_location").write_text("chosen\n")
+    except OSError:
+        pass
+    return chosen
+
+
+def tool_env() -> dict:
+    """Environment for subprocesses: temporary files go to the scratch directory."""
+    env = dict(os.environ)
+    tmp = scratch_root() / "tmp"
+    tmp.mkdir(parents=True, exist_ok=True)
+    env["TMPDIR"] = env["TMP"] = env["TEMP"] = str(tmp)
+    return env
+
+
 def venv_dir() -> Path:
-    """The virtual environment lives in the VM home, outside the project folder."""
-    return Path(os.environ.get("CAS_VENV", str(Path.home() / "venvs" / "cas")))
+    """The virtual environment lives in the VM, outside the project folder (`CAS_VENV` overrides)."""
+    if os.environ.get("CAS_VENV"):
+        return Path(os.environ["CAS_VENV"])
+    return _vm_location("venv", Path.home() / "venvs" / "cas")
 
 
 def scratch_root() -> Path:
     """Scratch directory outside the project folder for tools that create lock or temporary files."""
-    p = Path(os.environ.get("CAS_SCRATCH", str(Path.home() / ".cas_scratch")))
+    if os.environ.get("CAS_SCRATCH"):
+        p = Path(os.environ["CAS_SCRATCH"])
+    else:
+        p = _vm_location("scratch", Path.home() / ".cas_scratch")
     p.mkdir(parents=True, exist_ok=True)
     return p
 

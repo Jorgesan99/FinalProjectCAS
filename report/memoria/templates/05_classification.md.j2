@@ -1,0 +1,120 @@
+# 5. Classification
+
+## Objective
+
+Each email is classified into the taxonomy tags of section 3 and the three situations (`urgent`, `other_department`, `aggressive_tone`), with a confidence per label. In the architecture configurations (A) the classification decides which sections of the structured response layer are added to the prompt. This section describes the classical baseline, the LLM classifiers, how their prompts and thresholds were tuned, and the router chosen for each A configuration.
+
+## Method
+
+**Data.** The baseline is trained on the {{ summary.baseline_cv.pool | num }} pool emails. Every tuning choice uses dev-A ({{ summary.dev_rows.dev_a }} emails); dev-B ({{ summary.dev_rows.dev_b }} emails) is only measured. The {{ summary.dev_rows.dev_stress }} dev stress rewrites are classified too: they are the only emails with `aggressive_tone`, so that situation is tuned and measured on them, while tag metrics use the natural emails only. Gold tags come from the dataset's free-text tags through the taxonomy mapping and are noisy; the agreement of the predicted primary tag with the ticket's queue (the queue most frequent for that tag in the pool) is reported as a reference.
+
+**Classical baseline.** TF-IDF features (word 1-2-grams, up to {{ summary.config.baseline.word_max_features | num }} features, and character 3-5-grams, up to {{ summary.config.baseline.char_max_features | num }}; {{ summary.baseline_cv.features | num }} features in total) with one logistic regression per label (balanced class weights, liblinear solver, fixed seed). The threshold of every label maximises its F1 on {{ summary.baseline_cv.folds }}-fold cross-validated predictions on the pool (cross-validated micro F1 {{ "%.3f" | format(summary.baseline_cv.cv_micro_f1) }}, macro F1 {{ "%.3f" | format(summary.baseline_cv.cv_macro_f1) }}).{% if summary.baseline_cv.constant_labels %} Labels without any positive pool email ({{ summary.baseline_cv.constant_labels | join(", ") }}) cannot be learned and are never predicted by the baseline.{% endif %}
+
+
+**LLM classifiers.** One classifier per GPT model of the study, called with the same prompt (`classifier_v1`): the tag names and definitions, the situation definitions with their anchors, {{ summary.fewshot.examples | length }} fixed labelled pool examples (chosen greedily to cover {{ summary.fewshot.tags_covered | length }} tags, with urgent and other-department examples), and the email. The model returns every tag that may apply with a confidence between 0 and 1, a confidence for each situation and a primary tag, in a strict JSON schema limited to valid ids. An invalid answer is re-asked at most {{ summary.config.attempts - 1 }} times with a short description of the problem; a persistent failure falls back to the baseline prediction and is counted.
+
+| Classifier | Model snapshot | Reasoning effort | Processing | Prompt version | Cost per email (USD) |
+|---|---|---|---|---|---|
+{% for k, c in summary.classifiers.items() if k != "baseline" %}
+| {{ c.label }} | {{ c.model }} | {{ c.effort if c.effort else "none (temperature 0)" }} | {{ c.processing }} | {{ c.prompt_version }} | {{ c.cost_usd_per_email | usd(5) }} |
+{% endfor %}
+
+**Prompt refinement (dev-A only).** A model's prompt is refined when its dev-A macro F1 is below the baseline's minus {{ summary.config.refine.macro_margin }} or any tag has a dev-A F1 below {{ summary.config.refine.tag_f1_min }}, for at most two rounds. A refinement asks the utility model to rewrite the definitions of the weak tags from their member raw tags, the tags they are confused with on dev-A and labelled pool examples, and adds contrastive pool examples to the prompt. Each refined version is run on dev-A, and each model keeps the version with the best dev-A macro F1 (baseline dev-A macro F1: {{ "%.3f" | format(summary.refinement.v1.baseline.macro_f1) }}).
+
+| Model | {% for v in summary.refinement %}{{ v }} macro F1 (dev-A) | {% endfor %}Selected |
+|---|{% for v in summary.refinement %}---|{% endfor %}---|
+{% for m, s in summary.selection.items() %}
+| {{ summary.classifiers[m].label }} | {% for v, ev in summary.refinement.items() %}{% if m in ev.models %}{{ "%.3f" | format(ev.models[m].macro_f1) }}{% else %}-{% endif %} | {% endfor %}{{ s.version }} |
+{% endfor %}
+
+{% for v, ev in summary.refinement.items() %}
+{% for m, e in ev.models.items() if e.trigger %}
+- {{ v }}, {{ summary.classifiers[m].label }}: refinement rule met ({{ e.reasons | join("; ") }}).
+{% endfor %}
+{% endfor %}
+{% for v, info in summary.versions.items() %}
+- `{{ v }}` clarified {{ info.changed | length }} definitions ({{ info.changed.keys() | list | join(", ") }}) and has {{ info.contrastive | length }} contrastive examples.
+{% endfor %}
+{% if not summary.versions %}
+- No refinement was needed: `classifier_v1` is kept for every model.
+{% endif %}
+
+**Thresholds (dev-A only).** Per model, one global tag threshold maximises micro F1 on dev-A (a row with no tag above it keeps its primary tag); tags with at least {{ summary.config.per_tag_threshold_min_positives }} positives in dev-A get their own threshold maximising their F1; each situation has its own threshold. The search grid runs from {{ summary.config.threshold_grid[0] }} to {{ summary.config.threshold_grid[1] }} in steps of {{ summary.config.threshold_grid[2] }}.
+
+| Classifier | Global tag threshold | Per-tag thresholds | urgent | other_department | aggressive_tone |
+|---|---|---|---|---|---|
+{% for k, c in summary.classifiers.items() if k != "baseline" %}
+| {{ c.label }} | {{ c.thresholds.tags_global }} | {{ c.thresholds.tags_per_tag | length }} | {{ c.thresholds.situations.urgent }} | {{ c.thresholds.situations.other_department }} | {{ c.thresholds.situations.aggressive_tone }} |
+{% endfor %}
+
+## Results
+
+**Tag classification** (natural dev emails, {{ summary.classifiers.baseline.dev.n }} emails; mean gold tags per email {{ "%.2f" | format(summary.classifiers.baseline.dev.cardinality_gold) }}):
+
+| Classifier | Micro F1 dev-A | Micro F1 dev-B | Macro F1 dev-A | Macro F1 dev-B | Precision | Recall | Hamming loss | Subset accuracy | Tags per email | Primary tag = queue | ECE |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+{% for k, c in summary.classifiers.items() %}
+| {{ c.label }} | {{ "%.3f" | format(c.dev_a.micro_f1) }} | {{ "%.3f" | format(c.dev_b.micro_f1) }} | {{ "%.3f" | format(c.dev_a.macro_f1) }} | {{ "%.3f" | format(c.dev_b.macro_f1) }} | {{ "%.3f" | format(c.dev.micro_precision) }} | {{ "%.3f" | format(c.dev.micro_recall) }} | {{ "%.3f" | format(c.dev.hamming_loss) }} | {{ "%.3f" | format(c.dev.subset_accuracy) }} | {{ "%.2f" | format(c.dev.cardinality_pred) }} | {{ c.queue_agreement | pct }} | {{ "%.3f" | format(c.ece) }} |
+{% endfor %}
+
+{% set best = summary.classifiers.items() | list | sort(attribute="1.dev.micro_f1", reverse=True) | first %}
+The highest micro F1 on the dev set is reached by {{ best[1].label }} ({{ "%.3f" | format(best[1].dev.micro_f1) }}){% if best[0] == "baseline" %}: the classical baseline, trained on the same noisy labels, matches their conventions better than the LLM classifiers that read only the definitions{% endif %}.
+
+**Situations** (precision / recall / F1 on the dev set; `aggressive_tone` on the dev stress set):
+
+| Classifier | urgent | other_department | aggressive_tone |
+|---|---|---|---|
+{% for k, c in summary.classifiers.items() %}
+| {{ c.label }} | {% for s in ["urgent", "other_department", "aggressive_tone"] %}{{ "%.2f" | format(c.situations[s].precision) }} / {{ "%.2f" | format(c.situations[s].recall) }} / {{ "%.2f" | format(c.situations[s].f1) }} | {% endfor %}
+
+{% endfor %}
+
+**F1 per tag** on the dev set:
+
+| Tag | Code | Dev emails | Baseline | GPT-4.1 mini | GPT-5.4 mini | GPT-6 Luna | GPT-6 Sol |
+|---|---|---|---|---|---|---|---|
+{% for t in summary.per_tag %}
+| {{ t.name }} | {{ t.code }} | {{ t.support_dev }} | {{ "%.2f" | format(t.baseline) }} | {{ "%.2f" | format(t["4.1m"]) }} | {{ "%.2f" | format(t["5.4m"]) }} | {{ "%.2f" | format(t["6L"]) }} | {{ "%.2f" | format(t["6S"]) }} |
+{% endfor %}
+
+Most frequent confusions (gold tag missed, wrong tag predicted, on the same email):
+{% for k, c in summary.classifiers.items() %}
+- {{ c.label }}: {% for p in c.confusion[:3] %}{{ p.gold }} -> {{ p.predicted }} ({{ p.count }}){% if not loop.last %}; {% endif %}{% endfor %}
+
+{% endfor %}
+
+**Calibration.** The confidences are self-reported by the models, so their calibration is measured: the figure shows, per classifier, the share of gold positives among the (email, tag) pairs in each confidence bin; the expected calibration error (ECE) is in the table above.
+
+![Tag confidence calibration on the dev set]({{ summary.figure }})
+
+**Validity and determinism.** {% for k, c in summary.classifiers.items() if k != "baseline" %}{{ c.label }}: {{ c.validity.valid_first }} valid first answers, {{ c.validity.valid_after_reask }} after a re-ask, {{ c.validity.fallback_baseline }} baseline fallbacks. {% endfor %}
+For {{ summary.config.repeat_emails }} dev emails per model, the classification was repeated as a real call (`sample_index = 1`); the share of identical thresholded tag sets is {% for m, d in summary.determinism.models.items() %}{{ summary.classifiers[m].label }} {{ d.rate | pct }}{% if not loop.last %}, {% endif %}{% endfor %} (target {{ summary.determinism.target | pct(0) }}, floor {{ summary.determinism.floor | pct(0) }}; status `{{ summary.determinism.status }}`).
+
+## Router selection
+
+For each A configuration, three routers are compared on dev-A: the model's own LLM classifier, the classical baseline and their union (ranked by the higher confidence). A router adds the global items and forms, the sections of at most {{ summary.routers.rule.max_tag_sections }} predicted tags and the sections of the predicted situations. **Routing recall** is the share of an email's applicable layer items (the applicability labels of section 4) contained in the routed prompt; "routable recall" counts only tag and situation items. The rule: highest routing recall; a candidate within {{ (summary.routers.rule.recall_margin * 100) | round(1) }} points with fewer routed tokens is preferred; remaining ties go to the LLM classifier.
+
+| Configuration | Router | Recall LLM | Recall baseline | Recall union | Tokens LLM | Tokens baseline | Tokens union | Chosen | Recall dev-B | Routable recall dev-B | Routed-tag micro F1 dev-B |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+{% for cfg, v in summary.routers.configs.items() %}
+| {{ cfg }} | {{ summary.classifiers[v.model].label }} | {{ v.stats.llm.recall | pct }} | {{ v.stats.baseline.recall | pct }} | {{ v.stats.union.recall | pct }} | {{ v.stats.llm.tokens | round | int }} | {{ v.stats.baseline.tokens | round | int }} | {{ v.stats.union.tokens | round | int }} | **{{ v.chosen }}** | {{ summary.dev_b[cfg].recall | pct }} | {{ summary.dev_b[cfg].recall_routable | pct }} | {{ "%.3f" | format(summary.dev_b[cfg].routed_tags_micro_f1) }} |
+{% endfor %}
+
+When a router uses the LLM classifier, the cost of the classification call is part of the A configuration's cost per email (Phase 4).
+
+## Validation
+
+| Test | Outcome |
+|---|---|
+{% for name, t in tests.tests.items() %}
+| `{{ name }}` | {{ t.outcome }} |
+{% endfor %}
+| `test_memoria` | checked at the gate |
+
+The frozen artifacts are the classifier prompt versions, the few-shot examples, the per-model thresholds, the baseline model (`models/baseline_tfidf.joblib`) and `results/phase03/routers.json`; their hashes are in `results/phase03/frozen.json`.
+
+## Limitations
+
+- The gold tags are synthetic and noisy, so F1 values measure agreement with the dataset's tagging conventions rather than true topic correctness; the baseline learns those conventions from {{ summary.baseline_cv.pool | num }} pool emails, while the LLM classifiers see only definitions and {{ summary.fewshot.examples | length }} examples.
+- `aggressive_tone` exists only in the {{ summary.dev_rows.dev_stress }} stress rewrites, so its threshold and metrics rest on few emails.
+- Confidences are self-reported by the LLMs; their calibration is measured, not assumed.
