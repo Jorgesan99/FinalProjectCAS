@@ -373,3 +373,22 @@ This log records, day by day, the work done, progress made and key points. It is
 - Decide how to treat classifier determinism. To accept it as a stated limitation, set `floor` under `gates: classifier_determinism` in `configs/experiments.yaml` to 0.50 or lower: the Phase 3 gate then becomes `degraded` and the next run resets the stopped `tests` step and finishes the phase. Otherwise, give another instruction.
 
 **Next:** Phase 3 memoria and gate once the determinism decision is taken; then Phase 4 — response generation.
+
+### 2026-11-29 (Sun) — scheduled run, 20:08 CET
+
+**Status found at the start**
+- The previous run (19:09 CET) had finished and saved normally, so this run took the lock (`run_id` `20261129T190843Z-bc443ac5`).
+- **Environment:** the VM's disks had too little free space for a new virtual environment (about 0.8 GB free in the home and 0.37 GB in `/tmp`, against about 0.95 GB needed), because `/tmp` still holds the directories of three earlier sessions of this task, which this session cannot remove. The environment built by the previous run in `/tmp` is still present and ready, with the same environment hash (`dafe2271e8d7bd6f`: the same `requirements.txt` and Python 3.10.12), so this run used it read-only through the `CAS_VENV` override of `src/config.py`, with the scratch directory and the git database in the VM home (`CAS_SCRATCH`, `CAS_GIT_DIR`). No code or configuration was changed.
+- Replay validation of the completed phases: Phase 0 19/19, Phase 1 12/12 and Phase 2 14/14 tests passed, manifests unchanged; every required output present; the test access log is empty. The `docs/` copies of the plan documents match the Project versions.
+- Phase 3 is still stopped at `test_determinism`: `floor` under `gates: classifier_determinism` in `configs/experiments.yaml` is still 0.75, so the cause of the stop is not gone and the phase was not continued. The author was already notified today (18:35 CET), so no reminder was sent.
+
+**Saved**
+- The memoria was rebuilt (Word and PDF); its content is unchanged.
+- Git: this run's `git-sync` restores the database from `vcs/repo.bundle`, commits the rebuilt memoria and this log entry, pushes to `Jorgesan99/FinalProjectCAS` and writes the bundle back.
+
+**Spend so far:** OpenAI USD 3.63 of the USD 20 cap; Anthropic USD 11.93 this month (cap USD 150). No API calls in this run.
+
+**Author action (pending, notified on 2026-11-29 at 18:35 CET)**
+- Decide how to treat classifier determinism. To accept it as a stated limitation, set `floor` under `gates: classifier_determinism` in `configs/experiments.yaml` to 0.50 or lower: the Phase 3 gate then becomes `degraded` and the next run resets the stopped `tests` step and finishes the phase. Otherwise, give another instruction.
+
+**Next:** Phase 3 memoria and gate once the determinism decision is taken; then Phase 4 — response generation.
