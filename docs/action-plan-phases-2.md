@@ -319,7 +319,7 @@ Each phase lists: **Objective · Entry requirements · Steps · Considerations �
    - the API response cache (responses and request hashes);
    - environment details and known limits (GPT-4.1 shutdown).
 7. **End-to-end replay check:** `run-all --mode replay` in a clean copy, with a fresh virtual environment and no keys. It must reproduce every content hash in the manifests (data, tables, statistics, report and presentation numbers, rendered memoria) and make zero requests to the model providers.
-8. **Package for sharing:** a zip of the project without `.env` and the virtual environment, with the processed data and the download script (the licence allows non-commercial redistribution with attribution). In a session with deletion permission, `git-sync` commits the pending history first.
+8. **Package for sharing:** a zip of the project without `.env`, the virtual environment, `.git/` and `_to_delete/`, with the processed data, the download script and the history bundle `vcs/repo.bundle` (the licence allows non-commercial redistribution with attribution). `git-sync` commits and pushes the history first.
 9. **Deliverables checklist** against the proposal: reproducible prototype, prepared dataset, documented knowledge base, evaluation dashboard, report and presentation.
 
 **Considerations**
@@ -338,7 +338,7 @@ Each phase lists: **Objective · Entry requirements · Steps · Considerations �
 | `report/memoria/built/CAS_project_memoria.docx` and `.pdf` |
 | `presentation/deck.pptx` and `.pdf`, `deck.md`, `speaker_notes.md`, `question_bank.md`, `demo_script.md` |
 | `README.md`, `requirements.txt`, `configs/`, `results/manifests/`, `results/cache/` |
-| `CAS-final-project.zip` and the git history (if synced) |
+| `CAS-final-project.zip`, the git history (GitHub repository and `vcs/repo.bundle`) |
 | Deliverables: prototype (`src/`), dataset (`data/processed/`), knowledge base (`knowledge/`), dashboard (`dashboard/`) |
 | `results/gates/phase10.json` = pass |
 

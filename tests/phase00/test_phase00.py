@@ -247,8 +247,79 @@ def test_secret_scan(monkeypatch):
     helper = " ".join(gitsync._helper_args())
     assert "${GITHUB_TOKEN}" in helper and "x" * 30 not in helper
     ignore = gitsync.GITIGNORE_BASE
-    for entry in (".env", "vendor/wheels/", "data/raw/*"):
+    for entry in (".env", ".git/", "vcs/", "_to_delete/", "vendor/wheels/", "data/raw/*"):
         assert entry in ignore
+
+
+def test_git_repository_outside(toy_root, tmp_path, monkeypatch):
+    """The repository database lives outside the project folder, which is only its work tree: the
+    legacy `.git` folder is read and never written, nothing in the folder is deleted, secrets stay out
+    of the commits, the database is restored from the bundle in a new session, and a remote head that
+    moved ahead becomes a parent of the next commit."""
+    import hashlib
+    import shutil
+    import subprocess
+
+    from src import gitsync
+
+    for var in ("GITHUB_REPO", "GITHUB_TOKEN"):
+        monkeypatch.delenv(var, raising=False)
+    gd = tmp_path / "vm" / "git"
+    monkeypatch.setenv("CAS_GIT_DIR", str(gd))
+    genv = dict(os.environ, GIT_CONFIG_NOSYSTEM="1", GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.org",
+                GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@example.org")
+    (toy_root / "README.md").write_text("first\n")
+    (toy_root / ".env").write_text("SOME_KEY=value\n")
+    for cmd in (["init", "-q", "-b", "main"], ["add", "README.md"], ["commit", "-q", "-m", "legacy"]):
+        subprocess.run(["git", "-C", str(toy_root), *cmd], check=True, env=genv, capture_output=True)
+
+    def snapshot(base):
+        return {p.relative_to(base).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                for p in sorted(base.rglob("*")) if p.is_file()}
+
+    legacy_before = snapshot(toy_root / ".git")
+    work_before = {k for k in snapshot(toy_root) if not k.startswith(".git/")}
+
+    def g(*args):
+        return subprocess.run(["git", f"--git-dir={gd}", *args], check=True, capture_output=True,
+                              text=True).stdout.strip()
+
+    res = gitsync.sync("Phase 0: first sync")
+    assert res["restored_from"].startswith("project .git")
+    assert res["committed"] is True and res["pushed"] is False and "missing" in res["reason"]
+    assert res["bundle"]["saved"] and (toy_root / "vcs" / "repo.bundle").is_file()
+    assert snapshot(toy_root / ".git") == legacy_before
+    work_after = {k for k in snapshot(toy_root) if not k.startswith(".git/")}
+    assert work_before <= work_after
+    assert work_after - work_before <= {".gitignore", "vcs/repo.bundle", "results/state/git_sync.json",
+                                        "results/state/git_pending.json"}
+    assert g("log", "-1", "--format=%an|%ae|%s", "main") == (
+        f"{gitsync.AUTHOR_NAME}|{gitsync.AUTHOR_EMAIL}|Phase 0: first sync")
+    assert g("rev-list", "--count", "main") == "2"
+    tracked = set(g("ls-tree", "-r", "--name-only", "main").splitlines())
+    assert ".env" not in tracked and not any(t.startswith("vcs/") for t in tracked)
+
+    monkeypatch.setenv("GITHUB_TOKEN", "tok-" + "y" * 30)
+    (toy_root / "leak.txt").write_text("tok-" + "y" * 30)
+    (toy_root / "notes.md").write_text("notes\n")
+    shutil.rmtree(gd)  # a new session: the VM home is empty
+    res = gitsync.sync("second sync")
+    assert res["restored_from"] == "bundle" and res["committed"] is True
+    assert res["flagged_files"] == ["leak.txt"]
+    tracked = set(g("ls-tree", "-r", "--name-only", "main").splitlines())
+    assert "notes.md" in tracked and "leak.txt" not in tracked
+    assert "/leak.txt" in (toy_root / ".gitignore").read_text()
+    assert snapshot(toy_root / ".git") == legacy_before
+
+    ahead = subprocess.run(["git", f"--git-dir={gd}", "commit-tree", "main^{tree}", "-p", "main~1", "-m", "remote"],
+                           check=True, capture_output=True, text=True, env=genv).stdout.strip()
+    g("update-ref", "refs/remotes/origin/main", ahead)
+    (toy_root / "third.md").write_text("3\n")
+    out = gitsync.commit("third sync")
+    assert out["committed"] is True
+    assert len(g("rev-list", "--parents", "-n", "1", "main").split()) == 3
+    assert gitsync.record_pending()["count"] == 0
+    assert (toy_root / "third.md").read_text() == "3\n" and (toy_root / "notes.md").exists()
 
 
 # ------------------------------------------------------------------ live results of Phase 0

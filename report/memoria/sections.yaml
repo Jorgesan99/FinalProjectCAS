@@ -15,7 +15,7 @@ sections:
   - id: "2"
     title: Environment and reproducibility
     owner: 0
-    updated_by: []
+    updated_by: all
     template: 02_environment.md.j2
     data:
       models: configs/models.yaml

@@ -4,6 +4,11 @@
 venv/
 __pycache__/
 *.pyc
+# Version control: the repository database lives in the VM; its bundle and the legacy folder stay out
+.git/
+vcs/
+# Files moved aside for the author to empty
+_to_delete/
 # Wheelhouse (rebuilt with `python -m src.cli bootstrap --refresh-wheels`)
 vendor/wheels/
 # Raw data (re-created by `python -m src.data.download`)
@@ -11,9 +16,8 @@ data/raw/*
 !data/raw/customer-support-tickets/
 data/raw/customer-support-tickets/*
 !data/raw/customer-support-tickets/SOURCE.md
-# Scratch, probes and per-run state of the scheduler
+# Scratch and per-run state of the scheduler
 .cas_scratch/
-results/state/delete_probe
 results/state/run_lock.json
 results/state/git_pending.json
 results/state/git_sync.json

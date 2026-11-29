@@ -74,6 +74,14 @@ def venv_dir() -> Path:
     return _vm_location("venv", Path.home() / "venvs" / "cas")
 
 
+def git_dir() -> Path:
+    """The git repository database lives in the VM, outside the project folder (`CAS_GIT_DIR` overrides);
+    the project folder is its work tree."""
+    if os.environ.get("CAS_GIT_DIR"):
+        return Path(os.environ["CAS_GIT_DIR"])
+    return _vm_location("git", Path.home() / "cas-git")
+
+
 def scratch_root() -> Path:
     """Scratch directory outside the project folder for tools that create lock or temporary files."""
     if os.environ.get("CAS_SCRATCH"):

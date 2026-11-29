@@ -40,7 +40,7 @@ Each phase lists: **Objective · Entry requirements · Steps · Considerations �
 11. **Prices check:** every resolved model has input, cached-input and output prices with a source URL and a date.
 12. **Tool check:** pandoc, LibreOffice and Graphviz (`dot`) availability, recorded in `models.yaml` under `tools`. Diagrams use Graphviz when available and matplotlib otherwise.
 13. **Memoria pipeline:** `src/report/memoria.py`, `sections.yaml`, `reference.docx`, templates for sections 1, 2 and the appendices; other sections shown as "planned"; build .docx and .pdf.
-14. **Version control** (`src/gitsync.py`, §2.8): repository initialisation with the author's identity, `.gitignore`, the secret scan, commits and pushes through `git-sync`, and the list of pending changes in `git_pending.json`.
+14. **Version control** (`src/gitsync.py`, §2.8): the repository database in the VM with the project folder as its work tree, restored from `vcs/repo.bundle` (or once from the project's `.git` folder, read only); the author's identity, `.gitignore`, the secret scan, commits and pushes through `git-sync`, the bundle written back after every sync, and the list of pending changes in `git_pending.json`.
 15. Write the gate, the run manifest and the log entry.
 
 **Considerations**
@@ -59,7 +59,7 @@ Each phase lists: **Objective · Entry requirements · Steps · Considerations �
 | `src/llm.py`, `src/runner.py`, `src/io_safe.py`, `src/guards.py`, `src/cli.py`, `src/env.py`, `src/gitsync.py`, `src/data/download.py` | all phases |
 | Verified raw dataset | Phase 1 |
 | Memoria pipeline (built .docx/.pdf) | all phases |
-| `.gitignore`, git repository (when deletion is allowed) | all phases |
+| `.gitignore`, git repository (database in the VM, `vcs/repo.bundle` in the project folder) | all phases |
 | `results/gates/phase00.json` = pass | Phase 1 entry |
 
 **Validation tests and exit gate**
@@ -74,7 +74,8 @@ Each phase lists: **Objective · Entry requirements · Steps · Considerations �
 - `test_runner`: a time-boxed run exits with code 10 and the next run resumes from the checkpoint; a mocked batch step exits with code 20 and is collected, never re-submitted, on the next run.
 - `test_no_delete_io`: the full Phase 0 smoke suite passes with `os.remove`, `os.unlink`, `os.rmdir` and `os.replace` patched to raise.
 - `test_batch_chunking`: a mocked queue-size rejection halves the chunk and succeeds.
-- `test_secret_scan`: key and token patterns and the literal values of the secret variables are detected; the credential helper contains only the variable name; `.gitignore` excludes `.env`, the wheelhouse and the raw data.
+- `test_secret_scan`: key and token patterns and the literal values of the secret variables are detected; the credential helper contains only the variable name; `.gitignore` excludes `.env`, `.git/`, `vcs/`, `_to_delete/`, the wheelhouse and the raw data.
+- `test_git_repository_outside`: in a toy project folder with the database outside it, a sync reads the legacy `.git` folder without changing it, adds only `.gitignore`, the bundle and the sync state files to the folder, keeps `.env` and files matched by the secret scan out of the commits, restores the database from the bundle in a new session, and makes a remote head that moved ahead a parent of the next commit.
 - `test_live_ping`: each resolved model returns a valid structured response.
 - `test_limits_and_probe`: limits and cached shares recorded for every model and mode.
 - `test_prices_complete`: every resolved model has a dated, sourced price entry.

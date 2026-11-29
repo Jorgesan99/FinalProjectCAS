@@ -344,3 +344,32 @@ This log records, day by day, the work done, progress made and key points. It is
 - Decide how to treat classifier determinism. To accept it as a stated limitation, set `floor` under `gates: classifier_determinism` in `configs/experiments.yaml` to 0.50 or lower: the Phase 3 gate then becomes `degraded` and the next run resets the stopped `tests` step and finishes the phase. Otherwise, give another instruction. Notified on 2026-11-29 at 18:35 CET.
 
 **Next:** Phase 3 memoria and gate once the determinism decision is taken; then Phase 4 — response generation.
+
+### 2026-11-29 (Sun) — scheduled run, 19:09 CET
+
+**Status found at the start**
+- The previous run (17:09 CET) had finished and saved normally, so this run took the lock (`run_id` `20261129T180906Z-c4d5ad79`). The lock now also carries a `heartbeat`, refreshed at least every 10 minutes; another run counts as active while its heartbeat is less than 25 minutes old.
+- The virtual environment was rebuilt from the wheelhouse (88 packages, 35 s).
+- Replay validation of the completed phases: Phase 0 18/18, Phase 1 12/12 and Phase 2 14/14 tests passed, manifests unchanged; the test access log is empty.
+- Phase 3 is still stopped at `test_determinism`: `floor` under `gates: classifier_determinism` in `configs/experiments.yaml` is still 0.75, so the cause of the stop is not gone and the phase was not continued. The author was already notified today (18:35 CET), so no reminder was sent.
+
+**Version control: repository database outside the project folder**
+- `src/gitsync.py` kept the repository in a `.git` folder inside the project folder, where git needs deletion permission for its own lock files. It now follows the design of §2.8 of the plan:
+  - the repository database lives in the VM (`config.git_dir()`; in this session under the VM's `/tmp`, because the home had less than 2.5 GB free), with the project folder as its work tree;
+  - each sync restores the database from `vcs/repo.bundle`, or, when there is no bundle yet, once from the project's `.git` folder, read only; the index is set to the last commit with `git read-tree HEAD`;
+  - commits are built with `write-tree`, `commit-tree` and `update-ref`, so no command writes to or deletes from the work tree; when the remote head has moved ahead, it becomes a parent of the new commit;
+  - the secret scan and the credential helper are unchanged; after the commit and the push, a full bundle is written in the VM and copied over `vcs/repo.bundle`;
+  - `.gitignore` now also excludes `.git/`, `vcs/` and `_to_delete/`; the old `.git` folder is left as it is and never written to.
+- Phase 0 tests: `test_secret_scan` also checks the new `.gitignore` entries, and the new `test_git_repository_outside` checks the design in a toy project folder (the legacy `.git` folder unchanged; only `.gitignore`, the bundle and the sync state files added; `.env` and a file holding a token value kept out of the commits; restore from the bundle in a new session; a remote head that moved ahead becomes a second parent).
+- Timing check on the real folder with a scratch database: restore from the `.git` folder 12.8 s, staging 3.1 s, bundle 0.3 s (60.6 MB); the `.git` folder was not modified.
+- Phase 0 replay validation re-run after the change: 19/19 tests, manifest unchanged; Phases 1 and 2 again 12/12 and 14/14.
+- Plan documents updated: folder structure (`vcs/`, `_to_delete/`), version control (§2.8), the driver (runs every hour with the heartbeat lock; `git-sync` in every run) and file handling with `_to_delete/` (§2.9), memoria section 2 rendered by every phase (§2.11), risks and author actions (§5, §6), Phase 0 step 14, outputs and tests, and the Phase 10 package. Also updated: `README.md`, `configs/experiments.yaml` (`scheduler_interval_minutes: 60`), the memoria section 2 template (version control, file handling, Phase 0 tests) and `report/memoria/sections.yaml` (section 2 is re-rendered by every phase). The new section 2 text enters the memoria with the next phase's memoria step, which keeps the Phase 2 manifest hashes valid.
+- The memoria was rebuilt (Word and PDF); its content is unchanged.
+- Git: this run's `git-sync` is the first under the new design; it restores the database from the project's `.git` folder, commits the changes above, pushes to `Jorgesan99/FinalProjectCAS` and writes `vcs/repo.bundle`.
+
+**Spend so far:** OpenAI USD 3.63 of the USD 20 cap; Anthropic USD 11.93 this month (cap USD 150). No API calls in this run.
+
+**Author action (pending, notified on 2026-11-29 at 18:35 CET)**
+- Decide how to treat classifier determinism. To accept it as a stated limitation, set `floor` under `gates: classifier_determinism` in `configs/experiments.yaml` to 0.50 or lower: the Phase 3 gate then becomes `degraded` and the next run resets the stopped `tests` step and finishes the phase. Otherwise, give another instruction.
+
+**Next:** Phase 3 memoria and gate once the determinism decision is taken; then Phase 4 — response generation.

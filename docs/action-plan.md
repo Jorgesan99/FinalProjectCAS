@@ -2,7 +2,7 @@
 
 **Project:** Generative AI Architecture for Classifying and Responding to Business Emails
 **Author:** Jorge de Santiago · CAS in Artificial Intelligence (Lugano)
-**Date:** 2026-11-28
+**Date:** 2026-11-29
 **Deadline:** end of December 2026
 **Based on:** the Final Project Proposal (`CAS Project Jorge de Santiago.pdf`) and the decisions recorded in the project log.
 
@@ -54,6 +54,8 @@ CAS Final Project/
 ├── presentation/                         # slide content, deck, speaker notes, question bank, demo script
 ├── docs/                                 # this plan, decisions.md, project-log.md (copy of the daily log)
 ├── vendor/wheels/                        # wheelhouse of the pinned packages (offline installs)
+├── vcs/                                  # repo.bundle: the git repository (its database lives in the VM)
+├── _to_delete/                           # files moved aside for the author to empty (runs never delete)
 ├── .env.example / .env                   # keys and GitHub settings (.env written by the author only)
 ├── .gitignore
 ├── requirements.in / requirements.txt    # top-level packages / full pinned set
@@ -238,13 +240,16 @@ Each verdict carries its robustness label.
 - **Daily log:** `docs/project-log.md` is a copy of the daily log.
 
 **Version control (git)**
-- A git repository in the project folder, branch `main`, with the repository-local identity `user.name = Jorge de Santiago`, `user.email = jorgedesan99@gmail.com`.
-- **One commit per run that changed files,** made by `python -m src.cli git-sync`, with a message that describes the work done in plain terms (phase, what was built or run, gate status).
-- **Remote:** the author's private GitHub repository. Its `owner/name` comes from the environment variable `GITHUB_REPO` and the access token from `GITHUB_TOKEN`, both loaded from `.env` like the API keys. The push gives the token to git at run time through a credential helper that reads the environment variable; the token is never written to `.git/config`, a remote URL, a log or any file, and never printed. The remote URL is `https://github.com/<owner/name>.git`.
-- If `GITHUB_REPO` or `GITHUB_TOKEN` is missing, or the push fails, the commits stay local and are pushed in a later run; the author is notified once.
-- **`.gitignore`** excludes `.env`, the virtual environment, `vendor/wheels/`, `data/raw/` (re-created by the download script; `SOURCE.md` is kept), the scratch directory, the scheduler's per-run state files and any file larger than 90 MB (such files travel in the shareable zip and are listed in the README).
-- **Secret scan:** before every commit, the staged files, and before every push, the commits to be pushed, are scanned for OpenAI, Anthropic and GitHub key and token patterns and for the literal values of the secret environment variables. A matching file is removed from the commit and added to `.gitignore`; if the commits to push still match, nothing is pushed. The author is notified with the file paths only.
-- Git deletes its own lock files, so `git-sync` runs only in a session where deletion is allowed in the project folder; each scheduled run asks for that permission once. Between syncs, the changed files are listed in `results/state/git_pending.json`. The run manifests are the primary traceability.
+- **Repository outside the project folder.** The repository database lives in the Linux VM (`~/cas-git`, or the VM's `/tmp` under the same free-space rule as the virtual environment), and the project folder is its work tree (`git --git-dir=<database> --work-tree=<project folder>`). Git creates and deletes its lock and temporary files only in the VM, so nothing is ever deleted in the project folder and no deletion permission is needed.
+- **Restore at the start of each sync.** The VM home is erased after each session, so `git-sync` first restores the database from the bundle `vcs/repo.bundle` in the project folder (when there is no bundle yet, once from the `.git` folder in the project folder, read only) and sets the index to the last commit with `git read-tree HEAD`, which does not write to the work tree. Commands that write to or delete from the work tree (checkout, reset --hard, merge, pull, stash, clean, rm) are never used: commits are built from the index with `write-tree` and `commit-tree`.
+- Branch `main`, with the repository-local identity `user.name = Jorge de Santiago`, `user.email = jorgedesan99@gmail.com`.
+- **One commit per run that changed files,** made by `python -m src.cli git-sync`, with a message that describes the work done in plain terms (phase, what was built or run, gate status). A commit records the current state of the project folder; when the remote branch has moved ahead, its head is a parent of the new commit.
+- **Remote:** the author's private GitHub repository. Its `owner/name` comes from the environment variable `GITHUB_REPO` and the access token from `GITHUB_TOKEN`, both loaded from `.env` like the API keys. The push gives the token to git at run time through a credential helper that reads the environment variable; the token is never written to the git config, a remote URL, a log or any file, and never printed. The remote URL is `https://github.com/<owner/name>.git`.
+- **Bundle:** after the commit (and the push, if it succeeded), a full bundle of the repository (`git bundle create … --all`) is written in the VM and copied over `vcs/repo.bundle` (overwrite in place). Commits that could not be pushed are kept there and pushed by a later run.
+- If `GITHUB_REPO` or `GITHUB_TOKEN` is missing, or the push fails, the author is notified once.
+- **`.gitignore`** excludes `.env`, `.git/`, `vcs/`, `_to_delete/`, the virtual environment, `vendor/wheels/`, `data/raw/` (re-created by the download script; `SOURCE.md` is kept), the scratch directory, the scheduler's per-run state files and any file larger than 90 MB (such files travel in the shareable zip and are listed in the README).
+- **Secret scan:** before every commit, the staged files, and before every push, the commits to be pushed, are scanned for OpenAI, Anthropic and GitHub key and token patterns and for the literal values of the secret environment variables. A matching file is left out of the commit and added to `.gitignore`; if the commits to push still match, nothing is pushed. The author is notified with the file paths only.
+- The `.git` folder in the project folder is left as it is and never written to. After each sync, the files changed since the last commit are listed in `results/state/git_pending.json`. The run manifests are the primary traceability.
 
 ### 2.9 Execution model and environment
 
@@ -266,20 +271,21 @@ Each verdict carries its robustness label.
 - Exit codes: `0` done (gate written); `10` in progress, call again; `20` waiting for batches, call again later; `1` failed after auto-fix or stopped (reason and author action in the state file and the log).
 
 **Driver: the scheduled task**
-- A scheduled task on the author's PC runs every two hours, with access to the project folder only. Each run:
-  1. **Lock:** reads `results/state/run_lock.json`; exits if another run started less than 110 minutes ago and is not finished; otherwise writes its own start time with `finished: false`.
+- A scheduled task on the author's PC runs every hour, with access to the project folder only. Each run:
+  1. **Lock:** reads `results/state/run_lock.json`. Another run is active, and this run exits at once without changing anything, if the lock is not marked finished and its `heartbeat` is less than 25 minutes old (or, without a `heartbeat`, it started less than 4 hours ago). Otherwise the run writes its `run_id`, start time, `heartbeat` and `finished: false`; it refreshes the heartbeat at least every 10 minutes and stops at once, without saving, if it finds another `run_id` in the lock.
   2. **Environment:** rebuilds the virtual environment if it is missing (`bootstrap`).
   3. **Status:** determines the current phase from `results/gates/` and `results/state/`, and reads the latest log entries.
   4. **Verify:** runs `validate <phase> --mode replay` for every completed phase and checks its outputs; a problem is repaired within the auto-fix rules and logged, and no new phase starts in that run.
   5. **Advance one phase:** continues the phase in progress (calling `run` until exit code 0, 20 or 1), or implements and runs the next phase; never more than one new phase per run.
-  6. **Save:** builds the memoria, appends a dated entry to the daily log (in the Project and in `docs/project-log.md`), runs `git-sync` when deletion is allowed, and marks the lock finished.
+  6. **Save:** builds the memoria, appends a dated entry to the daily log (in the Project and in `docs/project-log.md`), runs `git-sync`, and marks the lock finished.
   7. **Notify:** sends the author a short message only when a phase is completed, the project stops, or an author action is needed (at most once a day for the same pending action).
 - The PC must be on with the Claude app open while runs are due.
 
-**File handling** (deletion in the connected folder requires a per-session permission, so the code never needs it)
-- Outputs are new files or files overwritten in place; nothing is deleted, renamed over or moved inside the project folder.
+**File handling** (deletion in the connected folder requires a per-session permission, so no run needs it)
+- Outputs are new files or files overwritten in place; nothing is deleted or renamed over inside the project folder.
+- A file that must be removed (an obsolete output, or a file that a tool expects to replace) is moved with `mv` into `_to_delete/` at the project root, keeping its relative path and adding the date to its name if a file of that name is already there. Each move is logged, and the author empties `_to_delete/` whenever convenient.
 - All SQLite databases use journal mode `PERSIST`.
-- Tools that create lock or temporary files (LibreOffice, pandoc, pytest, matplotlib) run in a scratch directory outside the project folder (`~/.cas_scratch`); their results are copied in. `PYTHONDONTWRITEBYTECODE=1` (the CLI runs with `python -B`); pytest runs with `-p no:cacheprovider`; `MPLCONFIGDIR` points to the scratch directory.
+- Tools that create lock or temporary files (LibreOffice, pandoc, pytest, matplotlib, git) run in a scratch directory outside the project folder (`~/.cas_scratch`); their results are copied in. `PYTHONDONTWRITEBYTECODE=1` (the CLI runs with `python -B`); pytest runs with `-p no:cacheprovider`; `MPLCONFIGDIR` points to the scratch directory.
 
 **Account limits**
 - Phase 0 reads the rate-limit headers of the ping responses (requests and tokens per minute) and stores them in `models.yaml`.
@@ -314,7 +320,7 @@ Each verdict carries its robustness label.
 | # | Section | Created by | Updated by |
 |---|---|---|---|
 | 1 | Overview: problem, hypothesis, architecture diagram, configurations, how to run the project | 0 | 2, 5, 7 |
-| 2 | Environment and reproducibility: wrapper, providers and roles, execution model, run modes, cache, budget guard, gates, test lock, version control | 0 | any phase that changes them |
+| 2 | Environment and reproducibility: wrapper, providers and roles, execution model, run modes, cache, budget guard, gates, test lock, version control | 0 | every phase |
 | 3 | Data: source, cleaning, deduplication, taxonomy and query types, gold and situation labels, stress sets, nested test blocks, splits, exploratory figures | 1 | 5 (test block chosen) |
 | 4 | Simulated company: profile, technical document and fact catalogue, structured layer, traceability, applicability labels | 2 | 6 (layer versions) |
 | 5 | Classification: baseline, LLM classifiers, metrics, calibration, thresholds, router selection | 3 | 7 (test results) |
@@ -375,7 +381,7 @@ See `action-plan-phases.md` (Phases 0–5) and `action-plan-phases-2.md` (Phases
 | The automated reviewer is unreliable or biased | Reliability targets and floors; perturbation test with six defect types; self-consistency with real repetitions; cross-judge; length and structure bias checks; judge-independent checks with a robustness label; optional human calibration |
 | Long runs are interrupted | Resumable steps, time-boxed `run`, batches polled and never re-submitted |
 | Shell calls are limited to 180 seconds and background processes end with their call | Every job split into time-boxed resumable calls; environment rebuilt offline from the wheelhouse in about 30 seconds |
-| Files cannot be deleted in the connected folder | Code that never deletes; tools run in a scratch directory; git only through `git-sync` |
+| Files cannot be deleted in the connected folder | Code that never deletes; tools run in a scratch directory; the git database lives in the VM and travels as a bundle; obsolete files are moved into `_to_delete/` |
 | A secret reaches the git history | Token passed at run time by a credential helper; `.env` ignored; secret scan of staged files and of the commits before every push |
 | Account limits slow down large prompts | Limits read in Phase 0; batch chunking with halving; Flex → Batch fallback |
 | A model is unavailable or retired | Fallbacks with distinct-model resolution; GPT-4.1 runs first; substitutions logged |
@@ -413,7 +419,7 @@ See `action-plan-phases.md` (Phases 0–5) and `action-plan-phases-2.md` (Phases
 
 | Action | When |
 |---|---|
-| Grant the deletion permission when a scheduled run asks for it, so that `git-sync` can commit the pending history | Any run |
+| Empty `_to_delete/` when a notification says that it holds files | Any time |
 | Rate the blind calibration sample (40–60 responses, Excel form, about 1 hour) | After Phase 5, before Phase 10 |
 | Confirm or change the cost-model assumptions | Before Phase 8 |
 | Add the CAS project guide (structure, length or presentation format) to the project | Any time before Phase 10 |

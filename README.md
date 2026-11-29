@@ -26,7 +26,7 @@ python3 -B -m src.cli run 0                     # advance Phase 0 (time-boxed; c
 python3 -B -m src.cli status                    # current phase, gates, steps, spend
 python3 -B -m src.cli validate 0 --mode replay  # Phase 0 validation offline from the cache
 python3 -B -m src.cli run-all --mode replay     # reproduce every phase offline
-python3 -B -m src.cli git-sync                  # commit and push (needs deletion permission)
+python3 -B -m src.cli git-sync                  # commit, push and save the history bundle vcs/repo.bundle
 ```
 
 Exit codes: `0` done, `10` call again, `20` waiting for provider batches, `1` failed.
