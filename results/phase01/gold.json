@@ -1,0 +1,11 @@
+{
+  "dropped_no_theme": 109,
+  "emails": 15726,
+  "silver_label_failures": 0,
+  "urgent_rule": {
+    "high_priority_share": 0.3896,
+    "rule": "silver_explicit_urgency",
+    "threshold": 0.3
+  },
+  "with_theme": 15617
+}

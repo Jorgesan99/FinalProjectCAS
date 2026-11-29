@@ -1,0 +1,77 @@
+{
+  "anthropic_batch": {
+    "batch_ids": [
+      "msgbatch_01U78HMKYNZhDF72kWSHJ3oc"
+    ],
+    "cache_write_tokens": [
+      3054,
+      0,
+      0
+    ],
+    "cached_share_all": 0.6576,
+    "cached_share_repeat": 0.9864,
+    "cached_tokens": [
+      0,
+      3054,
+      3054
+    ],
+    "input_tokens": [
+      3096,
+      3096,
+      3096
+    ],
+    "mode": "anthropic_batch",
+    "model": "claude-haiku-5-5",
+    "requests": 3,
+    "used": true
+  },
+  "openai_batch": {
+    "batch_ids": [
+      "batch_6b0b57524e8081908892481ea9f2deb9"
+    ],
+    "cache_write_tokens": [
+      0,
+      0,
+      0
+    ],
+    "cached_share_all": 0.0,
+    "cached_share_repeat": 0.0,
+    "cached_tokens": [
+      0,
+      0,
+      0
+    ],
+    "input_tokens": [
+      2161,
+      2161,
+      2161
+    ],
+    "mode": "openai_batch",
+    "model": "gpt-4.1-mini-2025-04-14",
+    "requests": 3,
+    "used": true
+  },
+  "openai_flex": {
+    "cache_write_tokens": [
+      0,
+      0,
+      0
+    ],
+    "cached_share_all": 0.6549,
+    "cached_share_repeat": 0.9824,
+    "cached_tokens": [
+      0,
+      2121,
+      2121
+    ],
+    "input_tokens": [
+      2159,
+      2159,
+      2159
+    ],
+    "mode": "openai_flex",
+    "model": "gpt-6-luna",
+    "requests": 3,
+    "used": true
+  }
+}

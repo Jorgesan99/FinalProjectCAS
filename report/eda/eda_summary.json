@@ -1,0 +1,125 @@
+{
+  "answer_length": {
+    "25%": 227.0,
+    "50%": 381.5,
+    "75%": 519.0,
+    "count": 10930.0,
+    "max": 775.0,
+    "mean": 370.7,
+    "min": 0.0,
+    "std": 162.2
+  },
+  "body_length": {
+    "25%": 226.2,
+    "50%": 387.0,
+    "75%": 533.0,
+    "count": 10930.0,
+    "max": 1141.0,
+    "mean": 375.1,
+    "min": 50.0,
+    "std": 174.7
+  },
+  "by_priority": {
+    "high": 6084,
+    "low": 3217,
+    "medium": 6316
+  },
+  "by_queue": {
+    "Billing and Payments": 1521,
+    "Customer Service": 2301,
+    "General Inquiry": 229,
+    "Human Resources": 329,
+    "IT Support": 1870,
+    "Product Support": 2929,
+    "Returns and Exchanges": 787,
+    "Sales and Pre-Sales": 483,
+    "Service Outages and Maintenance": 641,
+    "Technical Support": 4527
+  },
+  "by_type": {
+    "Change": 1639,
+    "Incident": 6310,
+    "Problem": 3237,
+    "Request": 4431
+  },
+  "emails_labelled": 15617,
+  "figures": [
+    "report/eda/cleaning_counts.png",
+    "report/eda/volume_queue_type_priority.png",
+    "report/eda/tag_frequency.png",
+    "report/eda/tags_per_email.png",
+    "report/eda/query_types.png",
+    "report/eda/situations_by_split.png",
+    "report/eda/lengths.png",
+    "report/eda/tag_cooccurrence.png"
+  ],
+  "max_cooccurrence_jaccard": 0.3844,
+  "query_type_emails": {
+    "general_info": 8186,
+    "procedure_policy": 1777,
+    "technical": 11005
+  },
+  "situations_by_split": {
+    "dev-A": {
+      "aggressive_tone": 0,
+      "other_department": 11,
+      "urgent": 48
+    },
+    "dev-B": {
+      "aggressive_tone": 0,
+      "other_department": 12,
+      "urgent": 50
+    },
+    "pool": {
+      "aggressive_tone": 0,
+      "other_department": 550,
+      "urgent": 2675
+    },
+    "test block 1": {
+      "aggressive_tone": 0,
+      "other_department": 30,
+      "urgent": 86
+    },
+    "test pool": {
+      "aggressive_tone": 0,
+      "other_department": 239,
+      "urgent": 1229
+    }
+  },
+  "tag_frequency": {
+    "account_access": 612,
+    "analytics_data": 484,
+    "billing_invoices": 967,
+    "bug_reports": 4187,
+    "business_strategy": 768,
+    "customer_feedback": 4645,
+    "data_recovery": 1566,
+    "documentation_training": 3483,
+    "feature_requests": 3620,
+    "general_support": 1247,
+    "hardware_issues": 885,
+    "infrastructure_performance": 671,
+    "integration_compatibility": 635,
+    "marketing_campaigns": 785,
+    "network_connectivity": 2173,
+    "privacy_compliance": 583,
+    "product_information": 2157,
+    "sales_inquiries": 1636,
+    "security_incidents": 710,
+    "security_threats": 3672,
+    "service_outage": 3932,
+    "updates_maintenance": 727
+  },
+  "tags_per_email": {
+    "distribution": {
+      "1": 2390,
+      "2": 5715,
+      "3": 4584,
+      "4": 2211,
+      "5": 591,
+      "6": 108,
+      "7": 18
+    },
+    "mean": 2.571
+  }
+}

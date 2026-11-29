@@ -1,0 +1,21 @@
+# Secrets and environment
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+# Wheelhouse (rebuilt with `python -m src.cli bootstrap --refresh-wheels`)
+vendor/wheels/
+# Raw data (re-created by `python -m src.data.download`)
+data/raw/*
+!data/raw/customer-support-tickets/
+data/raw/customer-support-tickets/*
+!data/raw/customer-support-tickets/SOURCE.md
+# Scratch, probes and per-run state of the scheduler
+.cas_scratch/
+results/state/delete_probe
+results/state/run_lock.json
+results/state/git_pending.json
+results/state/git_sync.json
+
+# ---- files larger than 90 MB (travel in the shareable zip, listed in README) ----

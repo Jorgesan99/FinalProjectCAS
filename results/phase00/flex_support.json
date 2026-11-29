@@ -1,0 +1,21 @@
+{
+  "gpt-4.1-mini-2025-04-14": {
+    "flex": false,
+    "reason": "Error code: 400 - There was an issue with your request. Please check your inputs and try again"
+  },
+  "gpt-5.4-mini-2026-03-17": {
+    "flex": true,
+    "key": "371ce4d78fbb053cb2d5b8fbaba8019ce772e02b2a428184b954f0ce68cf455e",
+    "latency_ms": 857
+  },
+  "gpt-6-luna": {
+    "flex": true,
+    "key": "13ec8687a49e31f4edcb90aa270debacde085e06cc7533d7452546b04b686fee",
+    "latency_ms": 1005
+  },
+  "gpt-6-sol": {
+    "flex": true,
+    "key": "3299884155f121c377d1c9c302b9b77621b231ae079677d320eccb243e965643",
+    "latency_ms": 907
+  }
+}

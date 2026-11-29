@@ -1,0 +1,86 @@
+# Seeds, budget caps, execution limits, gate targets and floors, and ladder levels.
+# The `test` block and the expansion items are written by the Phase 5 budget and power decision.
+
+seeds:
+  global: 20261123
+  langdetect: 0
+
+budget:
+  openai_cap_usd: 20                  # generation and classification
+  anthropic_cap_usd_per_month: 150    # reviews and utility tasks (within the USD 200 monthly API credit)
+  ladder_headroom: 0.80               # expansion while the projection stays within 80% of each cap
+
+run:
+  max_seconds: 150                    # one `run` call (each shell call on the PC lasts at most 180 s)
+  checkpoint_every: 25
+  scheduler_interval_minutes: 120
+
+llm:
+  sync_concurrency: 4
+  max_attempts: 6
+  retry_wait_seconds: [2, 60]
+  flex_to_batch_after: 5              # consecutive "resource unavailable" responses in Flex
+  batch_completion_window: "24h"
+  batch_max_halvings: 4
+  batch_max_requests: 2000
+  batch_tpm_multiple: 20              # chunk token budget = account tokens-per-minute x this factor
+  standard_pilot_emails: 5            # first pilot emails per configuration in standard processing (latency)
+  output_caps:
+    ping: 256
+    classifier: 600
+    generator: 1200
+    reviewer: 2500
+    utility: 8000
+
+probe:
+  prefix_tokens: 2000
+  requests_per_mode: 3
+  modes: [openai_flex, openai_batch, anthropic_batch]
+
+data:
+  test_holdout_share: 0.30
+  dev_size: 400
+  dev_a_size: 200
+  dev_b_size: 200
+  min_body_chars: 50
+  max_body_chars: 4000
+  english_min_prob: 0.90
+  near_duplicate_cosine: 0.90
+  non_informative_tag_share: 0.40
+  taxonomy_min_themes: 15
+  taxonomy_max_themes: 25
+  stress_test: 60
+  stress_dev: 40
+  block_quotas_per_tag: [25, 50, 75, 100]
+
+gates:
+  applicability: {repeat_agreement: {target: 0.90, floor: 0.80}, jaccard: {target: 0.75, floor: 0.60}}
+  classifier_determinism: {target: 0.90, floor: 0.75}
+  classifier_micro_f1_floor: 0.40
+  reviewer:
+    kappa_overall: {target: 0.70, floor: 0.50}
+    agreement_acceptable: {target: 0.90, floor: 0.80}
+    perturbation_detection: {target: 0.85, floor: 0.60}
+    controls_stable: {target: 0.90, floor: 0.80}
+    corrections_acceptable: {target: 0.85, floor: 0.70}
+  checks: {recall: 0.95, false_positive_rate: 0.05}
+
+iterations:
+  layer_revision_max: 3
+  rubric_versions_max: 2
+  classifier_prompt_refinements_max: 2
+  taxonomy_attempts_max: 3
+
+samples:
+  corrected_test_share: 0.25
+  secondary_reviewer_per_config: 50
+  test_self_consistency_share: 0.05
+  consistency_emails: 50
+
+reduction_ladders:
+  openai: [drop_D-6S-min, consistency_50_to_30, layer_iterations_3_to_2, drop_gpt5_pair, stop_topup]
+  anthropic: [corrected_test_25_to_10, secondary_reviewer_50_to_30, self_consistency_5_to_3, stop_notify]
+
+expansion_ladder: [smallest_block_with_n_star, A-6S, next_blocks_up_to_4]
+
+test: null                            # written by the Phase 5 budget and power decision

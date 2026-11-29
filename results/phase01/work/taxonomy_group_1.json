@@ -1,0 +1,288 @@
+{
+  "grouping": {
+    "ok": true,
+    "parsed": {
+      "other": [
+        "issue"
+      ],
+      "themes": [
+        {
+          "definition": "General feedback, opinions, comments and reviews about the company's products and service experience.",
+          "member_raw_tags": [
+            "feedback"
+          ],
+          "name": "Customer Feedback",
+          "tag_id": "customer_feedback"
+        },
+        {
+          "definition": "Reports of software defects, errors, crashes and conflicts between software components that make a product behave incorrectly.",
+          "member_raw_tags": [
+            "bug",
+            "crash",
+            "error",
+            "software conflict"
+          ],
+          "name": "Bugs and Crashes",
+          "tag_id": "bug_reports"
+        },
+        {
+          "definition": "Requests for new features, functionality or improvements to existing products.",
+          "member_raw_tags": [
+            "feature",
+            "improvement"
+          ],
+          "name": "Feature Requests and Improvements",
+          "tag_id": "feature_requests"
+        },
+        {
+          "definition": "Questions and reports about cybersecurity threats such as viruses, malware and vulnerabilities, and about protective measures like firewalls.",
+          "member_raw_tags": [
+            "security",
+            "virus",
+            "malware",
+            "vulnerability",
+            "firewall",
+            "information security"
+          ],
+          "name": "Security Threats and Protection",
+          "tag_id": "security_threats"
+        },
+        {
+          "definition": "Reports of data breaches and security incidents, including investigations and the alerts or notifications they trigger.",
+          "member_raw_tags": [
+            "data breach",
+            "breach",
+            "incident",
+            "investigation",
+            "alert",
+            "notification"
+          ],
+          "name": "Breaches and Security Incidents",
+          "tag_id": "security_incidents"
+        },
+        {
+          "definition": "Questions about data protection, privacy, confidentiality, encryption, regulatory compliance and the handling of sensitive healthcare data.",
+          "member_raw_tags": [
+            "compliance",
+            "data protection",
+            "confidentiality",
+            "privacy",
+            "data privacy",
+            "encryption",
+            "integrity",
+            "healthcare",
+            "medical data",
+            "hospital"
+          ],
+          "name": "Privacy, Compliance and Healthcare Data",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "definition": "Reports of services being down, interrupted or unavailable.",
+          "member_raw_tags": [
+            "disruption",
+            "outage",
+            "availability"
+          ],
+          "name": "Service Outages and Disruptions",
+          "tag_id": "service_outage"
+        },
+        {
+          "definition": "Problems or questions about network performance, connections and network protocols.",
+          "member_raw_tags": [
+            "network",
+            "connectivity",
+            "protocol"
+          ],
+          "name": "Network and Connectivity",
+          "tag_id": "network_connectivity"
+        },
+        {
+          "definition": "Requests for manuals, documentation, how-to guidance, training and best practices.",
+          "member_raw_tags": [
+            "documentation",
+            "training",
+            "guidance",
+            "best practices"
+          ],
+          "name": "Documentation and Training",
+          "tag_id": "documentation_training"
+        },
+        {
+          "definition": "Requests to restore lost data or systems and questions about backups.",
+          "member_raw_tags": [
+            "recovery",
+            "backup"
+          ],
+          "name": "Recovery and Backup",
+          "tag_id": "data_recovery"
+        },
+        {
+          "definition": "Pre-purchase questions, sales leads, quotes, pricing, discounts and cost enquiries.",
+          "member_raw_tags": [
+            "sales",
+            "lead",
+            "discount",
+            "pricing",
+            "cost"
+          ],
+          "name": "Sales and Pricing Inquiries",
+          "tag_id": "sales_inquiries"
+        },
+        {
+          "definition": "Questions about invoices, charges, billing discrepancies, subscriptions and financial statements.",
+          "member_raw_tags": [
+            "billing",
+            "invoice",
+            "discrepancy",
+            "subscription",
+            "financial"
+          ],
+          "name": "Billing and Subscriptions",
+          "tag_id": "billing_invoices"
+        },
+        {
+          "definition": "Payment processing issues, refund requests and product returns.",
+          "member_raw_tags": [
+            "payment",
+            "refund",
+            "return"
+          ],
+          "name": "Payments, Refunds and Returns",
+          "tag_id": "payments_refunds"
+        },
+        {
+          "definition": "Marketing, advertising, social media, content, audience engagement and campaign topics.",
+          "member_raw_tags": [
+            "marketing",
+            "campaign",
+            "digital marketing",
+            "social media",
+            "advertising",
+            "promotion",
+            "audience",
+            "content",
+            "engagement"
+          ],
+          "name": "Marketing and Campaigns",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "definition": "Strategic and business-development topics such as growth, brand building, investment, digital strategy, workflow, project management and staffing.",
+          "member_raw_tags": [
+            "strategy",
+            "digital strategy",
+            "growth",
+            "brand",
+            "brand growth",
+            "brand development",
+            "brand expansion",
+            "investment",
+            "workflow",
+            "project management",
+            "employee",
+            "hr"
+          ],
+          "name": "Business Strategy, Brand and Operations",
+          "tag_id": "business_strategy"
+        },
+        {
+          "definition": "General questions about products, software, SaaS, cloud offerings, platforms and services and what they do.",
+          "member_raw_tags": [
+            "product",
+            "software",
+            "saas",
+            "cloud",
+            "platform",
+            "service",
+            "technology",
+            "digital"
+          ],
+          "name": "Product and Software Information",
+          "tag_id": "product_information"
+        },
+        {
+          "definition": "Problems and questions about physical devices and their firmware.",
+          "member_raw_tags": [
+            "hardware",
+            "firmware"
+          ],
+          "name": "Hardware and Firmware",
+          "tag_id": "hardware_issues"
+        },
+        {
+          "definition": "Software updates, patches and scheduled maintenance.",
+          "member_raw_tags": [
+            "maintenance",
+            "software update",
+            "update"
+          ],
+          "name": "Updates and Maintenance",
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "definition": "Generic requests for help from support, technical assistance and troubleshooting.",
+          "member_raw_tags": [
+            "support",
+            "customer support",
+            "technical support",
+            "assistance",
+            "troubleshooting"
+          ],
+          "name": "General Support and Troubleshooting",
+          "tag_id": "general_support"
+        },
+        {
+          "definition": "Account management, login problems and access permissions.",
+          "member_raw_tags": [
+            "account",
+            "login",
+            "access control"
+          ],
+          "name": "Account and Login Access",
+          "tag_id": "account_access"
+        },
+        {
+          "definition": "Connecting products with other systems through APIs, data integration and synchronization, and compatibility questions.",
+          "member_raw_tags": [
+            "integration",
+            "api",
+            "data integration",
+            "system integration",
+            "synchronization",
+            "compatibility",
+            "software compatibility"
+          ],
+          "name": "Integration and Compatibility",
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "definition": "Questions about analytics, reporting, data insights and algorithms.",
+          "member_raw_tags": [
+            "analytics",
+            "data analytics",
+            "data",
+            "algorithm"
+          ],
+          "name": "Analytics and Data",
+          "tag_id": "analytics_data"
+        },
+        {
+          "definition": "Servers, databases, caching, system configuration, scalability and performance optimization.",
+          "member_raw_tags": [
+            "system",
+            "server",
+            "infrastructure",
+            "scalability",
+            "database",
+            "cache",
+            "optimization",
+            "configuration"
+          ],
+          "name": "Infrastructure and Performance",
+          "tag_id": "infrastructure_performance"
+        }
+      ]
+    }
+  }
+}

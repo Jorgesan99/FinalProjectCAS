@@ -1,0 +1,51 @@
+{
+  "config_snapshot": {
+    "cost_model.yaml": "ef18086efc074e9604ceb43f8be85dd67da16a7ec8fb04bef3d49d33fb6d73f0",
+    "experiments.yaml": "32f74ee9e4d4215e2be69e84c3d2f09c9bd0ccb645c9ada36145378ef67c5ba0",
+    "models.yaml": "1fb2d46c74023a203bd86f1cb45d7752376b4e450340ef43e5309ced179bb416",
+    "prices.yaml": "b8c4df77d4d383d11f72e611d8531168ba33ea0b1319283e95a221c73c85ef12",
+    "situations.yaml": "8636933459275d3ba6d75fbd9f9eab21155b829fed68f43462fad6516cae2a6a"
+  },
+  "environment": {
+    "env_hash": "dafe2271e8d7bd6f",
+    "platform": "Linux",
+    "python": "3.10.12",
+    "venv": "/sessions/rcw-01ghjfzfky58pt5imvnninqw/venvs/cas"
+  },
+  "inputs": {
+    "configs/experiments.yaml": "32f74ee9e4d4215e2be69e84c3d2f09c9bd0ccb645c9ada36145378ef67c5ba0",
+    "configs/situations.yaml": "8636933459275d3ba6d75fbd9f9eab21155b829fed68f43462fad6516cae2a6a",
+    "data/raw/customer-support-tickets/aa_dataset-tickets-multi-lang-5-2-50-version.csv": "bc5061217353110d36be423f25cdc515d16996b54aa845243553c6ff330893c2",
+    "prompts/situation_labels_v1.md": "a6f73230d44100c23f5d8ba446bf34868a53f9d1a7b60400440363cde1cb821a",
+    "prompts/stress_check_v1.md": "9aa531ca30fa6ba49db3c6f3dd3e3d696b99c5eb886f40ed4f6e679271ff76be",
+    "prompts/stress_check_v2.md": "ad76fa3ad4d01afa28e03526ce04f200a3719b2c7906929d2ee77eb91fb1f53b",
+    "prompts/stress_rewrite_v1.md": "c8453c1874cf6dcd62e6912984280acf777283b1a65f42f179801bd87166d7e2",
+    "prompts/stress_rewrite_v2.md": "7b973d8d22ba4ef960de7511bac7d24cf09711b09108836ba5b9af8dcda8e5ef",
+    "prompts/stress_rewrite_v3.md": "a2e9b80581012612eb3c8f7ac6883942dc777c12586e0e459660e9f5bf35a88b",
+    "prompts/taxonomy_group_v1.md": "131b2ebd489e4766114f11fc2afa634c06230f7419497b258bd155955d94e498",
+    "prompts/taxonomy_longtail_v1.md": "1969a76b91940071130ac521d6ecdc9278167883ffab456e4afff158f8a6e791",
+    "prompts/taxonomy_qtypes_v1.md": "fb2e8afc7a0fb34a973ba5a4e33ca937c0aee73106df056fcff1d65366c073d3"
+  },
+  "mode": "live",
+  "outputs": {
+    "data/interim/en_clean.parquet": "table:f5e67ce57c7a7c9f8bf45648d323fa5e837d1874481b9eb888de3e69b344b50b",
+    "data/processed/dev.parquet": "table:31876b54eb93e3f145e6148aa546820070612644dd12a196ba1ffdd04fba996f",
+    "data/processed/dev_stress.parquet": "table:7df74108fbdc0504b98f671ad599f4f46ea068d60bae867531e39566bb491869",
+    "data/processed/non_informative_tags.csv": "36b5f48fc2d068fa1b97d32b17f6f6e94346148774fec789e647d65a072b80aa",
+    "data/processed/placeholders.json": "4acf96a6073875b7e1e2b228926aa6a210e0bd04a22d9276762b1c53e7637eac",
+    "data/processed/pool.parquet": "table:e24be929c95548aee88831750494cb2aa0972d03971dc1894981f4c64c90f676",
+    "data/processed/splits_manifest.json": "2d47533295d023b2bb7d00ed1d0dbf1d7d76de9f4d33feaf97ca12671fdb66dc",
+    "data/processed/tag_mapping.csv": "9a1dc1c41343a1d8b3a46d94c6e1c3c4cf4bf90aea699d13687f16f559eaf390",
+    "data/processed/taxonomy.json": "652480543946806d3d932ec88827d09b2e192f5d58d52ceac955374f90f0b106",
+    "data/processed/test_pool.parquet": "table:57ff776f26ec0112ba6b26e8a985bae9840641c6dffde8617cb467f9cbb940fd",
+    "data/processed/test_stress.parquet": "table:bea5e818f0f763c3ae81c9cdc42ab0f579c1188e242b9a51e5a366900ae90aac",
+    "report/eda/eda_summary.json": "37c2ba5a47f21a0101610b035e6d3cc4116ff499f85aa2f91189c02e2272f7ac",
+    "report/memoria/built/CAS_project_memoria.docx": "docx:4e9b9acf58e94a710320b1f1b879384bd20ef49707e3e5ad447bbc1b627a953a",
+    "report/memoria/built/CAS_project_memoria.pdf": "pdf:built",
+    "report/memoria/built/memoria.md": "b75ef439f5bab097adfec69aff494b42e6a2a62f9eb414dd7f593bd1c04fb344",
+    "results/gates/phase01.json": "03171511c7c0242faf9f6d0dfdb9680df60ce72ddde342f8b26aaec541e9e797",
+    "results/phase01/summary.json": "3e3129125514036d093829323a635b58f3951bcccb36bad2787c7a7da49e4e10"
+  },
+  "phase": 1,
+  "run_id": "p1-20261129T1219-c5ae"
+}

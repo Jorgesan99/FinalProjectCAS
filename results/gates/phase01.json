@@ -1,0 +1,107 @@
+{
+  "measured": {
+    "block_sizes": [
+      261,
+      370,
+      525,
+      731
+    ],
+    "cardinality": 2.575754803293687,
+    "clean_emails": 15726,
+    "coverage": 0.9929015345645195,
+    "labelled": 15617,
+    "labelled_share": 0.9929142441860465,
+    "sizes": {
+      "dev": 400,
+      "dev_stress": 39,
+      "pool": 10530,
+      "test_pool": 4687,
+      "test_stress": 55
+    },
+    "spend_usd": {
+      "anthropic": 1.7127623999999977,
+      "openai": 0.00231223
+    },
+    "themes": 22,
+    "urgent_rule": "silver_explicit_urgency"
+  },
+  "notes": [],
+  "phase": 1,
+  "run_id": "p1-20261129T1219-c5ae",
+  "status": "pass",
+  "tests": {
+    "test_blocks": {
+      "file": "tests.phase01.test_phase01",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_dedup": {
+      "file": "tests.phase01.test_phase01",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_disjoint_splits": {
+      "file": "tests.phase01.test_phase01",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_eda": {
+      "file": "tests.phase01.test_phase01",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_language": {
+      "file": "tests.phase01.test_phase01",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_memoria": {
+      "file": "tests.phase01.test_phase01",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_schema": {
+      "file": "tests.phase01.test_phase01",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_situations": {
+      "file": "tests.phase01.test_phase01",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_split_quotas": {
+      "file": "tests.phase01.test_phase01",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_stress_sets": {
+      "file": "tests.phase01.test_phase01",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_taxonomy_quality": {
+      "file": "tests.phase01.test_phase01",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_test_lock": {
+      "file": "tests.phase01.test_phase01",
+      "message": "",
+      "outcome": "passed"
+    }
+  },
+  "thresholds": {
+    "cardinality": [
+      1.5,
+      4.0
+    ],
+    "coverage": 0.9,
+    "labelled_share": 0.95,
+    "themes": [
+      15,
+      25
+    ]
+  },
+  "written": "2026-11-29T12:19:21Z"
+}

@@ -1,0 +1,26 @@
+{
+  "batch_ids": [
+    "msgbatch_01U78HMKYNZhDF72kWSHJ3oc"
+  ],
+  "cache_write_tokens": [
+    3054,
+    0,
+    0
+  ],
+  "cached_share_all": 0.6576,
+  "cached_share_repeat": 0.9864,
+  "cached_tokens": [
+    0,
+    3054,
+    3054
+  ],
+  "input_tokens": [
+    3096,
+    3096,
+    3096
+  ],
+  "mode": "anthropic_batch",
+  "model": "claude-haiku-5-5",
+  "requests": 3,
+  "used": true
+}

@@ -1,0 +1,36 @@
+# 1. Overview
+
+## Problem and hypothesis
+
+Companies increasingly give a language model their internal documentation and let it answer customer emails. This project tests whether the usefulness and efficiency of such a solution depend only on the power of the model, or whether an architecture around a cheaper model can match a stronger one. The architecture combines specific knowledge (a structured response layer on top of the company's technical document), the classification of each email into topics and situations, and an evaluation and revision loop.
+
+The primary hypothesis (H1) states that, where a model-power gap exists, a small GPT model with the architecture is non-inferior to the strong GPT model that only has the company's technical document, at a lower cost per acceptable response. Six further hypotheses cover the value of the structured layer over the document alone (H2), the effect of revising the layer from detected errors (H3), the value of classification-based routing (H4), the reduction of the dependence on model power (H5), the consistency of responses (H6) and where the architecture helps most (H7).
+
+## Architecture
+
+Every configuration receives the same base prompt and the same frozen technical document of a simulated company (except the reference configuration D0-6L, which receives only the company profile). The architecture configurations (A) add the classification of the email into taxonomy tags and situations, and the sections of the structured response layer routed by that classification, together with the layer's global items. The whole-layer configuration (F) receives the full layer without classification. Responses are judged by an automated reviewer program run by a Claude model, which sees only the email, the technical document, the rubric and the response, and by deterministic checks that do not depend on any judge.
+
+## Configurations
+
+| Configuration | Role | Reasoning effort | Technical document | Classification | Structured layer |
+|---|---|---|---|---|---|
+{% for cid, c in models.configurations.items() %}
+| {{ cid }} | {{ c.role }}{% if models.resolved is defined and c.role in models.resolved %} ({{ models.resolved[c.role].snapshot }}){% endif %} | {{ c.effort }} | {{ c.document | yesno }} | {{ c.classification | yesno }} | {{ c.layer }} |
+{% endfor %}
+
+The small models are GPT-4.1 mini, GPT-5.4 mini and GPT-6 Luna, and the strong model is GPT-6 Sol; the role column shows the snapshot resolved in Phase 0. The generators are all OpenAI GPT models and every evaluation and utility task uses Anthropic Claude models, so no generator is judged by its own model family.
+
+## How to run the project
+
+All commands run from the project folder in the Linux shell of the PC:
+
+| Command | Purpose |
+|---|---|
+| `python3 -B -m src.cli bootstrap` | build the virtual environment offline from `vendor/wheels/` |
+| `python3 -B -m src.cli run <phase>` | advance a phase for at most {{ experiments.run.max_seconds }} seconds |
+| `python3 -B -m src.cli status` | current phase, gates, steps and spend |
+| `python3 -B -m src.cli validate <phase> --mode replay` | re-run a phase's validation offline from the cache |
+| `python3 -B -m src.cli run-all --mode replay` | reproduce every phase offline |
+| `python3 -B -m src.cli git-sync` | commit and push the project history |
+
+`run` exits with 0 when the phase is done and its gate is written, 10 when it should be called again, 20 when it is waiting for provider batches, and 1 when it failed after its automatic fixes.

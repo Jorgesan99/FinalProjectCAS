@@ -1,0 +1,26 @@
+{
+  "batch_ids": [
+    "batch_6b0b57524e8081908892481ea9f2deb9"
+  ],
+  "cache_write_tokens": [
+    0,
+    0,
+    0
+  ],
+  "cached_share_all": 0.0,
+  "cached_share_repeat": 0.0,
+  "cached_tokens": [
+    0,
+    0,
+    0
+  ],
+  "input_tokens": [
+    2161,
+    2161,
+    2161
+  ],
+  "mode": "openai_batch",
+  "model": "gpt-4.1-mini-2025-04-14",
+  "requests": 3,
+  "used": true
+}

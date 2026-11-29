@@ -1,0 +1,35 @@
+# Situation labels assigned to every clean email (Phase 1).
+
+situations:
+  urgent:
+    code: URG
+    definition: >-
+      The customer's issue needs a fast response: a high-priority ticket, or (if high priority covers
+      more than 30% of the clean emails) an explicit statement of urgency or business impact.
+    anchors:
+      - "Our whole sales team cannot log in since this morning and we are losing orders every hour."
+      - "Please treat this as urgent: the payment terminal at our main store stopped working before the weekend."
+      - "This is critical - production servers are down and our customers cannot reach the service."
+  other_department:
+    code: DEPT
+    definition: >-
+      The request belongs to a department other than customer support (its queue is handled by another
+      department) and must be redirected to that department's contact.
+    anchors: []
+  aggressive_tone:
+    code: AGGR
+    definition: >-
+      The customer writes in a hostile, insulting, threatening or openly angry tone (beyond plain
+      dissatisfaction), for example with insults, threats to leave or sue, shouting or sarcasm.
+    anchors:
+      - "This is the THIRD time I am writing. Your so-called support is a joke and I want an answer today."
+      - "Frankly, your incompetence is costing me money. Fix it now or I will cancel and tell everyone why."
+      - "I have zero patience left for your useless scripted replies. Do your job."
+
+# Queues handled by departments other than customer support; the same list becomes the department
+# directory of the technical document.
+other_department_queues: ["Human Resources", "Sales and Pre-Sales"]
+
+urgent_rule:
+  priority_share_threshold: 0.30      # urgent = (priority == high) if high covers <= 30% of clean emails
+  fallback: silver_label_explicit_urgency

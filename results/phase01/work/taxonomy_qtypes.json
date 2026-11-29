@@ -1,0 +1,119 @@
+{
+  "qtypes": {
+    "ok": true,
+    "parsed": {
+      "themes": [
+        {
+          "code": "FDBK",
+          "query_type": "general_info",
+          "tag_id": "customer_feedback"
+        },
+        {
+          "code": "BUG",
+          "query_type": "technical",
+          "tag_id": "bug_reports"
+        },
+        {
+          "code": "FEAT",
+          "query_type": "general_info",
+          "tag_id": "feature_requests"
+        },
+        {
+          "code": "SECTHR",
+          "query_type": "technical",
+          "tag_id": "security_threats"
+        },
+        {
+          "code": "SECINC",
+          "query_type": "technical",
+          "tag_id": "security_incidents"
+        },
+        {
+          "code": "PRIV",
+          "query_type": "procedure_policy",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "code": "OUTAGE",
+          "query_type": "technical",
+          "tag_id": "service_outage"
+        },
+        {
+          "code": "NETW",
+          "query_type": "technical",
+          "tag_id": "network_connectivity"
+        },
+        {
+          "code": "DOCS",
+          "query_type": "general_info",
+          "tag_id": "documentation_training"
+        },
+        {
+          "code": "RECOV",
+          "query_type": "technical",
+          "tag_id": "data_recovery"
+        },
+        {
+          "code": "SALES",
+          "query_type": "general_info",
+          "tag_id": "sales_inquiries"
+        },
+        {
+          "code": "BILL",
+          "query_type": "procedure_policy",
+          "tag_id": "billing_invoices"
+        },
+        {
+          "code": "MKTG",
+          "query_type": "general_info",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "code": "STRAT",
+          "query_type": "general_info",
+          "tag_id": "business_strategy"
+        },
+        {
+          "code": "PROD",
+          "query_type": "general_info",
+          "tag_id": "product_information"
+        },
+        {
+          "code": "HW",
+          "query_type": "technical",
+          "tag_id": "hardware_issues"
+        },
+        {
+          "code": "UPDT",
+          "query_type": "technical",
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "code": "SUPP",
+          "query_type": "technical",
+          "tag_id": "general_support"
+        },
+        {
+          "code": "ACCT",
+          "query_type": "procedure_policy",
+          "tag_id": "account_access"
+        },
+        {
+          "code": "INTEG",
+          "query_type": "technical",
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "code": "ANLY",
+          "query_type": "technical",
+          "tag_id": "analytics_data"
+        },
+        {
+          "code": "INFRA",
+          "query_type": "technical",
+          "tag_id": "infrastructure_performance"
+        }
+      ]
+    }
+  }
+}

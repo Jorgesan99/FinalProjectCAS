@@ -1,0 +1,21 @@
+{
+  "attempted": {
+    "dev": 40,
+    "test": 60
+  },
+  "first_round_pass": 91,
+  "kept": {
+    "dev": 39,
+    "test": 55
+  },
+  "left_out": [
+    "T008509",
+    "T014044",
+    "T014625",
+    "T018563",
+    "T020761",
+    "T021565"
+  ],
+  "regenerated": 3,
+  "requests_kept_share": 0.97
+}

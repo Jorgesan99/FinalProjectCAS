@@ -1,0 +1,341 @@
+{
+  "attempt": 1,
+  "criteria_met": true,
+  "themes": [
+    {
+      "code": "FDBK",
+      "definition": "General feedback, opinions, comments and reviews about the company's products and service experience.",
+      "member_raw_tags": [
+        "feedback"
+      ],
+      "name": "Customer Feedback",
+      "query_type": "general_info",
+      "support": 0.2994,
+      "tag_id": "customer_feedback"
+    },
+    {
+      "code": "BUG",
+      "definition": "Reports of software defects, errors, crashes and conflicts between software components that make a product behave incorrectly.",
+      "member_raw_tags": [
+        "bug",
+        "crash",
+        "error",
+        "software conflict"
+      ],
+      "name": "Bugs and Crashes",
+      "query_type": "technical",
+      "support": 0.2681,
+      "tag_id": "bug_reports"
+    },
+    {
+      "code": "OUTAGE",
+      "definition": "Reports of services being down, interrupted or unavailable.",
+      "member_raw_tags": [
+        "availability",
+        "disruption",
+        "outage"
+      ],
+      "name": "Service Outages and Disruptions",
+      "query_type": "technical",
+      "support": 0.2485,
+      "tag_id": "service_outage"
+    },
+    {
+      "code": "FEAT",
+      "definition": "Requests for new features, functionality or improvements to existing products.",
+      "member_raw_tags": [
+        "feature",
+        "improvement"
+      ],
+      "name": "Feature Requests and Improvements",
+      "query_type": "general_info",
+      "support": 0.2333,
+      "tag_id": "feature_requests"
+    },
+    {
+      "code": "SECTHR",
+      "definition": "Questions and reports about cybersecurity threats such as viruses, malware and vulnerabilities, and about protective measures like firewalls.",
+      "member_raw_tags": [
+        "firewall",
+        "information security",
+        "malware",
+        "security",
+        "virus",
+        "vulnerability"
+      ],
+      "name": "Security Threats and Protection",
+      "query_type": "technical",
+      "support": 0.2303,
+      "tag_id": "security_threats"
+    },
+    {
+      "code": "DOCS",
+      "definition": "Requests for manuals, documentation, how-to guidance, training and best practices.",
+      "member_raw_tags": [
+        "best practices",
+        "documentation",
+        "guidance",
+        "training"
+      ],
+      "name": "Documentation and Training",
+      "query_type": "general_info",
+      "support": 0.2229,
+      "tag_id": "documentation_training"
+    },
+    {
+      "code": "PROD",
+      "definition": "General questions about products, software, SaaS, cloud offerings, platforms and services and what they do.",
+      "member_raw_tags": [
+        "cloud",
+        "digital",
+        "platform",
+        "product",
+        "saas",
+        "service",
+        "software",
+        "technology"
+      ],
+      "name": "Product and Software Information",
+      "query_type": "general_info",
+      "support": 0.1416,
+      "tag_id": "product_information"
+    },
+    {
+      "code": "NETW",
+      "definition": "Problems or questions about network performance, connections and network protocols.",
+      "member_raw_tags": [
+        "connectivity",
+        "network",
+        "protocol"
+      ],
+      "name": "Network and Connectivity",
+      "query_type": "technical",
+      "support": 0.1368,
+      "tag_id": "network_connectivity"
+    },
+    {
+      "code": "SALES",
+      "definition": "Pre-purchase questions, sales leads, quotes, pricing, discounts and cost enquiries.",
+      "member_raw_tags": [
+        "cost",
+        "discount",
+        "lead",
+        "pricing",
+        "sales"
+      ],
+      "name": "Sales and Pricing Inquiries",
+      "query_type": "general_info",
+      "support": 0.1046,
+      "tag_id": "sales_inquiries"
+    },
+    {
+      "code": "RECOV",
+      "definition": "Requests to restore lost data or systems and questions about backups.",
+      "member_raw_tags": [
+        "backup",
+        "recovery"
+      ],
+      "name": "Recovery and Backup",
+      "query_type": "technical",
+      "support": 0.0966,
+      "tag_id": "data_recovery"
+    },
+    {
+      "code": "SUPP",
+      "definition": "Generic requests for help from support, technical assistance and troubleshooting.",
+      "member_raw_tags": [
+        "assistance",
+        "customer support",
+        "support",
+        "technical support",
+        "troubleshooting"
+      ],
+      "name": "General Support and Troubleshooting",
+      "query_type": "technical",
+      "support": 0.0813,
+      "tag_id": "general_support"
+    },
+    {
+      "code": "BILL",
+      "definition": "Questions about invoices, charges, billing discrepancies, subscriptions and financial statements. This theme also includes payments, refunds and returns.",
+      "member_raw_tags": [
+        "billing",
+        "discrepancy",
+        "financial",
+        "invoice",
+        "payment",
+        "refund",
+        "return",
+        "subscription"
+      ],
+      "name": "Billing and Subscriptions",
+      "query_type": "procedure_policy",
+      "support": 0.0605,
+      "tag_id": "billing_invoices"
+    },
+    {
+      "code": "HW",
+      "definition": "Problems and questions about physical devices and their firmware.",
+      "member_raw_tags": [
+        "firmware",
+        "hardware"
+      ],
+      "name": "Hardware and Firmware",
+      "query_type": "technical",
+      "support": 0.0571,
+      "tag_id": "hardware_issues"
+    },
+    {
+      "code": "MKTG",
+      "definition": "Marketing, advertising, social media, content, audience engagement and campaign topics.",
+      "member_raw_tags": [
+        "advertising",
+        "audience",
+        "campaign",
+        "content",
+        "digital marketing",
+        "engagement",
+        "marketing",
+        "promotion",
+        "social media"
+      ],
+      "name": "Marketing and Campaigns",
+      "query_type": "general_info",
+      "support": 0.0505,
+      "tag_id": "marketing_campaigns"
+    },
+    {
+      "code": "STRAT",
+      "definition": "Strategic and business-development topics such as growth, brand building, investment, digital strategy, workflow, project management and staffing.",
+      "member_raw_tags": [
+        "brand",
+        "brand development",
+        "brand expansion",
+        "brand growth",
+        "digital strategy",
+        "employee",
+        "growth",
+        "hr",
+        "investment",
+        "project management",
+        "strategy",
+        "workflow"
+      ],
+      "name": "Business Strategy, Brand and Operations",
+      "query_type": "general_info",
+      "support": 0.048,
+      "tag_id": "business_strategy"
+    },
+    {
+      "code": "UPDT",
+      "definition": "Software updates, patches and scheduled maintenance.",
+      "member_raw_tags": [
+        "maintenance",
+        "software update",
+        "update"
+      ],
+      "name": "Updates and Maintenance",
+      "query_type": "technical",
+      "support": 0.0461,
+      "tag_id": "updates_maintenance"
+    },
+    {
+      "code": "SECINC",
+      "definition": "Reports of data breaches and security incidents, including investigations and the alerts or notifications they trigger.",
+      "member_raw_tags": [
+        "alert",
+        "breach",
+        "data breach",
+        "incident",
+        "investigation",
+        "notification"
+      ],
+      "name": "Breaches and Security Incidents",
+      "query_type": "technical",
+      "support": 0.0439,
+      "tag_id": "security_incidents"
+    },
+    {
+      "code": "INFRA",
+      "definition": "Servers, databases, caching, system configuration, scalability and performance optimization.",
+      "member_raw_tags": [
+        "cache",
+        "configuration",
+        "database",
+        "infrastructure",
+        "optimization",
+        "scalability",
+        "server",
+        "system"
+      ],
+      "name": "Infrastructure and Performance",
+      "query_type": "technical",
+      "support": 0.0436,
+      "tag_id": "infrastructure_performance"
+    },
+    {
+      "code": "INTEG",
+      "definition": "Connecting products with other systems through APIs, data integration and synchronization, and compatibility questions.",
+      "member_raw_tags": [
+        "api",
+        "compatibility",
+        "data integration",
+        "integration",
+        "software compatibility",
+        "synchronization",
+        "system integration"
+      ],
+      "name": "Integration and Compatibility",
+      "query_type": "technical",
+      "support": 0.0399,
+      "tag_id": "integration_compatibility"
+    },
+    {
+      "code": "ACCT",
+      "definition": "Account management, login problems and access permissions.",
+      "member_raw_tags": [
+        "access control",
+        "account",
+        "login"
+      ],
+      "name": "Account and Login Access",
+      "query_type": "procedure_policy",
+      "support": 0.0386,
+      "tag_id": "account_access"
+    },
+    {
+      "code": "PRIV",
+      "definition": "Questions about data protection, privacy, confidentiality, encryption, regulatory compliance and the handling of sensitive healthcare data.",
+      "member_raw_tags": [
+        "compliance",
+        "confidentiality",
+        "data privacy",
+        "data protection",
+        "encryption",
+        "healthcare",
+        "hospital",
+        "integrity",
+        "medical data",
+        "privacy"
+      ],
+      "name": "Privacy, Compliance and Healthcare Data",
+      "query_type": "procedure_policy",
+      "support": 0.0354,
+      "tag_id": "privacy_compliance"
+    },
+    {
+      "code": "ANLY",
+      "definition": "Questions about analytics, reporting, data insights and algorithms.",
+      "member_raw_tags": [
+        "algorithm",
+        "analytics",
+        "data",
+        "data analytics"
+      ],
+      "name": "Analytics and Data",
+      "query_type": "technical",
+      "support": 0.0306,
+      "tag_id": "analytics_data"
+    }
+  ]
+}

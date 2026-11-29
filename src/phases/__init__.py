@@ -1,0 +1,12 @@
+"""Phase registry: each phase module exposes `steps()` returning its ordered list of steps."""
+from __future__ import annotations
+
+import importlib
+
+IMPLEMENTED = {0: "src.phases.phase00", 1: "src.phases.phase01"}
+
+
+def get_steps(phase: int):
+    if phase not in IMPLEMENTED:
+        raise NotImplementedError(f"phase {phase} is not implemented yet")
+    return importlib.import_module(IMPLEMENTED[phase]).steps()

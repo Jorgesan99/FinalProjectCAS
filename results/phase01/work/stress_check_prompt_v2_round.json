@@ -1,0 +1,959 @@
+{
+  "T000180": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T000277": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T000673": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T001236": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T001419": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": true,
+      "problems": [
+        "Invents earlier contact or delays not in the original: \"tired of waiting around for basic information\" and \"another round of pointless delays\" imply previous requests and waiting."
+      ]
+    }
+  },
+  "T001445": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T001491": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T001837": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T002271": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": true,
+      "problems": [
+        "Invents earlier contact: the subject line \"Why Am I Having To Chase You On This?\" implies previous follow-ups that the original does not mention",
+        "Adds \"don't bother sending me the basic checklist\", a new demand not present in the original, beyond tone markers",
+        "Says \"unauthorized access has been detected\" and \"I have already run system scans\" correctly, but \"expected someone on your end to be on top of this already\" implies prior notification to support that is not in the original"
+      ]
+    }
+  },
+  "T002352": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T003208": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T003547": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T003562": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": true,
+      "problems": [
+        "Invents an earlier contact: \"I am tired of having to say this\" and \"why is this still being ignored\" imply the issue was raised before, which the original does not state."
+      ]
+    }
+  },
+  "T003703": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T004102": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T004285": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": true,
+      "problems": [
+        "Invents an earlier contact: \"I expect a real answer this time, not a vague canned reply\" implies the customer got a previous canned response, which the original never mentions."
+      ]
+    }
+  },
+  "T005063": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": true,
+      "problems": [
+        "The subject line 'Answer Me Properly This Time' implies an earlier contact where the customer got an unsatisfactory answer, and the original mentions no such contact.",
+        "'The usual runaround' also suggests previous bad interactions that the original does not mention."
+      ]
+    }
+  },
+  "T005553": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": true,
+      "problems": [
+        "Invents earlier contact: \"another round of vague, useless replies\" and \"Runaround\" imply previous unhelpful exchanges with support that the original does not mention."
+      ]
+    }
+  },
+  "T005686": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T005761": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T006416": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T007482": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T007921": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T008045": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": true,
+      "problems": [
+        "Invents an earlier contact or prior waiting: the title 'Why Am I Still Chasing This?' and 'waiting politely' imply the customer had already followed up, which the original does not say."
+      ]
+    }
+  },
+  "T008154": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T008400": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": true,
+      "problems": [
+        "The subject line \"answer this time, please\" implies an earlier unanswered contact, which the original does not mention. This is an invented earlier contact."
+      ]
+    }
+  },
+  "T008477": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T008509": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T008674": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T008797": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T008834": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": true,
+      "problems": [
+        "Title says \"I Expect a Real Answer This Time\" and the body says \"instead of making me chase you for it\", which imply earlier contact or earlier unanswered attempts that the original never mentions"
+      ]
+    }
+  },
+  "T008843": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T009025": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T009506": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T009668": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": true,
+      "problems": [
+        "Invents earlier contact: \"I am sick of having to ask for this\" implies the customer has already asked repeatedly, which the original does not state."
+      ]
+    }
+  },
+  "T010088": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T010807": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T010929": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T011000": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T011476": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T011763": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T011773": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T012035": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T012068": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T012111": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T012646": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T012805": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T013358": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T013727": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T014044": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T014625": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new substantive request: asking support to explain what is going wrong, although the original makes no request and already states the causes",
+        "Invents an earlier promise or event: \"the increase in brand engagement I was told to expect\""
+      ]
+    }
+  },
+  "T014893": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T015088": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Invents an earlier contact: \"actually read it this time\" implies previous ignored requests that the original does not mention",
+        "Adds a new substantive demand: \"say so now\" asks support to state whether they can do it, which goes beyond a tone marker"
+      ]
+    }
+  },
+  "T015160": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T015599": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new substantive request: asking for a clear explanation of how an update could cause this, which the original does not contain",
+        "Invents earlier events with 'Once again your latest update has broken something', implying previous update failures not in the original"
+      ]
+    }
+  },
+  "T015626": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T016040": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T016186": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": true,
+      "problems": [
+        "Invents the fact that the tool is a paid product (\"a paid tool\"), which the original never states."
+      ]
+    }
+  },
+  "T016231": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T016748": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T017303": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T017458": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T017663": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T018132": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T018281": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": true,
+      "problems": [
+        "Invents earlier contact: \"another round of vague excuses\" implies the company already gave vague excuses in earlier exchanges, which the original does not mention."
+      ]
+    }
+  },
+  "T018563": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": true,
+      "problems": [
+        "Invents an earlier contact: \"not another round of useless generic advice\" implies support already gave generic advice, which the original never mentions."
+      ]
+    }
+  },
+  "T018596": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T018724": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T018738": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": false,
+      "problems": [
+        "Adds new substantive requests not in the original: asking support to identify the cause of the delays and to say what they plan to do about it, plus a demand to fix it"
+      ]
+    }
+  },
+  "T018765": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T018912": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T020071": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T020761": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T020771": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": true,
+      "problems": [
+        "Invents an earlier contact/event: the title 'I Expect a Straight Answer This Time' and 'not after days of silence' imply a previous inquiry or earlier unanswered contact that the original does not mention"
+      ]
+    }
+  },
+  "T021565": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T021857": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T021996": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T022447": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T022453": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T022568": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T022744": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": true,
+      "problems": [
+        "Invents an earlier contact: \"once again\" and \"should have been handled without me having to ask\" imply a previous request that the original does not mention.",
+        "Asks for a concrete explanation of how the company plans to strengthen security, which goes slightly beyond the original request. This is borderline, since it can be read as a demand for a fast answer."
+      ]
+    }
+  },
+  "T022846": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T023298": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T023319": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": true,
+      "problems": [
+        "Implies an earlier support contact that the original does not mention (\"more than I can say for the support I have gotten so far\", \"Not Excuses\")."
+      ]
+    }
+  },
+  "T023960": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": true,
+      "problems": [
+        "Invents an earlier contact: \"I am writing yet again\" and \"without making me chase for it\" imply previous unanswered messages that the original does not mention."
+      ]
+    }
+  },
+  "T023996": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T024280": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T024373": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T024598": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T024874": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T025169": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T025325": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T025631": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T025703": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T026214": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": true,
+      "problems": [
+        "Invents earlier contact: the subject line \"This Time\" and the phrase \"the usual runaround\" imply previous unsatisfactory interactions that the original does not mention."
+      ]
+    }
+  },
+  "T027134": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new request that support confirm whether server overload during peak hours is the cause, which the original did not ask for"
+      ]
+    }
+  },
+  "T027215": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T027341": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": true,
+      "problems": [
+        "The phrase \"actually respond this time\" invents an earlier contact in which the customer was ignored, and the original mentions no such contact."
+      ]
+    }
+  },
+  "T027531": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": true,
+      "problems": [
+        "Invents earlier contact: \"another useless canned reply\" and \"Maybe someone there can finally pay attention\" imply the customer already got canned replies, which the original never mentions."
+      ]
+    }
+  },
+  "T028437": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  }
+}

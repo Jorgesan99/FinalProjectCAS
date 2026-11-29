@@ -1,0 +1,9 @@
+# Cost model assumptions (Phase 8). Each value is an assumption with its sensitivity range.
+# cost per email = API cost + (1 - automatic-sending share) x review minutes x hourly rate
+#                  + (1 - acceptable rate) x correction minutes x hourly rate
+
+review_minutes: {default: 1.0, range: [0.5, 3.0]}
+correction_minutes: {default: 4.0, range: [2.0, 10.0]}
+hourly_rate_chf: {default: 50.0, range: [30.0, 90.0]}
+usd_per_chf: null                     # filled with the exchange rate and its date in Phase 8
+fixed_costs_amortised_per: 1000       # emails

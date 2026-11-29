@@ -1,0 +1,122 @@
+{
+  "measured": {
+    "cached_share": {
+      "anthropic_batch": 0.9864,
+      "openai_batch": 0.0,
+      "openai_flex": 0.9824
+    },
+    "resolved": {
+      "bulk_label": "claude-haiku-5-5",
+      "classification": "per configuration",
+      "gen_small_gpt4": "gpt-4.1-mini-2025-04-14",
+      "gen_small_gpt5": "gpt-5.4-mini-2026-03-17",
+      "gen_small_gpt6": "gpt-6-luna",
+      "gen_strong": "gpt-6-sol",
+      "reviewer": "claude-haiku-5-5",
+      "reviewer_secondary": "claude-opus-5-5",
+      "utility": "claude-sonnet-5-5"
+    },
+    "spend_usd": {
+      "anthropic": 0.00252561,
+      "openai": 0.00231223
+    }
+  },
+  "notes": [],
+  "phase": 0,
+  "run_id": "p0-20261128T2238-76b4",
+  "status": "pass",
+  "tests": {
+    "test_batch_chunking": {
+      "file": "tests.phase00.test_phase00",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_budget_guard": {
+      "file": "tests.phase00.test_phase00",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_cache": {
+      "file": "tests.phase00.test_phase00",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_cost": {
+      "file": "tests.phase00.test_phase00",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_distinct_models": {
+      "file": "tests.phase00.test_phase00",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_download": {
+      "file": "tests.phase00.test_phase00",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_imports": {
+      "file": "tests.phase00.test_phase00",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_limits_and_probe": {
+      "file": "tests.phase00.test_phase00",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_live_ping": {
+      "file": "tests.phase00.test_phase00",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_llm_mock": {
+      "file": "tests.phase00.test_phase00",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_memoria": {
+      "file": "tests.phase00.test_phase00",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_memoria_build": {
+      "file": "tests.phase00.test_phase00",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_no_delete_io": {
+      "file": "tests.phase00.test_phase00",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_prices_complete": {
+      "file": "tests.phase00.test_phase00",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_provider_routing": {
+      "file": "tests.phase00.test_phase00",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_replay_mode": {
+      "file": "tests.phase00.test_phase00",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_runner": {
+      "file": "tests.phase00.test_phase00",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_secret_scan": {
+      "file": "tests.phase00.test_phase00",
+      "message": "",
+      "outcome": "passed"
+    }
+  },
+  "thresholds": {},
+  "written": "2026-11-28T22:38:37Z"
+}

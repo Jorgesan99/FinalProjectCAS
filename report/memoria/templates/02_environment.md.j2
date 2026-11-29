@@ -1,0 +1,103 @@
+# 2. Environment and reproducibility
+
+## Objective
+
+Phase 0 builds an environment that every later phase can rely on: the folder structure, a pinned Python environment, the configuration files, a single wrapper for every model call with a response cache and cost control, a resumable step runner, file handling that never deletes, the resolved models with their account limits, the measured prompt-caching behaviour, and the pipeline that builds this memoria.
+
+## Execution environment
+
+The code runs in the Linux shell of the author's PC (Python {{ environment.python }}), against the project folder. The virtual environment lives in the VM home, outside the project folder, and is rebuilt at the start of each session from a wheelhouse of the {{ environment.packages | length }} top-level packages and their pinned dependencies (`requirements.txt`, `vendor/wheels/`), installed offline. The environment hash is `{{ environment.env_hash }}`; every CLI call checks it and rebuilds the environment if it is missing.
+
+Each shell call lasts at most 180 seconds and a process started in the background does not outlive its call, so every long job is split into resumable steps: one `run` call advances a phase for at most {{ experiments.run.max_seconds }} seconds and exits with a status. A scheduled task calls the CLI every {{ experiments.run.scheduler_interval_minutes }} minutes; each scheduled run verifies the completed phases, continues the phase in progress or starts the next one, builds this memoria and commits the changes.
+
+## Execution model
+
+Each phase is an ordered list of named steps with declared inputs, outputs and dependencies. A step is `local` (pure code), `sync_llm` (Flex or standard calls, concurrent with a limit of {{ experiments.llm.sync_concurrency }}, checkpointed) or `batch_llm` (OpenAI Batch API or Anthropic Message Batches, as submit, poll and collect). The state of every step is stored in `results/state/phaseNN.json`; a completed step is skipped, a partial step resumes from its checkpoint, and a submitted batch is never re-submitted, only polled and collected. A batch rejected for queue size is halved and re-submitted (at most {{ experiments.llm.batch_max_halvings }} times); after {{ experiments.llm.flex_to_batch_after }} consecutive "resource unavailable" responses in Flex, a step switches to the Batch API.
+
+## File handling
+
+Outputs are new files or files overwritten in place: nothing is deleted, renamed over or moved inside the project folder. SQLite databases use journal mode PERSIST, and the tools that create lock or temporary files (pandoc, LibreOffice, pytest, matplotlib) run in a scratch directory outside the project folder, with their results copied in.
+
+## Model wrapper, roles and providers
+
+Every model call goes through `src/llm.py`. Generation and classification (the system under test) go to OpenAI GPT models; review and utility tasks go to Anthropic Claude models. Phase 0 resolved each role in table order, with distinct models for the generation roles:
+
+| Role | Provider | Resolved model | Candidates |
+|---|---|---|---|
+{% for role, spec in models.roles.items() %}
+| {{ role }} | {{ spec.provider }} | {% if role in models.resolved %}{{ models.resolved[role].snapshot }}{% else %}not resolved{% endif %} | {{ spec.candidates | join(", ") if spec.candidates else "per configuration" }} |
+{% endfor %}
+
+{% if resolved.decisions %}
+Resolution decisions:
+
+{% for d in resolved.decisions %}
+- {{ d }}
+{% endfor %}
+{% else %}
+Every role resolved to its default model.
+{% endif %}
+
+Each resolved model answered a minimal structured call (prompt `ping_v1`). The account limits were read from the rate-limit headers of those responses:
+
+| Model | Requests per minute | Tokens per minute |
+|---|---|---|
+{% for m, l in models.limits.items() %}
+| {{ m }} | {{ l.requests_per_minute if l.requests_per_minute is not none else "not reported" }} | {{ l.tokens_per_minute if l.tokens_per_minute is not none else "not reported" }} |
+{% endfor %}
+
+Flex processing support of the resolved OpenAI models: {% for m, v in flex.items() %}{{ m }} {{ "supported" if v.flex else "not supported" }}{{ "; " if not loop.last else "." }}{% endfor %} Models without Flex use the Batch API for non-interactive calls.
+
+## Prompt caching
+
+The static part of every prompt comes first, so repeated prefixes are served from the providers' prompt caches. For each processing mode, three requests sharing a prefix of about {{ experiments.probe.prefix_tokens }} tokens measured the share of input tokens read from the cache in the second and third requests:
+
+| Processing mode | Model | Input tokens | Cached tokens | Cached share (repeats) |
+|---|---|---|---|---|
+{% for mode, d in probe.items() %}
+{% if d.used %}
+| {{ mode }} | {{ d.model }} | {{ d.input_tokens | join(" / ") }} | {{ d.cached_tokens | join(" / ") }} | {{ d.cached_share_repeat | pct }} |
+{% else %}
+| {{ mode }} | not used | - | - | - |
+{% endif %}
+{% endfor %}
+
+{% for mode, d in probe.items() if d.used %}
+{% if d.cached_share_repeat < 0.5 %}
+In {{ mode }}, most repeated prefix tokens were not served from the cache, so the cost projections for this mode assume a cached share of {{ d.cached_share_repeat | pct }}.
+{% endif %}
+{% endfor %}
+These shares are stored in `configs/prices.yaml` and used by every cost projection.
+
+## Prices and budget
+
+Costs are computed from the documented prices in `configs/prices.yaml` (USD per million tokens, from the official pricing pages):
+
+| Model | Input | Cached input | Output | Batch / Flex multiplier | Source date |
+|---|---|---|---|---|---|
+{% for m, p in prices.models.items() if p.verified %}
+| {{ m }} | {{ "%.3f" | format(p.input) }} | {{ "%.3f" | format(p.cached_input) }} | {{ "%.2f" | format(p.output) }} | {{ p.batch_multiplier }}{% if p.flex_multiplier is defined %} / {{ p.flex_multiplier }}{% endif %} | {{ p.date }} |
+{% endfor %}
+
+A budget guard refuses any call whose projected cost would push spend over its cap: USD {{ experiments.budget.openai_cap_usd }} for OpenAI (generation and classification) and USD {{ experiments.budget.anthropic_cap_usd_per_month }} per month for Anthropic (reviews and utility tasks). Spend so far: OpenAI USD {{ spend.openai | usd }}, Anthropic USD {{ spend.anthropic | usd }}.
+
+## Run modes and response cache
+
+In `live` mode the wrapper calls the APIs and stores every response in `results/cache/cache.sqlite`; in `replay` mode it never calls an API (a missing cache entry is an error) and every non-LLM step is recomputed. The cache key is the SHA-256 of the provider, model snapshot, prompt version, hash of the rendered input, parameters and `sample_index`, so a deliberate repetition (`sample_index` 1, 2, ...) is a real call. Every call is written to `results/logs/calls.jsonl` with its tokens, cost, latency and processing mode; keys never appear in logs, only a masked fingerprint. Run manifests in `results/manifests/` record the inputs and outputs of each run with content hashes, so a third party can verify every result offline.
+
+## Gates and test lock
+
+Each phase ends with its validation tests and writes `results/gates/phaseNN.json` with status pass, degraded or fail; a phase starts only when every earlier gate is pass or degraded. The test emails can only be read through one guarded loader, in Phase 7, after every earlier gate and the pre-registered analysis plan; every access is logged.
+
+## Dataset and tools
+
+{% set ok = download.values() | selectattr("sha256_ok") | list | length %}
+The raw dataset (Customer Support Tickets, pinned revision) is downloaded by `src/data/download.py` and verified against the SHA-256 checksums in `SOURCE.md`: {{ ok }} of {{ download | length }} files match. Tools: pandoc {{ "available" if tools.pandoc else "missing" }}, LibreOffice {{ "available" if tools.libreoffice else "missing" }}, Graphviz {{ "available" if tools.graphviz else "missing" }}; diagrams use {{ tools.diagrams }}.
+
+## Version control
+
+The project folder is a git repository (branch `main`, the author's identity) with one commit per scheduled run that changed files, pushed to the author's private GitHub repository. The access token reaches git at run time through a credential helper that reads an environment variable loaded from `.env`; it is never written to a file. Before every commit and push, a secret scan checks the staged files and the commits for OpenAI, Anthropic and GitHub key patterns and for the literal values of the secret variables. Git deletes its own lock files, so it runs only in sessions where deletion is allowed; between syncs, the changed files are listed in `results/state/git_pending.json`.
+
+## Validation
+
+The Phase 0 gate requires every test to pass: imports, the wrapper with a mocked client (JSON parsing, rejection of invalid output, retries), the cache (an identical call makes no request; `sample_index = 1` makes a new one), cost computation, the budget guard, replay mode without network, provider routing, distinct generation models, the runner (time-boxed exit and resume; a batch step waits and is collected without re-submission), file handling with deletion patched to fail, batch chunking with halving, live pings, limits and caching shares, complete prices, the dataset checksums and this memoria.

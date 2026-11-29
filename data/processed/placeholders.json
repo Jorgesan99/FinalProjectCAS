@@ -1,0 +1,15 @@
+{
+  "occurrences": {
+    "[ACCOUNT_NUMBER]": 39,
+    "[EMAIL]": 2,
+    "[NAME]": 8,
+    "[PHONE_NUMBER]": 180
+  },
+  "rule": "angle-bracket placeholders such as <name> or <acc_num> become canonical tokens in square brackets",
+  "tokens": [
+    "[ACCOUNT_NUMBER]",
+    "[EMAIL]",
+    "[NAME]",
+    "[PHONE_NUMBER]"
+  ]
+}

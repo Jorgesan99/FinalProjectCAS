@@ -1,0 +1,56 @@
+# Appendix A. Appendices
+
+## A.1 Configuration snapshot
+
+| Setting | Value |
+|---|---|
+| Global seed | {{ experiments.seeds.global }} |
+| OpenAI budget cap (USD) | {{ experiments.budget.openai_cap_usd }} |
+| Anthropic budget cap (USD per month) | {{ experiments.budget.anthropic_cap_usd_per_month }} |
+| Maximum seconds per `run` call | {{ experiments.run.max_seconds }} |
+| Concurrency of synchronous calls | {{ experiments.llm.sync_concurrency }} |
+| Test hold-out share | {{ experiments.data.test_holdout_share | pct(0) }} |
+| Development set (dev-A / dev-B) | {{ experiments.data.dev_size }} ({{ experiments.data.dev_a_size }} / {{ experiments.data.dev_b_size }}) |
+| Maximum layer revisions | {{ experiments.iterations.layer_revision_max }} |
+
+## A.2 Prompt templates
+
+{% if prompts %}
+{% for p in prompts %}
+- `{{ p }}`
+{% endfor %}
+{% else %}
+No prompt templates yet.
+{% endif %}
+
+## A.3 Gate summary
+
+| Phase | Gate status |
+|---|---|
+{% for g in gates %}
+| {{ g.phase }} | {{ g.status }} |
+{% endfor %}
+
+## A.4 Model roles and usage
+
+{% if usage %}
+| Provider | Role | Model | Calls | Input tokens | Output tokens | Cost (USD) |
+|---|---|---|---|---|---|---|
+{% for u in usage %}
+| {{ u.provider }} | {{ u.role }} | {{ u.model }} | {{ u.calls }} | {{ u.tokens_in | num }} | {{ u.tokens_out | num }} | {{ u.cost_usd | usd }} |
+{% endfor %}
+{% else %}
+No model calls yet.
+{% endif %}
+
+## A.5 Glossary
+
+| Term | Meaning |
+|---|---|
+| Technical document | The simulated company's internal documentation, frozen and given whole to every configuration except D0-6L |
+| Structured response layer | Question-and-answer entries, response guidelines and forms, given only to the A and F configurations; it adds no facts |
+| D / A / F configurations | Document only / architecture (classification and routed layer) / whole layer without classification |
+| Gate | The validation result of a phase: pass, degraded or fail |
+| Replay mode | Re-running the pipeline offline from the response cache, reproducing every content hash |
+| JIS | Judge-independent score: the share of applicable deterministic checks passed |
+| Acceptable | `overall` and `factual_accuracy` at least 4 and no critical error |

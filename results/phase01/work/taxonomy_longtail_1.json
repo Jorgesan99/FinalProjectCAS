@@ -1,0 +1,2512 @@
+{
+  "chunk_000": {
+    "ok": true,
+    "parsed": {
+      "mappings": [
+        {
+          "raw_tag": "patient data",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "seo",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "cyber threat",
+          "tag_id": "security_threats"
+        },
+        {
+          "raw_tag": "data analysis",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "effectiveness",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "unauthorized access",
+          "tag_id": "security_incidents"
+        },
+        {
+          "raw_tag": "branding",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "data integrity",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "deployment",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "efficiency",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "hospital system",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "risk",
+          "tag_id": "security_threats"
+        },
+        {
+          "raw_tag": "visibility",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "access management",
+          "tag_id": "account_access"
+        },
+        {
+          "raw_tag": "customer service",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "data management",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "decision making",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "enhancement",
+          "tag_id": "feature_requests"
+        },
+        {
+          "raw_tag": "online presence",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "system update",
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "raw_tag": "application",
+          "tag_id": "product_information"
+        },
+        {
+          "raw_tag": "brand visibility",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "collaboration",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "data synchronization",
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "raw_tag": "inquiry",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "monitoring",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "online visibility",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "urgent",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "agency",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "authentication",
+          "tag_id": "account_access"
+        },
+        {
+          "raw_tag": "data processing",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "finance",
+          "tag_id": "billing_invoices"
+        },
+        {
+          "raw_tag": "implementation",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "productivity",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "sensitive data",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "software integration",
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "raw_tag": "stability",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "system issue",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "user experience",
+          "tag_id": "customer_feedback"
+        },
+        {
+          "raw_tag": "business",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "business growth",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "data discrepancy",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "delay",
+          "tag_id": "service_outage"
+        },
+        {
+          "raw_tag": "digital campaign",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "erp",
+          "tag_id": "product_information"
+        },
+        {
+          "raw_tag": "audit",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "best practice",
+          "tag_id": "documentation_training"
+        },
+        {
+          "raw_tag": "business development",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "campaign management",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "data security",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "machine learning",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "server overload",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "threat",
+          "tag_id": "security_threats"
+        },
+        {
+          "raw_tag": "access",
+          "tag_id": "account_access"
+        },
+        {
+          "raw_tag": "brand awareness",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "budget",
+          "tag_id": "sales_inquiries"
+        },
+        {
+          "raw_tag": "content creation",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "creative",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "digital tools",
+          "tag_id": "product_information"
+        },
+        {
+          "raw_tag": "driver",
+          "tag_id": "hardware_issues"
+        },
+        {
+          "raw_tag": "information",
+          "tag_id": "product_information"
+        },
+        {
+          "raw_tag": "innovation",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "insight",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "payment gateway",
+          "tag_id": "payments_refunds"
+        },
+        {
+          "raw_tag": "phishing",
+          "tag_id": "security_threats"
+        },
+        {
+          "raw_tag": "protection",
+          "tag_id": "security_threats"
+        },
+        {
+          "raw_tag": "protocols",
+          "tag_id": "network_connectivity"
+        },
+        {
+          "raw_tag": "real time",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "system security",
+          "tag_id": "security_threats"
+        },
+        {
+          "raw_tag": "tutorial",
+          "tag_id": "documentation_training"
+        },
+        {
+          "raw_tag": "accuracy",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "analysis",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "automation",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "case study",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "customer",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "device",
+          "tag_id": "hardware_issues"
+        },
+        {
+          "raw_tag": "patient information",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "replacement",
+          "tag_id": "payments_refunds"
+        },
+        {
+          "raw_tag": "sensitive information",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "system cache",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "upgrade",
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "raw_tag": "browser",
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "raw_tag": "conflict",
+          "tag_id": "bug_reports"
+        },
+        {
+          "raw_tag": "content development",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "critical",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "customization",
+          "tag_id": "feature_requests"
+        },
+        {
+          "raw_tag": "data access",
+          "tag_id": "account_access"
+        },
+        {
+          "raw_tag": "dataprotection",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "development",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "license",
+          "tag_id": "billing_invoices"
+        },
+        {
+          "raw_tag": "medical records",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "microservice",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "outdated security",
+          "tag_id": "security_threats"
+        },
+        {
+          "raw_tag": "patient privacy",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "project",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "reboot",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "resource",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "review",
+          "tag_id": "customer_feedback"
+        },
+        {
+          "raw_tag": "risk management",
+          "tag_id": "security_threats"
+        },
+        {
+          "raw_tag": "system integrity",
+          "tag_id": "security_threats"
+        },
+        {
+          "raw_tag": "system overload",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "system reboot",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "tool",
+          "tag_id": "product_information"
+        },
+        {
+          "raw_tag": "transaction",
+          "tag_id": "payments_refunds"
+        },
+        {
+          "raw_tag": "visualization",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "vpn",
+          "tag_id": "network_connectivity"
+        },
+        {
+          "raw_tag": "advice",
+          "tag_id": "documentation_training"
+        },
+        {
+          "raw_tag": "audio",
+          "tag_id": "hardware_issues"
+        },
+        {
+          "raw_tag": "brand management",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "business expansion",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "consulting",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "content marketing",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "coordination",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "customer engagement",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "customer interaction",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "dashboard",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "data availability",
+          "tag_id": "service_outage"
+        },
+        {
+          "raw_tag": "diagnostics",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "digital transformation",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "email",
+          "tag_id": "other"
+        }
+      ]
+    }
+  },
+  "chunk_001": {
+    "ok": true,
+    "parsed": {
+      "mappings": [
+        {
+          "raw_tag": "gateway",
+          "tag_id": "network_connectivity"
+        },
+        {
+          "raw_tag": "hipaa",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "hospital infrastructure",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "instruction",
+          "tag_id": "documentation_training"
+        },
+        {
+          "raw_tag": "investment strategy",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "load balancing",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "memory",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "order",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "password",
+          "tag_id": "account_access"
+        },
+        {
+          "raw_tag": "patch",
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "raw_tag": "planning",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "process",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "reconciliation",
+          "tag_id": "billing_invoices"
+        },
+        {
+          "raw_tag": "regulation",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "reliability",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "setup",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "technical issue",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "traffic",
+          "tag_id": "network_connectivity"
+        },
+        {
+          "raw_tag": "website",
+          "tag_id": "product_information"
+        },
+        {
+          "raw_tag": "adjustment",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "antivirus",
+          "tag_id": "security_threats"
+        },
+        {
+          "raw_tag": "application issue",
+          "tag_id": "bug_reports"
+        },
+        {
+          "raw_tag": "campaign effectiveness",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "cloud native",
+          "tag_id": "product_information"
+        },
+        {
+          "raw_tag": "communication",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "correction",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "credential",
+          "tag_id": "account_access"
+        },
+        {
+          "raw_tag": "crm",
+          "tag_id": "product_information"
+        },
+        {
+          "raw_tag": "customer experience",
+          "tag_id": "customer_feedback"
+        },
+        {
+          "raw_tag": "cyber attack",
+          "tag_id": "security_incidents"
+        },
+        {
+          "raw_tag": "cyberattack",
+          "tag_id": "security_incidents"
+        },
+        {
+          "raw_tag": "data inconsistency",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "decision",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "digital platform",
+          "tag_id": "product_information"
+        },
+        {
+          "raw_tag": "document",
+          "tag_id": "documentation_training"
+        },
+        {
+          "raw_tag": "email marketing",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "exchange",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "financial institution",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "hospital systems",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "installation",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "load",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "management",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "market trend",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "messaging",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "model",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "operation",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "organization",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "outdated software",
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "raw_tag": "outreach",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "plugin",
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "raw_tag": "policy",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "postgresql",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "regulations",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "report",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "response",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "root cause",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "security measures",
+          "tag_id": "security_threats"
+        },
+        {
+          "raw_tag": "server synchronization",
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "raw_tag": "social media management",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "software issue",
+          "tag_id": "bug_reports"
+        },
+        {
+          "raw_tag": "system problem",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "testing",
+          "tag_id": "bug_reports"
+        },
+        {
+          "raw_tag": "trend",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "urgency",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "website traffic",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "adobe",
+          "tag_id": "product_information"
+        },
+        {
+          "raw_tag": "android",
+          "tag_id": "product_information"
+        },
+        {
+          "raw_tag": "assessment",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "audience mismatch",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "audience segmentation",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "auditing",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "authorization",
+          "tag_id": "account_access"
+        },
+        {
+          "raw_tag": "awareness",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "backend",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "brand engagement",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "cache issue",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "campaigns",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "capacity",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "certification",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "change",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "cloud infrastructure",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "competition",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "connection",
+          "tag_id": "network_connectivity"
+        },
+        {
+          "raw_tag": "container",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "content issue",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "cost breakdown",
+          "tag_id": "sales_inquiries"
+        },
+        {
+          "raw_tag": "critical issue",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "cybersecurity",
+          "tag_id": "security_threats"
+        },
+        {
+          "raw_tag": "data encryption",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "data exposure",
+          "tag_id": "security_incidents"
+        },
+        {
+          "raw_tag": "data quality",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "data regulation",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "decision support",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "diagnostic",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "digital campaigns",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "digital growth",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "digital presence",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "digital tactics",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "electronics",
+          "tag_id": "hardware_issues"
+        },
+        {
+          "raw_tag": "equipment",
+          "tag_id": "hardware_issues"
+        },
+        {
+          "raw_tag": "expansion",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "failure",
+          "tag_id": "service_outage"
+        },
+        {
+          "raw_tag": "financial organization",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "flexibility",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "free trial",
+          "tag_id": "sales_inquiries"
+        },
+        {
+          "raw_tag": "gcp",
+          "tag_id": "product_information"
+        },
+        {
+          "raw_tag": "guide",
+          "tag_id": "documentation_training"
+        },
+        {
+          "raw_tag": "hospital it",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "inaccuracy",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "insights",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "investment strategies",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "kubernetes",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "large dataset",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "log",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "long term commitment",
+          "tag_id": "billing_invoices"
+        },
+        {
+          "raw_tag": "malfunction",
+          "tag_id": "hardware_issues"
+        },
+        {
+          "raw_tag": "market",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "marketing agency",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "medical information",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "memory leak",
+          "tag_id": "bug_reports"
+        }
+      ]
+    }
+  },
+  "chunk_002": {
+    "ok": true,
+    "parsed": {
+      "mappings": [
+        {
+          "raw_tag": "microservices",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "modeling",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "online",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "outcome",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "outdated",
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "raw_tag": "outdated version",
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "raw_tag": "outlook",
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "raw_tag": "patient confidentiality",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "platform integration",
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "raw_tag": "procedure",
+          "tag_id": "documentation_training"
+        },
+        {
+          "raw_tag": "python",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "query",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "reporting",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "request",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "resource allocation",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "resources",
+          "tag_id": "documentation_training"
+        },
+        {
+          "raw_tag": "restart",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "router",
+          "tag_id": "network_connectivity"
+        },
+        {
+          "raw_tag": "salesforce",
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "raw_tag": "sap erp",
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "raw_tag": "security protocol",
+          "tag_id": "security_threats"
+        },
+        {
+          "raw_tag": "sensitive",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "setup fee",
+          "tag_id": "billing_invoices"
+        },
+        {
+          "raw_tag": "smart home",
+          "tag_id": "hardware_issues"
+        },
+        {
+          "raw_tag": "software development kit",
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "raw_tag": "solution",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "speed",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "swap",
+          "tag_id": "hardware_issues"
+        },
+        {
+          "raw_tag": "system check",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "system conflict",
+          "tag_id": "bug_reports"
+        },
+        {
+          "raw_tag": "system error",
+          "tag_id": "bug_reports"
+        },
+        {
+          "raw_tag": "system failure",
+          "tag_id": "service_outage"
+        },
+        {
+          "raw_tag": "system requirements",
+          "tag_id": "product_information"
+        },
+        {
+          "raw_tag": "system restart",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "system scan",
+          "tag_id": "security_threats"
+        },
+        {
+          "raw_tag": "system upgrade",
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "raw_tag": "target audience",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "team",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "technical difficulty",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "technical problem",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "tools",
+          "tag_id": "product_information"
+        },
+        {
+          "raw_tag": "trial",
+          "tag_id": "sales_inquiries"
+        },
+        {
+          "raw_tag": "usability",
+          "tag_id": "feature_requests"
+        },
+        {
+          "raw_tag": "usage",
+          "tag_id": "documentation_training"
+        },
+        {
+          "raw_tag": "user interface",
+          "tag_id": "feature_requests"
+        },
+        {
+          "raw_tag": "validation",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "windows",
+          "tag_id": "product_information"
+        },
+        {
+          "raw_tag": "access log",
+          "tag_id": "security_incidents"
+        },
+        {
+          "raw_tag": "access restriction",
+          "tag_id": "account_access"
+        },
+        {
+          "raw_tag": "accessibility",
+          "tag_id": "feature_requests"
+        },
+        {
+          "raw_tag": "accessmanagement",
+          "tag_id": "account_access"
+        },
+        {
+          "raw_tag": "accounting",
+          "tag_id": "billing_invoices"
+        },
+        {
+          "raw_tag": "ad spend",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "advertisement",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "agile",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "ai",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "algorithm update",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "analytics platform",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "api integration",
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "raw_tag": "app issue",
+          "tag_id": "bug_reports"
+        },
+        {
+          "raw_tag": "approach",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "attack",
+          "tag_id": "security_threats"
+        },
+        {
+          "raw_tag": "audience insights",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "audio editing",
+          "tag_id": "product_information"
+        },
+        {
+          "raw_tag": "aws",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "behavior",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "brand campaigns",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "brand messaging",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "budget reallocation",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "bulk purchase",
+          "tag_id": "sales_inquiries"
+        },
+        {
+          "raw_tag": "business analysis",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "business improvement",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "business information",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "business objectives",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "business process",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "business strategy",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "caching",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "campaign performance",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "cancellation",
+          "tag_id": "billing_invoices"
+        },
+        {
+          "raw_tag": "challenge",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "clarification",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "client support",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "cloud platform",
+          "tag_id": "product_information"
+        },
+        {
+          "raw_tag": "code",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "community",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "competitive edge",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "compromise",
+          "tag_id": "security_incidents"
+        },
+        {
+          "raw_tag": "confidential data",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "connection issue",
+          "tag_id": "network_connectivity"
+        },
+        {
+          "raw_tag": "consultation",
+          "tag_id": "sales_inquiries"
+        },
+        {
+          "raw_tag": "container services",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "content management",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "content strategy",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "control",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "conversion",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "corrective action",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "cost plan",
+          "tag_id": "sales_inquiries"
+        },
+        {
+          "raw_tag": "creative content",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "creativity",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "credential security",
+          "tag_id": "account_access"
+        },
+        {
+          "raw_tag": "credentials",
+          "tag_id": "account_access"
+        },
+        {
+          "raw_tag": "credit card",
+          "tag_id": "payments_refunds"
+        },
+        {
+          "raw_tag": "critical incident",
+          "tag_id": "security_incidents"
+        },
+        {
+          "raw_tag": "customer guidance",
+          "tag_id": "documentation_training"
+        },
+        {
+          "raw_tag": "customer journey",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "data accuracy",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "data entry",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "data format",
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "raw_tag": "data issue",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "data leak",
+          "tag_id": "security_incidents"
+        },
+        {
+          "raw_tag": "data leakage",
+          "tag_id": "security_incidents"
+        },
+        {
+          "raw_tag": "data retrieval",
+          "tag_id": "data_recovery"
+        },
+        {
+          "raw_tag": "data storage",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "data visualization",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "dataprocessing",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "dependency",
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "raw_tag": "device security",
+          "tag_id": "security_threats"
+        },
+        {
+          "raw_tag": "diagnosis",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "digital advertising",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "digital channels",
+          "tag_id": "marketing_campaigns"
+        }
+      ]
+    }
+  },
+  "chunk_003": {
+    "ok": true,
+    "parsed": {
+      "mappings": [
+        {
+          "raw_tag": "digital expansion",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "digital footprint",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "digital initiatives",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "digital services",
+          "tag_id": "product_information"
+        },
+        {
+          "raw_tag": "digital space",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "disappointment",
+          "tag_id": "customer_feedback"
+        },
+        {
+          "raw_tag": "display",
+          "tag_id": "hardware_issues"
+        },
+        {
+          "raw_tag": "docker",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "documentations",
+          "tag_id": "documentation_training"
+        },
+        {
+          "raw_tag": "documentatoin",
+          "tag_id": "documentation_training"
+        },
+        {
+          "raw_tag": "downtime",
+          "tag_id": "service_outage"
+        },
+        {
+          "raw_tag": "driver issue",
+          "tag_id": "hardware_issues"
+        },
+        {
+          "raw_tag": "dslr",
+          "tag_id": "hardware_issues"
+        },
+        {
+          "raw_tag": "e commerce",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "editing",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "effort",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "email campaign",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "emergency",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "emr",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "endpoint",
+          "tag_id": "security_threats"
+        },
+        {
+          "raw_tag": "endpoint security",
+          "tag_id": "security_threats"
+        },
+        {
+          "raw_tag": "environment",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "expense",
+          "tag_id": "sales_inquiries"
+        },
+        {
+          "raw_tag": "expertise",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "exposure",
+          "tag_id": "security_incidents"
+        },
+        {
+          "raw_tag": "external attack",
+          "tag_id": "security_threats"
+        },
+        {
+          "raw_tag": "fee",
+          "tag_id": "billing_invoices"
+        },
+        {
+          "raw_tag": "financial analysis",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "financial decision",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "financial loss",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "frequency",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "glitch",
+          "tag_id": "bug_reports"
+        },
+        {
+          "raw_tag": "goals",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "good practice",
+          "tag_id": "documentation_training"
+        },
+        {
+          "raw_tag": "google nest wifi",
+          "tag_id": "hardware_issues"
+        },
+        {
+          "raw_tag": "hadoop",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "halted",
+          "tag_id": "service_outage"
+        },
+        {
+          "raw_tag": "hardware conflict",
+          "tag_id": "hardware_issues"
+        },
+        {
+          "raw_tag": "health",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "health it",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "healthit",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "high priority",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "hospital environment",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "hospital networks",
+          "tag_id": "network_connectivity"
+        },
+        {
+          "raw_tag": "hospital solution",
+          "tag_id": "product_information"
+        },
+        {
+          "raw_tag": "hospitalsystem",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "immediate action",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "impact",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "incident response",
+          "tag_id": "security_incidents"
+        },
+        {
+          "raw_tag": "inconsistency",
+          "tag_id": "bug_reports"
+        },
+        {
+          "raw_tag": "indexing",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "industry trend",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "industry trends",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "initiative",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "integration challenges",
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "raw_tag": "integration error",
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "raw_tag": "integration issue",
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "raw_tag": "interaction",
+          "tag_id": "customer_feedback"
+        },
+        {
+          "raw_tag": "interference",
+          "tag_id": "network_connectivity"
+        },
+        {
+          "raw_tag": "internal review",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "investment analysis",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "investment data analytics",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "iot",
+          "tag_id": "hardware_issues"
+        },
+        {
+          "raw_tag": "issue analysis",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "keras",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "kernel",
+          "tag_id": "bug_reports"
+        },
+        {
+          "raw_tag": "limitation",
+          "tag_id": "feature_requests"
+        },
+        {
+          "raw_tag": "log analysis",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "log issue",
+          "tag_id": "bug_reports"
+        },
+        {
+          "raw_tag": "log rollback",
+          "tag_id": "data_recovery"
+        },
+        {
+          "raw_tag": "low priority",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "macos",
+          "tag_id": "product_information"
+        },
+        {
+          "raw_tag": "major",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "market analysis",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "marketing challenges",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "medical",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "medical devices",
+          "tag_id": "hardware_issues"
+        },
+        {
+          "raw_tag": "medicaldata",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "microsoft",
+          "tag_id": "product_information"
+        },
+        {
+          "raw_tag": "misalignment",
+          "tag_id": "bug_reports"
+        },
+        {
+          "raw_tag": "misclassification",
+          "tag_id": "bug_reports"
+        },
+        {
+          "raw_tag": "misconfiguration",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "mitigation",
+          "tag_id": "security_threats"
+        },
+        {
+          "raw_tag": "mobile",
+          "tag_id": "product_information"
+        },
+        {
+          "raw_tag": "navigation",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "network security",
+          "tag_id": "security_threats"
+        },
+        {
+          "raw_tag": "networking",
+          "tag_id": "network_connectivity"
+        },
+        {
+          "raw_tag": "offer",
+          "tag_id": "sales_inquiries"
+        },
+        {
+          "raw_tag": "onboarding",
+          "tag_id": "documentation_training"
+        },
+        {
+          "raw_tag": "ongoing charge",
+          "tag_id": "billing_invoices"
+        },
+        {
+          "raw_tag": "online advertising",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "online marketing",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "online security",
+          "tag_id": "security_threats"
+        },
+        {
+          "raw_tag": "operational",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "opportunity",
+          "tag_id": "sales_inquiries"
+        },
+        {
+          "raw_tag": "oracle",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "organizational change",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "organizational development",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "organizational requirements",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "os",
+          "tag_id": "product_information"
+        },
+        {
+          "raw_tag": "outdated content",
+          "tag_id": "documentation_training"
+        },
+        {
+          "raw_tag": "outdated encryption",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "outdated procedures",
+          "tag_id": "documentation_training"
+        },
+        {
+          "raw_tag": "outdated protocol",
+          "tag_id": "network_connectivity"
+        },
+        {
+          "raw_tag": "overload",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "overview",
+          "tag_id": "product_information"
+        },
+        {
+          "raw_tag": "package",
+          "tag_id": "sales_inquiries"
+        },
+        {
+          "raw_tag": "password reset",
+          "tag_id": "account_access"
+        },
+        {
+          "raw_tag": "patient care",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "patient safety",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "pattern",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "payment methods",
+          "tag_id": "payments_refunds"
+        },
+        {
+          "raw_tag": "payment plan",
+          "tag_id": "payments_refunds"
+        },
+        {
+          "raw_tag": "payment plans",
+          "tag_id": "payments_refunds"
+        },
+        {
+          "raw_tag": "performance,disruption,it,tech support",
+          "tag_id": "service_outage"
+        },
+        {
+          "raw_tag": "performance,disruption,outage,monitoring,analysis",
+          "tag_id": "service_outage"
+        },
+        {
+          "raw_tag": "permission",
+          "tag_id": "account_access"
+        },
+        {
+          "raw_tag": "php",
+          "tag_id": "bug_reports"
+        },
+        {
+          "raw_tag": "plan",
+          "tag_id": "sales_inquiries"
+        },
+        {
+          "raw_tag": "platform insight",
+          "tag_id": "analytics_data"
+        }
+      ]
+    }
+  },
+  "chunk_004": {
+    "ok": true,
+    "parsed": {
+      "mappings": [
+        {
+          "raw_tag": "platform issue",
+          "tag_id": "bug_reports"
+        },
+        {
+          "raw_tag": "platform security",
+          "tag_id": "security_threats"
+        },
+        {
+          "raw_tag": "portfolio",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "portfolio optimization",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "pre sale",
+          "tag_id": "sales_inquiries"
+        },
+        {
+          "raw_tag": "predictive",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "prevention",
+          "tag_id": "security_threats"
+        },
+        {
+          "raw_tag": "process improvement",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "process integration",
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "raw_tag": "product advice",
+          "tag_id": "product_information"
+        },
+        {
+          "raw_tag": "product integration",
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "raw_tag": "productivity tools",
+          "tag_id": "product_information"
+        },
+        {
+          "raw_tag": "progress",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "raid",
+          "tag_id": "hardware_issues"
+        },
+        {
+          "raw_tag": "real time insight",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "reassessment",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "rebooting",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "rebranding",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "recommendation",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "regulatory",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "reinforcement",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "reinstallation",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "report generation",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "reprocessing",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "reputation",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "reputational",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "research",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "resolution",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "resource management",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "robustness",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "ruby on rails",
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "raw_tag": "saas platform",
+          "tag_id": "product_information"
+        },
+        {
+          "raw_tag": "safeguarding",
+          "tag_id": "security_threats"
+        },
+        {
+          "raw_tag": "safety",
+          "tag_id": "security_threats"
+        },
+        {
+          "raw_tag": "sap",
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "raw_tag": "sdk",
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "raw_tag": "search engine",
+          "tag_id": "marketing_campaigns"
+        },
+        {
+          "raw_tag": "security alert",
+          "tag_id": "security_incidents"
+        },
+        {
+          "raw_tag": "security improvement",
+          "tag_id": "security_threats"
+        },
+        {
+          "raw_tag": "security management",
+          "tag_id": "security_threats"
+        },
+        {
+          "raw_tag": "security practice",
+          "tag_id": "security_threats"
+        },
+        {
+          "raw_tag": "security update",
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "raw_tag": "security,it,tech support",
+          "tag_id": "security_threats"
+        },
+        {
+          "raw_tag": "security,outage,disruption,recovery,it,tech support",
+          "tag_id": "service_outage"
+        },
+        {
+          "raw_tag": "service breakdown",
+          "tag_id": "service_outage"
+        },
+        {
+          "raw_tag": "service cache",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "service capacity",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "service log",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "service options",
+          "tag_id": "product_information"
+        },
+        {
+          "raw_tag": "service package",
+          "tag_id": "product_information"
+        },
+        {
+          "raw_tag": "service packages",
+          "tag_id": "product_information"
+        },
+        {
+          "raw_tag": "service plan",
+          "tag_id": "billing_invoices"
+        },
+        {
+          "raw_tag": "service restart",
+          "tag_id": "service_outage"
+        },
+        {
+          "raw_tag": "shopping behavior",
+          "tag_id": "analytics_data"
+        },
+        {
+          "raw_tag": "slowdown",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "sluggishness",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "smart thermostat",
+          "tag_id": "hardware_issues"
+        },
+        {
+          "raw_tag": "smartsheet",
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "raw_tag": "software bug",
+          "tag_id": "bug_reports"
+        },
+        {
+          "raw_tag": "software enhancement",
+          "tag_id": "feature_requests"
+        },
+        {
+          "raw_tag": "software incompatibility",
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "raw_tag": "software support",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "software tools",
+          "tag_id": "product_information"
+        },
+        {
+          "raw_tag": "software upgrade",
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "raw_tag": "software version",
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "raw_tag": "software version mismatch",
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "raw_tag": "softwareupdate",
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "raw_tag": "standard",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "standards",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "storage",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "success story",
+          "tag_id": "customer_feedback"
+        },
+        {
+          "raw_tag": "support available",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "support inquiry",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "suspicious activity",
+          "tag_id": "security_incidents"
+        },
+        {
+          "raw_tag": "sync",
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "raw_tag": "system application",
+          "tag_id": "product_information"
+        },
+        {
+          "raw_tag": "system bottleneck",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "system breach",
+          "tag_id": "security_incidents"
+        },
+        {
+          "raw_tag": "system compatibility",
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "raw_tag": "system configuration",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "system congestion",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "system connector",
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "raw_tag": "system details",
+          "tag_id": "product_information"
+        },
+        {
+          "raw_tag": "system diagnostics",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "system downtime",
+          "tag_id": "service_outage"
+        },
+        {
+          "raw_tag": "system driver",
+          "tag_id": "hardware_issues"
+        },
+        {
+          "raw_tag": "system enhancement",
+          "tag_id": "feature_requests"
+        },
+        {
+          "raw_tag": "system guidance",
+          "tag_id": "documentation_training"
+        },
+        {
+          "raw_tag": "system instability",
+          "tag_id": "bug_reports"
+        },
+        {
+          "raw_tag": "system log",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "system optimization",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "system resilience",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "system slowness",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "system software update",
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "raw_tag": "system version",
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "raw_tag": "system vulnerability",
+          "tag_id": "security_threats"
+        },
+        {
+          "raw_tag": "systemaccess",
+          "tag_id": "account_access"
+        },
+        {
+          "raw_tag": "target",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "tech",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "technical assistance",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "technical malfunction",
+          "tag_id": "bug_reports"
+        },
+        {
+          "raw_tag": "technical specification",
+          "tag_id": "product_information"
+        },
+        {
+          "raw_tag": "technique",
+          "tag_id": "documentation_training"
+        },
+        {
+          "raw_tag": "technology support",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "telehealth",
+          "tag_id": "privacy_compliance"
+        },
+        {
+          "raw_tag": "third party tool",
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "raw_tag": "threat evaluation",
+          "tag_id": "security_threats"
+        },
+        {
+          "raw_tag": "ticket",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "ticket management",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "tier",
+          "tag_id": "sales_inquiries"
+        },
+        {
+          "raw_tag": "timeline",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "timely",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "tool integration",
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "raw_tag": "tool investment",
+          "tag_id": "business_strategy"
+        },
+        {
+          "raw_tag": "touchscreen",
+          "tag_id": "hardware_issues"
+        },
+        {
+          "raw_tag": "traffic surge",
+          "tag_id": "infrastructure_performance"
+        },
+        {
+          "raw_tag": "transaction log",
+          "tag_id": "payments_refunds"
+        },
+        {
+          "raw_tag": "ubuntu",
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "raw_tag": "ui",
+          "tag_id": "feature_requests"
+        },
+        {
+          "raw_tag": "unresolved",
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  },
+  "chunk_005": {
+    "ok": true,
+    "parsed": {
+      "mappings": [
+        {
+          "raw_tag": "usb",
+          "tag_id": "hardware_issues"
+        },
+        {
+          "raw_tag": "user",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "user friendly",
+          "tag_id": "customer_feedback"
+        },
+        {
+          "raw_tag": "user guidance",
+          "tag_id": "documentation_training"
+        },
+        {
+          "raw_tag": "user impact",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "user troubleshooting",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "vendor support",
+          "tag_id": "general_support"
+        },
+        {
+          "raw_tag": "verification",
+          "tag_id": "account_access"
+        },
+        {
+          "raw_tag": "version",
+          "tag_id": "updates_maintenance"
+        },
+        {
+          "raw_tag": "version mismatch",
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "raw_tag": "visual",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "visuals",
+          "tag_id": "other"
+        },
+        {
+          "raw_tag": "warning",
+          "tag_id": "security_incidents"
+        },
+        {
+          "raw_tag": "wi fi",
+          "tag_id": "network_connectivity"
+        },
+        {
+          "raw_tag": "wi fi security",
+          "tag_id": "security_threats"
+        },
+        {
+          "raw_tag": "windows 10",
+          "tag_id": "integration_compatibility"
+        },
+        {
+          "raw_tag": "workaround",
+          "tag_id": "general_support"
+        }
+      ]
+    }
+  }
+}

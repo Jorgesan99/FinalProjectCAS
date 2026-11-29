@@ -1,0 +1,28 @@
+# Top-level packages of the project environment. requirements.txt is the full pinned set
+# resolved from this list for Python 3.10 and installed offline from vendor/wheels/.
+pandas
+pyarrow
+numpy
+scipy
+scikit-learn
+statsmodels
+iterative-stratification
+langdetect
+openai
+anthropic
+tiktoken
+pydantic
+jsonschema
+pyyaml
+tenacity
+python-dotenv
+tqdm
+joblib
+matplotlib
+plotly
+streamlit
+pytest
+jinja2
+python-docx
+python-pptx
+openpyxl

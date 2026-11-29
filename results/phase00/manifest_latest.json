@@ -1,0 +1,43 @@
+{
+  "config_snapshot": {
+    "cost_model.yaml": "ef18086efc074e9604ceb43f8be85dd67da16a7ec8fb04bef3d49d33fb6d73f0",
+    "experiments.yaml": "32f74ee9e4d4215e2be69e84c3d2f09c9bd0ccb645c9ada36145378ef67c5ba0",
+    "models.yaml": "1fb2d46c74023a203bd86f1cb45d7752376b4e450340ef43e5309ced179bb416",
+    "prices.yaml": "b8c4df77d4d383d11f72e611d8531168ba33ea0b1319283e95a221c73c85ef12",
+    "situations.yaml": "8636933459275d3ba6d75fbd9f9eab21155b829fed68f43462fad6516cae2a6a"
+  },
+  "environment": {
+    "env_hash": "dafe2271e8d7bd6f",
+    "platform": "Linux",
+    "python": "3.10.12",
+    "venv": "/sessions/rcw-01ghjfzgejtb2kqbrae1er1z/venvs/cas"
+  },
+  "inputs": {
+    "configs/cost_model.yaml": "ef18086efc074e9604ceb43f8be85dd67da16a7ec8fb04bef3d49d33fb6d73f0",
+    "configs/experiments.yaml": "32f74ee9e4d4215e2be69e84c3d2f09c9bd0ccb645c9ada36145378ef67c5ba0",
+    "configs/situations.yaml": "8636933459275d3ba6d75fbd9f9eab21155b829fed68f43462fad6516cae2a6a",
+    "data/raw/customer-support-tickets/SOURCE.md": "49b209b2340b871e1b06427afb94b31e23dfb12ce32806650b92be314ad80dfd",
+    "prompts/caching_probe_v1.md": "2939e897e13eff71049da1a0962e13cbd8f2a82f8023434f25accdabac5a3318",
+    "prompts/ping_v1.md": "99d56e8634988e9e6f1f87aed2a121d92223985641e4c1ef8aa25f9988270070",
+    "requirements.txt": "16a4ba6e6552f7716dc4af4319c5299f5bfa1ab78c89b1226bfd4a36a40ff809"
+  },
+  "manifest": "p0-20261128T2238-76b4.json",
+  "mode": "live",
+  "outputs": {
+    "configs/models.yaml": "1fb2d46c74023a203bd86f1cb45d7752376b4e450340ef43e5309ced179bb416",
+    "configs/prices.yaml": "b8c4df77d4d383d11f72e611d8531168ba33ea0b1319283e95a221c73c85ef12",
+    "report/memoria/built/CAS_project_memoria.docx": "docx:e5542f76f4cbc08937740added7061c7182e10fba079fcab833080dedc814a83",
+    "report/memoria/built/CAS_project_memoria.pdf": "pdf:built",
+    "report/memoria/built/memoria.md": "6ebb9d17448667a6feeae124c6cc12ae5cefe1cbb4a0bd6fda33ed345e49fdcd",
+    "results/gates/phase00.json": "01dffd1bdc285bef77e7d398baaf869a137e6f5bbb7389b1ce4dee22218b8afa",
+    "results/phase00/caching_probe.json": "7c41de6f3bd7db9e70f49a0e6d51ba3e0355acec562cff4fe7d790195a1dee87",
+    "results/phase00/download.json": "3b83cdcd3a738be1a3cbe824bca0bb0a4be93dc56140f6001d8569ec2d0f2c53",
+    "results/phase00/environment.json": "8498d4e295083e4d0897e5a104cf96f7f4c7327b902e911743d9e76e1ff58a98",
+    "results/phase00/flex_support.json": "ed2caf91610a4292bc7af9375349a4aa56f4958370c1c3cbee6d5c7d6e768cff",
+    "results/phase00/prices_check.json": "c9b5c43bfcf7889d77ab55635de089a9b08f78d92923473b9e6c9450e0bfb587",
+    "results/phase00/resolved_models.json": "40b370a4a2aee05c953d20ccbd5c88633de3d11f976b73c12f8c88cd737def26",
+    "results/phase00/tools.json": "d09ec8075ad94ec6a04da27672be2cb8b3be38c4aac0b8fa7188447c2b5669f2"
+  },
+  "phase": 0,
+  "run_id": "p0-20261128T2238-76b4"
+}

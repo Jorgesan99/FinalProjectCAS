@@ -1,0 +1,114 @@
+# Sections of the project memoria: order, title, owning phase, updating phases, template and data
+# sources (name -> file, relative to the project root). Sections without a rendered file appear as
+# their planned summary.
+sections:
+  - id: "1"
+    title: Overview
+    owner: 0
+    updated_by: [2, 5, 7]
+    template: 01_overview.md.j2
+    data:
+      models: configs/models.yaml
+      experiments: configs/experiments.yaml
+    planned: Problem, hypothesis, architecture, configurations and how to run the project.
+  - id: "2"
+    title: Environment and reproducibility
+    owner: 0
+    updated_by: []
+    template: 02_environment.md.j2
+    data:
+      models: configs/models.yaml
+      prices: configs/prices.yaml
+      experiments: configs/experiments.yaml
+      environment: results/phase00/environment.json
+      resolved: results/phase00/resolved_models.json
+      flex: results/phase00/flex_support.json
+      probe: results/phase00/caching_probe.json
+      download: results/phase00/download.json
+      tools: results/phase00/tools.json
+    planned: Wrapper, providers and roles, execution model, run modes, cache, budget guard, gates and test lock.
+  - id: "3"
+    title: Data
+    owner: 1
+    updated_by: [5]
+    template: 03_data.md.j2
+    data:
+      summary: results/phase01/summary.json
+      taxonomy: data/processed/taxonomy.json
+      eda: report/eda/eda_summary.json
+      tests: results/phase01/tests.json
+      situations: configs/situations.yaml
+      experiments: configs/experiments.yaml
+    planned: >-
+      Source and licence; cleaning, filtering and deduplication with counts; the tag taxonomy with codes
+      and query types; gold tags and situation labels; stress sets; splits and nested test blocks;
+      exploratory figures.
+  - id: "4"
+    title: Simulated company and knowledge
+    owner: 2
+    updated_by: [6]
+    planned: >-
+      Company profile; the technical document and its fact catalogue; the structured response layer
+      (items, scopes, kinds, budget); traceability, consistency and coverage checks; applicability labels.
+  - id: "5"
+    title: Classification
+    owner: 3
+    updated_by: [7]
+    planned: >-
+      Classical baseline and LLM classifiers; prompt design; dev-A and dev-B metrics; calibration and
+      thresholds; router selection per architecture configuration.
+  - id: "6"
+    title: Response generation
+    owner: 4
+    updated_by: [5, 7]
+    planned: >-
+      Prompt structure per configuration; routing; processing modes and cached share; pilot; dev token
+      and cost tables.
+  - id: "7"
+    title: Automated evaluation
+    owner: 5
+    updated_by: [7, 10]
+    planned: >-
+      The reviewer program and its independence from the structured layer; rubric, anchors and endpoints;
+      deterministic checks; reviewer selection and reliability study; endpoint and budget decisions.
+  - id: "8"
+    title: Layer revision loop
+    owner: 6
+    updated_by: []
+    planned: >-
+      Error attribution, the reviser agent, iterations and stopping rule, layer evolution and the
+      pre-registered analysis plan.
+  - id: "9"
+    title: Final evaluation
+    owner: 7
+    updated_by: []
+    planned: >-
+      Results per configuration, query type, situation and tag; coverage; consistency; cost per
+      acceptable response; the pre-registered tests H1-H7.
+  - id: "10"
+    title: Analysis and business implications
+    owner: 8
+    updated_by: []
+    planned: >-
+      Verdicts with robustness labels, gap closure, value classes, persistent errors, cost model,
+      automatic sending, orchestrator and information control.
+  - id: "11"
+    title: Analysis dashboard
+    owner: 9
+    updated_by: []
+    planned: Views of the static dashboard and the Streamlit app, and how to open them.
+  - id: "12"
+    title: Limitations and conclusions
+    owner: 10
+    updated_by: []
+    planned: Limitations of the study and conclusions.
+  - id: "A"
+    title: Appendices
+    owner: 0
+    updated_by: all
+    template: A_appendices.md.j2
+    data:
+      models: configs/models.yaml
+      prices: configs/prices.yaml
+      experiments: configs/experiments.yaml
+    planned: Configuration snapshot, prompt list, gate summary table, glossary, model roles and usage.

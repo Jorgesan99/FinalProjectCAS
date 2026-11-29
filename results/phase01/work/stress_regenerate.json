@@ -1,0 +1,65 @@
+{
+  "T008509": {
+    "ok": true,
+    "parsed": {
+      "body": "Engagement on the digital strategy campaign for the marketing agency has suddenly collapsed, and I expect an explanation and a fix immediately. It may be technical issues or targeting errors causing this, but I can't say for certain. I have reviewed the campaign settings myself and the drop is not explained by anything I can see, which makes me wonder what exactly your platform is doing with our money. Look into this right now and give me a solution as fast as possible. If you need any additional information from me to resolve it, tell me exactly what it is in your first reply, because I have no patience for a slow, drawn-out process. If this can't be fixed quickly and competently, I will take our business to a provider that can manage it.",
+      "subject": "Unacceptable sudden drop in engagement on our marketing agency's digital strategy campaign"
+    }
+  },
+  "T009668": {
+    "ok": true,
+    "parsed": {
+      "body": "I expect an immediate security update deployed to strengthen data protection and improve system stability across the impacted hospital products. Patient data is at stake, and I will not accept excuses or vague promises about timelines. If your company is competent enough to sell these products to hospitals, it should be able to protect them. Get this patch out now, or I will take my business to a vendor that actually takes security seriously.",
+      "subject": "Deploy the Critical Security Patch Immediately"
+    }
+  },
+  "T014044": {
+    "ok": true,
+    "parsed": {
+      "body": "I am writing because the data analytics precision is a mess, and it is directly damaging our investment optimization. The problems began with the latest software updates and the data integration mistakes that came with them. Frankly, I expected better from a company that sells analytics software, and I am losing patience with how sloppy this has been. I want a clear explanation of what is going wrong and a fix, and I expect an answer quickly. If this cannot be resolved promptly, I will have no choice but to take my business elsewhere.",
+      "subject": "Unacceptable Data Analytics Precision Ruining Our Investment Optimization"
+    }
+  },
+  "T014625": {
+    "ok": true,
+    "parsed": {
+      "body": "Your marketing campaigns are not delivering the increase in brand engagement I was promised, and frankly I am fed up. The targeting is poor and the digital channels are underperforming. I have adjusted the ad budgets and tested different content, and the results are still unacceptable. If this is the best your team can do, I have to question your competence. I want a quick, concrete explanation of what is going wrong and how it will be fixed, or I will take my business elsewhere.",
+      "subject": "Marketing Campaigns Are Failing - I Expect Answers Fast"
+    }
+  },
+  "T015160": {
+    "ok": true,
+    "parsed": {
+      "body": "Let me be clear: our marketing campaigns are currently performing satisfactorily. Satisfactorily. Not well, not impressively, just satisfactorily. Frankly, I expected far more from a company that claims to be an expert in this field, and I'm not impressed with the competence on display. I want a fast response to this email, because I am not going to wait around while my business takes the hit. If this isn't dealt with promptly, I will happily take my business elsewhere.",
+      "subject": "Marketing Campaign Performance Is Merely Satisfactory, and I Expect Better Answers"
+    }
+  },
+  "T018563": {
+    "ok": true,
+    "parsed": {
+      "body": "Your data synchronization is a joke. Users are getting sync delays across devices even after restarting the servers and clearing the cache. I have done everything a reasonable person could be expected to do, and it makes no difference. If this is the level of quality your company calls a working product, I will be taking my business elsewhere. I want a clear answer on what is causing this and how fast it will be fixed. Stop wasting my time and get it sorted.",
+      "subject": "Data Sync Across Devices Is Broken and I Expect a Fast Answer"
+    }
+  },
+  "T020761": {
+    "ok": true,
+    "parsed": {
+      "body": "To Customer Support, I run security for hospital systems that hold sensitive patient information, and I expect real answers instead of vague marketing fluff. Tell me exactly how to integrate Malwarebytes solutions to strengthen our cybersecurity measures and protect that medical data. I want concrete recommendations and practices, not a pile of generic brochures. If your company can't handle a basic request like this from a hospital, say so now so we can take our business to a vendor that can. I expect a prompt, competent reply.",
+      "subject": "Need Straight Answers on Securing Medical Data with Malwarebytes - Now"
+    }
+  },
+  "T021565": {
+    "ok": true,
+    "parsed": {
+      "body": "I have found unusual billing inconsistencies across several of your platforms, and frankly I expect better from a company that charges for this service. It could be linked to a system update, or it could be plain human error. Given the state of these charges, I wouldn't be surprised by either. I have examined the transaction logs myself, since apparently nobody on your end is checking them. I need someone competent to address these discrepancies urgently. If this isn't fixed quickly, I will take my business elsewhere.",
+      "subject": "Unacceptable Billing Errors Across Your Platforms"
+    }
+  },
+  "T027531": {
+    "ok": true,
+    "parsed": {
+      "body": "Customer support. Your company has allowed an incident involving unauthorized access to medical data, and frankly that is outrageous for anything handling sensitive information. We implemented system updates and conducted user training, and yet access issues keep occurring. So much for the reliability you advertise. I expect a fast, competent answer on how this is being dealt with. If I can't get one, I will have no choice but to take my business elsewhere.",
+      "subject": "Unauthorized access to medical data - fix this immediately"
+    }
+  }
+}

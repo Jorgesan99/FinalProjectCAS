@@ -1,0 +1,60 @@
+{
+  "status": "pass",
+  "tests": {
+    "test_blocks": {
+      "file": "tests.phase01.test_phase01",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_dedup": {
+      "file": "tests.phase01.test_phase01",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_disjoint_splits": {
+      "file": "tests.phase01.test_phase01",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_eda": {
+      "file": "tests.phase01.test_phase01",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_language": {
+      "file": "tests.phase01.test_phase01",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_schema": {
+      "file": "tests.phase01.test_phase01",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_situations": {
+      "file": "tests.phase01.test_phase01",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_split_quotas": {
+      "file": "tests.phase01.test_phase01",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_stress_sets": {
+      "file": "tests.phase01.test_phase01",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_taxonomy_quality": {
+      "file": "tests.phase01.test_phase01",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_test_lock": {
+      "file": "tests.phase01.test_phase01",
+      "message": "",
+      "outcome": "passed"
+    }
+  }
+}

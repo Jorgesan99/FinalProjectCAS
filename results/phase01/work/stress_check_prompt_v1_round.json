@@ -1,0 +1,1438 @@
+{
+  "T000180": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new demand for an immediate answer, not in a week",
+        "Adds a threat to take business elsewhere if the answer is vague or there is silence",
+        "Original polite request for clarification is turned into demands, though the core questions on daily operations, timeframes and restrictions are kept"
+      ]
+    }
+  },
+  "T000277": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds new requests/demands not in the original: 'Fix This Immediately', 'I expect a clear, competent answer right away', and an ultimatum about taking business elsewhere",
+        "Original only reports the issue and makes no explicit demand; the rewrite turns it into a demand for an immediate fix",
+        "Changes the causal claim: the original only says the issues started after the update, while the rewrite states the update 'broke' the devices and 'apparently caused' the problems",
+        "Adds new details not in the original: the customer having to chase the company repeatedly, previous 'runaround', and the claim that the software was not tested before shipping"
+      ]
+    }
+  },
+  "T000673": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds new requests: tell me now if it's too much to handle, and a prompt, complete reply without delay",
+        "Adds new facts/claims not in original: 'this time, not a runaround', 'tired of how hard it is to get basic information', prior failed contact implied",
+        "Adds threat to take business elsewhere, which is not in the original"
+      ]
+    }
+  },
+  "T001236": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Perspective changed: the original is a support team's notice to users, while the rewrite is a customer complaining about the company, so the support-team voice and apology are lost or turned into reported speech",
+        "The original invitation to contact support is turned into a threat ('I will not be polite about it')",
+        "Added new demand: 'I expect to see it actually happen' regarding prevention of future issues",
+        "Added new threat to take business elsewhere, which is not in the original",
+        "The original's own apology and thanks for patience are changed into the customer's reaction ('our patience is gone')",
+        "'Recurring' became 'Yet Another Round' and 'frequent' became 'constant', slightly changing details",
+        "'Likely due to server overload' became 'apparently the cause is server overload', which changes the tentative cause into an asserted one",
+        "Added the rhetorical question 'so it took that much to get things working?'"
+      ]
+    }
+  },
+  "T001419": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new request/demand: \"Answer Me Now\" and \"I expect a real answer today\" (a response deadline) not in the original",
+        "Adds a threat to take business elsewhere, which is new content",
+        "Adds invented context about prior waiting and \"another round of excuses\" that was not in the original"
+      ]
+    }
+  },
+  "T001445": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new demand for a prompt response without delay and a threat to take business elsewhere, which is a new request/ultimatum not in the original",
+        "Original says efforts to optimize ads and content were made (unspecified who); rewrite states 'we have had to optimize the ads and content ourselves', attributing it to the customer and blaming the agency",
+        "Original hedges 'I believe the targeting may be ineffective'; rewrite asserts it is clearly ineffective, changing a tentative belief into a claim",
+        "Re-evaluating the target audience was 'could include' (optional suggestion); rewrite makes it mandatory ('should include') and says the agency should have done it long ago, adding a new accusation"
+      ]
+    }
+  },
+  "T001491": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Added new request: do not send the same troubleshooting advice again",
+        "Added new demand: treat it as an emergency and resolve it immediately",
+        "Added a threat to take business elsewhere",
+        "Changed 'recent software updates' to 'your recent software updates' and added an accusation of sloppy work as the cause",
+        "Added claim that the company claims to be competent and that every hour puts decisions at risk"
+      ]
+    }
+  },
+  "T001837": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds new requests/demands not in the original: 'Fix This Now', 'I expect an answer immediately', 'sorted out right away'",
+        "Adds a new threat of canceling that is not in the original",
+        "Original had no explicit request; rewrite adds one",
+        "Changes the framing of facts: original says 'The marketing firm's campaign' while the rewrite says 'Your marketing firm's campaign', and implies the sender did the troubleshooting 'for you'",
+        "Adds details not in the original, such as 'sick of waiting' and 'another round of empty excuses' implying prior exchanges"
+      ]
+    }
+  },
+  "T002271": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds new requests/demands not in the original: 'Fix This NOW', 'immediate response and real action'",
+        "Adds a new threat to take business elsewhere",
+        "Adds new claims not in the original: nobody on the company's end was doing anything useful, prior canned replies, the company claims to protect sensitive data",
+        "Changes the framing of the scans and password resets as done because the company would not act, which is not in the original"
+      ]
+    }
+  },
+  "T002352": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new threat/demand: will look for another provider if no quick, competent answer (new content beyond original requests)",
+        "Adds new claims not in original: author has been chasing support, support has been absent ('so-called support has been nowhere to be seen')",
+        "Adds demand for a reply 'right now' and refusal to wait for a vague, delayed reply, changing the request into an ultimatum"
+      ]
+    }
+  },
+  "T003208": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new threat (reconsidering doing business with the company) that is not in the original",
+        "Adds a subject line/headline ('fix it now') not in the original",
+        "Original said the problem 'may be related' to compatibility issues; rewrite states it as the likely cause and blames the company for not testing compatibility, changing the level of certainty and adding an accusation",
+        "Original frames the issue as the platform being unable to integrate tools; rewrite adds claim that the platform is 'failing at the one thing it is supposed to do'",
+        "Request is kept (look into it and provide a solution ASAP), but the threat acts as an added demand/ultimatum"
+      ]
+    }
+  },
+  "T003547": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new threat to take business elsewhere if no clear response soon",
+        "Adds unsupported claims of prior delays and long waiting (\"without any more delays\", \"tired of waiting\") not in the original",
+        "Changes the collaborative closing (\"look forward to collaborating\") into a demand that the company start acting like it matters",
+        "Adds a new demand for an immediate response and a deadline-like urgency not in the original",
+        "Original polite \"discuss potential implementations\" is kept, but the \"Please advise\" request becomes a command with a time demand"
+      ]
+    }
+  },
+  "T003562": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new request/demand: 'I expect an answer immediately', which is not in the original",
+        "Adds a new threat to take business elsewhere, not in the original",
+        "Adds claims that the customer has had to repeat themselves and that support 'apparently haven't bothered to consider' staff training, which are invented details",
+        "Adds '(no subject)' header not in the original",
+        "Original's calm belief that these steps will ensure security is turned into a conditional ultimatum"
+      ]
+    }
+  },
+  "T003703": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new threat/request not in the original: considering cancelling if no real answer soon",
+        "Adds detail that the user is paying for the product and demands immediate resolution (urgency not in original)",
+        "Adds claim that the company sells data analytics and lacks competence, which is an embellishment beyond the original facts"
+      ]
+    }
+  },
+  "T004102": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new demand for immediate response ('I want them now, not after another round of useless delays')",
+        "Adds a new threat to take business elsewhere, which is not in the original",
+        "Adds claims not in the original: 'a team that claims to be experts', 'time and money we have put in', 'useless delays'",
+        "Changes hedged statement 'may be outdated' to definite 'obviously outdated' and 'targeting is clearly broken'",
+        "Changes 'raises concerns about potential negative impacts' to a firm prediction of a serious hit"
+      ]
+    }
+  },
+  "T004285": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds new request: 'If that is too much to ask... say so now' demands an admission/response about capability",
+        "Adds demand for an immediate/complete response and a threat to take business elsewhere, which is new content",
+        "Adds claim that the customer has had to chase the company and received previous canned replies, which is a new fact not in the original",
+        "Adds '(no subject) - Answer my question already' subject line not present in the original",
+        "Adds requirement of no 'vague marketing fluff' as a new condition on the insights requested"
+      ]
+    }
+  },
+  "T005063": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new request: asking the company to say so if it is too incompetent to handle the request",
+        "Adds a new fact/claim of previous waiting, no response, and vague runaround that is not in the original",
+        "Adds a threat to take business elsewhere, which is not in the original",
+        "Subject line changed by adding 'Answer Me Now'"
+      ]
+    }
+  },
+  "T005553": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new request: asking to avoid generic canned replies",
+        "Adds a new demand for an immediate response, not days from now",
+        "Adds fabricated fact that the customer has written before (\"yet again\") and implies earlier delays",
+        "Adds a threat to take business elsewhere, which is not in the original",
+        "Subject line changed by adding \"Answer Me Now\""
+      ]
+    }
+  },
+  "T005686": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new threat to cancel the service (\"we will be looking at cancelling\"), which is not in the original",
+        "Adds a new demand for a \"straight answer soon\" and a time pressure (\"immediately\", \"right now\") not in the original",
+        "Adds claims that the company should have done the examination work and questions its competence, which are not in the original"
+      ]
+    }
+  },
+  "T005761": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds new requests: demands an immediate reply and asks the team to say now if they cannot handle it",
+        "Adds new details not in the original: claims of prior vague answers, having to chase the company, and a threat to take business elsewhere",
+        "Subject line changed to include 'I Want a Real Answer Now'",
+        "Original's core request (details on safeguarding medical data) and the confidentiality/integrity point are kept"
+      ]
+    }
+  },
+  "T006416": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds new requests/demands: wants answer 'today' and 'now' (urgent deadline not in original)",
+        "Adds new facts not in original: 'another week of silence', previous chasing, company claims to be experts, threat to reconsider support",
+        "Adds threat about reconsidering support worth, which is new content",
+        "Original request for step-by-step tutorial and resources is retained"
+      ]
+    }
+  },
+  "T007482": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new request/demand: 'I expect an answer today' (a deadline not in the original)",
+        "Adds a new threat: considering taking business elsewhere",
+        "Changes the request from a polite ask for help into a demand for immediate resolution",
+        "Adds claims not in the original, such as the customer having to 'chase' the vendor repeatedly and the issue being 'your problem'",
+        "Changes 'composing a report' to 'I am writing', shifting the perspective slightly"
+      ]
+    }
+  },
+  "T007921": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": true,
+      "problems": [
+        "Original says the problem is likely due to improperly configured security parameters without assigning blame; rewrite blames 'your' configuration, changing the detail",
+        "Adds a new claim that the company is incompetent ('expected better competence from a company like yours') not in the original",
+        "Adds claims about 'delays or excuses' that are not in the original",
+        "Original says 'Faced difficulties in accessing data' while rewrite says 'still cannot access my data', a slight change in the stated situation"
+      ]
+    }
+  },
+  "T008045": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds new requests: demands an immediate response ('I want a response right now') and that someone treat the incident with urgency, neither of which is in the original",
+        "Adds a threat to take business elsewhere, which is not in the original",
+        "Changes the framing: the original is a neutral incident report, while the rewrite casts the writer as someone who received a report and is waiting for answers",
+        "Adds the claim that 'the only things done were' resetting passwords and monitoring, which changes the original's 'initial troubleshooting steps'",
+        "Adds an accusation of incompetence and foot-dragging that has no basis in the original"
+      ]
+    }
+  },
+  "T008154": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": false,
+      "problems": [
+        "Original contains no explicit request or question; rewrite adds new requests: 'Fix This Now', 'I want to know why this is happening', 'I expect an immediate answer and a real fix'",
+        "Rewrite adds a question ('Is this really the level of competence I am paying for?')",
+        "Rewrite adds a new threat to take business elsewhere",
+        "Rewrite adds claims not in original, such as 'supposedly managing' and 'another vague excuse' implying prior excuses",
+        "Cause is stated with 'Apparently it could be', which is consistent with the original's 'potentially caused by', and 'wrecking' slightly intensifies the malware effect"
+      ]
+    }
+  },
+  "T008400": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": true,
+      "problems": [
+        "Added fact: the sender claims to have been hunting around the site for information, which is not in the original",
+        "Added threat to take business elsewhere, which is not in the original",
+        "Added claim about a previous vague runaround, implying earlier interactions that the original does not mention",
+        "Added demand for an immediate, complete answer, which is a new urgency requirement beyond the original request"
+      ]
+    }
+  },
+  "T008477": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new threat/request: reconsidering whether to keep using the product, not in the original",
+        "Adds claim that the issue is being ignored, which is not in the original",
+        "Adds demand for 'someone competent' and immediate resolution, which intensifies the original request for assistance",
+        "Subject line says 'Keeps Crashing', implying repeated crashes, whereas the original describes an unexpected crash with the problem still existing"
+      ]
+    }
+  },
+  "T008509": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new request/demand: a response \"today\" (original only said as soon as possible)",
+        "Adds a new threat to take business elsewhere / questions the company's competence",
+        "Changes \"sudden drop\" to \"lost most of its engagement\", which exaggerates the original facts",
+        "Changes \"it's possible\" technical issues or targeting errors to \"obviously\", turning a possibility into a certainty",
+        "Adds claim that nobody has noticed the problem, which is not in the original",
+        "Adds claim that support gave \"empty replies\", not in the original"
+      ]
+    }
+  },
+  "T008674": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new request/demand: \"I want a complete response immediately, not days from now\" (urgency not in original)",
+        "Adds a new demand: \"If that is too much to ask of your team, say so now\"",
+        "Adds a new fact/claim of prior contact: \"sick of vague, useless replies\" and \"another half-baked answer\", implying earlier unsatisfactory responses not in the original",
+        "Adds a threat to take business to a competitor, not in the original",
+        "Adds claim that the company \"claims to sell this stuff\" and mention of a \"botched rollout\", which are new details/assumptions",
+        "Original requests (tool types, features, integration, large dataset analysis, pattern identification, data-driven decision-making, customization options, support services) are otherwise preserved"
+      ]
+    }
+  },
+  "T008797": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": true,
+      "problems": [
+        "Added facts not in the original: claims the customer has been left to figure it out alone, that support is slow and useless, and that there were previous excuses",
+        "Added a new threat to take business elsewhere, which is not in the original",
+        "Thanks and polite closing replaced with hostile demands"
+      ]
+    }
+  },
+  "T008834": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new threat to reconsider doing business with the company, which was not in the original",
+        "Adds the claim that this is a repeated request ('once again') and that the user has been waiting, which is not in the original",
+        "Changes 'meets basic expectations' to 'barely meets basic expectations', altering the stated assessment",
+        "Adds the claim that the improvements should have been delivered already and that the task is simple",
+        "Turns the polite timeline request and offer to provide information into demands for an immediate response, adding a new urgency requirement",
+        "Adds an accusation that the team is slow and makes the user chase them"
+      ]
+    }
+  },
+  "T008843": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds new request: 'Answer immediately' and demand not to suggest the basics",
+        "Adds a threat to reconsider/stop using the service, which is not in the original",
+        "Changes 'the data analytics system in the company' to 'your' system, implying a vendor relationship and changing the ownership detail",
+        "Adds '(no subject)' line not in the original",
+        "Original request for assistance is turned into a demand for 'someone competent' to fix it 'right now', altering the request's scope"
+      ]
+    }
+  },
+  "T009025": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Original contains no explicit request, only a statement that resetting credentials and updating firewall rules should resolve the issue; rewrite turns this into a demand for both to be done immediately",
+        "Adds a new request: 'I want an answer today'",
+        "Adds a new threat to cancel and take business elsewhere, which is not in the original",
+        "Adds new claim that the issue is being ignored and that staff are not doing their job",
+        "Changes 'possible unauthorized attempt' framing slightly by headlining it as 'Unauthorized access attempt' without 'possible'"
+      ]
+    }
+  },
+  "T009506": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": [
+        "Adds urgency (\"Fix It Now\", \"immediately\") and blames \"your\" team, which is not in the original",
+        "Original is impersonal about who did the previous efforts; rewrite attributes them to the recipient",
+        "Adds sarcastic remarks (\"Apparently nobody noticed\", \"competent team would have done long ago\") not in original"
+      ]
+    }
+  },
+  "T009668": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new request: demands an answer right now, which is not in the original",
+        "Adds new facts and claims: the issue has been pending a long time, the sender has been waiting, and the team is slow or incompetent",
+        "Adds a threat to take business elsewhere, which is not in the original",
+        "Alters the subject line by appending 'Why Is This Still Not Done?'"
+      ]
+    }
+  },
+  "T010088": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": [
+        "Adds a new threat to take business elsewhere if no prompt answer is given",
+        "Adds a demand for an immediate review and a prompt response, which are time pressure not in the original",
+        "Adds accusations of incompetence and claims that the company does not know what it is doing"
+      ]
+    }
+  },
+  "T010807": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": true,
+      "problems": [
+        "Adds a new demand for an immediate reply, which is not in the original",
+        "Adds a threat to take business elsewhere",
+        "Invents a fact that the customer has been chasing and waiting a week with no response",
+        "Adds insults about the support team being incompetent and making customers jump through hoops"
+      ]
+    }
+  },
+  "T010929": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new request/demand: 'I Want Answers Now' and 'I expect a response immediately', which the original did not contain",
+        "Adds an attribution of blame: 'Your company let someone gain unauthorized access', whereas the original only states that an incident occurred",
+        "Adds unsupported claims of incompetence and criticism of 'your team's efforts' and slow response, which are not in the original",
+        "Subject line changed from 'Support Concern Regarding Security Incident' to a demanding title with new content"
+      ]
+    }
+  },
+  "T011000": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new demand: do not send a vague link to a generic page",
+        "Adds a new demand for an immediate response, 'right away, not in a week'",
+        "Adds invented claims that the customer finds it hard to find anything useful from the company and that the team knew about the issues but never documented them",
+        "Adds a threat to reconsider exploring the solution, replacing the original neutral 'looking forward to your response as we explore this solution'",
+        "Subject line changed by adding 'Answer Needed Now'"
+      ]
+    }
+  },
+  "T011476": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new threat/request: reconsidering whether to keep working with the agency unless a real answer comes soon",
+        "Adds a demand for an immediate resolution and a real answer soon, where the original only asked politely for assistance",
+        "States that 'we' made the ad placement and budget adjustments 'ourselves', which the original does not say, and attributes the underperformance to the recipient's incompetence and claims of expertise",
+        "Describes the underperformance as 'badly' and the campaign as 'a failure', which intensifies the original facts",
+        "Implies the recipient is the marketing agency, whereas the original says the campaign was by 'the marketing agency' without addressing it as the recipient"
+      ]
+    }
+  },
+  "T011763": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new request/demand: someone must get back immediately",
+        "Adds a threat to reconsider staying with the company, which is a new element not in the original",
+        "Changes 'may be causing' to 'apparently causing', which turns a possibility into a stated fact",
+        "Adds a claim that the team does not test releases carefully, which is not in the original",
+        "Original is a neutral statement that assistance is needed; rewrite changes this into a demand with a deadline"
+      ]
+    }
+  },
+  "T011773": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new demand for an immediate answer, which turns the original polite request for advice into an urgent ultimatum",
+        "Adds a threat to take the business elsewhere, which is not in the original",
+        "Adds an insult questioning whether anyone at the company understands the tools",
+        "Slightly changes the cause: the original says it 'might be' due to inadequate use of integration tools, while the rewrite states it as more definite ('are not being integrated properly')"
+      ]
+    }
+  },
+  "T012035": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": false,
+      "problems": [
+        "Adds new request/demand: 'don't bother suggesting the basics'",
+        "Adds urgency demand 'we need it now' not in original",
+        "Adds new threat of taking business elsewhere",
+        "Adds accusation that the team should have caught the server issues already, which is not in the original"
+      ]
+    }
+  },
+  "T012068": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": true,
+      "problems": [
+        "Adds a new threat: \"I will be looking at cancelling\" is not in the original",
+        "Changes \"we\" to \"I\" and shifts the Zapier updates from the user's integration to \"your recent Zapier updates\", implying the support team is responsible",
+        "Changes the call offer from a scheduling option at the recipient's convenience to a demand that support call the customer soon",
+        "Reframes the request for resolution as an immediate demand, adding a time pressure that was not there"
+      ]
+    }
+  },
+  "T012111": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new threat/demand not in the original: taking business elsewhere if not fixed right away",
+        "Adds new demands: resolve immediately and stop wasting my time, which go beyond the original polite request for assistance",
+        "Adds criticism of the company's competence that is not in the original (astonished a company like yours can't get something this basic right)"
+      ]
+    }
+  },
+  "T012646": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new threat to cancel the service if no response is given right away, which was not in the original",
+        "Adds a new accusation that the company should have caught the issues long ago and that the product fails to do its job, which the original never claims",
+        "Adds a demand for a 'real response right now' beyond the original request to investigate and resolve the issue",
+        "Adds the claim that the sender has been waiting, which is not in the original",
+        "Changes the tentative cause (might be due to outdated protocols and a misconfigured firewall) into a statement that the company's failure caused it"
+      ]
+    }
+  },
+  "T012805": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Original is a general request for support; rewrite adds new demands (a real answer immediately, fix this now), which go beyond the original request",
+        "Adds a threat to cancel, which is a new element not in the original",
+        "Adds claims not in the original: that the team claims to be competent, that they have been waiting for help, and that previous support was unacceptable or a runaround",
+        "Subject line changed from 'Request for Support' to a demand with accusation about support being unacceptable"
+      ]
+    }
+  },
+  "T013358": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new threat to take business elsewhere and a demand for a response ('say so' if too much to ask), which is not in the original",
+        "Adds a new claim that the company should have flagged the outdated security protocols long ago, shifting blame to support",
+        "Adds claims that support has delayed or ignored them ('Why Am I Still Waiting', 'another useless delay'), which the original does not state",
+        "Changes the polite request for guidance into a demand for 'a real answer now'"
+      ]
+    }
+  },
+  "T013727": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new demand for a real answer immediately and a threat to question whether the company is competent enough to keep the customer's business",
+        "Adds an unsupported claim that the company has done very little so far",
+        "Adds new rhetorical question and accusation that the team is dragging its feet, which are not in the original",
+        "Changes the subject line from 'Improve security measures' to 'Fix the security on your medical data systems NOW', implying the systems are broken",
+        "Introduces the customer relationship ('my business') that the original does not mention"
+      ]
+    }
+  },
+  "T014044": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "The original contains no explicit request or question; the rewrite adds new requests (fix this, answer immediately) and a rhetorical question about competence",
+        "The rewrite adds a new threat to take business elsewhere",
+        "The rewrite adds an accusation of 'another round of empty excuses' implying prior exchanges not in the original",
+        "Original says investment optimization is 'impacted'; rewrite escalates to 'wrecked'",
+        "Rewrite attributes data integration mistakes to the company's team being unable to prevent them, which is not stated in the original"
+      ]
+    }
+  },
+  "T014625": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds new requests/demands not in the original: 'Fix This Now' and 'I expect an answer immediately'",
+        "Adds a new threat to take business elsewhere",
+        "Original is a statement of concern with no explicit question; the rewrite adds a rhetorical question 'Do you even check what you are doing?'",
+        "Changes who made the attempts: original does not say the sender tried modifying ad budgets and testing content (impersonal), rewrite attributes it to 'I' and implies the recipient runs the campaigns ('Your marketing campaigns')",
+        "Mentions 'another round of excuses', implying prior exchanges not in the original"
+      ]
+    }
+  },
+  "T014893": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "The original only has a title asking for assistance and no explicit demand; the rewrite adds a new demand for immediate action and a threat to question trust in the team",
+        "Adds new claims not in the original: the sender has been chasing this down repeatedly, earlier replies were slow and useless, and the issue was handled carelessly",
+        "Changes the causes from 'potential reasons may be' to 'the likely causes are', which makes them more certain",
+        "Turns 'insufficient firewall settings' into 'firewall settings that were not set up properly', implying blame"
+      ]
+    }
+  },
+  "T015088": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": true,
+      "problems": [
+        "Added a subject line \"(no subject)\" not in the original",
+        "Added claim that nobody has read previous requests (\"actually read it this time\"), implying prior submissions not in the original",
+        "Added claims that tools are \"nowhere near as good as they should be\" and that nobody there has noticed, changing the original's view that current tools are effective with room for improvement",
+        "Added \"tired of waiting for basic upgrades,\" implying a prior wait not in the original",
+        "Changed \"our products\" context to \"your digital marketing tools,\" slightly shifting ownership of the tools"
+      ]
+    }
+  },
+  "T015160": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new request: demands a clear answer immediately",
+        "Adds a new threat to take business elsewhere",
+        "Adds new claims about waiting and the team fumbling and giving vague excuses that are not in the original",
+        "Changes the subject line from 'Issues with' to 'Fed Up With', and the satisfactory-performance statement is now treated as a complaint, changing the meaning"
+      ]
+    }
+  },
+  "T015599": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds new requests not in the original: 'Fix your process' and 'give me a straight answer on this right away'",
+        "Title says 'Still Can't Access' implying the problem is ongoing, contradicting the original which says it was resolved",
+        "Adds claim that this has happened 'once again' (recurring issue) not in the original",
+        "Adds accusation that updates were not properly tested, which is not in the original",
+        "Says 'We only got it working by restarting and clearing the cache', which shifts the framing; the original states the issue was resolved by restarting and clearing the cache"
+      ]
+    }
+  },
+  "T015626": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds new requests not in the original: demands an immediate answer and demands the problem be fixed right away",
+        "Adds a new threat to cancel, which is not in the original",
+        "Adds new claims about the past: 'another round of useless canned replies' implies earlier support contacts that the original does not mention",
+        "Overstates the facts: 'Broke Everything' and 'wrecked' go beyond problems with OneNote and Malwarebytes 4.4",
+        "Original is a plain problem report with no explicit request; the rewrite turns it into demands"
+      ]
+    }
+  },
+  "T016040": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new demand for an immediate response",
+        "Adds a new threat to take business elsewhere",
+        "Adds invented context that the sender has been waiting and that the support team should already have this ready",
+        "Changes 'We are keen to learn' into a frustrated complaint, and shifts between 'I' and 'we'"
+      ]
+    }
+  },
+  "T016186": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Original says the issue 'might have started' after server updates; rewrite states it started 'right after your recent server updates' and asserts nobody tested them, changing a tentative fact into a definite claim",
+        "Request changed from 'as soon as possible' to a specific deadline 'today'",
+        "Added new demand/threat: reconsidering whether to keep using the product",
+        "Original politely offers to provide more information if needed; rewrite turns it into a demand that support tell them right away what is needed, with added claim of 'making us wait again'",
+        "Added new claim that the problem is 'still broken' in the title and 'YOUR problem' blame, not in original"
+      ]
+    }
+  },
+  "T016231": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds new demands: respond immediately/right away, not next week",
+        "Adds a new threat to cancel the service, not in the original",
+        "Adds claims that the team should have caught the problem long ago and that the product is unreliable",
+        "Title changed to say 'Still Not Fixed - Answer Me Now', adding urgency and a demand not in the original",
+        "Original polite request for help is turned into a demand ('I expect you to...'), and the 'would greatly appreciate' tone is lost"
+      ]
+    }
+  },
+  "T016748": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": true,
+      "problems": [
+        "Adds \"Once again\", implying a recurring problem that the original does not state",
+        "Attributes the cause to the recipient's server maintenance and a team that \"can't handle\" load, whereas the original only speculated neutrally about possible causes",
+        "Adds a demand for \"someone competent\" and a refusal to wait for a reply, which are new details beyond the original's urgent request for help"
+      ]
+    }
+  },
+  "T017303": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new request/demand: 'Get me an answer now' (a demand for an answer, not in the original)",
+        "Adds a threat to take business elsewhere, which is not in the original",
+        "Adds 'Again' and 'Still' in the subject, implying a recurring problem not stated in the original",
+        "Adds the claim that the company 'claims to offer a working product' and accusations of incompetence and foot-dragging, which are not in the original",
+        "Changes 'a problem with the report related to the Airtable API' to 'Your Airtable API report is broken', implying the API belongs to the recipient",
+        "Changes 'currently not accessible' to 'completely inaccessible'"
+      ]
+    }
+  },
+  "T017458": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds new requests/demands: 'Fix This Now' and 'I expect a real answer immediately' were not in the original",
+        "Adds a new threat to cancel the service that is not in the original",
+        "Changes perspective: the original is a neutral status report that the team is working on the issue, while the rewrite makes the customer the speaker and attributes 'the team is working' to the vendor as a repeated promise",
+        "Adds facts not in the original: 'Again'/'STILL' implies recurring prior complaints, and 'You keep telling us' implies previous communications",
+        "Original says the cause could be network instability or incorrect configuration; rewrite adds claim that nobody there can tell which"
+      ]
+    }
+  },
+  "T017663": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new demand for an immediate answer ('right away') that was not in the original",
+        "Adds a threat to cancel and take money elsewhere, which is a new element not in the original",
+        "Original suspicion was that the user's drivers might be outdated or there were software conflicts; rewrite blames 'your drivers' and 'your software', changing the stated cause",
+        "Adds claim that the company previously sent the user 'in circles' and gave slow, useless replies, which is not in the original",
+        "Adds claims that the headset fails 'everywhere else I try it', which goes beyond Zoom and Spotify"
+      ]
+    }
+  },
+  "T018132": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new request: demands an immediate response from the company, which was not in the original",
+        "Adds a new threat of taking business elsewhere, which is not in the original",
+        "Adds claims that the company cannot manage basic security and that no one there knows audits are essential, plus a prior request and long wait that the original never mentions",
+        "Adds a '(no subject)' header line not in the original"
+      ]
+    }
+  },
+  "T018281": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new demand: wants an answer right away, not another vague reply",
+        "Adds a threat to reconsider doing business, which was not in the original",
+        "Adds claim that whatever has been done so far hasn't worked and that the team is wasting time, which is not in the original"
+      ]
+    }
+  },
+  "T018563": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds new requests/demands: 'Fix It Now', 'I expect an answer immediately', not another canned reply",
+        "Adds a new threat of taking business elsewhere",
+        "Adds new claims not in the original: that this is what competent support would have told them, that they've done all of it with no change, and that they previously got canned replies",
+        "Original only stated the problem with no explicit request, so the demands for an immediate answer/fix are added"
+      ]
+    }
+  },
+  "T018596": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": [
+        "Adds an urgency demand ('immediately', 'Answer Me Now') not in the original, which only thanked for timely assistance",
+        "Adds an implication of prior delays ('another round of useless delays') that is not in the original",
+        "Adds insults about the team's competence"
+      ]
+    }
+  },
+  "T018724": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds new demands: wants the issue resolved 'immediately' and says 'I don't want a vague reply a week from now', which are not in the original",
+        "Adds an unsupported claim that the support team has made no effort and cannot diagnose the problem",
+        "Changes the tone of the original possible causes into an accusation against the team ('beyond what your team can manage')",
+        "Reframes the user's own log review and query optimization as having done the team's job, which is an added detail"
+      ]
+    }
+  },
+  "T018738": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds new requests/demands not in the original: 'fix this NOW', 'I expect an answer immediately', and that the recipient must figure out the cause",
+        "Adds a new threat to take business elsewhere",
+        "Adds new claims not in the original: that the delays happen 'every single week' and that previous replies were vague and slow",
+        "The original only reports delays and speculates on causes (data volume or server performance), with no request"
+      ]
+    }
+  },
+  "T018765": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": true,
+      "problems": [
+        "Adds a new threat to cancel all services and take business elsewhere, which is not in the original",
+        "Claims customer support provided nothing useful, whereas the original only says they tried contacting support",
+        "States the discrepancies come from overlapping charges or pricing tier updates more definitively, and blames the team for not keeping things straight, which changes the tentative 'might be due to'",
+        "Says account statements were reviewed 'line by line', a detail not in the original"
+      ]
+    }
+  },
+  "T018912": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new demand/threat: reconsidering whether to keep working with the company",
+        "Changes the fact that recent system updates 'could be the cause' into a definite claim ('Your recent system updates are the likely cause') and adds an accusation that somebody on their end broke something and did not check",
+        "Adds a claim that the customer has had to write about this before ('sick of having to write to you'), which is not in the original",
+        "Original polite request for help is turned into demands, but the core requests (identify root cause, provide solution to restore access, respond promptly) are retained"
+      ]
+    }
+  },
+  "T020071": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new threat to reconsider doing business with the company, which was not in the original",
+        "Adds an unsupported accusation that nobody tested the updates properly; the original only said the crash might be related to recent updates",
+        "Changes the original software description 'vital data analytics software' to 'so-called vital', which alters the facts",
+        "Turns the polite request for prompt assistance into a demand for an immediate response",
+        "Adds a claim that every hour of delay is hurting operations, which is more specific than the original's 'minimize operational impact'"
+      ]
+    }
+  },
+  "T020761": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds new demands not in the original: a response right away and no canned or vague reply",
+        "Adds a threat to switch to other vendors",
+        "Adds an invented claim that the customer has been waiting around for answers, which implies earlier contact not in the original",
+        "Adds a sarcastic jab about the company's competence",
+        "Drops the polite thanks and the expectation of hearing back soon, though this is a tone change rather than a content loss"
+      ]
+    }
+  },
+  "T020771": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": true,
+      "problems": [
+        "Adds a false prior-contact claim ('once again if I have to', 'If I get silence again') that is not in the original",
+        "Adds a new demand for an immediate reply, which was only a polite 'look forward to hearing back soon' in the original",
+        "Adds a threat to take business elsewhere, which is not in the original",
+        "Adds a requirement that the answer avoid 'vague marketing fluff', a new condition not in the original",
+        "Adds insults questioning the company's competence"
+      ]
+    }
+  },
+  "T021565": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new threat/request: considering cancelling if not sorted out right away",
+        "Adds a demand for an immediate answer, which is a stronger timing demand than the original's urgent help",
+        "Changes the cause from 'potentially linked to a system update or human error' to a definite blame on a 'sloppy system update' or human error",
+        "Adds an unsupported claim that nobody in support responds, while the original only says no solution yet",
+        "Adds the claim that examining the transaction logs should have been the company's job"
+      ]
+    }
+  },
+  "T021857": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new request/demand: an answer today, which was not in the original",
+        "Adds a new threat of cancelling the service, not in the original",
+        "Adds an unsupported claim that nobody tested the updates before release",
+        "Changes the tentative suspicion about recent software updates (\"might be due to\") into a firmer accusation that the updates are to blame",
+        "Adds the claim that the tool is useless and broken, which is stronger than the original description of issues"
+      ]
+    }
+  },
+  "T021996": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new demand for an immediate response (\"I want them now\", \"Send me a clear answer immediately\") that is not in the original",
+        "Adds an ultimatum to take business elsewhere",
+        "Invents context that was not in the original: prior delays and poor treatment by the company",
+        "Changes a polite inquiry into a demand, and the subject line changes from a request for information to \"Answer My Question\""
+      ]
+    }
+  },
+  "T022447": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds new demands not in the original: \"I Want Answers NOW\" in the title and \"I expect results immediately, not excuses\"",
+        "Adds a new threat/ultimatum: \"If this isn't fixed right away, I will be taking my business elsewhere\"",
+        "Changes the statement that the team is working diligently into a doubtful demand (\"The team had better be working diligently\")",
+        "Adds a new first-person customer perspective and blame (\"I am furious\", \"embarrassing failure of basic competence\", \"I shouldn't have to wonder why this wasn't done long before\") that is not in the neutral report"
+      ]
+    }
+  },
+  "T022453": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": false,
+      "problems": [
+        "Adds new demands not in the original: 'I expect a reply today' deadline and the threat to question why they are paying for the service",
+        "Changes the call request from 'schedule at your convenience' to 'We need a call right away', altering the original request's urgency and flexibility",
+        "Original politely asked for more details on peak hours and processing demands; rewrite turns it into a demand, but the request itself is preserved",
+        "Adds an accusation that nobody shared the details, which is not in the original"
+      ]
+    }
+  },
+  "T022568": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": true,
+      "problems": [
+        "Adds a new complaint about past difficulty getting a straight response from the company, which was not in the original",
+        "Adds a threat to reconsider doing business with the company if there is no prompt reply",
+        "Adds an accusation that support staff do not know their own product",
+        "Changes the subject from 'We' to 'I' in places and adds a demand for a non-canned reply, a new expectation not in the original"
+      ]
+    }
+  },
+  "T022744": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new request: demands an immediate answer on what the company will do",
+        "Adds a new threat to take business elsewhere, which is not in the original",
+        "Adds claims of prior waiting and long-overdue handling that are not in the original",
+        "Changes the framing from seeking to strengthen protocols to demanding the company fix them, implying the recipient is the company's responsibility and that the sender is a customer"
+      ]
+    }
+  },
+  "T022846": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new threat/demand: 'If I don't get one, we will be reconsidering our relationship with your company', which is not in the original",
+        "Adds 'Fix This Now' as a new demand in the subject line and 'I expect a response immediately', imposing urgency not in the original",
+        "Adds the claim that the product is not up to the job and that nobody on the vendor's end can keep the tools running, which are new accusations not in the original",
+        "Describes the outages as 'constant', which goes beyond the original's 'unexpected' outages"
+      ]
+    }
+  },
+  "T023298": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new request/demand: 'I expect an answer right now, not next week' (a response demand not in the original)",
+        "Adds a new threat of cancelling and taking business elsewhere, not in the original",
+        "Adds claims not in the original: that the issue should have been fixed long ago, that the team has been incompetent, and that the customer has been waiting",
+        "Adds that the company currently does not do audits/encryption ('any competent company would already be doing'), changing the factual implication"
+      ]
+    }
+  },
+  "T023319": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new threat to take business elsewhere, which is not in the original",
+        "Adds the accusation that the recipient's security failed and that they should have caught the vulnerabilities long ago, which changes the original's neutral framing of a potential vulnerability",
+        "Adds the claim that the audits were started 'no thanks to you', implying the recipient did nothing, which is not in the original",
+        "Adds a demand for immediate action and a deadline ('right away', 'immediately'), which is a new requirement beyond the original requests",
+        "Changes the polite request for guidance into a demand to stop wasting time"
+      ]
+    }
+  },
+  "T023960": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new demand for immediate response / urgency ('NOW', 'immediately') not in the original",
+        "Adds a new request that advice not be vague and must be specific/non-generic beyond the original's 'specific configurations'",
+        "Adds an implied expectation that the company should already have this figured out and a threat to reconsider doing business, which are new content",
+        "Adds a claim of having waited and chased before ('sick of waiting', 'chase you again'), which is a new fact not in the original"
+      ]
+    }
+  },
+  "T023996": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new threat/demand: 'or we will take our business elsewhere' and a demand for immediate response",
+        "Changes the facts: original says 'we are implementing new digital strategies' as the company's own, rewrite attributes them to support ('your supposedly helpful new digital strategies')",
+        "Adds claim that the customer was waiting for help ('sick of waiting around') which is not in the original",
+        "Adds claim that the customer 'had to do your job for you', changing who did the analysis/adjustments in a blaming way",
+        "Adds a subject-like opening line 'Online engagement is dropping and I want answers now' not in the original"
+      ]
+    }
+  },
+  "T024280": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds new requests not in the original: 'Fix This Now' and 'I want an answer immediately'",
+        "Adds a new threat to take business elsewhere",
+        "Adds claims about a previous vague reply taking three days and the company claiming to know what it is doing",
+        "Changes 'occasional' login issues to 'keeps throwing login errors', which implies a constant problem",
+        "Adds the speaker's personal frustration as new content"
+      ]
+    }
+  },
+  "T024373": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new demand to send a clear answer immediately, which the original did not include",
+        "Adds a threat to take business elsewhere, which is new content not in the original",
+        "Adds a criticism of the company's competence and software quality, which is new content"
+      ]
+    }
+  },
+  "T024598": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new request: a clear, complete answer today",
+        "Adds a new question: whether the company actually knows its own products",
+        "Adds a threat to take business elsewhere",
+        "Invents context not in the original: prior waiting and vague non-replies"
+      ]
+    }
+  },
+  "T024874": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new threat/demand: reconsidering the relationship with the company if the issue drags on",
+        "Adds new demand for a 'real solution' not a 'runaround', implying prior runaround that is not in the original",
+        "Adds an accusation that the recent updates were made carelessly, which is not in the original",
+        "Changes the hedged 'might be due to software incompatibility' into the more certain 'probably', and attributes it to 'your' updates and tools",
+        "Original polite request to look into the issue and say if anything else is needed is turned into a demand to act immediately and 'say so right now'"
+      ]
+    }
+  },
+  "T025169": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new demand for a prompt answer (\"I expect an answer promptly\") that was not in the original",
+        "Adds a new demand for concrete recommendations rather than a canned reply",
+        "Adds a threat to reconsider using SendGrid, which was not in the original"
+      ]
+    }
+  },
+  "T025325": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds new requests/demands: 'Fix This NOW', 'I expect an immediate answer', and 'don't bother suggesting the basics', none of which are in the original",
+        "Adds a threat to take business elsewhere, which is not in the original",
+        "Changes the facts: 'recent server updates' becomes 'your recent server updates', assigning ownership to the recipient, and adds the claim that they 'clearly were not tested properly'",
+        "Adds the claim that the issue has 'dragged on' for a long time, which the original does not state",
+        "Changes the speaker from 'We are facing' to 'I am beyond frustrated', adding the sender's personal emotional state"
+      ]
+    }
+  },
+  "T025631": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new threat/request-like element: 'I will seriously consider taking my business elsewhere' (not in original)",
+        "Original polite offer 'let me know if additional information is needed' becomes a demand to 'tell me right away instead of making me wait', and adds demand for 'not some canned reply'",
+        "Adds a '(no subject)' line not in original",
+        "Changes 'might have been caused by a recent software update' to a firm accusation that 'your latest software update broke it' and adds a claim about poor testing"
+      ]
+    }
+  },
+  "T025703": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new threat/demand: considering taking business elsewhere if not sorted out quickly",
+        "Adds a new demand that support not be 'another round of useless canned replies' and an urgency demand ('immediately', 'Fix This Now') beyond the original request for assistance",
+        "Changes the cause from 'likely due to software compatibility issues' to 'apparently caused by' issues the team 'never bothered to test for', adding a blame claim not in the original",
+        "Implies prior canned replies from support, a fact not in the original"
+      ]
+    }
+  },
+  "T026214": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": true,
+      "problems": [
+        "Adds an invented backstory that the sender has been waiting and received earlier canned replies, which is not in the original",
+        "Adds a demand for an immediate response, which is a new request",
+        "Adds a threat to take business elsewhere, which is not in the original"
+      ]
+    }
+  },
+  "T027134": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new demand/threat: 'If this isn't fixed quickly, we will seriously reconsider doing business with you'",
+        "Adds a new request: 'don't bother sending us those basic steps'",
+        "Changes the speculation about cause: original says 'might be due to server overload', rewrite asserts 'It is probably your servers choking' and blames the company's management",
+        "Changes request from 'as soon as possible' to 'immediately, not whenever someone finally gets around to it'",
+        "Adds claim that the company is poorly run, which is not in the original"
+      ]
+    }
+  },
+  "T027215": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds new requests/demands: an answer right now, a real solution today, fix immediately, which the original (an inquiry with no explicit demand or deadline) does not contain",
+        "Adds a new threat to take business elsewhere",
+        "Adds claim that responses usually take a week ('not next week') and that the customer is doing the support team's job, which are not in the original",
+        "Adds characterization of the product as unreliable/unacceptable and of the customer as 'competent' that is not in the original",
+        "Changes 'might be contributing factors' to the more definite 'looks like ... are contributing factors' (minor shift in certainty)"
+      ]
+    }
+  },
+  "T027341": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": false,
+      "problems": [
+        "Original asks for help with inquiries about integration strategies and for relevant documentation details; rewrite keeps these but adds a new demand for an immediate reply, which is a new request",
+        "Adds a '(no subject)' header not in the original",
+        "Adds new accusations that support is 'slow and clueless' and that the writer is losing patience, which are not in the original"
+      ]
+    }
+  },
+  "T027531": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Original contains no explicit request or question; rewrite adds new requests/demands: 'fix this NOW', 'I expect an immediate answer', and a rhetorical question 'what was all that supposed to accomplish?'",
+        "Adds a new threat to take business elsewhere, which is not in the original",
+        "Changes facts: original says updates and training were implemented despite which issues continue; rewrite claims 'your system updates' and training done 'exactly as we were told', implying the vendor instructed it, and refers to a 'canned reply' and previous handling not in the original",
+        "Adds a subject line not in the original"
+      ]
+    }
+  },
+  "T028437": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new request: demands a real answer right now, which the original does not ask for",
+        "Adds a new request/demand to respond promptly",
+        "Original only expresses interest in integration; rewrite turns it into a demand",
+        "Adds new facts not in the original: claims of previous vague non-replies, that the integration is still not available, and that it should have been offered long ago",
+        "Adds a threat to look at other vendors and cancel, which is not in the original",
+        "Subject line changed to 'Why Is Integration Still Not Available?', adding a new question"
+      ]
+    }
+  }
+}

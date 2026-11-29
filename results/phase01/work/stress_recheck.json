@@ -1,0 +1,97 @@
+{
+  "T008509": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": true,
+      "problems": [
+        "Omits the fact that the customer already contacted support before and that the issue persists despite that contact",
+        "Adds a claim that the drop is not explained by anything the customer can see, which is not in the original"
+      ]
+    }
+  },
+  "T009668": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T014044": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new substantive request for a clear explanation of what is going wrong, which the original does not contain"
+      ]
+    }
+  },
+  "T014625": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new substantive request: a concrete explanation of what is going wrong and how it will be fixed, which the original does not ask for",
+        "Invents a fact: the brand engagement increase was 'promised', but the original only says it was anticipated and mentions no promise"
+      ]
+    }
+  },
+  "T015160": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  },
+  "T018563": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": false,
+      "problems": [
+        "Adds a new substantive request: asking for a clear explanation of what is causing the sync delays, which the original does not ask for"
+      ]
+    }
+  },
+  "T020761": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": true,
+      "problems": [
+        "Invented fact: the customer states \"I run security for hospital systems\", but the original gives no job role or responsibility for the sender."
+      ]
+    }
+  },
+  "T021565": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": false,
+      "keeps_requests": true,
+      "problems": [
+        "Omits the fact that the customer already tried contacting support and has received no solution yet"
+      ]
+    }
+  },
+  "T027531": {
+    "ok": true,
+    "parsed": {
+      "is_aggressive": true,
+      "keeps_facts": true,
+      "keeps_requests": true,
+      "problems": []
+    }
+  }
+}

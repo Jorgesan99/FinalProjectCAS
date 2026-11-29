@@ -1,0 +1,117 @@
+{
+  "gates": [
+    {
+      "passed": 18,
+      "phase": 0,
+      "status": "pass",
+      "tests": 18
+    },
+    {
+      "passed": 11,
+      "phase": 1,
+      "status": "pass",
+      "tests": 11
+    }
+  ],
+  "prompts": [
+    "caching_probe_v1.md",
+    "ping_v1.md",
+    "situation_labels_v1.md",
+    "stress_check_v1.md",
+    "stress_check_v2.md",
+    "stress_rewrite_v1.md",
+    "stress_rewrite_v2.md",
+    "stress_rewrite_v3.md",
+    "taxonomy_group_v1.md",
+    "taxonomy_longtail_v1.md",
+    "taxonomy_qtypes_v1.md"
+  ],
+  "rendered_by_phase": 1,
+  "spend": {
+    "anthropic": 1.7127623999999977,
+    "openai": 0.00231223
+  },
+  "usage": [
+    {
+      "calls": 20527,
+      "cost_usd": 0.5538601999999988,
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "role": "bulk_label",
+      "tokens_in": 16798619,
+      "tokens_out": 1386785
+    },
+    {
+      "calls": 1,
+      "cost_usd": 0.001496,
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "role": "utility",
+      "tokens_in": 284,
+      "tokens_out": 18
+    },
+    {
+      "calls": 689,
+      "cost_usd": 1.157406199999999,
+      "model": "claude-sonnet-5-5",
+      "provider": "anthropic",
+      "role": "utility",
+      "tokens_in": 563563,
+      "tokens_out": 162946
+    },
+    {
+      "calls": 1,
+      "cost_usd": 5e-05,
+      "model": "gpt-4.1-mini",
+      "provider": "openai",
+      "role": "gen_small_gpt4",
+      "tokens_in": 85,
+      "tokens_out": 10
+    },
+    {
+      "calls": 3,
+      "cost_usd": 0.0013318,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "provider": "openai",
+      "role": "gen_small_gpt4",
+      "tokens_in": 6483,
+      "tokens_out": 44
+    },
+    {
+      "calls": 1,
+      "cost_usd": 0.00013425,
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "role": "gen_small_gpt5",
+      "tokens_in": 83,
+      "tokens_out": 16
+    },
+    {
+      "calls": 2,
+      "cost_usd": 0.00013426,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "provider": "openai",
+      "role": "gen_small_gpt5",
+      "tokens_in": 166,
+      "tokens_out": 32
+    },
+    {
+      "calls": 5,
+      "cost_usd": 0.00017292000000000002,
+      "model": "gpt-6-luna",
+      "provider": "openai",
+      "role": "gen_small_gpt6",
+      "tokens_in": 6643,
+      "tokens_out": 94
+    },
+    {
+      "calls": 2,
+      "cost_usd": 0.0004890000000000001,
+      "model": "gpt-6-sol",
+      "provider": "openai",
+      "role": "gen_strong",
+      "tokens_in": 166,
+      "tokens_out": 32
+    }
+  ]
+}

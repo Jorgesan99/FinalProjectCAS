@@ -1,0 +1,43 @@
+{
+  "cached_share": {
+    "anthropic_batch": 0.9864,
+    "openai_batch": 0.0,
+    "openai_flex": 0.9824
+  },
+  "gate": "pass",
+  "resolved": {
+    "bulk_label": "claude-haiku-5-5",
+    "classification": "per configuration",
+    "gen_small_gpt4": "gpt-4.1-mini-2025-04-14",
+    "gen_small_gpt5": "gpt-5.4-mini-2026-03-17",
+    "gen_small_gpt6": "gpt-6-luna",
+    "gen_strong": "gpt-6-sol",
+    "reviewer": "claude-haiku-5-5",
+    "reviewer_secondary": "claude-opus-5-5",
+    "utility": "claude-sonnet-5-5"
+  },
+  "spend_usd": {
+    "anthropic": 0.00252561,
+    "openai": 0.00231223
+  },
+  "tests": {
+    "test_batch_chunking": "passed",
+    "test_budget_guard": "passed",
+    "test_cache": "passed",
+    "test_cost": "passed",
+    "test_distinct_models": "passed",
+    "test_download": "passed",
+    "test_imports": "passed",
+    "test_limits_and_probe": "passed",
+    "test_live_ping": "passed",
+    "test_llm_mock": "passed",
+    "test_memoria": "passed",
+    "test_memoria_build": "passed",
+    "test_no_delete_io": "passed",
+    "test_prices_complete": "passed",
+    "test_provider_routing": "passed",
+    "test_replay_mode": "passed",
+    "test_runner": "passed",
+    "test_secret_scan": "passed"
+  }
+}

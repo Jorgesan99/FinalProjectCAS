@@ -1,0 +1,22 @@
+{
+  "README.md": {
+    "bytes": 7747,
+    "present": true,
+    "sha256_ok": true
+  },
+  "aa_dataset-tickets-multi-lang-5-2-50-version.csv": {
+    "bytes": 25996354,
+    "present": true,
+    "sha256_ok": true
+  },
+  "dataset-tickets-german_normalized_50_5_2.csv": {
+    "bytes": 8327422,
+    "present": true,
+    "sha256_ok": true
+  },
+  "dataset-tickets-multi-lang-4-20k.csv": {
+    "bytes": 18799808,
+    "present": true,
+    "sha256_ok": true
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "after_language_filter": 15952,
+  "after_length_filter": 16018,
+  "body_too_long": 0,
+  "body_too_short": 320,
+  "clean_emails": 15726,
+  "english_rows": 16338,
+  "exact_duplicates": 0,
+  "near_duplicates": 226,
+  "not_english": 66,
+  "raw_rows": 28587
+}

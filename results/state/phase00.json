@@ -1,0 +1,412 @@
+{
+  "completed": "2026-11-28T22:38:38Z",
+  "mode": "live",
+  "phase": 0,
+  "runs": [
+    {
+      "mode": "live",
+      "run_id": "p0-20261128T2234-4437",
+      "started": "2026-11-28T22:34:35Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p0-20261128T2235-d316",
+      "started": "2026-11-28T22:35:47Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p0-20261128T2236-0179",
+      "started": "2026-11-28T22:36:38Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p0-20261128T2237-df02",
+      "started": "2026-11-28T22:37:29Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p0-20261128T2238-76b4",
+      "started": "2026-11-28T22:38:17Z"
+    }
+  ],
+  "steps": {
+    "configs": {
+      "attempts": 0,
+      "finished": "2026-11-28T22:34:36Z",
+      "result": {
+        "configs": 5
+      },
+      "started": "2026-11-28T22:34:36Z",
+      "status": "done"
+    },
+    "download": {
+      "attempts": 0,
+      "finished": "2026-11-28T22:34:36Z",
+      "result": {
+        "files": 4
+      },
+      "started": "2026-11-28T22:34:36Z",
+      "status": "done"
+    },
+    "environment": {
+      "attempts": 0,
+      "finished": "2026-11-28T22:34:36Z",
+      "result": {
+        "packages": 26
+      },
+      "started": "2026-11-28T22:34:36Z",
+      "status": "done"
+    },
+    "flex_check": {
+      "attempts": 0,
+      "checkpoint": {
+        "gpt-4.1-mini-2025-04-14": {
+          "flex": false,
+          "reason": "Error code: 400 - There was an issue with your request. Please check your inputs and try again"
+        },
+        "gpt-5.4-mini-2026-03-17": {
+          "flex": true,
+          "key": "371ce4d78fbb053cb2d5b8fbaba8019ce772e02b2a428184b954f0ce68cf455e",
+          "latency_ms": 857
+        },
+        "gpt-6-luna": {
+          "flex": true,
+          "key": "13ec8687a49e31f4edcb90aa270debacde085e06cc7533d7452546b04b686fee",
+          "latency_ms": 1005
+        },
+        "gpt-6-sol": {
+          "flex": true,
+          "key": "3299884155f121c377d1c9c302b9b77621b231ae079677d320eccb243e965643",
+          "latency_ms": 907
+        }
+      },
+      "finished": "2026-11-28T22:36:42Z",
+      "result": {
+        "gpt-4.1-mini-2025-04-14": false,
+        "gpt-5.4-mini-2026-03-17": true,
+        "gpt-6-luna": true,
+        "gpt-6-sol": true
+      },
+      "started": "2026-11-28T22:36:38Z",
+      "status": "done"
+    },
+    "folders": {
+      "attempts": 0,
+      "finished": "2026-11-28T22:34:36Z",
+      "result": {
+        "folders": 22
+      },
+      "started": "2026-11-28T22:34:35Z",
+      "status": "done"
+    },
+    "gate": {
+      "attempts": 0,
+      "finished": "2026-11-28T22:38:37Z",
+      "result": {
+        "status": "pass",
+        "tests": 18
+      },
+      "started": "2026-11-28T22:38:36Z",
+      "status": "done"
+    },
+    "memoria": {
+      "attempts": 0,
+      "finished": "2026-11-28T22:38:35Z",
+      "result": {
+        "pdf": true,
+        "sections": [
+          "1",
+          "2",
+          "A"
+        ]
+      },
+      "started": "2026-11-28T22:38:29Z",
+      "status": "done"
+    },
+    "prices_check": {
+      "attempts": 0,
+      "finished": "2026-11-28T22:38:20Z",
+      "result": {
+        "models": 7
+      },
+      "started": "2026-11-28T22:38:20Z",
+      "status": "done"
+    },
+    "probe_anthropic_batch": {
+      "attempts": 0,
+      "chunks": [
+        {
+          "batch_id": "msgbatch_01U78HMKYNZhDF72kWSHJ3oc",
+          "custom_ids": [
+            "probe-batch-7",
+            "probe-batch-42",
+            "probe-batch-77"
+          ],
+          "halvings": 0,
+          "provider": "anthropic",
+          "size": 3,
+          "status": "collected",
+          "submitted": "2026-11-28T22:36:02Z"
+        }
+      ],
+      "finished": "2026-11-28T22:38:20Z",
+      "last_poll": "2026-11-28T22:37:31Z",
+      "result": {
+        "cached_share_repeat": 0.9864
+      },
+      "status": "done",
+      "submitted": "2026-11-28T22:36:02Z"
+    },
+    "probe_openai_batch": {
+      "attempts": 0,
+      "chunks": [
+        {
+          "batch_id": "batch_6b0b57524e8081908892481ea9f2deb9",
+          "custom_ids": [
+            "probe-batch-7",
+            "probe-batch-42",
+            "probe-batch-77"
+          ],
+          "halvings": 0,
+          "provider": "openai",
+          "size": 3,
+          "status": "collected",
+          "submitted": "2026-11-28T22:36:01Z"
+        }
+      ],
+      "finished": "2026-11-28T22:38:18Z",
+      "last_poll": "2026-11-28T22:37:30Z",
+      "result": {
+        "cached_share_repeat": 0.0
+      },
+      "status": "done",
+      "submitted": "2026-11-28T22:36:01Z"
+    },
+    "probe_openai_flex": {
+      "attempts": 0,
+      "finished": "2026-11-28T22:35:59Z",
+      "result": {
+        "cached_share_repeat": 0.9824
+      },
+      "started": "2026-11-28T22:35:55Z",
+      "status": "done"
+    },
+    "probe_record": {
+      "attempts": 0,
+      "finished": "2026-11-28T22:38:20Z",
+      "result": {
+        "anthropic_batch": 0.9864,
+        "openai_batch": 0.0,
+        "openai_flex": 0.9824
+      },
+      "started": "2026-11-28T22:38:20Z",
+      "status": "done"
+    },
+    "resolve_models": {
+      "attempts": 0,
+      "checkpoint": {
+        "claude-haiku-5-5": {
+          "attempt": "normal",
+          "available": true,
+          "cost_usd": 3.74e-05,
+          "headers": {
+            "anthropic-ratelimit-input-tokens-limit": "2000000",
+            "anthropic-ratelimit-input-tokens-remaining": "2000000",
+            "anthropic-ratelimit-input-tokens-reset": "2026-11-28T22:35:53Z",
+            "anthropic-ratelimit-output-tokens-limit": "400000",
+            "anthropic-ratelimit-output-tokens-remaining": "400000",
+            "anthropic-ratelimit-output-tokens-reset": "2026-11-28T22:35:53Z",
+            "anthropic-ratelimit-requests-limit": "4000",
+            "anthropic-ratelimit-requests-remaining": "3999",
+            "anthropic-ratelimit-requests-reset": "2026-11-28T22:35:52Z",
+            "anthropic-ratelimit-tokens-limit": "2400000",
+            "anthropic-ratelimit-tokens-remaining": "2400000",
+            "anthropic-ratelimit-tokens-reset": "2026-11-28T22:35:53Z"
+          },
+          "key": "d044bdb9f4bad54c7fe551a5b65083f6bd019d4de2a9cc2050e18f7cc5b1b9cc",
+          "model_returned": "claude-haiku-5-5",
+          "notes": [],
+          "params": {
+            "max_output_tokens": 512
+          },
+          "snapshot": "claude-haiku-5-5"
+        },
+        "claude-opus-5-5": {
+          "attempt": "normal",
+          "available": true,
+          "cost_usd": 0.001496,
+          "headers": {
+            "anthropic-ratelimit-input-tokens-limit": "2000000",
+            "anthropic-ratelimit-input-tokens-remaining": "2000000",
+            "anthropic-ratelimit-input-tokens-reset": "2026-11-28T22:35:52Z",
+            "anthropic-ratelimit-output-tokens-limit": "400000",
+            "anthropic-ratelimit-output-tokens-remaining": "400000",
+            "anthropic-ratelimit-output-tokens-reset": "2026-11-28T22:35:52Z",
+            "anthropic-ratelimit-requests-limit": "4000",
+            "anthropic-ratelimit-requests-remaining": "3999",
+            "anthropic-ratelimit-requests-reset": "2026-11-28T22:35:51Z",
+            "anthropic-ratelimit-tokens-limit": "2400000",
+            "anthropic-ratelimit-tokens-remaining": "2400000",
+            "anthropic-ratelimit-tokens-reset": "2026-11-28T22:35:52Z"
+          },
+          "key": "1641ff58248ddd91e1e023495f54f59a9813f6560ff52198d2a05eca0ad324a9",
+          "model_returned": "claude-opus-5-5",
+          "notes": [],
+          "params": {
+            "max_output_tokens": 512
+          },
+          "snapshot": "claude-opus-5-5"
+        },
+        "claude-sonnet-5-5": {
+          "attempt": "normal",
+          "available": true,
+          "cost_usd": 0.000748,
+          "headers": {
+            "anthropic-ratelimit-input-tokens-limit": "2000000",
+            "anthropic-ratelimit-input-tokens-remaining": "2000000",
+            "anthropic-ratelimit-input-tokens-reset": "2026-11-28T22:35:51Z",
+            "anthropic-ratelimit-output-tokens-limit": "400000",
+            "anthropic-ratelimit-output-tokens-remaining": "400000",
+            "anthropic-ratelimit-output-tokens-reset": "2026-11-28T22:35:51Z",
+            "anthropic-ratelimit-requests-limit": "4000",
+            "anthropic-ratelimit-requests-remaining": "3999",
+            "anthropic-ratelimit-requests-reset": "2026-11-28T22:35:49Z",
+            "anthropic-ratelimit-tokens-limit": "2400000",
+            "anthropic-ratelimit-tokens-remaining": "2400000",
+            "anthropic-ratelimit-tokens-reset": "2026-11-28T22:35:51Z"
+          },
+          "key": "00f1dc2dba92346bc379e169c3ca352cc167e513bb408e41206754d57e612eb9",
+          "model_returned": "claude-sonnet-5-5",
+          "notes": [],
+          "params": {
+            "max_output_tokens": 512
+          },
+          "snapshot": "claude-sonnet-5-5"
+        },
+        "gpt-4.1-mini": {
+          "attempt": "normal",
+          "available": true,
+          "cost_usd": 5e-05,
+          "headers": {
+            "x-ratelimit-limit-requests": "5000",
+            "x-ratelimit-limit-tokens": "2000000",
+            "x-ratelimit-remaining-requests": "4999",
+            "x-ratelimit-remaining-tokens": "1999896",
+            "x-ratelimit-reset-requests": "12ms",
+            "x-ratelimit-reset-tokens": "3ms"
+          },
+          "key": "b703983a98cfbae007b1f8a660ce581990c9f075bfd1c295f5562ac117694026",
+          "model_returned": "gpt-4.1-mini-2025-04-14",
+          "notes": [],
+          "params": {
+            "max_output_tokens": 256,
+            "temperature": 0
+          },
+          "snapshot": "gpt-4.1-mini-2025-04-14"
+        },
+        "gpt-5.4-mini": {
+          "attempt": "normal",
+          "available": true,
+          "cost_usd": 0.00013425,
+          "headers": {
+            "x-ratelimit-limit-requests": "5000",
+            "x-ratelimit-limit-tokens": "2000000",
+            "x-ratelimit-remaining-requests": "4999",
+            "x-ratelimit-remaining-tokens": "2000000",
+            "x-ratelimit-reset-requests": "12ms",
+            "x-ratelimit-reset-tokens": "0s"
+          },
+          "key": "48bd6f8089f12783dc2ee7dd089f99a0fb0adad2dadd7a8aecea996da24a1f7e",
+          "model_returned": "gpt-5.4-mini-2026-03-17",
+          "notes": [],
+          "params": {
+            "max_output_tokens": 256,
+            "reasoning_effort": "none"
+          },
+          "snapshot": "gpt-5.4-mini-2026-03-17"
+        },
+        "gpt-6-luna": {
+          "attempt": "normal",
+          "available": true,
+          "cost_usd": 1.63e-05,
+          "headers": {
+            "x-ratelimit-limit-requests": "5000",
+            "x-ratelimit-limit-tokens": "2000000",
+            "x-ratelimit-remaining-requests": "4999",
+            "x-ratelimit-remaining-tokens": "2000000",
+            "x-ratelimit-reset-requests": "12ms",
+            "x-ratelimit-reset-tokens": "0s"
+          },
+          "key": "cfe9dbdd3b7f588eb4c20adaea144fe6bc997e7f9b17a6f831f41d8cc2a502fb",
+          "model_returned": "gpt-6-luna",
+          "notes": [],
+          "params": {
+            "max_output_tokens": 256,
+            "reasoning_effort": "none"
+          },
+          "snapshot": "gpt-6-luna"
+        },
+        "gpt-6-sol": {
+          "attempt": "normal",
+          "available": true,
+          "cost_usd": 0.000326,
+          "headers": {
+            "x-ratelimit-limit-requests": "5000",
+            "x-ratelimit-limit-tokens": "1000000",
+            "x-ratelimit-remaining-requests": "4999",
+            "x-ratelimit-remaining-tokens": "1000000",
+            "x-ratelimit-reset-requests": "12ms",
+            "x-ratelimit-reset-tokens": "0s"
+          },
+          "key": "6da3423aa1590591d9d30e4571040f70a352f4cb76a3a5e816b7471f4dde56df",
+          "model_returned": "gpt-6-sol",
+          "notes": [],
+          "params": {
+            "max_output_tokens": 256,
+            "reasoning_effort": "none"
+          },
+          "snapshot": "gpt-6-sol"
+        }
+      },
+      "finished": "2026-11-28T22:35:52Z",
+      "result": {
+        "decisions": 0,
+        "resolved": {
+          "bulk_label": "claude-haiku-5-5",
+          "classification": "per configuration",
+          "gen_small_gpt4": "gpt-4.1-mini-2025-04-14",
+          "gen_small_gpt5": "gpt-5.4-mini-2026-03-17",
+          "gen_small_gpt6": "gpt-6-luna",
+          "gen_strong": "gpt-6-sol",
+          "reviewer": "claude-haiku-5-5",
+          "reviewer_secondary": "claude-opus-5-5",
+          "utility": "claude-sonnet-5-5"
+        }
+      },
+      "started": "2026-11-28T22:34:37Z",
+      "status": "done"
+    },
+    "tests": {
+      "attempts": 0,
+      "finished": "2026-11-28T22:38:29Z",
+      "result": {
+        "status": "pass",
+        "tests": 16
+      },
+      "started": "2026-11-28T22:38:20Z",
+      "status": "done"
+    },
+    "tools": {
+      "attempts": 0,
+      "finished": "2026-11-28T22:34:37Z",
+      "result": {
+        "diagrams": "graphviz",
+        "graphviz": "dot - graphviz version 2.43.0 (0)",
+        "libreoffice": "LibreOffice 26.2.6.3 620(Build:3)",
+        "pandoc": "pandoc 2.9.2.1"
+      },
+      "started": "2026-11-28T22:34:36Z",
+      "status": "done"
+    }
+  }
+}

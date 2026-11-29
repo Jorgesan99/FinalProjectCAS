@@ -1,0 +1,193 @@
+{
+  "decisions": [],
+  "limits": {
+    "claude-haiku-5-5": {
+      "input_tokens_per_minute": 2000000,
+      "output_tokens_per_minute": 400000,
+      "requests_per_minute": 4000,
+      "tokens_per_minute": 2400000
+    },
+    "claude-opus-5-5": {
+      "input_tokens_per_minute": 2000000,
+      "output_tokens_per_minute": 400000,
+      "requests_per_minute": 4000,
+      "tokens_per_minute": 2400000
+    },
+    "claude-sonnet-5-5": {
+      "input_tokens_per_minute": 2000000,
+      "output_tokens_per_minute": 400000,
+      "requests_per_minute": 4000,
+      "tokens_per_minute": 2400000
+    },
+    "gpt-4.1-mini": {
+      "requests_per_minute": 5000,
+      "tokens_per_minute": 2000000
+    },
+    "gpt-5.4-mini": {
+      "requests_per_minute": 5000,
+      "tokens_per_minute": 2000000
+    },
+    "gpt-6-luna": {
+      "requests_per_minute": 5000,
+      "tokens_per_minute": 2000000
+    },
+    "gpt-6-sol": {
+      "requests_per_minute": 5000,
+      "tokens_per_minute": 1000000
+    }
+  },
+  "pings": {
+    "claude-haiku-5-5": {
+      "attempt": "normal",
+      "available": true,
+      "cost_usd": 3.74e-05,
+      "key": "d044bdb9f4bad54c7fe551a5b65083f6bd019d4de2a9cc2050e18f7cc5b1b9cc",
+      "model_returned": "claude-haiku-5-5",
+      "notes": [],
+      "params": {
+        "max_output_tokens": 512
+      },
+      "snapshot": "claude-haiku-5-5"
+    },
+    "claude-opus-5-5": {
+      "attempt": "normal",
+      "available": true,
+      "cost_usd": 0.001496,
+      "key": "1641ff58248ddd91e1e023495f54f59a9813f6560ff52198d2a05eca0ad324a9",
+      "model_returned": "claude-opus-5-5",
+      "notes": [],
+      "params": {
+        "max_output_tokens": 512
+      },
+      "snapshot": "claude-opus-5-5"
+    },
+    "claude-sonnet-5-5": {
+      "attempt": "normal",
+      "available": true,
+      "cost_usd": 0.000748,
+      "key": "00f1dc2dba92346bc379e169c3ca352cc167e513bb408e41206754d57e612eb9",
+      "model_returned": "claude-sonnet-5-5",
+      "notes": [],
+      "params": {
+        "max_output_tokens": 512
+      },
+      "snapshot": "claude-sonnet-5-5"
+    },
+    "gpt-4.1-mini": {
+      "attempt": "normal",
+      "available": true,
+      "cost_usd": 5e-05,
+      "key": "b703983a98cfbae007b1f8a660ce581990c9f075bfd1c295f5562ac117694026",
+      "model_returned": "gpt-4.1-mini-2025-04-14",
+      "notes": [],
+      "params": {
+        "max_output_tokens": 256,
+        "temperature": 0
+      },
+      "snapshot": "gpt-4.1-mini-2025-04-14"
+    },
+    "gpt-5.4-mini": {
+      "attempt": "normal",
+      "available": true,
+      "cost_usd": 0.00013425,
+      "key": "48bd6f8089f12783dc2ee7dd089f99a0fb0adad2dadd7a8aecea996da24a1f7e",
+      "model_returned": "gpt-5.4-mini-2026-03-17",
+      "notes": [],
+      "params": {
+        "max_output_tokens": 256,
+        "reasoning_effort": "none"
+      },
+      "snapshot": "gpt-5.4-mini-2026-03-17"
+    },
+    "gpt-6-luna": {
+      "attempt": "normal",
+      "available": true,
+      "cost_usd": 1.63e-05,
+      "key": "cfe9dbdd3b7f588eb4c20adaea144fe6bc997e7f9b17a6f831f41d8cc2a502fb",
+      "model_returned": "gpt-6-luna",
+      "notes": [],
+      "params": {
+        "max_output_tokens": 256,
+        "reasoning_effort": "none"
+      },
+      "snapshot": "gpt-6-luna"
+    },
+    "gpt-6-sol": {
+      "attempt": "normal",
+      "available": true,
+      "cost_usd": 0.000326,
+      "key": "6da3423aa1590591d9d30e4571040f70a352f4cb76a3a5e816b7471f4dde56df",
+      "model_returned": "gpt-6-sol",
+      "notes": [],
+      "params": {
+        "max_output_tokens": 256,
+        "reasoning_effort": "none"
+      },
+      "snapshot": "gpt-6-sol"
+    }
+  },
+  "resolved": {
+    "bulk_label": {
+      "available": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "snapshot": "claude-haiku-5-5"
+    },
+    "classification": {
+      "model": "per configuration",
+      "provider": "openai",
+      "snapshot": "per configuration"
+    },
+    "gen_small_gpt4": {
+      "model": "gpt-4.1-mini",
+      "provider": "openai",
+      "snapshot": "gpt-4.1-mini-2025-04-14"
+    },
+    "gen_small_gpt5": {
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "snapshot": "gpt-5.4-mini-2026-03-17"
+    },
+    "gen_small_gpt6": {
+      "model": "gpt-6-luna",
+      "provider": "openai",
+      "snapshot": "gpt-6-luna"
+    },
+    "gen_strong": {
+      "model": "gpt-6-sol",
+      "provider": "openai",
+      "snapshot": "gpt-6-sol"
+    },
+    "reviewer": {
+      "available": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5",
+        "claude-opus-5-5"
+      ],
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "snapshot": "claude-haiku-5-5"
+    },
+    "reviewer_secondary": {
+      "available": [
+        "claude-opus-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "snapshot": "claude-opus-5-5"
+    },
+    "utility": {
+      "available": [
+        "claude-sonnet-5-5",
+        "claude-opus-5-5"
+      ],
+      "model": "claude-sonnet-5-5",
+      "provider": "anthropic",
+      "snapshot": "claude-sonnet-5-5"
+    }
+  }
+}

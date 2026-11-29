@@ -1,0 +1,737 @@
+raw_tag,emails,target,head
+access,7,account_access,False
+access control,30,account_access,True
+access log,1,security_incidents,False
+access management,12,account_access,False
+access restriction,1,account_access,False
+accessibility,1,feature_requests,False
+accessmanagement,1,account_access,False
+account,269,account_access,True
+accounting,1,billing_invoices,False
+accuracy,6,analytics_data,False
+ad spend,1,marketing_campaigns,False
+adjustment,3,other,False
+adobe,2,product_information,False
+advertisement,1,marketing_campaigns,False
+advertising,20,marketing_campaigns,True
+advice,4,documentation_training,False
+agency,10,marketing_campaigns,False
+agile,1,business_strategy,False
+ai,1,analytics_data,False
+alert,214,security_incidents,True
+algorithm,20,analytics_data,True
+algorithm update,1,analytics_data,False
+analysis,6,analytics_data,False
+analytics,159,analytics_data,True
+analytics platform,1,analytics_data,False
+android,2,product_information,False
+antivirus,3,security_threats,False
+api,40,integration_compatibility,True
+api integration,1,integration_compatibility,False
+app issue,1,bug_reports,False
+application,11,product_information,False
+application issue,3,bug_reports,False
+approach,1,business_strategy,False
+assessment,2,other,False
+assistance,84,general_support,True
+attack,1,security_threats,False
+audience,21,marketing_campaigns,True
+audience insights,1,analytics_data,False
+audience mismatch,2,marketing_campaigns,False
+audience segmentation,2,marketing_campaigns,False
+audio,4,hardware_issues,False
+audio editing,1,product_information,False
+audit,8,privacy_compliance,False
+auditing,2,privacy_compliance,False
+authentication,10,account_access,False
+authorization,2,account_access,False
+automation,6,business_strategy,False
+availability,16,service_outage,True
+awareness,2,marketing_campaigns,False
+aws,1,infrastructure_performance,False
+backend,2,infrastructure_performance,False
+backup,30,data_recovery,True
+behavior,1,analytics_data,False
+best practice,8,documentation_training,False
+best practices,18,documentation_training,True
+billing,609,billing_invoices,True
+brand,34,business_strategy,True
+brand awareness,7,marketing_campaigns,False
+brand campaigns,1,marketing_campaigns,False
+brand development,38,business_strategy,True
+brand engagement,2,marketing_campaigns,False
+brand expansion,21,business_strategy,True
+brand growth,40,business_strategy,True
+brand management,4,business_strategy,False
+brand messaging,1,marketing_campaigns,False
+brand visibility,11,marketing_campaigns,False
+branding,13,business_strategy,False
+breach,25,security_incidents,True
+browser,5,integration_compatibility,False
+budget,7,sales_inquiries,False
+budget reallocation,1,business_strategy,False
+bug,2704,bug_reports,True
+bulk purchase,1,sales_inquiries,False
+business,9,business_strategy,False
+business analysis,1,business_strategy,False
+business development,8,business_strategy,False
+business expansion,4,business_strategy,False
+business growth,9,business_strategy,False
+business improvement,1,business_strategy,False
+business information,1,business_strategy,False
+business objectives,1,business_strategy,False
+business process,1,business_strategy,False
+business strategy,1,business_strategy,False
+cache,32,infrastructure_performance,True
+cache issue,2,infrastructure_performance,False
+caching,1,infrastructure_performance,False
+campaign,152,marketing_campaigns,True
+campaign effectiveness,3,marketing_campaigns,False
+campaign management,8,marketing_campaigns,False
+campaign performance,1,marketing_campaigns,False
+campaigns,2,marketing_campaigns,False
+cancellation,1,billing_invoices,False
+capacity,2,infrastructure_performance,False
+case study,6,marketing_campaigns,False
+certification,2,privacy_compliance,False
+challenge,1,other,False
+change,2,other,False
+clarification,1,general_support,False
+client support,1,general_support,False
+cloud,20,product_information,True
+cloud infrastructure,2,infrastructure_performance,False
+cloud native,3,product_information,False
+cloud platform,1,product_information,False
+code,1,other,False
+collaboration,11,business_strategy,False
+communication,3,other,False
+community,1,marketing_campaigns,False
+compatibility,86,integration_compatibility,True
+competition,2,business_strategy,False
+competitive edge,1,business_strategy,False
+compliance,174,privacy_compliance,True
+compromise,1,security_incidents,False
+confidential data,1,privacy_compliance,False
+confidentiality,87,privacy_compliance,True
+configuration,38,infrastructure_performance,True
+conflict,5,bug_reports,False
+connection,2,network_connectivity,False
+connection issue,1,network_connectivity,False
+connectivity,39,network_connectivity,True
+consultation,1,sales_inquiries,False
+consulting,4,business_strategy,False
+container,2,infrastructure_performance,False
+container services,1,infrastructure_performance,False
+content,40,marketing_campaigns,True
+content creation,7,marketing_campaigns,False
+content development,5,marketing_campaigns,False
+content issue,2,marketing_campaigns,False
+content management,1,marketing_campaigns,False
+content marketing,4,marketing_campaigns,False
+content strategy,1,marketing_campaigns,False
+control,1,other,False
+conversion,1,marketing_campaigns,False
+coordination,4,business_strategy,False
+correction,3,other,False
+corrective action,1,general_support,False
+cost,17,sales_inquiries,True
+cost breakdown,2,sales_inquiries,False
+cost plan,1,sales_inquiries,False
+crash,479,bug_reports,True
+creative,7,marketing_campaigns,False
+creative content,1,marketing_campaigns,False
+creativity,1,marketing_campaigns,False
+credential,3,account_access,False
+credential security,1,account_access,False
+credentials,1,account_access,False
+credit card,1,billing_invoices,False
+critical,5,other,False
+critical incident,1,security_incidents,False
+critical issue,2,general_support,False
+crm,3,product_information,False
+customer,6,other,False
+customer engagement,4,marketing_campaigns,False
+customer experience,3,customer_feedback,False
+customer guidance,1,documentation_training,False
+customer interaction,4,marketing_campaigns,False
+customer journey,1,marketing_campaigns,False
+customer service,12,general_support,False
+customer support,156,general_support,True
+customization,5,feature_requests,False
+cyber attack,3,security_incidents,False
+cyber threat,14,security_threats,False
+cyberattack,3,security_incidents,False
+cybersecurity,2,security_threats,False
+dashboard,4,analytics_data,False
+data,79,analytics_data,True
+data access,5,account_access,False
+data accuracy,1,analytics_data,False
+data analysis,14,analytics_data,False
+data analytics,54,analytics_data,True
+data availability,4,service_outage,False
+data breach,82,security_incidents,True
+data discrepancy,9,analytics_data,False
+data encryption,2,privacy_compliance,False
+data entry,1,analytics_data,False
+data exposure,2,security_incidents,False
+data format,1,integration_compatibility,False
+data inconsistency,3,analytics_data,False
+data integration,17,integration_compatibility,True
+data integrity,13,privacy_compliance,False
+data issue,1,analytics_data,False
+data leak,1,security_incidents,False
+data leakage,1,security_incidents,False
+data management,12,analytics_data,False
+data privacy,46,privacy_compliance,True
+data processing,10,analytics_data,False
+data protection,103,privacy_compliance,True
+data quality,2,analytics_data,False
+data regulation,2,privacy_compliance,False
+data retrieval,1,data_recovery,False
+data security,8,privacy_compliance,False
+data storage,1,infrastructure_performance,False
+data synchronization,11,integration_compatibility,False
+data visualization,1,analytics_data,False
+database,37,infrastructure_performance,True
+dataprocessing,1,analytics_data,False
+dataprotection,5,privacy_compliance,False
+decision,3,business_strategy,False
+decision making,12,business_strategy,False
+decision support,2,analytics_data,False
+delay,9,service_outage,False
+dependency,1,integration_compatibility,False
+deployment,13,infrastructure_performance,False
+development,5,business_strategy,False
+device,6,hardware_issues,False
+device security,1,security_threats,False
+diagnosis,1,general_support,False
+diagnostic,2,general_support,False
+diagnostics,4,general_support,False
+digital,48,product_information,True
+digital advertising,1,marketing_campaigns,False
+digital campaign,9,marketing_campaigns,False
+digital campaigns,2,marketing_campaigns,False
+digital channels,1,marketing_campaigns,False
+digital expansion,1,business_strategy,False
+digital footprint,1,marketing_campaigns,False
+digital growth,2,business_strategy,False
+digital initiatives,1,business_strategy,False
+digital marketing,71,marketing_campaigns,True
+digital platform,3,product_information,False
+digital presence,2,marketing_campaigns,False
+digital services,1,product_information,False
+digital space,1,other,False
+digital strategy,65,business_strategy,True
+digital tactics,2,marketing_campaigns,False
+digital tools,7,product_information,False
+digital transformation,4,business_strategy,False
+disappointment,1,customer_feedback,False
+discount,41,sales_inquiries,True
+discrepancy,26,billing_invoices,True
+display,1,hardware_issues,False
+disruption,2323,service_outage,True
+docker,1,infrastructure_performance,False
+document,3,documentation_training,False
+documentation,2318,documentation_training,True
+documentations,1,documentation_training,False
+documentatoin,1,documentation_training,False
+downtime,1,service_outage,False
+driver,7,hardware_issues,False
+driver issue,1,hardware_issues,False
+dslr,1,hardware_issues,False
+e commerce,1,business_strategy,False
+editing,1,marketing_campaigns,False
+effectiveness,14,other,False
+efficiency,13,infrastructure_performance,False
+effort,1,other,False
+electronics,2,hardware_issues,False
+email,4,other,False
+email campaign,1,marketing_campaigns,False
+email marketing,3,marketing_campaigns,False
+emergency,1,general_support,False
+employee,31,business_strategy,True
+emr,1,privacy_compliance,False
+encryption,55,privacy_compliance,True
+endpoint,1,security_threats,False
+endpoint security,1,security_threats,False
+engagement,48,marketing_campaigns,True
+enhancement,12,feature_requests,False
+environment,1,infrastructure_performance,False
+equipment,2,hardware_issues,False
+erp,9,product_information,False
+error,37,bug_reports,True
+exchange,3,other,False
+expansion,2,business_strategy,False
+expense,1,sales_inquiries,False
+expertise,1,general_support,False
+exposure,1,security_incidents,False
+external attack,1,security_threats,False
+failure,2,service_outage,False
+feature,2545,feature_requests,True
+fee,1,billing_invoices,False
+feedback,3277,customer_feedback,True
+finance,10,billing_invoices,False
+financial,18,billing_invoices,True
+financial analysis,1,analytics_data,False
+financial decision,1,business_strategy,False
+financial institution,3,other,False
+financial loss,1,other,False
+financial organization,2,other,False
+firewall,36,security_threats,True
+firmware,17,hardware_issues,True
+flexibility,2,other,False
+free trial,2,sales_inquiries,False
+frequency,1,other,False
+gateway,4,network_connectivity,False
+gcp,2,product_information,False
+glitch,1,bug_reports,False
+goals,1,business_strategy,False
+good practice,1,documentation_training,False
+google nest wifi,1,hardware_issues,False
+growth,41,business_strategy,True
+guidance,76,documentation_training,True
+guide,2,documentation_training,False
+hadoop,1,infrastructure_performance,False
+halted,1,service_outage,False
+hardware,606,hardware_issues,True
+hardware conflict,1,hardware_issues,False
+health,1,privacy_compliance,False
+health it,1,privacy_compliance,False
+healthcare,123,privacy_compliance,True
+healthit,1,privacy_compliance,False
+high priority,1,general_support,False
+hipaa,4,privacy_compliance,False
+hospital,16,privacy_compliance,True
+hospital environment,1,privacy_compliance,False
+hospital infrastructure,4,infrastructure_performance,False
+hospital it,2,privacy_compliance,False
+hospital networks,1,network_connectivity,False
+hospital solution,1,product_information,False
+hospital system,13,privacy_compliance,False
+hospital systems,3,privacy_compliance,False
+hospitalsystem,1,privacy_compliance,False
+hr,27,business_strategy,True
+immediate action,1,general_support,False
+impact,1,other,False
+implementation,10,business_strategy,False
+improvement,17,feature_requests,True
+inaccuracy,2,analytics_data,False
+incident,108,security_incidents,True
+incident response,1,security_incidents,False
+inconsistency,1,bug_reports,False
+indexing,1,infrastructure_performance,False
+industry trend,1,business_strategy,False
+industry trends,1,business_strategy,False
+information,7,product_information,False
+information security,19,security_threats,True
+infrastructure,53,infrastructure_performance,True
+initiative,1,business_strategy,False
+innovation,7,business_strategy,False
+inquiry,11,general_support,False
+insight,7,analytics_data,False
+insights,2,analytics_data,False
+installation,3,general_support,False
+instruction,4,documentation_training,False
+integration,253,integration_compatibility,True
+integration challenges,1,integration_compatibility,False
+integration error,1,integration_compatibility,False
+integration issue,1,integration_compatibility,False
+integrity,18,privacy_compliance,True
+interaction,1,customer_feedback,False
+interference,1,network_connectivity,False
+internal review,1,business_strategy,False
+investigation,70,security_incidents,True
+investment,36,business_strategy,True
+investment analysis,1,business_strategy,False
+investment data analytics,1,analytics_data,False
+investment strategies,2,business_strategy,False
+investment strategy,4,business_strategy,False
+invoice,20,billing_invoices,True
+iot,1,hardware_issues,False
+issue,147,other,True
+issue analysis,1,general_support,False
+it,6309,non-informative,False
+keras,1,analytics_data,False
+kernel,1,bug_reports,False
+kubernetes,2,infrastructure_performance,False
+large dataset,2,analytics_data,False
+lead,199,sales_inquiries,True
+license,5,billing_invoices,False
+limitation,1,feature_requests,False
+load,3,infrastructure_performance,False
+load balancing,4,infrastructure_performance,False
+log,2,general_support,False
+log analysis,1,analytics_data,False
+log issue,1,bug_reports,False
+log rollback,1,data_recovery,False
+login,103,account_access,True
+long term commitment,2,billing_invoices,False
+low priority,1,general_support,False
+machine learning,8,analytics_data,False
+macos,1,product_information,False
+maintenance,375,updates_maintenance,True
+major,1,other,False
+malfunction,2,hardware_issues,False
+malware,30,security_threats,True
+management,3,business_strategy,False
+market,2,business_strategy,False
+market analysis,1,business_strategy,False
+market trend,3,business_strategy,False
+marketing,497,marketing_campaigns,True
+marketing agency,2,marketing_campaigns,False
+marketing challenges,1,marketing_campaigns,False
+medical,1,privacy_compliance,False
+medical data,33,privacy_compliance,True
+medical devices,1,hardware_issues,False
+medical information,2,privacy_compliance,False
+medical records,5,privacy_compliance,False
+medicaldata,1,privacy_compliance,False
+memory,4,infrastructure_performance,False
+memory leak,2,bug_reports,False
+messaging,3,marketing_campaigns,False
+microservice,5,infrastructure_performance,False
+microservices,2,infrastructure_performance,False
+microsoft,1,product_information,False
+misalignment,1,bug_reports,False
+misclassification,1,bug_reports,False
+misconfiguration,1,infrastructure_performance,False
+mitigation,1,security_threats,False
+mobile,1,product_information,False
+model,3,analytics_data,False
+modeling,2,analytics_data,False
+monitoring,11,infrastructure_performance,False
+navigation,1,general_support,False
+network,1460,network_connectivity,True
+network security,1,security_threats,False
+networking,1,network_connectivity,False
+notification,70,security_incidents,True
+offer,1,sales_inquiries,False
+onboarding,1,documentation_training,False
+ongoing charge,1,billing_invoices,False
+online,2,other,False
+online advertising,1,marketing_campaigns,False
+online marketing,1,marketing_campaigns,False
+online presence,12,marketing_campaigns,False
+online security,1,security_threats,False
+online visibility,11,marketing_campaigns,False
+operation,3,business_strategy,False
+operational,1,business_strategy,False
+opportunity,1,sales_inquiries,False
+optimization,39,infrastructure_performance,True
+oracle,1,infrastructure_performance,False
+order,4,other,False
+organization,3,business_strategy,False
+organizational change,1,business_strategy,False
+organizational development,1,business_strategy,False
+organizational requirements,1,business_strategy,False
+os,1,product_information,False
+outage,1736,service_outage,True
+outcome,2,other,False
+outdated,2,updates_maintenance,False
+outdated content,1,documentation_training,False
+outdated encryption,1,privacy_compliance,False
+outdated procedures,1,documentation_training,False
+outdated protocol,1,network_connectivity,False
+outdated security,5,security_threats,False
+outdated software,3,updates_maintenance,False
+outdated version,2,updates_maintenance,False
+outlook,2,integration_compatibility,False
+outreach,3,marketing_campaigns,False
+overload,1,infrastructure_performance,False
+overview,1,product_information,False
+package,1,sales_inquiries,False
+password,4,account_access,False
+password reset,1,account_access,False
+patch,4,updates_maintenance,False
+patient care,1,privacy_compliance,False
+patient confidentiality,2,privacy_compliance,False
+patient data,15,privacy_compliance,False
+patient information,6,privacy_compliance,False
+patient privacy,5,privacy_compliance,False
+patient safety,1,privacy_compliance,False
+pattern,1,analytics_data,False
+payment,518,billing_invoices,True
+payment gateway,7,billing_invoices,False
+payment methods,1,billing_invoices,False
+payment plan,1,billing_invoices,False
+payment plans,1,billing_invoices,False
+performance,5160,non-informative,False
+"performance,disruption,it,tech support",1,service_outage,False
+"performance,disruption,outage,monitoring,analysis",1,service_outage,False
+permission,1,account_access,False
+phishing,7,security_threats,False
+php,1,bug_reports,False
+plan,1,sales_inquiries,False
+planning,4,business_strategy,False
+platform,46,product_information,True
+platform insight,1,analytics_data,False
+platform integration,2,integration_compatibility,False
+platform issue,1,bug_reports,False
+platform security,1,security_threats,False
+plugin,3,integration_compatibility,False
+policy,3,privacy_compliance,False
+portfolio,1,business_strategy,False
+portfolio optimization,1,business_strategy,False
+postgresql,3,infrastructure_performance,False
+pre sale,1,sales_inquiries,False
+predictive,1,analytics_data,False
+prevention,1,security_threats,False
+pricing,39,sales_inquiries,True
+privacy,53,privacy_compliance,True
+procedure,2,documentation_training,False
+process,4,business_strategy,False
+process improvement,1,business_strategy,False
+process integration,1,integration_compatibility,False
+product,929,product_information,True
+product advice,1,product_information,False
+product integration,1,integration_compatibility,False
+productivity,10,business_strategy,False
+productivity tools,1,product_information,False
+progress,1,general_support,False
+project,5,business_strategy,False
+project management,29,business_strategy,True
+promotion,24,marketing_campaigns,True
+protection,7,security_threats,False
+protocol,17,network_connectivity,True
+protocols,7,network_connectivity,False
+python,2,other,False
+query,2,general_support,False
+raid,1,hardware_issues,False
+real time,7,infrastructure_performance,False
+real time insight,1,analytics_data,False
+reassessment,1,other,False
+reboot,5,general_support,False
+rebooting,1,general_support,False
+rebranding,1,business_strategy,False
+recommendation,1,general_support,False
+reconciliation,4,billing_invoices,False
+recovery,1037,data_recovery,True
+refund,194,billing_invoices,True
+regulation,4,privacy_compliance,False
+regulations,3,privacy_compliance,False
+regulatory,1,privacy_compliance,False
+reinforcement,1,other,False
+reinstallation,1,general_support,False
+reliability,4,infrastructure_performance,False
+replacement,6,billing_invoices,False
+report,3,analytics_data,False
+report generation,1,analytics_data,False
+reporting,2,analytics_data,False
+reprocessing,1,analytics_data,False
+reputation,1,business_strategy,False
+reputational,1,business_strategy,False
+request,2,general_support,False
+research,1,other,False
+resolution,1,general_support,False
+resource,5,infrastructure_performance,False
+resource allocation,2,business_strategy,False
+resource management,1,business_strategy,False
+resources,2,documentation_training,False
+response,3,general_support,False
+restart,2,general_support,False
+return,20,billing_invoices,True
+review,5,customer_feedback,False
+risk,13,security_threats,False
+risk management,5,security_threats,False
+robustness,1,infrastructure_performance,False
+root cause,3,general_support,False
+router,2,network_connectivity,False
+ruby on rails,1,integration_compatibility,False
+saas,86,product_information,True
+saas platform,1,product_information,False
+safeguarding,1,security_threats,False
+safety,1,security_threats,False
+sales,1080,sales_inquiries,True
+salesforce,2,integration_compatibility,False
+sap,1,integration_compatibility,False
+sap erp,2,integration_compatibility,False
+scalability,87,infrastructure_performance,True
+sdk,1,integration_compatibility,False
+search engine,1,marketing_campaigns,False
+security,2520,security_threats,True
+security alert,1,security_incidents,False
+security improvement,1,security_threats,False
+security management,1,security_threats,False
+security measures,3,security_threats,False
+security practice,1,security_threats,False
+security protocol,2,security_threats,False
+security update,1,updates_maintenance,False
+"security,it,tech support",1,security_threats,False
+"security,outage,disruption,recovery,it,tech support",1,service_outage,False
+sensitive,2,privacy_compliance,False
+sensitive data,10,privacy_compliance,False
+sensitive information,6,privacy_compliance,False
+seo,15,marketing_campaigns,False
+server,81,infrastructure_performance,True
+server overload,8,infrastructure_performance,False
+server synchronization,3,integration_compatibility,False
+service,32,product_information,True
+service breakdown,1,service_outage,False
+service cache,1,infrastructure_performance,False
+service capacity,1,infrastructure_performance,False
+service log,1,infrastructure_performance,False
+service options,1,product_information,False
+service package,1,product_information,False
+service packages,1,product_information,False
+service plan,1,billing_invoices,False
+service restart,1,service_outage,False
+setup,4,general_support,False
+setup fee,2,billing_invoices,False
+shopping behavior,1,analytics_data,False
+slowdown,1,infrastructure_performance,False
+sluggishness,1,infrastructure_performance,False
+smart home,2,hardware_issues,False
+smart thermostat,1,hardware_issues,False
+smartsheet,1,integration_compatibility,False
+social media,53,marketing_campaigns,True
+social media management,3,marketing_campaigns,False
+software,401,product_information,True
+software bug,1,bug_reports,False
+software compatibility,19,integration_compatibility,True
+software conflict,27,bug_reports,True
+software development kit,2,integration_compatibility,False
+software enhancement,1,feature_requests,False
+software incompatibility,1,integration_compatibility,False
+software integration,10,integration_compatibility,False
+software issue,3,bug_reports,False
+software support,1,general_support,False
+software tools,1,product_information,False
+software update,63,updates_maintenance,True
+software upgrade,1,updates_maintenance,False
+software version,1,updates_maintenance,False
+software version mismatch,1,integration_compatibility,False
+softwareupdate,1,updates_maintenance,False
+solution,2,general_support,False
+speed,2,infrastructure_performance,False
+stability,10,infrastructure_performance,False
+standard,1,other,False
+standards,1,privacy_compliance,False
+storage,1,infrastructure_performance,False
+strategy,241,business_strategy,True
+subscription,52,billing_invoices,True
+success story,1,customer_feedback,False
+support,494,general_support,True
+support available,1,general_support,False
+support inquiry,1,general_support,False
+suspicious activity,1,security_incidents,False
+swap,2,hardware_issues,False
+sync,1,integration_compatibility,False
+synchronization,20,integration_compatibility,True
+system,90,infrastructure_performance,True
+system application,1,product_information,False
+system bottleneck,1,infrastructure_performance,False
+system breach,1,security_incidents,False
+system cache,6,infrastructure_performance,False
+system check,2,general_support,False
+system compatibility,1,integration_compatibility,False
+system configuration,1,infrastructure_performance,False
+system conflict,2,bug_reports,False
+system congestion,1,infrastructure_performance,False
+system connector,1,integration_compatibility,False
+system details,1,product_information,False
+system diagnostics,1,general_support,False
+system downtime,1,service_outage,False
+system driver,1,hardware_issues,False
+system enhancement,1,feature_requests,False
+system error,2,bug_reports,False
+system failure,2,service_outage,False
+system guidance,1,documentation_training,False
+system instability,1,bug_reports,False
+system integration,16,integration_compatibility,True
+system integrity,5,security_threats,False
+system issue,10,general_support,False
+system log,1,infrastructure_performance,False
+system optimization,1,infrastructure_performance,False
+system overload,5,infrastructure_performance,False
+system problem,3,general_support,False
+system reboot,5,general_support,False
+system requirements,2,product_information,False
+system resilience,1,infrastructure_performance,False
+system restart,2,general_support,False
+system scan,2,security_threats,False
+system security,7,security_threats,False
+system slowness,1,infrastructure_performance,False
+system software update,1,updates_maintenance,False
+system update,12,updates_maintenance,False
+system upgrade,2,updates_maintenance,False
+system version,1,updates_maintenance,False
+system vulnerability,1,security_threats,False
+systemaccess,1,account_access,False
+target,1,business_strategy,False
+target audience,2,marketing_campaigns,False
+team,2,business_strategy,False
+tech,1,general_support,False
+tech support,6513,non-informative,False
+technical assistance,1,general_support,False
+technical difficulty,2,general_support,False
+technical issue,4,general_support,False
+technical malfunction,1,bug_reports,False
+technical problem,2,general_support,False
+technical specification,1,product_information,False
+technical support,64,general_support,True
+technique,1,documentation_training,False
+technology,18,product_information,True
+technology support,1,general_support,False
+telehealth,1,privacy_compliance,False
+testing,3,bug_reports,False
+third party tool,1,integration_compatibility,False
+threat,8,security_threats,False
+threat evaluation,1,security_threats,False
+ticket,1,general_support,False
+ticket management,1,general_support,False
+tier,1,sales_inquiries,False
+timeline,1,other,False
+timely,1,other,False
+tool,5,product_information,False
+tool integration,1,integration_compatibility,False
+tool investment,1,business_strategy,False
+tools,2,product_information,False
+touchscreen,1,hardware_issues,False
+traffic,4,network_connectivity,False
+traffic surge,1,infrastructure_performance,False
+training,77,documentation_training,True
+transaction,5,billing_invoices,False
+transaction log,1,billing_invoices,False
+trend,3,analytics_data,False
+trial,2,sales_inquiries,False
+troubleshooting,109,general_support,True
+tutorial,7,documentation_training,False
+ubuntu,1,integration_compatibility,False
+ui,1,feature_requests,False
+unauthorized access,14,security_incidents,False
+unresolved,1,general_support,False
+update,41,updates_maintenance,True
+upgrade,6,updates_maintenance,False
+urgency,3,general_support,False
+urgent,11,other,False
+usability,2,feature_requests,False
+usage,2,documentation_training,False
+usb,1,hardware_issues,False
+user,1,other,False
+user experience,10,customer_feedback,False
+user friendly,1,customer_feedback,False
+user guidance,1,documentation_training,False
+user impact,1,other,False
+user interface,2,feature_requests,False
+user troubleshooting,1,general_support,False
+validation,2,other,False
+vendor support,1,general_support,False
+verification,1,account_access,False
+version,1,updates_maintenance,False
+version mismatch,1,integration_compatibility,False
+virus,314,security_threats,True
+visibility,13,marketing_campaigns,False
+visual,1,other,False
+visualization,5,analytics_data,False
+visuals,1,other,False
+vpn,5,network_connectivity,False
+vulnerability,66,security_threats,True
+warning,1,security_incidents,False
+website,4,product_information,False
+website traffic,3,analytics_data,False
+wi fi,1,network_connectivity,False
+wi fi security,1,security_threats,False
+windows,2,product_information,False
+windows 10,1,integration_compatibility,False
+workaround,1,general_support,False
+workflow,45,business_strategy,True

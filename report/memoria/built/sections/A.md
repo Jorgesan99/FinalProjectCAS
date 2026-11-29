@@ -1,0 +1,61 @@
+# Appendix A. Appendices
+
+## A.1 Configuration snapshot
+
+| Setting | Value |
+|---|---|
+| Global seed | 20261123 |
+| OpenAI budget cap (USD) | 20 |
+| Anthropic budget cap (USD per month) | 150 |
+| Maximum seconds per `run` call | 150 |
+| Concurrency of synchronous calls | 4 |
+| Test hold-out share | 30% |
+| Development set (dev-A / dev-B) | 400 (200 / 200) |
+| Maximum layer revisions | 3 |
+
+## A.2 Prompt templates
+
+- `caching_probe_v1.md`
+- `ping_v1.md`
+- `situation_labels_v1.md`
+- `stress_check_v1.md`
+- `stress_check_v2.md`
+- `stress_rewrite_v1.md`
+- `stress_rewrite_v2.md`
+- `stress_rewrite_v3.md`
+- `taxonomy_group_v1.md`
+- `taxonomy_longtail_v1.md`
+- `taxonomy_qtypes_v1.md`
+
+## A.3 Gate summary
+
+| Phase | Gate status |
+|---|---|
+| 0 | pass |
+| 1 | pass |
+
+## A.4 Model roles and usage
+
+| Provider | Role | Model | Calls | Input tokens | Output tokens | Cost (USD) |
+|---|---|---|---|---|---|---|
+| anthropic | bulk_label | claude-haiku-5-5 | 20527 | 16,798,619 | 1,386,785 | 0.5539 |
+| anthropic | utility | claude-opus-5-5 | 1 | 284 | 18 | 0.0015 |
+| anthropic | utility | claude-sonnet-5-5 | 689 | 563,563 | 162,946 | 1.1574 |
+| openai | gen_small_gpt4 | gpt-4.1-mini | 1 | 85 | 10 | 0.0001 |
+| openai | gen_small_gpt4 | gpt-4.1-mini-2025-04-14 | 3 | 6,483 | 44 | 0.0013 |
+| openai | gen_small_gpt5 | gpt-5.4-mini | 1 | 83 | 16 | 0.0001 |
+| openai | gen_small_gpt5 | gpt-5.4-mini-2026-03-17 | 2 | 166 | 32 | 0.0001 |
+| openai | gen_small_gpt6 | gpt-6-luna | 5 | 6,643 | 94 | 0.0002 |
+| openai | gen_strong | gpt-6-sol | 2 | 166 | 32 | 0.0005 |
+
+## A.5 Glossary
+
+| Term | Meaning |
+|---|---|
+| Technical document | The simulated company's internal documentation, frozen and given whole to every configuration except D0-6L |
+| Structured response layer | Question-and-answer entries, response guidelines and forms, given only to the A and F configurations; it adds no facts |
+| D / A / F configurations | Document only / architecture (classification and routed layer) / whole layer without classification |
+| Gate | The validation result of a phase: pass, degraded or fail |
+| Replay mode | Re-running the pipeline offline from the response cache, reproducing every content hash |
+| JIS | Judge-independent score: the share of applicable deterministic checks passed |
+| Acceptable | `overall` and `factual_accuracy` at least 4 and no critical error |

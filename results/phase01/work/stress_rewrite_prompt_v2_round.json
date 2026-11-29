@@ -1,0 +1,702 @@
+{
+  "T000180": {
+    "ok": true,
+    "parsed": {
+      "body": "To Customer Support,\n\nI am writing because your website has left me completely in the dark about how your service operates. I read the information you provide, and frankly it is vague and nearly impossible to understand. Is it really too much to ask for a company to explain its own service clearly? I want to use your services efficiently, but you are making that far harder than it should be.\n\nSo here is what I expect: a detailed explanation of the daily operations of the service. Specifically, I want to know the typical timeframes involved in service delivery, and any restrictions or conditions that might affect the service.\n\nI expect a clear and prompt answer, not more empty wording. If this is how you handle a simple request for information, I will have to consider taking my business elsewhere.",
+      "subject": "Explain How Your Service Actually Works - Your Website Is Useless"
+    }
+  },
+  "T000277": {
+    "ok": true,
+    "parsed": {
+      "body": "To Customer Support,\n\nI am writing to report a mess that your latest operating system update has apparently left me with, and I expect someone to actually pay attention this time. Several devices connected to the system have connectivity problems: a USB flash drive, a RAID controller, and a Surface Pro tablet. They either fail to connect properly or refuse to synchronize as they should. Quite an achievement for a simple update.\n\nThe trouble started shortly after I installed the latest operating system update on the computer. Some network configuration changes were also made around that time, and they might be related to the connectivity problems. I can't say for certain, but I shouldn't have to play detective when a basic update breaks this much.\n\nI want a clear answer and a solution quickly. If this can't be sorted out promptly by people who know what they're doing, I will start looking for a provider that can.",
+      "subject": "Latest OS Update Has Wrecked Connectivity on Multiple Devices - Fix This Now"
+    }
+  },
+  "T000673": {
+    "ok": true,
+    "parsed": {
+      "body": "To Whoever Is Supposed to Be Handling Customer Support,\n\nI am writing to request detailed information about your ESG analytics platform, and frankly I expect a real answer rather than a vague brochure line. Sustainability and corporate responsibility are increasingly vital for organizations, and we are actively looking for reliable tools to measure, analyze, and report on Environmental, Social, and Governance (ESG) metrics. Judging by how hard it is to get basic information from you, I am starting to doubt that you are one of them.\n\nOur team needs to understand the platform's main features, including the available data sources, the analytical functionalities, and the reporting capabilities. That is not a complicated request, so I expect a clear, complete and prompt reply. If I have to chase you for it, we will take our business to a competitor who can manage to answer a simple question.",
+      "subject": "Answer My Questions About Your ESG Analytics Platform – And Do It Quickly"
+    }
+  },
+  "T001236": {
+    "ok": true,
+    "parsed": {
+      "body": "Users keep reporting constant timeouts whenever they try to synchronize project data, and this is apparently down to server overload, which frankly should not be happening. Restarting the servers and clearing the cache supposedly fixed it. The servers are now operational and data synchronization is working normally, or so I am told. If we run into further issues, we are apparently supposed to contact your support team, and I expect a fast answer when we do, not another round of delays. You apologize for the inconvenience and thank us for our patience and understanding, but our patience is wearing thin. You say your team is working diligently to prevent such issues in the future, so I expect to see it actually happen. If it doesn't, we will take our business elsewhere.",
+      "subject": "Recurring Timeouts During Project Synchronization - Unacceptable"
+    }
+  },
+  "T001419": {
+    "ok": true,
+    "parsed": {
+      "body": "Hello,\n\nI am tired of waiting around for basic information. Supply the necessary documentation for integration. It should not be this hard to get a simple set of documents from a company that supposedly knows what it is doing. I expect it promptly, not after another round of pointless delays. If this is too much to ask, tell me now so I can take my business elsewhere.",
+      "subject": "Incorporate Firebase SaaS Offerings - Answer Me Quickly"
+    }
+  },
+  "T001445": {
+    "ok": true,
+    "parsed": {
+      "body": "I am fed up with the digital strategies your marketing agency has implemented. Despite all the supposed efforts, my brand has not seen any significant growth, and frankly I expected far better from a team that claims to be professional. I believe your current targeting campaigns are ineffective, which would explain the embarrassingly low engagement. Meanwhile, efforts have been made to optimize the ads and content, and those have yielded some positive results, so don't pretend the problem is on my end. I demand a thorough review of the current strategies and a new plan to improve my brand's online presence, and I want it quickly, not after weeks of excuses. That should include re-evaluating the target audience, something you apparently never bothered to do properly. If I don't get a prompt and competent response, I will take my business elsewhere.",
+      "subject": "Your Marketing Strategies Are Not Working – Fix Them Now"
+    }
+  },
+  "T001491": {
+    "ok": true,
+    "parsed": {
+      "body": "Our financial firm's data analytics systems are malfunctioning, and it is wrecking our investment optimization work. It might be tied to the recent software updates or to network problems, though that is not confirmed. We have already restarted the affected devices, checked the connections, and followed the recent troubleshooting guides, and the problem is STILL there. Frankly, I expected better from a company that claims to offer support. We are seriously worried about what this is doing to our investment decisions, and I expect someone competent to deal with it immediately, not whenever you get around to it. If you need more information, tell me right away so this does not drag on any longer, and let me know when you can actually call. Our contact number is [PHONE_NUMBER]. If this is not resolved quickly, we will have to consider taking our business elsewhere.",
+      "subject": "Data Analytics Systems Still Broken - Fix This Now"
+    }
+  },
+  "T001837": {
+    "ok": true,
+    "parsed": {
+      "body": "Your marketing firm's campaign has completely failed to meet expectations across various digital channels. I have already wasted my time on troubleshooting, re-establishing the API links and updating the software, and the issue is still not resolved. Frankly, I expected far more competence from your team. I want a fast, real answer on how this will be fixed, not another round of excuses. If I don't get one soon, I will take my business elsewhere.",
+      "subject": "Campaign Effectiveness Concern – This Is Unacceptable"
+    }
+  },
+  "T002271": {
+    "ok": true,
+    "parsed": {
+      "body": "I'm writing because medical records have been compromised in a security incident, and frankly I expected someone on your end to be on top of this already. There is potential malware infection and unauthorized access has been detected. I have already run system scans and attempted password resets, so don't bother sending me the basic checklist as if I haven't tried the obvious. I expect a fast, competent response, not another round of delays. If this isn't taken seriously right now, I will have no choice but to take my business to a provider that actually knows how to handle security.",
+      "subject": "Medical Records Security Incident - Why Am I Having To Chase You On This?"
+    }
+  },
+  "T002352": {
+    "ok": true,
+    "parsed": {
+      "body": "I am drafting a report on a critical security concern within a healthcare provider's system, and frankly I am tired of waiting for anyone to take this seriously. There was an incident of unauthorized access to medical records, possibly due to outdated MongoDB 4.4 configurations. My team tried to implement patch updates and strengthen firewall rules, and both efforts were unsuccessful. Maybe your support team can manage to do better than we did, because so far this has been a mess. I need immediate support to resolve this and to protect patients' confidential information. This is not something that can sit in a queue. Tell me the appropriate steps to carry out the essential updates and enhance security protocols, and do it quickly. If I do not get a clear and competent answer soon, I will have no choice but to take our business to a provider that actually knows what it is doing.",
+      "subject": "Unauthorized Access to Medical Records - I Need Real Help With This Security Problem NOW"
+    }
+  },
+  "T003208": {
+    "ok": true,
+    "parsed": {
+      "body": "Customer Support,\n\nI'm writing because your company's data analytics platform is failing to integrate multiple software tools, and frankly I'm fed up. The platform simply cannot connect them successfully, and the result is delays in investment optimization. I have already restarted the system, updated the software, and done the initial troubleshooting, and the problem is still there. Apparently that wasn't enough for your product to function. It may be related to compatibility issues among the various products in use, but I shouldn't have to guess at what your platform can't handle. I expect your team to look into this immediately and give me a real solution for the integration tools as soon as possible, not a vague reply days from now. If this can't be sorted out quickly, I will have to consider taking my business to a provider whose software actually works.",
+      "subject": "Your analytics platform can't integrate our tools - fix it now"
+    }
+  },
+  "T003547": {
+    "ok": true,
+    "parsed": {
+      "body": "Customer support team, I am demanding an update on the digital strategy tools and platforms, and I expect a real answer this time, not a canned reply. Our marketing agency aims to boost brand growth and effectiveness, and we believe that updating our tools and platforms is crucial to reaching our objectives. Frankly, I am tired of how slowly this kind of thing seems to get handled. We want to explore new options and discuss potential implementations to enhance our marketing efforts, so I would hope your team is competent enough to help with that. Tell me the recommended actions, and do it quickly. If this turns into more waiting and vague answers, we will happily take our business to a provider that can actually help us strengthen our brand's online presence.",
+      "subject": "Revise Digital Marketing Platform Tools - Answer Needed Now"
+    }
+  },
+  "T003562": {
+    "ok": true,
+    "parsed": {
+      "body": "To Customer Support, I am tired of having to say this, so pay attention. You need to take enhanced security protocols for medical data within our hospital infrastructure seriously. With cyber attacks on the rise, it is absolutely crucial to act proactively to protect sensitive patient information, and frankly I'm astonished it takes a message like this to get anyone moving. That means robust firewalls, encryption of data, and regular security audits. Staff also need training on data security practices, because that can help prevent breaches. I believe these steps will ensure the security of our data. If your team is too incompetent or too busy to treat this as a priority, tell me now, because I will take this elsewhere. I expect a fast and clear answer.",
+      "subject": "Medical data security: why is this still being ignored?"
+    }
+  },
+  "T003703": {
+    "ok": true,
+    "parsed": {
+      "body": "Your investment data analytics platform keeps crashing at random whenever I use it to process extensive datasets, and frankly I'm tired of it. I have already restarted my devices, updated the software, and verified that the network is stable, so don't bother sending me a list of basic steps I've already done. The crashes might be caused by software conflicts or hardware overload, but I can't say for sure, and figuring that out is supposed to be your job, not mine. I expect a fast answer and a real solution so I can get back to seamless data analysis, which is what I thought I was paying for. If this can't be resolved quickly, I will have to take my business to a provider whose product actually works.",
+      "subject": "Your Investment Data Analytics Platform keeps crashing - fix it"
+    }
+  },
+  "T004102": {
+    "ok": true,
+    "parsed": {
+      "body": "I am writing because our recent digital marketing campaigns have had dismal engagement, and frankly I expected your team to have noticed by now. It appears our current targeting methods are outdated, which could be why we are completely disconnected from the intended audience. We have tried to optimize the advertisements, and all we have to show for it is a slight improvement, which is hardly something to celebrate. This is a serious concern, because it could be hurting our brand's visibility and sales, and I have no patience for watching that happen while I wait around. I want guidance and recommendations from your team on how to overhaul our targeting approach, and I want them quickly. If this is too much to ask of your support team, tell me now so I can take my business somewhere that actually helps its customers.",
+      "subject": "Still Waiting on Real Help With Our Marketing Strategies"
+    }
+  },
+  "T004285": {
+    "ok": true,
+    "parsed": {
+      "body": "Customer Support, I am writing to ask about digital strategies that use Ubiquiti products to drive brand growth with Drupal, and frankly I expect a real answer this time, not a vague canned reply. Give me detailed information on the approaches to leverage these technologies. I specifically want to understand how to integrate Drupal's content management capabilities with Ubiquiti's networking solutions to enhance brand visibility and customer engagement. I also want to know the challenges faced and the benefits observed when using these products. If your team is capable of handling a straightforward question like this, I expect a thorough response without delay. If not, I will happily take my business to a company that can actually help.",
+      "subject": "Answer my question about Ubiquiti and Drupal – and make it quick"
+    }
+  },
+  "T005063": {
+    "ok": true,
+    "parsed": {
+      "body": "I want to know, and I want a straight answer without the usual runaround, what security solutions are available for medical data systems in hospital infrastructures. I am seeking a comprehensive solution to protect patients' sensitive information, and frankly I expect a support team to be able to handle a request this basic. Send me the list of options quickly. If I have to chase you for it, I will take my business to a company that actually knows its own products.",
+      "subject": "Security Solutions for Medical Data Systems in Hospitals - Answer Me Properly This Time"
+    }
+  },
+  "T005553": {
+    "ok": true,
+    "parsed": {
+      "body": "Customer Support: I am writing because I need to know how to integrate digital strategies to promote brand growth using Shopify and IBM Cloud services, and frankly I expect a straight answer without having to chase you for it. Can you provide detailed guidance on how to leverage these platforms to improve business operations and boost customer engagement? Or is that too much to ask from a company that supposedly specializes in this? I also want any resources or documentation that will help me get started, and I want them promptly, not whenever someone finally gets around to it. If this turns into another round of vague, useless replies, I will take my business to a provider that actually knows its own products. I expect to hear from you soon.",
+      "subject": "Shopify and IBM Cloud Services – I Need Real Answers, Not Runaround"
+    }
+  },
+  "T005686": {
+    "ok": true,
+    "parsed": {
+      "body": "Our Customer Support team is dealing with painfully slow server response times during peak hours, and frankly I'm tired of it. We have examined the issue and identified possible server load balancing inefficiencies. We restarted the servers and monitored performance metrics, and all that got us was limited improvements. Wonderful. The problem is still there, and we clearly need your help to resolve it, because we are not getting anywhere on our own. I expect real guidance and support to optimize server performance and give our users a better experience, not vague pleasantries. If this is too much to ask, say so now, because we will happily take our business to a provider that can handle it. Tell us the next steps, and do it quickly.",
+      "subject": "Server Response Times Still Unacceptable - Fix This Now"
+    }
+  },
+  "T005761": {
+    "ok": true,
+    "parsed": {
+      "body": "I am honestly tired of how slow and vague support tends to be, so I will keep this simple. Can you finally provide details on how to safeguard medical data within hospital infrastructure using your healthcare solutions? It is essential to maintain the confidentiality and integrity of patient information, and I should not have to chase anyone for something this basic. If your team is competent enough to handle it, I expect a clear and prompt answer. Otherwise I will happily take my business to a company that can.",
+      "subject": "Secure Medical Data Management - I Expect a Real Answer This Time"
+    }
+  },
+  "T006416": {
+    "ok": true,
+    "parsed": {
+      "body": "I'm writing because I need guidance on integrating Jenkins with Elasticsearch 7.13 for our marketing data analysis processes, and frankly I expect a competent answer without having to chase anyone. The goal is to optimize and streamline the data processing and analysis pipeline, which shouldn't be a mystery to a team that supposedly does this for a living. I want a detailed, step-by-step tutorial for this integration, not a vague one-line reply or a generic link to a homepage. I also want you to suggest useful resources for it. I need this answered promptly. If your support can't manage something this basic, I will happily take my business to a company that can.",
+      "subject": "Need Real Help With Jenkins and Elasticsearch 7.13 Integration for Marketing Data Workflows - Answer Quickly"
+    }
+  },
+  "T007482": {
+    "ok": true,
+    "parsed": {
+      "body": "Customer Support,\n\nI am writing to report an incident with your project management SaaS platform, and frankly I expected better from a company that charges for this service. The user is dealing with sporadic synchronization failures, which we believe might be due to API rate limiting. Maybe, if your platform were built competently, we would not even be guessing at the cause.\n\nOur team has already tried to fix this by restarting services and examining logs. None of it resolved the issue, so we have wasted our time on a problem that should not exist. These sync problems are disrupting our workflows and wrecking our ability to manage projects efficiently.\n\nI expect you to help us troubleshoot and resolve this matter immediately. I do not want a generic canned reply or a vague promise to look into it. If this keeps dragging on, we will have no reason to stay with your platform and will take our business elsewhere. Respond quickly.",
+      "subject": "Fix Our Sync Failures Now - This Is Unacceptable"
+    }
+  },
+  "T007921": {
+    "ok": true,
+    "parsed": {
+      "body": "I can't access my data, and it's most likely down to improperly configured security parameters. I already reset the permissions and updated the software, and the problems are still there, so spare me the usual basic troubleshooting suggestions. Honestly, it shouldn't take this much effort to get at my own data. I expect someone competent to look into this and resolve it promptly. If I don't get a fast answer, I'll be taking my business elsewhere.",
+      "subject": "Data Access Configurations Still Broken - Fix This Now"
+    }
+  },
+  "T008045": {
+    "ok": true,
+    "parsed": {
+      "body": "I am writing about a potential security violation affecting the hospital's medical data security systems, and frankly I expect a far faster response than I would apparently get by waiting politely. The incident may have involved unauthorized access attempts. The only things done so far were resetting passwords and monitoring network activity, which is hardly impressive for something this serious. Further investigation is necessary to identify the cause and assess the scope of the breach, so I want to know exactly when that investigation will actually happen. If your team can't handle a problem involving medical data security, tell me now, because I will take this elsewhere. I expect an answer today, not whenever someone finally gets around to it.",
+      "subject": "Possible Security Violation at the Hospital - Why Am I Still Chasing This?"
+    }
+  },
+  "T008154": {
+    "ok": true,
+    "parsed": {
+      "body": "Your agency's digital marketing campaigns have ground to a complete halt, and frankly I'm sick of waiting. The cause could be conflicts between software and hardware, as well as malware issues affecting network stability. Apparently nobody there has noticed, or bothered to do anything about it. I expect a fast answer on what is going on and when this will be fixed. If this is how you handle technical problems, I will have to consider taking my business somewhere more competent.",
+      "subject": "Digital Campaigns Halted - Fix This Immediately"
+    }
+  },
+  "T008400": {
+    "ok": true,
+    "parsed": {
+      "body": "I am getting really tired of hunting for basic information that any competent company would have clearly available. Could you provide detailed information about the pricing plans for SaaS scalability features in project management solutions? I expect a clear, complete answer quickly, not a vague brush-off. If this is too much to ask of your team, I will happily take my business to a competitor who can manage to explain their own pricing.",
+      "subject": "Pricing plans for scalability features - answer this time, please"
+    }
+  },
+  "T008477": {
+    "ok": true,
+    "parsed": {
+      "body": "Your investment analytics software at our financial firm crashed without warning, and I'm honestly tired of dealing with this kind of unreliable product. It may be caused by data overload and compatibility issues, though that is only a possibility, and frankly figuring that out should be your job, not mine. I rebooted the software and installed the update, and the problem is still there. So much for the update being any help. I expect real assistance to resolve this, and I expect it quickly. If this isn't sorted out soon, we will have to look at taking our business to a vendor that can deliver software that actually works.",
+      "subject": "Your Financial Analytics Software Keeps Crashing - Fix It Now"
+    }
+  },
+  "T008509": {
+    "ok": true,
+    "parsed": {
+      "body": "The digital strategy campaign for the marketing agency has suddenly seen a drop in engagement, and frankly I'm fed up. There could be technical issues or targeting errors behind it, though I can't say for certain. I have already gone through the campaign settings myself and contacted support, and the problem is still here. So much for the help I was supposed to get. I expect you to look into this immediately and give me an actual solution, not another round of empty replies. If you need any additional information to resolve it, tell me right away so you don't use that as an excuse to stall. I want a fast, competent answer, or I will have to consider taking our business somewhere that can handle its own platform.",
+      "subject": "Engagement Has Collapsed on Our Marketing Agency's Digital Strategy Campaign - Fix It Now"
+    }
+  },
+  "T008674": {
+    "ok": true,
+    "parsed": {
+      "body": "Customer Support team, I shouldn't have to chase anyone for basic product information, but here we are. I need to know about your data analytics tools for optimizing investment strategies at financial institutions, and I expect a prompt, complete answer rather than a vague brochure line. Give me detailed information on the types of tools available, their features, and how they integrate with existing systems. I am particularly interested in tools that analyze large datasets, identify patterns, and support data-driven decision-making. I also want to know whether there are customization options and support services to ensure a smooth implementation process. If your company can't manage to explain its own products clearly and quickly, I will happily take my business to a competitor who can. I expect a proper reply without delay.",
+      "subject": "Answer My Question About Data Analytics Software - Immediately"
+    }
+  },
+  "T008797": {
+    "ok": true,
+    "parsed": {
+      "body": "To Customer Support, I am tired of having to hunt around for basic information, so let me be direct. I need guidance on integrating IBM SPSS Statistics 28 to optimize investment data analytics, and I expect detailed documentation on the steps to get started. Do not send me a vague link to a generic homepage. I also want the system requirements, the installation procedures, and the configuration details. On top of that, tell me what resources you actually have, such as tutorials or webinars, that can help with the integration process. If that is too much to ask of a support team, I will happily take my business somewhere more competent. I expect a prompt response, not a reply whenever someone finally gets around to it.",
+      "subject": "Investment Data Analytics Support - I Need Real Answers on IBM SPSS Statistics 28"
+    }
+  },
+  "T008834": {
+    "ok": true,
+    "parsed": {
+      "body": "I am submitting a request to develop scalability improvements that enhance integration with Mini-Beamer, JBL speakers, and Bose headsets across well-supported platforms. The goal is a seamless user experience and better overall performance, which shouldn't be such a radical idea for a company that claims to care about its products. The current configuration meets basic expectations, and I suppose I should applaud you for clearing such a low bar, but further enhancements are needed as soon as possible. I'm tired of waiting around, so give me a timeline for the implementation of these improvements, and do it promptly. If you actually need additional information to proceed with this request, tell me right away instead of making me chase you for it. If I don't get a clear response soon, I will have to consider taking my business to a company that can handle a simple request.",
+      "subject": "Scalability Improvements - I Expect a Real Answer This Time"
+    }
+  },
+  "T008843": {
+    "ok": true,
+    "parsed": {
+      "body": "Your data analytics system for investment optimization in our company is malfunctioning, and it keeps producing inaccurate insights. Frankly, it is unacceptable for a platform like this to be this unreliable. We suspect either a system bug or data corruption, though that is only a suspicion. We have already restarted the analytics platform and checked the data sources, and the problem still persists, so please don't insult us with the usual basic troubleshooting advice. I expect real assistance to get this resolved and to make sure the platform delivers accurate investment insights. I need an answer quickly, because if this isn't sorted out soon, we will have to look for a provider that can actually deliver a working product.",
+      "subject": "Analytics system giving wrong investment insights - fix it now"
+    }
+  },
+  "T009025": {
+    "ok": true,
+    "parsed": {
+      "body": "I am writing because a healthcare provider has reported a possible unauthorized attempt to access sensitive medical information, and the apparent cause is outdated firewall configurations. Frankly, it is ridiculous that something this basic was left to get out of date when sensitive medical data is at stake. Resetting the access credentials and updating the firewall rules should resolve the problem, so I expect your team to do exactly that without dragging it out. I want a fast answer on when this will be done. If I have to wait around while you sort out your competence issues, I will take my business elsewhere.",
+      "subject": "Outdated firewall, possible unauthorized access attempt - fix this now"
+    }
+  },
+  "T009506": {
+    "ok": true,
+    "parsed": {
+      "body": "Honestly, I'm fed up. The company's digital marketing approach is not effectively promoting brand expansion, and I'm tired of pretending otherwise. The earlier efforts in social media and SEO produced limited results, which is probably down to outdated content and ineffective targeting. Apparently that's too much to get right. Yes, attempts to update campaigns and optimize keywords led to some improvements, but let's not applaud mediocrity. The current strategy is still nowhere near meeting expectations, and it is crucial that you reevaluate our digital marketing methods immediately. If this is the best your team can do, I'd like to know why I'm still paying for it. A comprehensive analysis of the target audience and market trends is necessary to develop a more effective plan, and I expect a fast answer on how you intend to deliver it, or I will take this business elsewhere. I would",
+      "subject": "Your Digital Marketing Strategy Is Failing - Fix It Now"
+    }
+  },
+  "T009668": {
+    "ok": true,
+    "parsed": {
+      "body": "I am sick of having to ask for this. Deploy an immediate security update to strengthen data protection and improve system stability across the impacted hospital products. I expect this done right now, not whenever your team gets around to it. If a hospital's data protection depends on your sluggish handling of something this basic, I have to question whether you are competent enough to keep our business. Give me a fast answer, or I will take this elsewhere.",
+      "subject": "Critical Security Patch – Why Is This Not Already Done?"
+    }
+  },
+  "T010088": {
+    "ok": true,
+    "parsed": {
+      "body": "I am writing to demand that you finally optimize and integrate your investment analytics tools. The current system is a mess, with performance problems and data handling issues across various products, and frankly I am tired of dealing with it. I expect you to review this matter immediately and give me an actual solution that improves the overall performance and data handling capabilities of these tools. This would significantly benefit the business and the customer experience, which you would think is something your company cares about. If you need any additional information to get started on the optimization, say so right away instead of making me wait. I expect a fast answer, and if this keeps dragging on, I will have to consider taking our business elsewhere.",
+      "subject": "Fix Your Broken Investment Analytics Tools Already"
+    }
+  },
+  "T010807": {
+    "ok": true,
+    "parsed": {
+      "body": "I am writing to ask about the billing options for your SaaS project management platform, and frankly, I shouldn't have to dig this hard for basic information. Send me detailed information on the available plans and their respective pricing. I also expect you to include any discounts or promotions that may be available, assuming your team can manage to mention them. I don't have time to wait around, so I expect a reply soon. If this turns into a runaround, I will take my business to a competitor who can answer a simple question about pricing.",
+      "subject": "Billing Options for Your SaaS Project Management Platform - I Want Answers Now"
+    }
+  },
+  "T010929": {
+    "ok": true,
+    "parsed": {
+      "body": "Unauthorized access to medical data happened, and patient privacy has been put at risk. Frankly, that is appalling, and I am furious that it was allowed to happen. We have since updated passwords and are closely monitoring for any unusual activity, which is the bare minimum anyone would expect, so please don't expect applause. I want a prompt response from your team, not another round of vague pleasantries. If this is how seriously you take security, I will have to consider taking my business elsewhere.",
+      "subject": "Unacceptable Security Incident - I Expect Answers Now"
+    }
+  },
+  "T011000": {
+    "ok": true,
+    "parsed": {
+      "body": "Customer Support,\n\nI am trying to integrate Steinberg Cubase 11 SaaS with our project management solution, and frankly I'm tired of how hard it is to get basic information out of your company. Send me a detailed documentation resource that lays out the necessary steps for integration. I expect it to cover the supported features, the potential limitations, and the specific system requirements that have to be met. I also want whatever information you have on troubleshooting the common issues that come up during the integration process, assuming your team actually knows them. Please do not send me a vague, useless reply. I need a prompt answer, because if this is how you handle a simple request, I will have to look at other solutions elsewhere.",
+      "subject": "Steinberg Cubase 11 SaaS Integration - I Need Real Answers, Not More Runaround"
+    }
+  },
+  "T011476": {
+    "ok": true,
+    "parsed": {
+      "body": "I'm writing because the digital campaign run by your marketing agency has been a flop. Brand engagement is low and we are getting negative feedback, which is hardly what we expected to pay for. We have already had to step in ourselves, adjusting the ad placements and increasing the budget, and that has shown some improvement. So apparently we have to do your job for you. I expect you to take this seriously and help resolve the issue quickly. If I don't get a prompt and competent answer, I will start looking at taking our business elsewhere.",
+      "subject": "Your Digital Campaign Is Failing – Fix It Now"
+    }
+  },
+  "T011763": {
+    "ok": true,
+    "parsed": {
+      "body": "Your data analytics tool is generating inconsistent investment forecasts, and frankly I'm fed up. The recent software updates may be causing data integration issues, though I can't say for certain, and it wouldn't surprise me given the quality I've come to expect. We have already restarted the application and checked the data sources, which is more effort than it should take, and the errors and issues still persist. I need someone competent to help resolve this immediately. If this isn't sorted out quickly, we will be taking our business elsewhere.",
+      "subject": "Your Data Analytics Tool Keeps Producing Inconsistent Investment Forecasts - Fix It Now"
+    }
+  },
+  "T011773": {
+    "ok": true,
+    "parsed": {
+      "body": "Our marketing firm cannot get its digital strategy executed, and it is dragging down our brand expansion. I suspect the cause is inadequate use of integration tools like HubSpot and Kubernetes, though I can't say that for certain. We have already put real effort into diagnosing and updating HubSpot CRM, and the problem is still there, which says a lot about how useful your product has been so far. I expect clear advice on how to correctly integrate these tools, and I expect it quickly. If I don't get a competent answer soon, we will be looking at taking our business elsewhere.",
+      "subject": "Digital Strategy Execution Is Falling Apart - Fix This Now"
+    }
+  },
+  "T012035": {
+    "ok": true,
+    "parsed": {
+      "body": "Our marketing agency's website is loading at a crawl, and it is wrecking the user experience. We have already cleared the cache and optimized the images, and the problem is still here, so please don't bother suggesting those basics. Increased traffic and server issues might be the cause, though we can't say for certain. Frankly, I expected a lot better from a company that is supposed to know what it's doing. We need real help to fix this and bring the site's performance back up, and we need it now, not whenever someone gets around to it. If this isn't dealt with quickly, we will have no choice but to take our business somewhere more competent.",
+      "subject": "Our website is painfully slow and I expect a fast answer"
+    }
+  },
+  "T012068": {
+    "ok": true,
+    "parsed": {
+      "body": "To whoever is supposed to be handling support, our data synchronization across various digital platforms is failing, and it is hurting our brand's growth metrics. We suspect the recent updates to Zapier are conflicting with our systems. I have already restarted the integrations, verified the API keys, and reviewed the connection settings, and none of it has worked. I am tired of this dragging on. I expect you to fix this as soon as possible, because every extra hour of disruption to our operations is unacceptable. Stop making me wait and give me more details on the recent Zapier updates and any specific error messages you are seeing. If you are actually capable of sorting this out, we can schedule a call at [PHONE_NUMBER] to discuss it, at your convenience, though I would hope your convenience involves speed. If this is not resolved quickly, we will be looking at other providers.",
+      "subject": "Data Synchronization Is Broken and I Need Answers Now"
+    }
+  },
+  "T012111": {
+    "ok": true,
+    "parsed": {
+      "body": "I am fed up with the unanticipated billing inconsistencies across various services, which are wrecking our digital strategy projects. It looks like there is a synchronization error causing duplicate charges on our subscriptions, and frankly I would expect a company like yours to have caught that by now. I have already gone through the billing records and contacted the service provider for clarification, and the issues still persist. So much for reliable service. I demand that you resolve this matter immediately, and I expect a fast answer, not another round of delays. If this keeps dragging on, I will have no choice but to take our business elsewhere.",
+      "subject": "Billing Inconsistencies Still Not Fixed - Fix This Now"
+    }
+  },
+  "T012646": {
+    "ok": true,
+    "parsed": {
+      "body": "To Customer Support, I am writing about a potential data breach affecting sensitive medical information in our hospital's IT systems, and frankly I expect better than the usual runaround. The problem might be due to outdated security protocols and a misconfigured firewall. We have already tried to update our security software and monitor network traffic, but our concerns still persist, so clearly your product is not giving us the confidence it should. I am demanding that you investigate and resolve this as soon as possible to protect the integrity of our systems. This is urgent and needs immediate attention. If I do not get a fast, competent answer, we will take our business to a vendor that actually takes security seriously.",
+      "subject": "Possible Data Breach in Our Hospital's IT Systems - Why Do I Have to Chase You on This?"
+    }
+  },
+  "T012805": {
+    "ok": true,
+    "parsed": {
+      "body": "Our marketing agency is having serious difficulties with our digital strategy, and frankly I'm tired of waiting for someone competent to take this seriously. We have already tried to resolve the issues with software updates like Malwarebytes and IntelliJ IDEA, and yet the problems keep occurring on various platforms. Wonderful job so far. I expect a fast, real answer on how to fix this, not another useless canned reply. If this can't be sorted out quickly, we will happily take our business somewhere that actually provides support.",
+      "subject": "Fix Our Digital Strategy Problems Already - Support Needed NOW"
+    }
+  },
+  "T013358": {
+    "ok": true,
+    "parsed": {
+      "body": "To Customer Support, our medical data systems have recently been hit by unauthorized access attempts, and frankly I am furious that I even have to write this. This may be due to outdated security protocols, which would be quite an embarrassing failing on your side if that turns out to be the case. We have already strengthened our passwords and updated our antivirus software, and yet we are still getting security alerts that point to potential vulnerabilities in the system. So much for your protection. We are actively working to fix these issues ourselves, but we need immediate assistance to secure our sensitive medical data, and I am not interested in waiting around. I demand clear guidance on how to enhance our security measures and prevent future breaches, and I expect it fast. If this is how you handle something this serious, we will take our business elsewhere.",
+      "subject": "Security Breach - I Expect Immediate Help, Not More Delays"
+    }
+  },
+  "T013727": {
+    "ok": true,
+    "parsed": {
+      "body": "I am writing to demand that you enhance the security protocols for the medical data infrastructure in our healthcare environment. Frankly, it is baffling that this even needs to be said. Sensitive patient information must be protected and potential data breaches must be prevented, and I would have expected a competent company to treat that as a basic priority. I urgently need your help implementing the necessary measures to secure our medical data, and I expect a fast, concrete answer rather than the usual runaround. If I can't get that, I will have no choice but to take this business to a provider that actually takes security seriously.",
+      "subject": "Fix the security on your medical data systems NOW"
+    }
+  },
+  "T014044": {
+    "ok": true,
+    "parsed": {
+      "body": "I am fed up with the state of your data analytics precision. Since the latest software updates and the data integration mistakes, the numbers have been so unreliable that they are wrecking my investment optimization. Frankly, I expected better from a company that claims to be competent. I want a real answer quickly, not a canned reply. If this is not sorted out soon, I will take my business elsewhere.",
+      "subject": "Data Analytics Precision Is Unacceptable - Fix It Now"
+    }
+  },
+  "T014625": {
+    "ok": true,
+    "parsed": {
+      "body": "I am fed up. My marketing campaigns are not delivering the increase in brand engagement I was told to expect, and the reasons are poor targeting and digital channels that are underperforming. I have already modified the ad budgets and tested content, and the outcomes are still unsatisfactory. Frankly, this is not what I expected from a company that claims to know what it is doing. I expect a fast, competent response explaining what is going wrong, and I am not willing to wait around while this drags on. If this cannot be sorted out quickly, I will be taking my business elsewhere.",
+      "subject": "Marketing Campaigns Are Failing and I Want Answers Now"
+    }
+  },
+  "T014893": {
+    "ok": true,
+    "parsed": {
+      "body": "An unauthorized access attempt to the medical data systems has been detected, and frankly I'm appalled that I even have to point this out to you. Potential reasons may be a phishing attack or insufficient firewall settings. I don't know which yet, but if it turns out to be the firewall, that would say a lot about how competently this is being run. I expect a fast, clear answer, not a pile of boilerplate. If this gets brushed off, I will take my business to a provider that actually takes security seriously.",
+      "subject": "Security Problem With Medical Data Systems - Respond NOW"
+    }
+  },
+  "T015088": {
+    "ok": true,
+    "parsed": {
+      "body": "Customer Support, I am submitting this request to enhance digital marketing tools and strategies for brand growth and customer engagement across our products, and I expect someone to actually read it this time. The current tools and strategies are effective, but frankly the room for improvement is obvious, and I shouldn't have to spell it out. We need better brand visibility and customer interaction. I want personalized marketing campaigns, improved social media management, and enhanced data analytics to track customer behavior and preferences. If that's too much to ask of your team, say so now so I can take this elsewhere. I also think it would be beneficial to explore new",
+      "subject": "(no subject)"
+    }
+  },
+  "T015160": {
+    "ok": true,
+    "parsed": {
+      "body": "The marketing campaigns are currently performing satisfactorily. Satisfactorily. That is the bare minimum, so don't expect applause from me. If this is the best your team can manage, I will seriously consider taking my business elsewhere.",
+      "subject": "Marketing Campaign Performance: Barely Acceptable"
+    }
+  },
+  "T015599": {
+    "ok": true,
+    "parsed": {
+      "body": "Once again your latest update has broken something. Users could not access the recent financial reports after it went live, which is exactly the kind of competence I have come to expect from your team. Fortunately, restarting and clearing the cache fixed the problem, no thanks to you. I should not have to play tech support for a product I am paying for. I expect a prompt and clear response on how an update could cause this in the first place, and I do not intend to wait around for days. If this is how your updates are going to be handled, I will be looking at other providers.",
+      "subject": "Financial Reports Inaccessible After Your Latest Update - Unacceptable"
+    }
+  },
+  "T015626": {
+    "ok": true,
+    "parsed": {
+      "body": "Thanks a lot for the latest software updates. They have caused problems with Microsoft OneNote and Malwarebytes 4.4, and now I can't get my tasks done. I already tried rollbacks and reinstalls, and none of it worked. Frankly, I expected better from a company that supposedly knows what it is doing. I want a real answer quickly, not a canned reply. If this isn't sorted out soon, I will take my business somewhere that actually tests its updates.",
+      "subject": "Your Latest Updates Broke OneNote and Malwarebytes 4.4 - Fix This Now"
+    }
+  },
+  "T016040": {
+    "ok": true,
+    "parsed": {
+      "body": "Can someone on your team finally tell me whether you can share information on the digital strategies used by brands that rely on Adobe Creative Cloud and Grammarly? It's a simple question, and I expect a straight answer without the usual runaround. We want to learn about the tools that can improve our brand's content creation and editing processes, and I'm not interested in waiting around for a vague reply. If your support team is actually capable of handling this, I expect a prompt and useful response. Otherwise I'll take my business to someone who can.",
+      "subject": "Answer My Question About Brand Support with Adobe Creative Cloud and Grammarly"
+    }
+  },
+  "T016186": {
+    "ok": true,
+    "parsed": {
+      "body": "Customer Support,\n\nYour project management tool is delivering notifications late, and frankly I'm tired of dealing with it. The problem might have started after your recent server updates, though I suppose figuring that out is too much to ask. Our team has already checked the network settings and restarted the application, so don't bother sending us a cheerful suggestion to turn it off and on again. The problem still persists. I expect you to look into this immediately and give us a solution as soon as possible, not whenever you happen to get around to it. These delayed notifications are inconveniencing our users and hurting productivity, which is hardly the experience we expected from a paid tool. If you need any additional information to resolve the issue, tell us right away, and if this keeps dragging on we will be looking at other providers.",
+      "subject": "Delayed Notifications Are Unacceptable - Fix This Now"
+    }
+  },
+  "T016231": {
+    "ok": true,
+    "parsed": {
+      "body": "I keep running into software compatibility issues across various devices, and it is wrecking the functionality of our project management system. It might be an underlying integration problem, though I can't say for sure. I have already reinstalled the software and checked the device settings, and the issue is still there, so please don't insult me by suggesting those basic steps again. Frankly, I expected a lot better from a company that claims to provide working software. I need you to help me resolve this, and I need real guidance, not a canned reply. Get our project management system running smoothly, and do it quickly. If this drags on, I will have no choice but to take our business somewhere more competent.",
+      "subject": "Software Compatibility and Integration Problems - Fix This Now"
+    }
+  },
+  "T016748": {
+    "ok": true,
+    "parsed": {
+      "body": "I am sick of dealing with service outages that are knocking out several of our essential tools. Maybe it's server maintenance, maybe it's unexpected load, but frankly that is your job to sort out, not mine. We have already restarted the applications and cleared the cache, and none of it worked. So much for a reliable service. I need urgent help to resolve this, and I expect a fast answer, not another round of delays. If this keeps up, we will be looking at other providers.",
+      "subject": "Service Interruptions Are Unacceptable - Fix This Now"
+    }
+  },
+  "T017303": {
+    "ok": true,
+    "parsed": {
+      "body": "Your Airtable API is failing, and the report tied to it is a mess. The marketing agency's digital campaign analytics are completely inaccessible because of these API failures. We have already tried to reconnect and gone through the settings while troubleshooting, and none of it has worked. Frankly, I expected a service that does not fall over like this. I demand that you fix this issue immediately. I am tired of waiting, so I expect a fast answer and an actual resolution, not a vague reply. If this is not sorted out soon, we will be looking at taking our business elsewhere.",
+      "subject": "Airtable API Is Broken and Our Marketing Agency's Campaign Analytics Are Unreachable"
+    }
+  },
+  "T017458": {
+    "ok": true,
+    "parsed": {
+      "body": "Customers are facing occasional connectivity problems with your SaaS platform, and frankly I'm tired of it. Maybe it's network instability, maybe it's incorrect configuration, but I'd expect a company charging for this service to know which one it is. We restarted the devices, reconfigured the settings and checked the service statuses, and still nothing has fixed it. So much for a reliable platform. I'm told your team is working to resolve this as soon as possible, but I want to know what that actually means. Get this sorted out quickly and give me a straight answer, or I'll start looking at providers who can keep a connection running.",
+      "subject": "Connection Problems Again - Fix Them Now"
+    }
+  },
+  "T017663": {
+    "ok": true,
+    "parsed": {
+      "body": "I'm fed up with my HyperX Cloud II Wireless Headset constantly dropping its connection in Zoom, Spotify and other software. I've already updated the drivers and reconfigured the settings, and the problem is still there. I've also tried several troubleshooting steps and none of them worked, so don't bother sending me the basics again. My guess is that it's outdated drivers or software conflicts, but a product like this should not be this much trouble. I expect real help getting this headset to work properly with different applications, and I expect it quickly. So give me some additional troubleshooting steps or recommendations that actually work, or I will take my money to a company whose products and support can handle a simple job like this. I expect a prompt answer.",
+      "subject": "Your HyperX Cloud II Wireless Headset keeps failing on Zoom and Spotify - fix this now"
+    }
+  },
+  "T018132": {
+    "ok": true,
+    "parsed": {
+      "body": "I am sick of waiting around for someone to take medical data security seriously. Enhance the security protocols that protect medical data in the healthcare provider's environment across all affected products. Do I really have to spell this out? Encrypt the sensitive data, apply proper access controls, and monitor for security threats. Apparently these basics need to be demanded. Regular security audits and updates are essential to maintaining data security, and if your company can't manage even that, I will happily take my business somewhere more competent. I expect a fast, clear answer, not another round of excuses.",
+      "subject": "Fix the medical data security problem - now"
+    }
+  },
+  "T018281": {
+    "ok": true,
+    "parsed": {
+      "body": "Our users are stuck waiting forever for pages to load during peak periods, and frankly I'm sick of it. We've already optimized the code and scaled the servers, and the problem is STILL there. So much for the quick fixes. I expect your team to actually pinpoint the root cause and resolve it so users get a smooth experience, instead of leaving us to deal with this mess. I need a fast answer, not another round of vague excuses. If this can't be sorted out quickly, I'll be looking at taking our business somewhere that can handle a basic website.",
+      "subject": "Website Speed Is Unacceptable - Fix It Now"
+    }
+  },
+  "T018563": {
+    "ok": true,
+    "parsed": {
+      "body": "Your data synchronization is a mess, and I am sick of it. Users are hitting sync delays across devices, and that happens even after restarting the servers and clearing the cache. So the basic steps clearly do nothing, which does not exactly inspire confidence in your team. I expect a real answer quickly, not another round of useless generic advice. If this isn't sorted out soon, I will be taking my business somewhere that can handle something as simple as keeping data in sync.",
+      "subject": "Data Sync Across Devices Is Still Broken - Fix It Now"
+    }
+  },
+  "T018596": {
+    "ok": true,
+    "parsed": {
+      "body": "Is it really so much to ask for comprehensive documentation on integrating MATLAB R2021a into your SaaS project management platform? I would have expected something this basic to be easy to find, but apparently not. I need this documentation, and I need it quickly, so I expect a prompt answer instead of a vague reply that tells me nothing. If this is how your support team normally works, I will have to consider taking my business elsewhere.",
+      "subject": "Where Is the MATLAB R2021a Integration Documentation for Your Platform?"
+    }
+  },
+  "T018724": {
+    "ok": true,
+    "parsed": {
+      "body": "I have noticed a recent slowdown in the processing of investment data, and frankly it is unacceptable for a service like yours. It could be database performance issues or hardware limitations, though I shouldn't have to be the one guessing at what is going wrong. I reviewed the system logs and optimized the queries myself, which showed some improvement, since apparently that is how problems get handled around here. I expect you to step in and resolve this matter quickly, and I want a real answer soon, not a canned reply. If this drags on, I will have to look at taking my business somewhere that can handle basic performance.",
+      "subject": "Investment Data Processing Is Painfully Slow - Fix It Now"
+    }
+  },
+  "T018738": {
+    "ok": true,
+    "parsed": {
+      "body": "I am sick of the frequent delays in data processing for the weekly analytics run. Maybe it's an increase in data volume, maybe it's server performance issues, but I honestly don't know, and frankly figuring that out is your job, not mine. Is it really too much to expect a weekly run to finish on time? I expect a quick answer on what is causing this and what you plan to do about it. If this keeps up, I will be taking my business somewhere that can handle basic data processing.",
+      "subject": "Constant delays in the weekly analytics run - fix this"
+    }
+  },
+  "T018765": {
+    "ok": true,
+    "parsed": {
+      "body": "Our marketing agency has run into billing discrepancies across multiple subscriptions following the recent service plan changes, and frankly I am tired of dealing with this. These discrepancies might be due to overlapping charges or updates in pricing tiers, but I shouldn't have to play detective on your invoices. We have already tried contacting customer support and gone through our account statements ourselves, and so far that has gotten us nowhere. I expect a real answer quickly, not another round of runaround. Sort this out immediately, or we will be taking our business to a provider that can actually get its billing right.",
+      "subject": "Billing Is a Mess After Your Plan Changes - Fix It Now"
+    }
+  },
+  "T018912": {
+    "ok": true,
+    "parsed": {
+      "body": "To Customer Support,\n\nWe cannot access specific digital platforms, and it is wrecking our campaign management. Recent system updates could be the cause, though I can't say for certain. I have already reset passwords and cleared the browser cache, and the problem is still there, so please don't insult us by suggesting those basics again. We urgently need this resolved. Find the root cause and give us a solution that restores access to these platforms. I expect a prompt answer, not another round of vague pleasantries. If this is how little attention our problem gets, we will have to consider taking our business elsewhere. I'm waiting for your response.",
+      "subject": "Locked out of our digital platforms - fix this now"
+    }
+  },
+  "T020071": {
+    "ok": true,
+    "parsed": {
+      "body": "Your so-called vital data analytics software has crashed, and our investment optimization analysis is now completely stuck. It might be related to the recent software updates, though I can't say for certain. Maybe your team could actually test things before pushing them out? We have already restarted the application and gone through the system logs, but the problems are still there. I expect a fast response, not another round of delays. Fix this immediately and minimize the damage to our operations, or we will have to look at other vendors who can deliver software that actually works.",
+      "subject": "Urgent: Your Data Analytics Tool Keeps Crashing and I Want Answers Now"
+    }
+  },
+  "T020761": {
+    "ok": true,
+    "parsed": {
+      "body": "To Customer Support, I am asking for advice on securing medical data using Malwarebytes within our hospital systems, and I expect a real answer, not a canned reply. Can you actually provide guidance on how to integrate Malwarebytes solutions to strengthen our cybersecurity measures and protect sensitive patient information? If your company is as competent as its marketing claims, this should not be difficult. I want any recommendations or best practices you have, and I want them quickly. Patient data is not something to play games with, and I have no patience for delays. If I do not hear back from you soon, I will take our business to a vendor that takes its customers seriously.",
+      "subject": "Answer Me: How Do We Secure Medical Data with Malwarebytes?"
+    }
+  },
+  "T020771": {
+    "ok": true,
+    "parsed": {
+      "body": "Customer Support, I am writing to ask about your data analytics solutions for optimizing investment strategies, and I expect a real answer rather than a pile of vague marketing fluff. What tools and services do you actually offer? Spell it out. I specifically want to know how these solutions would help me make better-informed investment decisions, so please do not just tell me they are 'powerful' and leave it there. I also want clear details on the implementation process, the support, and the training you provide to clients. If your company is as competent as it claims to be, this should not be difficult. I expect a reply quickly, not after days of silence. If you need any additional information from me, say so right away instead of wasting my time. If I cannot get a proper response, I will take my business to a competitor who can manage it.",
+      "subject": "Data Analytics Solutions for Investment Strategies – I Expect a Straight Answer This Time"
+    }
+  },
+  "T021565": {
+    "ok": true,
+    "parsed": {
+      "body": "I have found unusual billing inconsistencies across various platforms, and frankly I am tired of dealing with this. It is potentially linked to a system update or human error, so maybe your team could actually look into that for once. I have already examined the transaction logs myself and tried reaching out to support, and still no solution. Apparently doing your job's homework for you is not enough to get a response. I need urgent help to address these discrepancies, and I expect a fast answer, not more silence. If this keeps being ignored, I will take my business somewhere that can handle basic billing.",
+      "subject": "Billing Problems - Fix These Charges Now"
+    }
+  },
+  "T021857": {
+    "ok": true,
+    "parsed": {
+      "body": "To Customer Support,\n\nThe data analytics tool that is supposed to give us proper insights for investment optimization is not working, and frankly I am tired of dealing with it. It seems this might be due to your recent software updates, which is not exactly a great advertisement for your quality control. We have already tried reconfiguring the settings and restarting the application, but the issue still persists. So please spare me the usual advice about turning it off and on again.\n\nI expect your assistance in resolving this matter immediately, not whenever someone finally gets around to it. If this tool cannot do the one job it is supposed to do, we will have to consider taking our business to a provider that can. I want a fast and competent answer.",
+      "subject": "Data analytics tool is broken and I expect an answer now"
+    }
+  },
+  "T021996": {
+    "ok": true,
+    "parsed": {
+      "body": "Hello, I'm asking a simple question and I expect a simple, prompt answer. Is it possible to get details on how digital strategy services can benefit brand growth? You'd think a company that sells these services could explain them without making customers jump through hoops. I want clear information, and I want it fast. If this is too much to ask of your team, tell me now so I can take my business to a company that actually knows what it's selling.",
+      "subject": "Straight Answer Needed: How Do Digital Strategy Services Help Brand Growth?"
+    }
+  },
+  "T022447": {
+    "ok": true,
+    "parsed": {
+      "body": "A security breach has compromised access to medical data across multiple systems within the hospital IT network. Medical data, in case that doesn't worry you enough. The incident may have occurred due to outdated security protocols, which is frankly embarrassing for anyone who claims to do this job professionally. The affected devices have been temporarily disconnected, and updated VPN configurations have been implemented to mitigate the risk. Wonderful, but that should have been done long before this mess. The team is supposedly working diligently to rectify the situation and ensure the security of our systems. I expect that to be fast, because I am losing patience with this level of competence, and if this is how security is handled, we will be taking our business elsewhere.",
+      "subject": "Security Breach Incident Report - This Is Completely Unacceptable"
+    }
+  },
+  "T022453": {
+    "ok": true,
+    "parsed": {
+      "body": "Our data analytics tool is crawling during peak usage hours, and frankly this is unacceptable. This may be down to increased data processing demands and server capacity limits, but I shouldn't have to guess. I have already restarted the tool and monitored system performance, and the problems are still there, so please don't insult me with the standard advice. I expect this to be fixed as soon as possible, not whenever someone finally gets around to it. Give me the details on the peak usage hours and the average data processing demands, without making me chase you for them. If your team is capable of it, we can schedule a call at your convenience to go over possible solutions, such as upgrading server capacity or optimizing system performance. Tell me a suitable time and call me at [PHONE_NUMBER]. If this keeps dragging on, I will have to consider taking my business to a provider that can keep its tools running.",
+      "subject": "Data Analytics Tool Keeps Slowing Down - I Need Answers Now"
+    }
+  },
+  "T022568": {
+    "ok": true,
+    "parsed": {
+      "body": "I am writing to customer support, and frankly I hope someone here is actually competent enough to answer. We want to integrate Monday.com with the GNU Compiler Collection for project tracking. I expect detailed information on the benefits of this integration, plus real guidance or resources that will help us implement it successfully, not some useless canned reply. Since I assume your team can manage a basic request, I expect to hear back soon. If this gets ignored, we will take our business somewhere that actually bothers to help its customers.",
+      "subject": "Answer Me Now: Monday Integration Assistance Needed"
+    }
+  },
+  "T022744": {
+    "ok": true,
+    "parsed": {
+      "body": "I am writing, once again, about something that should have been handled without me having to ask: the security protocols for the medical data infrastructure at our healthcare facility. They need to be strengthened to prevent unauthorized access and ensure patient confidentiality. Frankly, it is baffling that a company supposedly competent in this field needs a customer to point this out. I expect a fast, concrete answer on how you plan to do this, not a vague, canned reply. If I do not get one soon, I will start looking for a provider who actually takes patient data seriously.",
+      "subject": "Fix the Security of Our Medical Data Already"
+    }
+  },
+  "T022846": {
+    "ok": true,
+    "parsed": {
+      "body": "I am fed up with the unexpected service outages hitting the data analytics tools, which are vital for our investment optimization. Apparently reliable service is too much to ask. The outages might be due to recent software updates or hardware compatibility issues, but I shouldn't have to be the one guessing at your product's problems. I have already rebooted the affected devices and reinstalled the software applications, and the problem still persists. So much for a simple fix. Our team is ready to provide further details and collaborate on a solution, but we are not going to wait around forever. I expect a prompt reply with clear guidance on the next steps to resolve this issue. If I don't get one soon, we will be looking at other providers who can keep their tools running.",
+      "subject": "Unacceptable Service Outages Hitting Our Data Analytics Tools - Fix This Now"
+    }
+  },
+  "T023298": {
+    "ok": true,
+    "parsed": {
+      "body": "Customer Support, I'm demanding that you finally pay attention to the urgent need for enhanced security protocols to protect medical data across all affected platforms and systems. Your current security measures are inadequate, and frankly it's astonishing that anyone thought they were good enough. They put sensitive patient information at significant risk. Immediate action is required, not another round of polite excuses, to fix this mess and ensure the confidentiality, integrity, and availability of medical data. Start by implementing robust encryption methods and conducting regular security audits, which is something a competent company would have done already. I expect a fast answer today, or I will take my business to a provider that actually takes security seriously.",
+      "subject": "Fix Your Pathetic Security Protocols Today - I'm Done Waiting"
+    }
+  },
+  "T023319": {
+    "ok": true,
+    "parsed": {
+      "body": "I am reporting a security incident where access to medical data on hospital systems was compromised, and frankly I expect someone to actually read this and respond quickly. Potential vulnerabilities linked to insufficient security measures on connected devices could have been exploited. Maybe that is not the kind of thing your team likes to hear about, but here we are. For now, access to the affected systems has been temporarily revoked, and preliminary security audits have been started, which is more than I can say for the support I have gotten so far. I am demanding assistance in investigating the incident and implementing measures to prevent future incidents. Give me clear guidance on the next steps to take, and do it fast. If I do not get a competent answer soon, I will take my business to a provider that actually takes security seriously.",
+      "subject": "Compromised Access to Medical Data on Hospital Systems - I Need Real Help, Not Excuses"
+    }
+  },
+  "T023960": {
+    "ok": true,
+    "parsed": {
+      "body": "I am writing yet again because I need advice on securing medical data within our SAP ERP system, which is currently integrated with Avast Premium Security. The aim is to enhance the security posture of the system, and frankly I expect a support team to be able to handle that without making me chase for it. We need specific configurations that would optimize the security of sensitive medical data. That means data encryption, access controls, and regular security audits. Ensuring the highest level of security for this data is of paramount importance, which I would hope is not news to you. Can you actually provide concrete recommendations, and quickly? If this turns into vague boilerplate or silence, I will take this business to a vendor that can do its job.",
+      "subject": "Medical data security in SAP ERP with Avast Premium Security - I need real answers"
+    }
+  },
+  "T023996": {
+    "ok": true,
+    "parsed": {
+      "body": "Customer Support,\n\nI am fed up. We put new digital strategies in place and our online engagement is still dropping. Frankly, I expected better from a company that claims to offer expert help. The possible reasons we see are ineffective targeting and poor content quality, but we are not certain. We already did your job for you: we analyzed the metrics, adjusted the ad targeting and refreshed the content. We have seen some improvement, but only some, and that is not good enough.\n\nWhat we still need is help identifying the root cause and finding a solution to increase engagement. Please troubleshoot this properly and give us clear guidance on how to move forward. I expect a fast and competent answer, not a canned reply. If this drags on, we will take our business somewhere that actually helps its customers.",
+      "subject": "Online engagement is dropping and I need real answers now"
+    }
+  },
+  "T024280": {
+    "ok": true,
+    "parsed": {
+      "body": "Hello,\n\nUsers are facing occasional login issues on your platform, and frankly I'm tired of how unreliable it is. I expect a competent support team to look into this immediately and get back to me fast, not whenever you happen to get around to it. If this is the level of quality you offer, I'll have to seriously consider taking my business elsewhere. Fix it and tell me what is going on.",
+      "subject": "Login Failure on Project Platform - Fix This Already"
+    }
+  },
+  "T024373": {
+    "ok": true,
+    "parsed": {
+      "body": "I want more details on the pricing tiers for your project management SaaS service, and I expect a clear answer without the runaround. Is it really that complicated to explain what your tiers cost and include? If your company can't handle a simple pricing question, I'll gladly take my business to a competitor who can. I expect a fast reply.",
+      "subject": "Pricing Tiers for Your Project Management SaaS – Why Is This So Hard to Find?"
+    }
+  },
+  "T024598": {
+    "ok": true,
+    "parsed": {
+      "body": "I'm not going to wade through vague marketing pages, so let me be blunt. Can you actually provide information on how the Rode NT-USB Mini integrates with hospital systems to secure medical data? It's a simple question, and if your support team is capable of handling it, I expect a clear and prompt answer. If I get a runaround, I'll take my business to a company that knows its own products.",
+      "subject": "Rode NT-USB Mini and hospital systems - answer my question already"
+    }
+  },
+  "T024874": {
+    "ok": true,
+    "parsed": {
+      "body": "I am fed up with the constant outages of your digital tools, and they are wrecking our brand's growth strategies. The problem might be software incompatibility after the recent updates, though frankly I would expect you to be the ones figuring that out. We have rebooted devices, verified network connections, and updated software, and the problem is still there. Our team has tried multiple troubleshooting methods, and nothing has worked. So much for reliable tools. I demand that you look into this immediately and give me a real solution as soon as possible, not another round of vague pleasantries. If you need anything else from us, say so right away instead of making us wait. If this drags on, we will be taking our business somewhere that can actually keep its tools running.",
+      "subject": "Constant Downtime of Your Digital Tools - Fix It Now"
+    }
+  },
+  "T025169": {
+    "ok": true,
+    "parsed": {
+      "body": "Is there ANY way to get some actual insights on how to optimize SendGrid for better email marketing performance? I'm tired of digging around for answers that should be easy to find. I want to improve my email campaigns and I expect real guidance on how to use SendGrid's features properly. Specifically, I need help with improving deliverability, increasing engagement, and tracking metrics. I have already tried different approaches and I'm still not seeing the results I want, which is frankly pretty disappointing for a service I pay for. So I expect advice and recommendations that are actually useful, not a generic canned reply. I want a prompt answer, and if I don't get one, I will start looking at other providers that take their customers seriously. I'm waiting for your guidance.",
+      "subject": "Need Real Email Strategy Guidance From SendGrid - Now"
+    }
+  },
+  "T025325": {
+    "ok": true,
+    "parsed": {
+      "body": "I am fed up with this. We have a significant login problem that is stopping users from accessing their accounts, and frankly it is unacceptable that it is still going on. It might be related to the recent server updates, though I can't say that for certain. We have already restarted the server and checked the configurations, so please don't insult us by suggesting the basics again. The issue still exists and users are unable to log in. I expect a fast, competent answer on how to get this fixed, because if this drags on, we will have to seriously consider taking our business elsewhere.",
+      "subject": "Users Still Locked Out of Their Accounts - Fix This Login Problem Now"
+    }
+  },
+  "T025631": {
+    "ok": true,
+    "parsed": {
+      "body": "To whoever is supposed to be handling customer support,\n\nThe analytics dashboard report for investment performance metrics is showing data that is simply incorrect. Does anyone there realize how misleading that is when I am trying to make decisions based on it? I suspect a recent software update caused this, which would be a pretty embarrassing failure on your end. Before you suggest it, I have already restarted the application and cleared the cache, and the problem is still there. So no, that is not the fix.\n\nI expect someone competent to look into this immediately and give me an actual solution, not a delay. If you need any additional information from me to get this done, tell me right away instead of making me chase you for it. If this keeps dragging on, I will have no choice but to take my business somewhere that can deliver accurate numbers.\n\nWaiting for a fast answer.",
+      "subject": "Analytics dashboard showing wrong investment performance data - fix it now"
+    }
+  },
+  "T025703": {
+    "ok": true,
+    "parsed": {
+      "body": "My investment optimization analysis has been wrecked by constant application crashes, and I suspect software compatibility issues are behind it. I have already restarted my devices and reinstalled the applications, and none of it has worked. Frankly, I expected a product that does not fall apart during basic use. I need real assistance to resolve this, and I need it quickly. If this cannot be sorted out without more delays, I will take my business elsewhere.",
+      "subject": "Application Keeps Crashing - Fix This Now"
+    }
+  },
+  "T026214": {
+    "ok": true,
+    "parsed": {
+      "body": "I am asking for information on digital marketing strategies to promote smart home devices, and I expect a straight answer without the usual runaround. I want details on methods to reach potential customers and increase brand awareness. I am especially interested in social media campaigns and influencer partnerships, so please spare me the generic filler. I also need guidance on email marketing tactics to drive sales and engagement. If your team is actually capable of helping with this, I expect a fast and competent reply. If not, I will happily take my business to someone who is.",
+      "subject": "Digital Marketing for Smart Home Devices - I Expect a Real Answer This Time"
+    }
+  },
+  "T027134": {
+    "ok": true,
+    "parsed": {
+      "body": "Customer Support,\n\nOur data analytics processing for investment optimization is running far too slowly, and frankly I'm tired of it. It might be server overload during peak hours, though maybe someone on your end could actually confirm that instead of leaving us guessing. We have already restarted the analytics software and cleared the temporary files, so don't bother suggesting those as if they were some great discovery. We expect your help in resolving this issue immediately. If this is how your service performs, we will have to consider taking our business somewhere that can actually keep up.\n\nRegards,",
+      "subject": "Unacceptable Delays in Data Processing – Fix This Now"
+    }
+  },
+  "T027215": {
+    "ok": true,
+    "parsed": {
+      "body": "I am sick of dealing with sporadic connectivity problems on our Netgear Nighthawk Mesh network. It keeps cutting out and it is wrecking our data analysis tools and investment optimization processes. Frankly, I expected a product like this to work reliably. It seems that recent firmware updates and increased network load might be contributing factors, but I would have thought that is something your company should have anticipated. I have already restarted the router and optimized the bandwidth settings, which is more than I should have to do, and the issues still persist. I expect a real answer quickly, not a generic script. If this cannot be resolved promptly, I will be taking our business elsewhere.",
+      "subject": "Intermittent Mesh Network Failures on Netgear Nighthawk - Fix This Now"
+    }
+  },
+  "T027341": {
+    "ok": true,
+    "parsed": {
+      "body": "I need help with questions about integration strategies for Apple macOS Monterey, and I expect someone on your team to actually respond this time. Send me whatever relevant documentation details you have. It shouldn't be hard for a company that claims to offer support. I'm tired of waiting around, so I want a reply fast. If this gets ignored, I will take my business somewhere that bothers to help its customers.",
+      "subject": "Answer my question about macOS Monterey integration"
+    }
+  },
+  "T027531": {
+    "ok": true,
+    "parsed": {
+      "body": "Customer support. Maybe someone there can finally pay attention. There was an incident involving unauthorized access to medical data. Oh, and you've implemented system updates and conducted user training, so surely everything should be fine by now, right? Wrong. Access issues continue to occur despite all of that. Frankly, I'm sick of this and I expect a fast, real answer, not another useless canned reply. If you can't get this under control, I'll be taking my business elsewhere.",
+      "subject": "Unauthorized access to medical data - still happening and I'm done waiting"
+    }
+  },
+  "T028437": {
+    "ok": true,
+    "parsed": {
+      "body": "Customer Support, I am sick of waiting around for basic answers, so let me make this simple. We need integration with Subversion, Bitbucket, and Microsoft Teams to improve project management and team collaboration. This integration should give us direct access to version control systems from Microsoft Teams, simplifying the tracking of changes, project management, and communication among team members. It should also let us receive notifications and updates on project activities, so we get real-time collaboration and faster issue resolution. We believe this integration would bring significant benefits to our team's collaboration and productivity, which is more than I can say for the support I expect to get from you. I expect a clear, fast answer on whether you can deliver this. If you can't even manage that, don't be surprised when we take our business to a competitor who can.",
+      "subject": "Team Collaboration Software - Subversion, Bitbucket and Microsoft Teams Integration, Answer Me Now"
+    }
+  }
+}

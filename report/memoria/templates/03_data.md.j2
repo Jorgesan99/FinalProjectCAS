@@ -1,0 +1,118 @@
+# 3. Data
+
+## Source and licence
+
+The emails come from the public dataset *Customer Support Tickets* (Tobi-Bueck/customer-support-tickets, Hugging Face, DOI 10.57967/hf/6184, licence CC BY-NC 4.0), downloaded at a pinned revision and verified by SHA-256 (section 2). The tickets are synthetic: each has a subject, a customer email body, a reference answer of the support team, a type, a queue (department), a priority and up to eight free-text tags. The base file is `aa_dataset-tickets-multi-lang-5-2-50-version.csv`; only its English rows are used. The reference answers are kept for the record and are never given to any model.
+
+## Cleaning, filtering and deduplication
+
+| Step | Emails |
+|---|---|
+| Rows in the base file | {{ summary.cleaning.raw_rows | num }} |
+| English rows (`language == en`) | {{ summary.cleaning.english_rows | num }} |
+| Body shorter than {{ experiments.data.min_body_chars }} characters (removed) | {{ summary.cleaning.body_too_short | num }} |
+| Body longer than {{ experiments.data.max_body_chars }} characters (removed) | {{ summary.cleaning.body_too_long | num }} |
+| English probability below {{ experiments.data.english_min_prob }} (removed) | {{ summary.cleaning.not_english | num }} |
+| Exact duplicates (removed) | {{ summary.cleaning.exact_duplicates | num }} |
+| Near-duplicates, cosine ≥ {{ experiments.data.near_duplicate_cosine }} (removed) | {{ summary.cleaning.near_duplicates | num }} |
+| Clean emails | {{ summary.cleaning.clean_emails | num }} |
+| Clean emails with at least one theme (labelled) | {{ summary.gold.with_theme | num }} |
+
+Cleaning decodes the escape sequences and HTML entities of the raw text, turns line-break tags into new lines, replaces anonymisation placeholders such as `<name>` or `<acc_num>` by canonical tokens (`[NAME]`, `[ACCOUNT_NUMBER]`, listed in `data/processed/placeholders.json`), and normalises Unicode and whitespace. The text of an email is its subject, an empty line and its body. The language check uses `langdetect` with a fixed seed. Exact duplicates are found on the normalised text; near-duplicates with TF-IDF vectors of word 1–2-grams and a cosine similarity of at least {{ experiments.data.near_duplicate_cosine }}, in {{ summary.dedup.near_clusters | num }} clusters; the email with the lowest `ticket_id` of each cluster is kept.
+
+![Emails after each preparation step](report/eda/cleaning_counts.png)
+
+## Hold-out before the taxonomy
+
+Before any label is built, {{ (experiments.data.test_holdout_share * 100) | round | int }}% of the clean emails are set aside at random (seeded) as the test candidate pool. The taxonomy, the company documents and every prompt are built from the other {{ ((1 - experiments.data.test_holdout_share) * 100) | round | int }}% only.
+
+## Tag taxonomy, codes and query types
+
+The raw tags are normalised (lower case, separators unified) and counted on the {{ summary.tag_stats.n_emails | num }} emails outside the hold-out: {{ summary.n_raw_tags | num }} distinct raw tags. Tags present in more than {{ (experiments.data.non_informative_tag_share * 100) | round | int }}% of the emails carry no topic information and are excluded as **non-informative**: {% for t in summary.tag_stats.non_informative %}`{{ t }}`{% if not loop.last %}, {% endif %}{% endfor %}. The {{ summary.n_head }} most frequent remaining tags cover 95% of the informative occurrences; the utility model groups them into business themes with a name and a definition (prompt `taxonomy_group_v1`), and maps the {{ summary.n_tail }} long-tail tags to a theme or to `other` in batch (`taxonomy_longtail_v1`). Themes whose emails overlap with a co-occurrence Jaccard of 0.70 or more are merged, and themes below 1.5% support are merged into the theme they co-occur with most, or dropped.
+{% if summary.rule_log %}
+Rules applied: {% for x in summary.rule_log %}{{ x.action }} of `{{ x.merged if x.merged is defined else x.theme }}`{% if x.into is defined %} into `{{ x.into }}`{% endif %} ({{ x.reason }}){% if not loop.last %}; {% endif %}{% endfor %}.
+{% else %}
+No merge or drop rule was needed.
+{% endif %}
+The final taxonomy comes from grouping attempt {{ summary.taxonomy_attempt }} and has {{ taxonomy.themes | length }} themes. It covers {{ summary.taxonomy_criteria.coverage | pct }} of the informative tag occurrences; {{ summary.taxonomy_criteria.labelled_share | pct }} of the emails have at least one theme, with {{ "%.2f" | format(summary.taxonomy_criteria.cardinality) }} themes per labelled email on average; the largest co-occurrence Jaccard between two themes is {{ "%.2f" | format(summary.taxonomy_criteria.max_jaccard) }}. Each theme then receives a query type, assigned by the utility model from its definition only (`taxonomy_qtypes_v1`): `procedure_policy` (company procedures, policies and commercial terms), `technical` (troubleshooting and product behaviour) or `general_info`, and a unique code of 2–6 capital letters.
+
+| Code | Theme | Query type | Support | Definition |
+|---|---|---|---|---|
+{% for t in taxonomy.themes %}
+| {{ t.code }} | {{ t.name }} (`{{ t.tag_id }}`) | {{ t.query_type }} | {{ t.support | pct }} | {{ t.definition }} |
+{% endfor %}
+
+Query types: {% for q, n in summary.query_types.items() %}{{ q }} {{ n }} themes{% if not loop.last %}, {% endif %}{% endfor %}.
+
+![Tag frequency](report/eda/tag_frequency.png)
+
+![Tag co-occurrence](report/eda/tag_cooccurrence.png)
+
+## Gold tags and situation labels
+
+The gold tags of an email are the themes of its raw tags (`tags_gold`); {{ summary.gold.dropped_no_theme | num }} emails without any theme are dropped. Three situation labels are assigned to every clean email (`configs/situations.yaml`):
+
+- `other_department`: the email's queue is handled by another department ({% for q in situations.other_department_queues %}{{ q }}{% if not loop.last %}, {% endif %}{% endfor %}); the same list becomes the department directory of the company's technical document.
+- `urgent`: high priority covers {{ summary.gold.urgent_rule.high_priority_share | pct }} of the clean emails, {% if summary.gold.urgent_rule.rule == "priority_high" %}which is at most {{ summary.gold.urgent_rule.threshold | pct }}, so `urgent` = priority high{% else %}which is more than {{ summary.gold.urgent_rule.threshold | pct }}, so `urgent` is a silver label "explicit urgency or business impact stated", assigned by the bulk-labelling model from a definition and anchors; the priority is kept as a covariate{% endif %}.
+- `aggressive_tone`: a silver label of the bulk-labelling model (prompt `situation_labels_v1`, definition and three anchors), run in batch on every clean email.
+
+Silver labels are model labels, not human annotations, and are reported as such. {{ summary.gold.silver_label_failures | num }} labelled emails had no valid silver answer after one regeneration and keep `false`.
+
+| Situation | Pool | Dev | Test block 1 | Test pool |
+|---|---|---|---|---|
+{% for s in summary.per_situation %}
+| {{ s.situation }} | {{ s.pool | num }} | {{ s.dev | num }} | {{ s.test_block1 | num }} | {{ s.test_pool | num }} |
+{% endfor %}
+
+![Situations by split](report/eda/situations_by_split.png)
+
+## Stress sets
+
+Aggressive emails are rare in the dataset, so the utility model rewrites {{ summary.stress.attempted.test }} test-pool emails and {{ summary.stress.attempted.dev }} dev emails in an aggressive tone, keeping their requests and facts (`stress_rewrite_v3`). A second call checks every rewrite against its original (`stress_check_v2`: requests kept, facts kept, tone aggressive); a failed rewrite is regenerated once and left out if it fails again. In the final check, {{ summary.stress.requests_kept_share | pct }} of the rewrites keep every request of the original (target at least 95%). {{ summary.stress.first_round_pass }} rewrites passed every check at the first round, {{ summary.stress.regenerated }} after regeneration, and {{ summary.stress.left_out | length }} were left out. The stress sets ({{ summary.sizes.test_stress }} test and {{ summary.sizes.dev_stress }} dev emails) are flagged as synthetic and always reported separately; the test stress set is locked with the test pool.
+
+## Splits and nested test blocks
+
+| Split | Emails | Use |
+|---|---|---|
+| pool | {{ summary.sizes.pool | num }} | classical baseline training, few-shot examples, company documents |
+| dev-A | {{ experiments.data.dev_a_size }} | layer revisions and threshold tuning |
+| dev-B | {{ experiments.data.dev_b_size }} | measurement only |
+| test pool (locked) | {{ summary.sizes.test_pool | num }} | final evaluation, in nested blocks |
+
+The dev set ({{ summary.sizes.dev }} emails) is drawn from the part outside the hold-out with at least 15 emails per tag and 20 per situation where the data allow, then filled in proportion to the queues, and split into dev-A and dev-B by multi-label iterative stratification over tags, situations and queue. The test pool is ordered in nested blocks: block 1 is drawn until every tag has at least {{ experiments.data.block_quotas_per_tag[0] }} emails, every situation 30 natural emails and every query type 60 (each where the pool allows); blocks 2–4 add emails until every tag reaches {{ experiments.data.block_quotas_per_tag[1] }}, {{ experiments.data.block_quotas_per_tag[2] }} and {{ experiments.data.block_quotas_per_tag[3] }}. Each block keeps every queue within a few percentage points of its share of the test pool, and stores post-stratification weights on queue and rarest tag. The block used in the final evaluation is chosen in Phase 5 from the measured costs and the required precision.
+
+| Block | Emails | Tag quota | Smallest tag count | Quotas met (or pool maximum) |
+|---|---|---|---|---|
+{% for b in summary.blocks %}
+| {{ b.block }} | {{ b.size | num }} | {{ b.tag_quota }} | {{ b.min_per_tag }} | {{ b.quota_met_or_pool_max | yesno }} |
+{% endfor %}
+
+| Code | Pool | Dev | Dev-A | Dev-B | Test block 1 | Test pool |
+|---|---|---|---|---|---|---|
+{% for t in summary.per_tag %}
+| {{ t.code }} | {{ t.pool | num }} | {{ t.dev }} | {{ t.dev_a }} | {{ t.dev_b }} | {{ t.test_block1 }} | {{ t.test_pool | num }} |
+{% endfor %}
+
+The split files carry SHA-256 and content hashes in `data/processed/splits_manifest.json`. From this point the test pool and the test stress set are read only through the guarded loader of Phase 7, and every phase before it checks that the test access log is empty.
+
+## Exploratory figures
+
+![Volume by queue, type and priority](report/eda/volume_queue_type_priority.png)
+
+![Tags per email](report/eda/tags_per_email.png)
+
+![Query types](report/eda/query_types.png)
+
+![Lengths](report/eda/lengths.png)
+
+## Validation
+
+| Test | Result |
+|---|---|
+{% for name, t in tests.tests.items() %}
+| `{{ name }}` | {{ t.outcome }} |
+{% endfor %}
+
+## Limitations
+
+The gold tags come from noisy synthetic tags grouped by a model, and two of the three situation labels are model labels. The classical baseline and the agreement with the dataset's queue (Phase 3) give reference points for the label quality.

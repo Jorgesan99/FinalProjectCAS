@@ -1,0 +1,23 @@
+{
+  "cache_write_tokens": [
+    0,
+    0,
+    0
+  ],
+  "cached_share_all": 0.6549,
+  "cached_share_repeat": 0.9824,
+  "cached_tokens": [
+    0,
+    2121,
+    2121
+  ],
+  "input_tokens": [
+    2159,
+    2159,
+    2159
+  ],
+  "mode": "openai_flex",
+  "model": "gpt-6-luna",
+  "requests": 3,
+  "used": true
+}
