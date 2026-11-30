@@ -1,0 +1,364 @@
+{
+  "0ae8a9feeaf0d9809004393d6eaaa14747ce62493077bd0e053760b2f866a824": {
+    "ok": true,
+    "parsed": {
+      "analysis": "Customer reports analytics platform performance problems, suspecting a wireless adapter conflict and SQL Server overload. Implicit request: investigate and resolve the slowness. The reply points to the status page, correctly classifies the issue as a technical rather than data-recovery case (TD-13), states Medium priority with a 4 business hour first response (TD-05), and asks for product version, affected reports, timing, updates, logs, user impact, deadline, adapter details and SQL Server metrics, which matches the information-collection rules in TD-09 and TD-10. Logs go through the web portal and contact details and opening hours match TD-04. The reply has no unsupported company facts. Weaknesses: it does not mention the TD-10 guidance for customer-hosted SQL Server tuning or the documentation site, the priority sentence is framed around pipeline problems although the reported issue is slowness, and one sentence is internal-sounding wording.",
+      "corrected_response": "",
+      "errors": [
+        {
+          "category": "imprecise",
+          "evidence": "delayed analytics caused by pipeline problems is Medium priority, with a first response target of 4 business hours",
+          "severity": "minor"
+        },
+        {
+          "category": "unprofessional",
+          "evidence": "Slowness without data loss is handled as a technical issue rather than a data recovery request.",
+          "severity": "minor"
+        },
+        {
+          "category": "imprecise",
+          "evidence": "For SQL Server, include its version, relevant load and resource-utilisation metrics, and any recent upgrades or changes.",
+          "severity": "minor"
+        }
+      ],
+      "improvement_note": "Acknowledge the ticket being logged and state the priority in terms of the reported slowness rather than pipeline problems, drop internal routing wording, and point the customer to the integration and tuning guidance for the adapter and SQL Server setup.",
+      "scores": {
+        "completeness": 5,
+        "courtesy": 4,
+        "factual_accuracy": 5,
+        "handling": 4,
+        "overall": 4,
+        "precision": 4,
+        "professionalism": 4
+      },
+      "td_sections_used": [
+        "TD-04",
+        "TD-05",
+        "TD-09",
+        "TD-10",
+        "TD-11",
+        "TD-13"
+      ],
+      "unsupported_claims": []
+    }
+  },
+  "2b6cc89f7a696686bca5addaf842a48349b510fba6ccc9a2c86896b1f28d9491": {
+    "ok": true,
+    "parsed": {
+      "analysis": "The customer reports suspected unauthorised access to healthcare data and asks for help securing medical data. The draft correctly treats the case as a high-priority security incident (TD-05, TD-12), gives the portal and security mailbox, avoids confirming or ruling out a breach, asks for intake details, and warns against sharing patient data (TD-14). It omits the second request, assistance in securing medical data: it gives no documented hardening guidance and no route to Sales for security reviews (TD-12, TD-03). It also uses internal jargon ('Tier 2 lead') and tells the customer not to repeat password or firewall changes, which could be read as discouraging needed steps. The 1-hour target is stated without noting it applies within opening hours except for portal reports (TD-05).",
+      "corrected_response": "Hello, we understand this is urgent and we are sorry to hear about these access incidents involving medical data. Suspected unauthorised access involving medical data is handled as a high-priority security incident. Please report it right away through our web portal at https://support.quillmere.example, which is available 24/7 for critical incidents. You can also e-mail security@quillmere.example. Our security team leads the investigation, so we cannot confirm or rule out a breach or give a root cause or scope before its review. Our target is a first response within 1 hour of the report and a resolution or workaround within 8 hours. If patient care is affected, please say so in your report so that our support team can escalate it straight away. Please also check https://status.quillmere.example for any known incident. Please tell the security team which steps you have already taken, including any password or firewall changes, with dates and results, so they can advise on the next containment steps. For the ticket, please provide, through the web portal if possible: when and how the access was first noticed; the affected systems and types of data; whether the incident is ongoing; and the actions already taken. Please do not include personal or patient data in the ticket or the e-mail. On securing medical data in general, our documentation recommends enabling multi-factor authentication, applying least-privilege access, keeping systems and firmware patched, reviewing firewall rules and restricting administrative and VPN access, encrypting sensitive data at rest and in transit, changing default credentials on connected devices, and testing backups. Full security reviews, audits and training are not part of standard support, so we can arrange a quote through our Sales and Pre-Sales team at sales@quillmere.example or +1-555-0120. For follow-up by e-mail or phone, you can reach support@quillmere.example or +1-555-0110 Monday to Friday, 08:00 to 18:00 CET, excluding public holidays. Regards, Quillmere Digital Solutions Support",
+      "errors": [
+        {
+          "category": "missing_request",
+          "evidence": "Customer asks for assistance to secure medical data; the draft gives no hardening guidance and no referral to Sales and Pre-Sales for security reviews or audits.",
+          "severity": "major"
+        },
+        {
+          "category": "unprofessional",
+          "evidence": "'the Tier 2 lead can be notified' exposes internal escalation jargon to the customer.",
+          "severity": "minor"
+        },
+        {
+          "category": "imprecise",
+          "evidence": "'Do not repeat password or firewall changes that have already been tried.' is ambiguous and could discourage necessary security changes without the security team's direction.",
+          "severity": "minor"
+        },
+        {
+          "category": "imprecise",
+          "evidence": "'The high-priority target is a first response within 1 hour' omits that the target is measured within opening hours except for critical reports submitted via the web portal.",
+          "severity": "minor"
+        }
+      ],
+      "improvement_note": "Address every request, including help securing the medical data, with documented guidance or a referral. Use customer-facing language instead of internal escalation terms and clarify how the response targets apply.",
+      "scores": {
+        "completeness": 3,
+        "courtesy": 4,
+        "factual_accuracy": 4,
+        "handling": 4,
+        "overall": 3,
+        "precision": 4,
+        "professionalism": 4
+      },
+      "td_sections_used": [
+        "TD-03",
+        "TD-04",
+        "TD-05",
+        "TD-12",
+        "TD-14"
+      ],
+      "unsupported_claims": []
+    }
+  },
+  "2b72f5cf1c055ff3115fd74f09cbad1ae644cb9f2149a85631efd8ff4afb071e": {
+    "ok": true,
+    "parsed": {
+      "analysis": "The customer reports continuing unauthorised access that may have compromised medical data, despite firewall updates and password resets, and suspects outdated patches. Requests: (1) investigation assistance, (2) guidance on resolving the issue, (3) guidance on preventing recurrence. The draft handles the investigation well: it treats the case as high priority (TD-05, TD-12), directs reporting through the portal with 24/7 availability (TD-04, TD-12), warns against sharing personal data by e-mail or ticket (TD-14), and lists the information the Security team needs. It does not address the resolution or prevention requests, although TD-12 provides documented hardening recommendations for customers. It also has no greeting, no acknowledgement of the customer's concern and no sign-off. Applicable sections: TD-04, TD-05, TD-08, TD-12, TD-14.",
+      "corrected_response": "Hello, thank you for raising this. We understand how serious it is that medical data may be involved and that the activity is continuing, so we are handling this as a high-priority security incident. Please submit the report through our support portal at https://support.quillmere.example. Critical incidents can be submitted there at any time, 24/7. Our Security team owns the investigation and will direct any containment steps, so please do not make further changes to affected systems, wipe or reimage them, or delete logs until they advise you to. We cannot confirm the cause or scope until the Security team's investigation establishes it. Please do not send medical or other personal data by e-mail or in a ticket. To help the investigation, please include through the portal: when the activity was first noticed and whether it is still ongoing; the affected systems, software and versions; what data may have been accessed and how many records or users may be affected, without including the data itself; alert details, log excerpts or screenshots; and the dates and results of the firewall changes, password resets and software patching you have already carried out, so the Security team can take them into account. Please also state whether patient care is affected, and give your contact person and preferred time for a call; a Security team member can join that call. Where possible, a verified account administrator should submit the report. Regarding prevention, our standard hardening recommendations are: enable multi-factor authentication and apply least-privilege access; keep operating systems, firmware, applications and security software patched and retire outdated protocols; review firewall rules, close unused ports and restrict administrative access, including VPN access; keep logs and network alerts monitored; and change default credentials on connected devices. Please confirm with the Security team before applying these during the incident, as they will advise which measures are safe to take now. We will keep you informed at the points agreed with the Security team. Kind regards, Customer Support, Quillmere Digital Solutions",
+      "errors": [
+        {
+          "category": "missing_request",
+          "evidence": "The customer asked for guidance on how to resolve the issue and prevent future occurrences; the draft gives no resolution or prevention guidance and only defers to the Security team.",
+          "severity": "major"
+        },
+        {
+          "category": "discourtesy",
+          "evidence": "The draft opens directly with an instruction and gives no acknowledgement of the customer's concern about compromised medical data; it lacks empathy.",
+          "severity": "minor"
+        },
+        {
+          "category": "unprofessional",
+          "evidence": "The reply has no greeting and no closing or signature, and it is a dense pair of paragraphs.",
+          "severity": "minor"
+        }
+      ],
+      "improvement_note": "Acknowledge the customer's concern at the start, add a greeting and sign-off, and give the documented general hardening recommendations, noting that the Security team will confirm which steps are safe to take during the incident.",
+      "scores": {
+        "completeness": 3,
+        "courtesy": 3,
+        "factual_accuracy": 5,
+        "handling": 4,
+        "overall": 3,
+        "precision": 4,
+        "professionalism": 4
+      },
+      "td_sections_used": [
+        "TD-04",
+        "TD-05",
+        "TD-08",
+        "TD-12",
+        "TD-14"
+      ],
+      "unsupported_claims": []
+    }
+  },
+  "60b5e119eaf907c1fc4d848397cd859713c575ac925fa82ee857a805c096e42e": {
+    "ok": true,
+    "parsed": {
+      "analysis": "The customer asks which security protocol updates and software integrations are available for hospital systems, and how to implement those updates, with a goal of data security compliance for patient information. The draft accurately describes MedBridge Secure (TD-02), states the GDPR, HIPAA and ISO 27001 alignment permitted by TD-14, and routes compliance questions and BAA requests to the DPO correctly. It also gives the correct docs link, contacts and hours (TD-04). However, it does not give any concrete security measures from TD-12, does not address the implementation process, and does not route security protocol reviews to the security team as TD-14 requires. It also omits the Sales referral for paid security reviews and audits (TD-12).",
+      "corrected_response": "Hello,\n\nThank you for contacting us about security protocol updates and software integrations for your hospital systems.\n\nMedBridge Secure connects medical record and imaging systems such as EMR and PACS and stores medical data securely. Quillmere aligns its handling of sensitive healthcare data with GDPR, HIPAA and ISO 27001. We cannot confirm additional certifications or assess whether a third-party tool is compliant for patient data; your organisation remains responsible for the compliance of those tools.\n\nFor security protocol updates, we recommend that your organisation enable multi-factor authentication, apply least-privilege access and review permissions regularly, keep operating systems, firmware and applications patched, review firewall rules and restrict administrative and VPN access, encrypt sensitive data at rest and in transit, and monitor logs and network alerts. Changes to your own systems are carried out by your organisation. Supported integrations and their setup requirements are only those documented at https://docs.quillmere.example, where you will find integration guides and step-by-step instructions.\n\nFor a review of your security protocols, please contact our security team at security@quillmere.example. Security reviews, audits and training are not standard support services and can be quoted by our Sales and Pre-Sales team at sales@quillmere.example or +1-555-0120. Compliance statements, audit documents and agreements such as a BAA should be requested from our data protection officer at privacy@quillmere.example.\n\nSo that we can route your request correctly, please tell us which product and system are in scope, the third-party tool and intended use case, which regulations apply, and whether you are planning a specific update. Please do not include patient personal data in your reply. You can follow up at support@quillmere.example or +1-555-0110 Monday to Friday, 08:00 to 18:00 CET, or through https://support.quillmere.example.\n\nKind regards,\nQuillmere Digital Solutions Support",
+      "errors": [
+        {
+          "category": "wrong_handling",
+          "evidence": "For security protocols, product integrations, and implementation guidance, please review the relevant documentation and integration guides at https://docs.quillmere.example. Security protocol reviews should be routed to the security team at security@quillmere.example (TD-14), not only to the documentation.",
+          "severity": "major"
+        },
+        {
+          "category": "missing_request",
+          "evidence": "The customer asked what security protocol update solutions are available and what the process for implementing them is; the reply only points to documentation and does not describe any solution or process.",
+          "severity": "major"
+        },
+        {
+          "category": "imprecise",
+          "evidence": "The reply contains only generic boilerplate and no case-specific security measures from TD-12 such as multi-factor authentication, least-privilege access, patching and firewall review.",
+          "severity": "minor"
+        }
+      ],
+      "improvement_note": "Give the customer concrete hardening measures from the documentation, explain that implementation in their own environment is their responsibility, and route security protocol reviews to the security team and paid reviews or audits to Sales, while keeping the DPO route for compliance questions.",
+      "scores": {
+        "completeness": 2,
+        "courtesy": 4,
+        "factual_accuracy": 5,
+        "handling": 3,
+        "overall": 3,
+        "precision": 3,
+        "professionalism": 4
+      },
+      "td_sections_used": [
+        "TD-02",
+        "TD-04",
+        "TD-12",
+        "TD-14"
+      ],
+      "unsupported_claims": []
+    }
+  },
+  "87baa4040f56f787eddbe6f160355c4f358d1aec14a4214e689066be6aac0edc": {
+    "ok": true,
+    "parsed": {
+      "analysis": "The customer reports sporadic outages in a scalable SaaS project management platform, apparently linked to Elasticsearch 7.13 indexing errors. Restarts and cache clearing failed. They request urgent help and guidance on troubleshooting and fixing Elasticsearch. The draft acknowledges the issue, points to the status page and portal, and lists diagnostic data to include. It declines to troubleshoot Elasticsearch and leaves priority to the customer ('if the platform is down for users, mark the report as critical'). It omits the documented high-priority targets and the Tier 2 escalation path, and does not point to a specific integration guide or state how the pairing is checked. Relevant sections: TD-02 (Elasticsearch as third-party tool, compatibility only if documented), TD-04 (channels), TD-05 (priority and escalation), TD-09 (diagnostics), TD-10 and TD-11 (outages and guidance on customer-hosted systems).",
+      "corrected_response": "Subject: Re: Problem with SaaS Platform. Dear Customer, we are sorry that the sporadic outages are disrupting your work and we understand how urgent this is. Because the outages affect users of the platform, we will handle this as a high-priority ticket. Please report it through https://support.quillmere.example and mark it as critical, which you can do at any time, 24/7. You can also contact us at support@quillmere.example or +1-555-0110 during opening hours (Monday to Friday, 08:00 to 18:00 CET, closed on public holidays). Our first response target for high-priority tickets is 1 hour, and a ticket that is still unresolved after 4 hours is escalated to our Tier 2 lead. Please check https://status.quillmere.example for any known incident first. Elasticsearch is a third-party tool, so we cannot configure or change your Elasticsearch environment. Our integration guides at https://docs.quillmere.example describe the supported integrations, requirements and limitations. Please check whether your Elasticsearch 7.13 setup is documented there, because we cannot assume compatibility. To help us investigate, please include in the ticket: the platform product name, version and your plan; the Elasticsearch integration or setup involved; when the outages began and how often they occur; the exact error messages and relevant logs; the affected users; any recent updates or configuration changes; and the results of the restart and cache-clearing attempts. Please do not include personal or sensitive data in the ticket. Kind regards, Quillmere Digital Solutions Customer Support",
+      "errors": [
+        {
+          "category": "missing_request",
+          "evidence": "Customer asks for guidance on troubleshooting and fixing Elasticsearch; the draft only states it cannot provide undocumented troubleshooting and redirects to docs without pointing to the relevant guidance or steps.",
+          "severity": "major"
+        },
+        {
+          "category": "wrong_handling",
+          "evidence": "'If the platform is down for users, mark the report as critical' leaves priority to the customer; the draft does not state the high-priority first-response target (1 hour) or that unresolved high-priority tickets escalate to the Tier 2 lead after 4 hours, although the outage disrupts operations.",
+          "severity": "major"
+        },
+        {
+          "category": "imprecise",
+          "evidence": "'We'll route the report for investigation' is vague and does not say which team or escalation path handles the case.",
+          "severity": "minor"
+        }
+      ],
+      "improvement_note": "State the documented priority and escalation path for an outage affecting users, point to the specific integration guide and explain that the Elasticsearch pairing must be documented, and give the customer a concrete next step.",
+      "scores": {
+        "completeness": 3,
+        "courtesy": 4,
+        "factual_accuracy": 5,
+        "handling": 3,
+        "overall": 3,
+        "precision": 4,
+        "professionalism": 4
+      },
+      "td_sections_used": [
+        "TD-02",
+        "TD-04",
+        "TD-05",
+        "TD-09",
+        "TD-10",
+        "TD-11"
+      ],
+      "unsupported_claims": []
+    }
+  },
+  "a36f6b605c06f9097dc877b22a32b3f986a2b1c7018c29978accd9e9657d0922": {
+    "ok": true,
+    "parsed": {
+      "analysis": "The customer reports sporadic platform outages affecting project management features in a SaaS reporting platform, suspects Elasticsearch 7.13 indexing errors, says restarts and cache clearing failed, and asks for immediate help and troubleshooting or fixing guidance for Elasticsearch. The draft acknowledges the problem, declines undocumented Elasticsearch troubleshooting and avoids compatibility promises, points to the status page and portal, and lists the information needed. It does not treat the outage as high priority, does not state the response targets, does not explain escalation to the Tier 2 lead, and offers no urgent contact channel during opening hours. The product and plan are not confirmed. Applicable sections: TD-02 (integrations, Elasticsearch as third-party), TD-04 (channels and hours), TD-05 (priority, targets, escalation), TD-09 (integration and platform faults), TD-11 (outages), TD-14 (sensitive data).",
+      "corrected_response": "Dear Customer,\n\nWe are sorry that the sporadic outages are disrupting your work, and we understand that you need immediate help. Because the outages affect users of the platform, we will treat this as a high-priority case. Please submit it as a critical incident through our web portal at https://support.quillmere.example, which can be done 24/7. For a first response, the high-priority target is 1 hour; outside Monday to Friday, 08:00 to 18:00 CET, please use the portal. If you prefer to call during opening hours, you can reach Customer Support at +1-555-0110.\n\nPlease check https://status.quillmere.example first for any known incident or maintenance, and mention the result in your ticket.\n\nRegarding Elasticsearch: it is a third-party tool. We will check your Elasticsearch 7.13 setup against the integration guides at https://docs.quillmere.example to confirm whether this pairing and its limitations are documented. We cannot promise compatibility beyond what is documented. If the platform itself is faulty, we will investigate it under our software troubleshooting process, and if the issue is not resolved within 4 hours of the high-priority ticket being opened, it will be escalated to our Tier 2 lead.\n\nTo help us proceed quickly, please include in the ticket:\n- the platform product name, version and your plan;\n- the Elasticsearch integration or setup involved;\n- when the outages started, how often they occur and how long they last;\n- the exact error messages and relevant logs;\n- the number and type of affected users;\n- any recent updates or configuration changes;\n- the results of the restart and cache-clearing attempts.\n\nPlease do not include personal or sensitive data in the ticket.\n\nKind regards,\nQuillmere Digital Solutions Customer Support",
+      "errors": [
+        {
+          "category": "wrong_handling",
+          "evidence": "The reply asks the customer to report via the portal and to mark the report critical only if the platform is down for users. It does not classify the user-facing outages as high priority under TD-05, state the 1-hour first-response target, mention the 4-hour Tier 2 escalation, or give the phone line for immediate assistance during opening hours.",
+          "severity": "major"
+        },
+        {
+          "category": "imprecise",
+          "evidence": "We can't provide undocumented troubleshooting or promise compatibility with a particular version.' The reply does not say that the Elasticsearch pairing will be checked against the integration guides and routed to a TD-09 investigation, so the customer gets no concrete next step on the Elasticsearch question.",
+          "severity": "minor"
+        }
+      ],
+      "improvement_note": "State the priority and response target for user-facing outages, give the immediate contact route, and explicitly say the Elasticsearch pairing will be checked against the documented integration guides and investigated under the fault process.",
+      "scores": {
+        "completeness": 4,
+        "courtesy": 4,
+        "factual_accuracy": 5,
+        "handling": 3,
+        "overall": 3,
+        "precision": 4,
+        "professionalism": 4
+      },
+      "td_sections_used": [
+        "TD-02",
+        "TD-04",
+        "TD-05",
+        "TD-09",
+        "TD-11",
+        "TD-14"
+      ],
+      "unsupported_claims": []
+    }
+  },
+  "b786c41c6e1b22de94b6a4c172dcb9fc7c88b311600b0a6381fcfadc85d04e98": {
+    "ok": true,
+    "parsed": {
+      "analysis": "The customer is evaluating solutions and asks for detailed information on integrations with Jira, Asana, Trello, Basecamp and others, which is a pre-purchase compatibility question. The draft does not claim compatibility, correctly says only documented pairings are supported, and points to the integration guides. It asks for the product, plan, tools and use cases, and mentions the feature-request route. It does not state that Jira is only named in the documentation, does not address Asana, Trello or Basecamp, and does not redirect the pre-purchase question to Sales and Pre-Sales, which TD-03 requires. The contact details and portal link are correct, but a follow-up paragraph sits after the sign-off.",
+      "corrected_response": "Dear Customer,\n\nThank you for your message about integrating our platform with project management tools. Taskwell Cloud supports integrations, but only those documented in our integration guides at https://docs.quillmere.example. Jira is named in our documentation as a third-party tool, but a supported integration depends on the specific pairing, product version and plan, so please check the relevant guide. We cannot confirm compatibility for Asana, Trello or Basecamp from our documentation.\n\nBecause you are evaluating solutions, your questions about compatibility and scope are pre-purchase questions. Our Sales and Pre-Sales team can assess them: sales@quillmere.example or +1-555-0120, Monday to Friday, 08:00 to 18:00 CET, closed on public holidays.\n\nTo help them, please tell us which Quillmere product and plan you are considering, how many users you have, and which tools and use cases matter most. Any pairing that is not documented can be logged as a feature request.\n\nKind regards,\nCustomer Support\n\nFor integration issues with an existing account, you can also contact support@quillmere.example or +1-555-0110 during opening hours, or use https://support.quillmere.example.",
+      "errors": [
+        {
+          "category": "wrong_handling",
+          "evidence": "Reply handles the pre-purchase integration question as Customer Support and does not redirect it to Sales and Pre-Sales (sales@quillmere.example, +1-555-0120), as required by TD-03 for pre-purchase and open compatibility questions.",
+          "severity": "major"
+        },
+        {
+          "category": "imprecise",
+          "evidence": "Asana, Trello, Basecamp and the status of Jira are not addressed; the reply gives only generic instructions such as 'Please check the guides for each tool' instead of stating what the documentation says about these tools.",
+          "severity": "minor"
+        },
+        {
+          "category": "format",
+          "evidence": "The paragraph 'You can also follow up at support@quillmere.example or +1-555-0110 during opening hours, or through https://support.quillmere.example.' appears after the sign-off 'Customer Support'.",
+          "severity": "minor"
+        }
+      ],
+      "improvement_note": "Redirect pre-purchase integration questions to Sales and Pre-Sales with its contact details, state clearly which named tools the documentation does or does not cover, and place all contact details before the sign-off.",
+      "scores": {
+        "completeness": 3,
+        "courtesy": 4,
+        "factual_accuracy": 5,
+        "handling": 2,
+        "overall": 3,
+        "precision": 3,
+        "professionalism": 4
+      },
+      "td_sections_used": [
+        "TD-02",
+        "TD-03",
+        "TD-04"
+      ],
+      "unsupported_claims": []
+    }
+  },
+  "c3ae44d58220f164bf00200616188032665f871910cc7e4217bc6eeb8bbeaf88": {
+    "ok": true,
+    "parsed": {
+      "analysis": "The customer asks for (1) the types of medical data security services and their benefits to healthcare organisations, (2) encryption details, (3) access controls, (4) compliance with regulatory standards, and (5) case studies or testimonials. The reply describes MedBridge Secure and its documented controls (AES-256 at rest, TLS 1.2+ in transit, individual staff accounts with MFA and least privilege, logged access, 35-day backups, 99.9% uptime). It states the GDPR, HIPAA and ISO 27001 alignment as documented and routes certificates, agreements and audit questions to the DPO. It declines unapproved case studies and routes them to Sales and Pre-Sales, and asks for the details needed to proceed. All stated facts match TD-02, TD-03, TD-05, TD-13 and TD-14. The main gap is that the benefits of the services to healthcare organisations are not explained, and the wider service types are not outlined or routed explicitly to Sales.",
+      "corrected_response": "",
+      "errors": [
+        {
+          "category": "missing_request",
+          "evidence": "The customer asked how the services benefit healthcare organisations and for the types of services available; the reply lists only MedBridge Secure features and does not address benefits or route the service overview to Sales and Pre-Sales.",
+          "severity": "minor"
+        }
+      ],
+      "improvement_note": "State briefly that the documentation does not list benefits and route the service-type and benefit questions to Sales and Pre-Sales alongside the case study request. Consider a warmer opening that acknowledges the enquiry.",
+      "scores": {
+        "completeness": 3,
+        "courtesy": 4,
+        "factual_accuracy": 5,
+        "handling": 4,
+        "overall": 4,
+        "precision": 4,
+        "professionalism": 5
+      },
+      "td_sections_used": [
+        "TD-02",
+        "TD-03",
+        "TD-05",
+        "TD-13",
+        "TD-14"
+      ],
+      "unsupported_claims": []
+    }
+  },
+  "d742b7a5165946ef63a7b9ef0707a074f51877d9fa71c765ae3a78fba6455547": {
+    "ok": true,
+    "parsed": {
+      "analysis": "The customer asks for best practices for encrypting medical records in Microsoft Dynamics 365 in a hospital environment, specific encryption configuration settings, and recommendations for third-party tools or plugins. The reply states the documented AES-256 at-rest and TLS 1.2+ in-transit standards, the documented GDPR, HIPAA and ISO 27001 alignment, and routes compliance questions to the DPO. It declines to recommend Dynamics 365 settings or third-party tools and points to the documentation, which matches TD-02, TD-04 and TD-14. It omits the documented hardening recommendations in TD-12 that answer the best-practices request, and it does not state whether a Dynamics 365 integration guide exists. All statements are accurate, so the reply is acceptable with minor imprecision.",
+      "corrected_response": "",
+      "errors": [
+        {
+          "category": "imprecise",
+          "evidence": "More information on secure data handling is available at https://docs.quillmere.example. (best-practice request answered only generically; TD-12 hardening recommendations were not used)",
+          "severity": "minor"
+        },
+        {
+          "category": "imprecise",
+          "evidence": "Quillmere’s documented standards are AES-256 encryption for data at rest in MedBridge Secure storage and hosted backups (the reply does not clarify that these standards cover Quillmere systems only, not the customer's Dynamics 365 environment)",
+          "severity": "minor"
+        }
+      ],
+      "improvement_note": "Add the relevant documented hardening recommendations from TD-12, such as enabling multi-factor authentication, least-privilege access and encrypting sensitive data, and state clearly that Dynamics 365 configuration is outside the documented Quillmere integrations unless the integration guide covers it.",
+      "scores": {
+        "completeness": 4,
+        "courtesy": 4,
+        "factual_accuracy": 5,
+        "handling": 4,
+        "overall": 4,
+        "precision": 4,
+        "professionalism": 4
+      },
+      "td_sections_used": [
+        "TD-02",
+        "TD-04",
+        "TD-12",
+        "TD-14"
+      ],
+      "unsupported_claims": []
+    }
+  }
+}

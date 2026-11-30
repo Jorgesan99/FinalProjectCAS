@@ -1,0 +1,211 @@
+{
+  "decision": {
+    "block": 1,
+    "block_needed": 3,
+    "configs": [
+      "D0-6L",
+      "D-4.1m",
+      "D-5.4m",
+      "D-6L",
+      "D-6S",
+      "A-4.1m",
+      "A-5.4m",
+      "A-6L",
+      "F-6L"
+    ],
+    "expansion": [],
+    "expected_half_width": {
+      "A-4.1m vs D-4.1m": 0.0,
+      "A-4.1m vs D-6S": 0.05,
+      "A-6L vs D-6L": 0.0354,
+      "A-6L vs D-6S": 0.0543
+    },
+    "n_by_contrast": {
+      "A-4.1m vs D-4.1m": 1,
+      "A-4.1m vs D-6S": 409,
+      "A-6L vs D-6L": 205,
+      "A-6L vs D-6S": 481
+    },
+    "n_star": 481,
+    "n_star_met": false,
+    "projection": {
+      "anthropic": 79.7853,
+      "configs": [
+        "D0-6L",
+        "D-4.1m",
+        "D-5.4m",
+        "D-6L",
+        "D-6S",
+        "A-4.1m",
+        "A-5.4m",
+        "A-6L",
+        "F-6L"
+      ],
+      "openai": 8.3102,
+      "reviews": 4192,
+      "test_emails": 316
+    },
+    "reductions": {
+      "anthropic": [],
+      "openai": [
+        "drop_D-6S-min"
+      ]
+    },
+    "stop": null,
+    "stress_emails": 55,
+    "test_emails": 261,
+    "totals": {
+      "anthropic_limit": 120.0,
+      "anthropic_total": 114.8113,
+      "ok": true,
+      "ok_anthropic": true,
+      "ok_openai": true,
+      "openai_limit": 16.0,
+      "openai_total": 15.1267
+    },
+    "trail": [
+      {
+        "anthropic_limit": 120.0,
+        "anthropic_total": 155.2744,
+        "block": 3,
+        "ok": false,
+        "ok_anthropic": false,
+        "ok_openai": false,
+        "openai_limit": 16.0,
+        "openai_total": 24.5929,
+        "step": "block"
+      },
+      {
+        "anthropic_limit": 120.0,
+        "anthropic_total": 133.827,
+        "block": 2,
+        "ok": false,
+        "ok_anthropic": false,
+        "ok_openai": false,
+        "openai_limit": 16.0,
+        "openai_total": 20.0478,
+        "step": "block"
+      },
+      {
+        "anthropic_limit": 120.0,
+        "anthropic_total": 118.7446,
+        "block": 1,
+        "ok": false,
+        "ok_anthropic": true,
+        "ok_openai": false,
+        "openai_limit": 16.0,
+        "openai_total": 16.8516,
+        "step": "block"
+      },
+      {
+        "anthropic_limit": 120.0,
+        "anthropic_total": 114.8113,
+        "item": "drop_D-6S-min",
+        "ok": true,
+        "ok_anthropic": true,
+        "ok_openai": true,
+        "openai_limit": 16.0,
+        "openai_total": 15.1267,
+        "step": "reduce"
+      }
+    ]
+  },
+  "inputs": {
+    "blocks": [
+      261,
+      370,
+      525,
+      731
+    ],
+    "caps": {
+      "anthropic": 150.0,
+      "openai": 20.0
+    },
+    "consistency_emails": 50,
+    "contrasts": {
+      "A-4.1m vs D-4.1m": {
+        "discordant_share": 0.0,
+        "n": 200,
+        "rate_a": 0.0,
+        "rate_b": 0.0
+      },
+      "A-4.1m vs D-6S": {
+        "discordant_share": 0.17,
+        "n": 200,
+        "rate_a": 0.0,
+        "rate_b": 0.17
+      },
+      "A-6L vs D-6L": {
+        "discordant_share": 0.085,
+        "n": 200,
+        "rate_a": 0.04,
+        "rate_b": 0.055
+      },
+      "A-6L vs D-6S": {
+        "discordant_share": 0.2,
+        "n": 200,
+        "rate_a": 0.04,
+        "rate_b": 0.17
+      }
+    },
+    "corrected_test_share": 0.25,
+    "drafting_usd": 5.0,
+    "headroom": 0.8,
+    "layer_iterations": 3,
+    "non_acceptable_share": 0.15171,
+    "phase6": {
+      "applicability_per_email": 0.00588454,
+      "dev_emails": 439,
+      "reviser_per_iteration": 1.0
+    },
+    "primary": "defect_free",
+    "reduction_ladders": {
+      "anthropic": [
+        "corrected_test_25_to_10",
+        "secondary_reviewer_50_to_30",
+        "self_consistency_5_to_3",
+        "stop_notify"
+      ],
+      "openai": [
+        "drop_D-6S-min",
+        "consistency_50_to_30",
+        "layer_iterations_3_to_2",
+        "drop_gpt5_pair",
+        "stop_topup"
+      ]
+    },
+    "secondary_per_config": 50,
+    "self_consistency_share": 0.05,
+    "spent": {
+      "anthropic_month": 35.026,
+      "month": "2026-11",
+      "openai": 6.8165
+    },
+    "stress_emails": 55,
+    "unit_costs": {
+      "applicability_per_email": 0.00588454,
+      "classification_per_email": {
+        "A-4.1m": 0.00076694,
+        "A-5.4m": 0.00107503,
+        "A-6L": 5.648e-05,
+        "A-6S": 0.00149827
+      },
+      "correction": 0.00895148,
+      "generation_per_email": {
+        "A-4.1m": 0.00363974,
+        "A-5.4m": 0.00258881,
+        "A-6L": 0.00024306,
+        "A-6S": 0.0065244,
+        "D-4.1m": 0.00317801,
+        "D-5.4m": 0.00153303,
+        "D-6L": 0.00015344,
+        "D-6S": 0.00388323,
+        "D-6S-min": 0.00545853,
+        "D0-6L": 6.772e-05,
+        "F-6L": 0.00020779
+      },
+      "review": 0.00895148,
+      "secondary_review": 0.01711825
+    }
+  }
+}

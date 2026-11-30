@@ -1,0 +1,9 @@
+{
+  "correction_prompt": "reviewer_correct_v1",
+  "model": "claude-sonnet-5-5",
+  "output_cap": 4000,
+  "processing": "batch",
+  "prompt_sha256": "bce9c9671704f41679e8a53d1f876d626fe744cecb8b66901b320257bd791535",
+  "reviewer_prompt": "reviewer_v1",
+  "secondary_model": "claude-opus-5-5"
+}

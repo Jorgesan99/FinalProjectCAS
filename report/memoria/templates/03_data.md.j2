@@ -95,6 +95,12 @@ The dev set ({{ summary.sizes.dev }} emails) is drawn from the part outside the 
 
 The split files carry SHA-256 and content hashes in `data/processed/splits_manifest.json`. From this point the test pool and the test stress set are read only through the guarded loader of Phase 7, and every phase before it checks that the test access log is empty.
 
+{% if (rendered_by_phase | default(0)) >= 5 and budget and budget.decision.block is defined %}
+### Test block chosen
+
+The budget and power decision of Phase 5 (section 7) fixed the test size from development data, before any test access: test block {{ budget.decision.block }} ({{ budget.decision.test_emails | num }} emails, at least {{ experiments.data.block_quotas_per_tag[budget.decision.block - 1] }} per tag where the pool allows) plus the {{ budget.decision.stress_emails }} test stress emails. The required size from the dev-B discordance was n* = {{ budget.decision.n_star | num }} emails{% if budget.decision.n_star_met %}, which the block meets{% else %}; the block is the largest one the budget allows, so the primary paired differences will have a wider 95% confidence interval than planned{% endif %}.
+
+{% endif %}
 ## Exploratory figures
 
 ![Volume by queue, type and priority](report/eda/volume_queue_type_priority.png)

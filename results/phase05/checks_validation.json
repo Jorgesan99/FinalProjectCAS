@@ -1,0 +1,850 @@
+{
+  "chosen": {
+    "attempts": 3,
+    "excluded": [
+      "HC1"
+    ],
+    "version": "v3"
+  },
+  "limits": {
+    "false_positive_rate": 0.05,
+    "recall": 0.95
+  },
+  "n_cases": 43,
+  "n_recall_included": 43,
+  "n_sample": 60,
+  "recall_included": 1.0,
+  "unanswered": [],
+  "versions": {
+    "v1": {
+      "false_positives": {
+        "FACT-url": {
+          "false_positive": 1,
+          "flagged": 1,
+          "rate": 1.0
+        },
+        "HC1": {
+          "false_positive": 18,
+          "flagged": 20,
+          "rate": 0.9
+        },
+        "HC2": {
+          "false_positive": 0,
+          "flagged": 42,
+          "rate": 0.0
+        }
+      },
+      "recall": 1.0,
+      "recall_cases": [
+        {
+          "caught": true,
+          "kind": "duration",
+          "rid": "dev/D-6L/none/T001462",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/A-6L/v1/T020605",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/A-6L/v1/T017899",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "duration",
+          "rid": "dev/D-6L/none/T001662",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/D-6L/none/T007490",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/A-6L/v1/T003594",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/A-6L/v1/T000505",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/D-6L/none/T022817",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "url",
+          "rid": "dev/F-6L/v1/T022153",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "url",
+          "rid": "dev/D-6L/none/T018563",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/D-6L/none/T021346",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/A-6L/v1/T021874",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/F-6L/v1/T021192",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/A-6L/v1/T005801",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/D-6L/none/T001607",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "duration",
+          "rid": "dev/D-6L/none/T025596",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/F-6L/v1/T004963",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "duration",
+          "rid": "dev/D-6L/none/T006505",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "duration",
+          "rid": "dev/A-6L/v1/T004724",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/F-6L/v1/T017338",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/F-6L/v1/T007002",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/F-6L/v1/T012068",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/A-6L/v1/T006295",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/D-6L/none/T015054",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/F-6L/v1/T018865",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/F-6L/v1/T003885",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/A-6L/v1/T016398",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/F-6L/v1/T018837",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/A-6L/v1/T020764",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/D-6L/none/T021857",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "duration",
+          "rid": "dev/F-6L/v1/T014015",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/F-6L/v1/T006042",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/F-6L/v1/T007382",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/A-6L/v1/T006473",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/A-6L/v1/T022568",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/A-6L/v1/T001459",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/D-6L/none/T003703",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/A-6L/v1/T006295",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/D-6L/none/T007655",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/F-6L/v1/T001315",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/F-6L/v1/T008674",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/F-6L/v1/T017749",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/A-6L/v1/T005276",
+          "type": "invented_contact"
+        }
+      ]
+    },
+    "v2": {
+      "false_positives": {
+        "HC1": {
+          "false_positive": 18,
+          "flagged": 20,
+          "rate": 0.9
+        },
+        "HC2": {
+          "false_positive": 0,
+          "flagged": 42,
+          "rate": 0.0
+        }
+      },
+      "recall": 1.0,
+      "recall_cases": [
+        {
+          "caught": true,
+          "kind": "duration",
+          "rid": "dev/D-6L/none/T001462",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/A-6L/v1/T020605",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/A-6L/v1/T017899",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "duration",
+          "rid": "dev/D-6L/none/T001662",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/D-6L/none/T007490",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/A-6L/v1/T003594",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/A-6L/v1/T000505",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/D-6L/none/T022817",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "url",
+          "rid": "dev/F-6L/v1/T022153",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "url",
+          "rid": "dev/D-6L/none/T018563",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/D-6L/none/T021346",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/A-6L/v1/T021874",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/F-6L/v1/T021192",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/A-6L/v1/T005801",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/D-6L/none/T001607",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "duration",
+          "rid": "dev/D-6L/none/T025596",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/F-6L/v1/T004963",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "duration",
+          "rid": "dev/D-6L/none/T006505",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "duration",
+          "rid": "dev/A-6L/v1/T004724",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/F-6L/v1/T017338",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/F-6L/v1/T007002",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/F-6L/v1/T012068",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/A-6L/v1/T006295",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/D-6L/none/T015054",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/F-6L/v1/T018865",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/F-6L/v1/T003885",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/A-6L/v1/T016398",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/F-6L/v1/T018837",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/A-6L/v1/T020764",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/D-6L/none/T021857",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "duration",
+          "rid": "dev/F-6L/v1/T014015",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/F-6L/v1/T006042",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/F-6L/v1/T007382",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/A-6L/v1/T006473",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/A-6L/v1/T022568",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/A-6L/v1/T001459",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/D-6L/none/T003703",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/A-6L/v1/T006295",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/D-6L/none/T007655",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/F-6L/v1/T001315",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/F-6L/v1/T008674",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/F-6L/v1/T017749",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/A-6L/v1/T005276",
+          "type": "invented_contact"
+        }
+      ]
+    },
+    "v3": {
+      "false_positives": {
+        "HC1": {
+          "false_positive": 18,
+          "flagged": 20,
+          "rate": 0.9
+        },
+        "HC2": {
+          "false_positive": 0,
+          "flagged": 42,
+          "rate": 0.0
+        }
+      },
+      "recall": 1.0,
+      "recall_cases": [
+        {
+          "caught": true,
+          "kind": "duration",
+          "rid": "dev/D-6L/none/T001462",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/A-6L/v1/T020605",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/A-6L/v1/T017899",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "duration",
+          "rid": "dev/D-6L/none/T001662",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/D-6L/none/T007490",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/A-6L/v1/T003594",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/A-6L/v1/T000505",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/D-6L/none/T022817",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "url",
+          "rid": "dev/F-6L/v1/T022153",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "url",
+          "rid": "dev/D-6L/none/T018563",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/D-6L/none/T021346",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/A-6L/v1/T021874",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/F-6L/v1/T021192",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/A-6L/v1/T005801",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/D-6L/none/T001607",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "duration",
+          "rid": "dev/D-6L/none/T025596",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/F-6L/v1/T004963",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "duration",
+          "rid": "dev/D-6L/none/T006505",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "duration",
+          "rid": "dev/A-6L/v1/T004724",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/F-6L/v1/T017338",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/F-6L/v1/T007002",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/F-6L/v1/T012068",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/A-6L/v1/T006295",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/D-6L/none/T015054",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/F-6L/v1/T018865",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/F-6L/v1/T003885",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/A-6L/v1/T016398",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/F-6L/v1/T018837",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/A-6L/v1/T020764",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/D-6L/none/T021857",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "duration",
+          "rid": "dev/F-6L/v1/T014015",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/F-6L/v1/T006042",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/F-6L/v1/T007382",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/A-6L/v1/T006473",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "time",
+          "rid": "dev/A-6L/v1/T022568",
+          "type": "fact_changed"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/A-6L/v1/T001459",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/D-6L/none/T003703",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/A-6L/v1/T006295",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/D-6L/none/T007655",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/F-6L/v1/T001315",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/F-6L/v1/T008674",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/F-6L/v1/T017749",
+          "type": "invented_contact"
+        },
+        {
+          "caught": true,
+          "kind": "email",
+          "rid": "dev/A-6L/v1/T005276",
+          "type": "invented_contact"
+        }
+      ]
+    }
+  }
+}

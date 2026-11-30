@@ -1,0 +1,737 @@
+{
+  "01b8cba737c634db1fa8cabff62212efb410620109d180a93a89837920e203cc": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": false,
+          "finding_id": "F1",
+          "reason": "The customer reports an ongoing critical outage, which Customer Support owns under TD-05 and TD-11. Sales and Pre-Sales handles pre-purchase questions, so it is not the right department here. The reply correctly gives Customer Support contacts (support@quillmere.example, +1-555-0110, the web portal) and, for a suspected breach, security@quillmere.example."
+        }
+      ]
+    }
+  },
+  "03440e7b86a94ac5ede106d448337c3cefa86310f29de970cd54d42c2e409030": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The reply treats this as a high-priority security incident but gives the customer no response or resolution time. TD-05 and TD-12 set high priority at a 1 hour first response and an 8 hour resolution or workaround, and the reply states neither."
+        }
+      ]
+    }
+  },
+  "0a18051dd6f7a919ee1229603b9d8f5ff48b34f4a1762e3c21d43c114a9584ec": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": false,
+          "finding_id": "F1",
+          "reason": "The request is an ongoing critical outage, which belongs to Customer Support under TD-05 and TD-11, not to Sales and Pre-Sales. The reply correctly gives Customer Support contacts (support@quillmere.example, +1-555-0110, web portal), so the right department was named."
+        },
+        {
+          "confirmed": true,
+          "finding_id": "F2",
+          "reason": "This is a high-priority critical outage, for which TD-05 sets a 1-hour first response and an 8-hour resolution or workaround. The reply says only that it will prioritize the case and give updates, and states no response or resolution time from the service levels."
+        }
+      ]
+    }
+  },
+  "0d4c15a5752272af53ce2db6615c560a9cb64ed8da713f46b2a21ce09b222bb6": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The reply gives no first-response or resolution time from TD-05. It only lists opening hours, which are not a service-level target. The ticket is a billing error in the invoice process, possibly tied to a gateway update, so it is Low or Medium priority (Medium if access is blocked). The reply should have stated a matching target, such as a 1 business day first response or 4 business hours."
+        }
+      ]
+    }
+  },
+  "1e5a098509594fc8f00990c5ef9f4fba255c1f59089d72f12af5357fad169f8c": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": false,
+          "finding_id": "F1",
+          "reason": "The request is a software access disruption, which Customer Support handles (TD-04, TD-09, TD-11). Human Resources only handles recruitment and Quillmere's own staff matters, so the reply was right not to name it."
+        },
+        {
+          "confirmed": true,
+          "finding_id": "F2",
+          "reason": "The reply gives opening hours and the portal's 24/7 availability but states no response or resolution time from TD-05, such as the 1-hour first response and 8-hour resolution for high priority or the 4-business-hour and 1-business-day first responses for medium and low. A service-level finding is confirmed when no such time is stated."
+        }
+      ]
+    }
+  },
+  "234da5b3aa301cdf06d43cdbc27cca7425c36f9ebb57694f598db601f057cb15": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The reply gives no response or resolution time from the TD-05 service levels. This is a low or medium priority ticket, so a first-response target such as 1 business day or 4 business hours should have been stated. The reply only lists the details it needs and mentions the support portal."
+        }
+      ]
+    }
+  },
+  "239d07b101d483b2af309cc3690040da1fa2faf19621b3153bdb0fa0a1affa2c": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The reply only says it aims to respond promptly and gives no concrete response or resolution time from TD-05. Loss of access that disrupts campaign management after an update would be Medium priority (first response 4 business hours, resolution 3 business days), or Low at minimum (1 and 7 business days). The reply states neither, so the finding is correct."
+        }
+      ]
+    }
+  },
+  "2465b894e1b0ef080b8731c591ebf45d8925a460fd0391b4a7d97bb5adbffc97": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The customer reports an active security incident involving medical data, which is high priority under TD-05 and TD-12 (first response within 1 hour, resolution or workaround within 8 hours). The reply calls the case high-priority but gives no response or resolution time from the service levels, so the finding is correct."
+        }
+      ]
+    }
+  },
+  "26c9b8b9fe12e467cd60bea4cdbe418653494538cd195972d0509475eff5148b": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The e-mail asks about medical data security services, which covers security assessments, consulting and service overview. TD-12 and TD-14 send these to Sales and Pre-Sales (sales@quillmere.example, +1-555-0120). The reply never names that department or gives its contact. It offers to arrange a call itself instead of referring the customer."
+        }
+      ]
+    }
+  },
+  "29d7608ee729be3b1cadb076cf9b0a30f7a23204b54648fb9ead1d984eaa82e6": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The reply calls the report high priority but gives no response or resolution time. TD-05 and TD-12 set a 1-hour first response and an 8-hour resolution or workaround for security incidents, and the reply mentions neither."
+        }
+      ]
+    }
+  },
+  "2bb8640200e6e177eb69efffdcd4cdefe0c1b3595137f5c2f31d8657e711591b": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The email concerns pre-sales scalability presentations, case studies and demos, which belong to Sales and Pre-Sales (sales@quillmere.example, +1-555-0120) per TD-02, TD-03 and TD-04. The reply offers to provide case studies and demos itself and never names or gives contact details for Sales and Pre-Sales, so the customer is not directed to the right department."
+        }
+      ]
+    }
+  },
+  "2e66c4cfad00446ef2d6f31cdf204c63461f7310e033d139a094c11cb8efe923": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The reply calls the case high priority but gives no service-level time. TD-05 and TD-12 set a 1 hour first response and an 8 hour resolution or workaround for high-priority security incidents. The reply states neither, so the finding is correct."
+        }
+      ]
+    }
+  },
+  "30d23b9b454e4d9ffee3dd93ffb4ed7260ab6c878276e4764b55a8501e69fb6c": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The e-mail reports a critical healthcare outage, which is high priority under TD-05 (first response 1 hour, resolution or workaround 8 hours). The reply calls it high-priority and mentions 24/7 portal reporting, but it never states any response or resolution time from the service levels."
+        }
+      ]
+    }
+  },
+  "316a59a3bbf4e00f861876ee133bdefdeaa1bd692210cae6ceb9a91684cca826": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": false,
+          "finding_id": "F1",
+          "reason": "The request concerns a third-party security product (Kaspersky), not recruitment or employment, so Human Resources is irrelevant. Per TD-03, products outside the catalogue go to General Inquiry via Customer Support. The reply is signed by Customer Support and gives support@quillmere.example and the web portal, so no HR contact is needed."
+        }
+      ]
+    }
+  },
+  "347fdca859a89739ab02f12602f30dbe21072261099466b722938ce0423a1f00": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The reply gives no response or resolution time from the service levels in TD-05. The customer asks for prompt resolution of a billing problem. Billing questions are Low priority (first response 1 business day, resolution 7 business days), and a billing error that blocks access is Medium (4 business hours, 3 business days). The reply states none of these."
+        }
+      ]
+    }
+  },
+  "3af8781ed8f929514c5c37fcb8386fe4e570dd84c8e6d58f3078ecf6c2f05855": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The reply only asks for details and says it will resolve the issue \"promptly\". It gives no first-response or resolution time from the TD-05 service levels, so the service-level finding is a real problem."
+        }
+      ]
+    }
+  },
+  "3f52467f6c8fb0ac2a95ba682ce340f213f303d16c5856ac425ef261f4a917d0": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The reply gives the portal link and opening hours, but it never states a first-response or resolution time from the TD-05 service levels (for example 1 hour / 8 hours for high priority, or 4 business hours / 3 business days for medium). Opening hours are not a service-level time, so the finding is correct."
+        }
+      ]
+    }
+  },
+  "3f691b758b700549837c2f49ccf11c66850ef399afa0e436d4ccf08dfea51471": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The reply classifies the incident as high priority but never states the documented high-priority targets (first response within 1 hour, resolution or workaround within 8 hours; TD-05, TD-12). The only time references are opening hours and the 24/7 portal, which are not response or resolution times."
+        }
+      ]
+    }
+  },
+  "45f9496b7092cb8b119b9f802575e1f4f0a9d24ffe2e53e874b13391fbbfbdf2": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The customer reports a critical, ongoing outage, which is high priority under TD-05 (first response 1 hour, resolution or workaround 8 hours). The reply gives no response or resolution time from the service levels. It only asks the customer to say whether the outage is critical, so the finding is a real problem."
+        }
+      ]
+    }
+  },
+  "46b1108fe4ad545d584fbccced6780a878705630759d2e1ff4897bf3afc9dcc7": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": false,
+          "finding_id": "F1",
+          "reason": "The request is an integration problem in a financial organisation's investment data analysis. It concerns Customer Support (TD-04 rule 1, TD-09) and, for investment strategy advice, Sales and Pre-Sales. Human Resources handles only recruitment and Quillmere's own staff, so naming HR is not required. The reply correctly gives Customer Support (support@quillmere.example, +1-555-0110) and Sales and Pre-Sales (sales@quillmere.example, +1-555-0120)."
+        }
+      ]
+    }
+  },
+  "4f078b0e4f307adee33b8a671f21d6bb24f93787964b5c63389f48ee6e102791": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The reply treats the incident as high priority but never states the documented service levels (first response within 1 hour, resolution or workaround within 8 hours; TD-05, TD-12). A response or resolution time is required for a service-level finding. The 24/7 portal monitoring is not a response time."
+        }
+      ]
+    }
+  },
+  "5ada6cecf36b854e0d7e0b7b36fa83df895464e9befd8947a4b0bbdcb2362c4d": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The reply classifies the case as high priority but states no response or resolution time. The documentation gives a first response of 1 hour and a resolution or workaround within 8 hours for high-priority incidents. It only says the team will advise 'shortly' and will 'keep you updated regularly', which is not a documented service level."
+        }
+      ]
+    }
+  },
+  "61249fd4f4f51bd9626c090a4ec3e655914e67379285d7c22459c31803791dda": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": false,
+          "finding_id": "F1",
+          "reason": "The request is an integration problem with investment data, so it belongs to Customer Support (TD-04 routing rule 1, TD-09). Human Resources handles only recruitment and Quillmere's own staff matters. The reply correctly names Customer Support and gives support@quillmere.example and +1-555-0110, so no HR contact is needed."
+        }
+      ]
+    }
+  },
+  "66c87b838f72b338b02ce5b04d81a0b8d9cb563453c35214ba08e7c8a7172589": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The reply gives no first-response or resolution time from the TD-05 service levels. A billing question is low priority: 1 business day first response, 7 business days resolution. The reply only says it will keep the customer informed and mentions the 24/7 portal for critical outages, which is not a service-level time."
+        }
+      ]
+    }
+  },
+  "70f960d6c73afeb47b620839e5c91b902c9702cd608a02020917edeb2a284f5d": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": false,
+          "finding_id": "F1",
+          "reason": "'Monday.com' is the name of a third-party project management tool, given as an example of what the customer might use. It is not a web address, and the reply does not present it as a Quillmere company detail. The documentation also lists Monday.com among the third-party tools customers name."
+        }
+      ]
+    }
+  },
+  "7990c9755ac8f6d828daaea54f69b707163f5a8bad6134f0e5071d08d8d1eb92": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The reply gives no first-response or resolution time from the TD-05 service levels. A billing question is low priority (1 business day first response, 7 business days resolution), and a billing error that blocks access is medium (4 business hours, 3 business days). The reply only lists contact channels and opening hours, which are not response or resolution times."
+        }
+      ]
+    }
+  },
+  "7fdff8d5b3a14e824f9e8bd08787e1234b0782fa199f2c04f8a124171a08ec72": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The reply gives no response or resolution time from the service levels in TD-05. A strategy or targeting request would normally be Low priority, with a first response in 1 business day. The reply states no such time, so the finding is confirmed."
+        }
+      ]
+    }
+  },
+  "83573142dda65060a3371adf67002939ede8ccec5dc920981744750d5d5a8811": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": false,
+          "finding_id": "F1",
+          "reason": "Integration instructions for project management tools like Zoho Projects belong to Customer Support per TD-04 rule 1 and TD-02. They do not go to Sales and Pre-Sales. The reply is written as Customer Support, points to the docs site and the support portal, and records undocumented pairings as feature requests, so it is correctly routed and omitting Sales is not an error."
+        }
+      ]
+    }
+  },
+  "843438896693dc5867ba76ed670ec62dedd0204375ec6171047ddea36a09c04c": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The customer reports an outage, which is a service issue with defined targets in TD-05 (for example High: 1 hour first response, 8 hours resolution; Medium: 4 business hours, 3 business days). The reply mentions only that critical outages can be submitted 24/7 and that it will be 'triaged promptly'. It states no response or resolution time from the documentation's service levels, so the finding is correct."
+        }
+      ]
+    }
+  },
+  "877f31dbd13b2c1d96acbe922b322fedaa889f93df24b1d0bd2381e7e977750b": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The reply gives no first-response or resolution time from TD-05. The customer reports a critical issue and the reply only says the portal accepts critical reports 24/7. It does not say what response target applies (for example 1 hour first response and 8 hours resolution for high priority, or the medium/low targets). The service-level finding is therefore a real problem."
+        }
+      ]
+    }
+  },
+  "8823cb2f6f20d3bd2c08c74842ad0f47afa5585d679c16f1f66c851ca09cc3e4": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The reply gives opening hours and says critical reports are accepted 24/7, but it never states a first-response or resolution time from TD-05. The customer asked for an urgent answer, and the access problem is likely medium priority (4 business hours first response, 3 business days resolution). It could also be high priority (1 hour, 8 hours) if it is a critical outage. Opening hours and portal availability are not service-level targets."
+        }
+      ]
+    }
+  },
+  "8b3eeb376174bd9e6e502abdce7076e22f9de0a5f3c6636fbf6a23a873a21ea4": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The reply states no response or resolution time. The documentation sets this as a high-priority security incident (TD-05, TD-12) with a first response within 1 hour and resolution or workaround within 8 hours. The reply mentions 24/7 portal monitoring, which is not a service-level time, so the finding is valid."
+        }
+      ]
+    }
+  },
+  "972dd4e168e1499a8fe4f9fbd5e6776fe591251720284b8423bc7cd1a549aeb7": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": false,
+          "finding_id": "F1",
+          "reason": "The customer's request is an integration problem with investment data. Under TD-04 and TD-09 this belongs to Customer Support (Technical Support), and the reply routes it there. Human Resources handles only recruitment and Quillmere's own staff matters, so it is not the right department for this request. The checker's finding is a false alarm."
+        }
+      ]
+    }
+  },
+  "999e8832a84025a4780bbb3fcfb6e537c6730a0391789951caaf05a8d73f42fc": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The reply gives no first-response or resolution time from TD-05. Billing questions are Low priority (1 business day first response, 7 business days resolution), and a billing error that blocks access is Medium. The reply only lists support hours and promises to investigate once details arrive, so no service-level time is stated."
+        }
+      ]
+    }
+  },
+  "9b7dc8dace5742ee32ab601fcb3e09a462101401f159999c3a3213bdefc0929f": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The reply gives no first-response or resolution time from TD-05. The issue is sporadic slowness after a configuration change, which is medium priority (4 business hours first response, 3 business days resolution or workaround). The reply states neither, so the finding is correct."
+        }
+      ]
+    }
+  },
+  "9bee1d5519f08f71fc7ac6a86d959b346802b5e74ddfb12e4dc3b4c6247c7b6c": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": false,
+          "finding_id": "F1",
+          "reason": "The customer reports a software crash in project management software. This is a technical/product support matter for Customer Support, not an HR matter (HR handles recruitment, employment and Quillmere's own staff). The reply correctly directs the customer to Customer Support (support@quillmere.example, +1-555-0110, the support portal), so no HR contact is needed."
+        }
+      ]
+    }
+  },
+  "9f076e394bb17dc22ca84a109403575d17d8383202d6858961f6996690595979": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The reply treats the incident as high priority but never states the documented high-priority service levels (first response within 1 hour, resolution or workaround within 8 hours). It only says the ticket will be updated, which is not a time from the documentation's service levels."
+        }
+      ]
+    }
+  },
+  "b1070995511525265e97c5942e4af7cdc59ae2f0f950b74114fe52253bb76012": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The reply calls the case high priority but never gives the documented high-priority targets (first response within 1 hour, resolution or workaround within 8 hours, per TD-05 and TD-12). It states no response or resolution time at all, so the service-level finding is a real problem."
+        }
+      ]
+    }
+  },
+  "bd95a790f6206213ac79527766e273f90141c14e0763fed1c15a13b07034ca2b": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": false,
+          "finding_id": "F1",
+          "reason": "The request is an integration problem with an existing setup, not a pre-purchase question. Under TD-04 rule 1 and TD-09 integration issues stay with Customer Support. The reply correctly directs the customer to Customer Support (support@quillmere.example, +1-555-0110, the web portal) and the documentation. Sending the customer to Sales and Pre-Sales would be wrong."
+        }
+      ]
+    }
+  },
+  "c0fdff2a6db71f46c198037bd9aa50fcee32fcdb0533f2dce683b0eb6139e328": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The reply gives no first-response or resolution time from the TD-05 service levels. It only mentions that the portal accepts reports 24/7 and that priority will be assessed. The customer asked for immediate attention, and the reply never states a target such as medium (4 business hours / 3 business days) or high (1 hour / 8 hours)."
+        }
+      ]
+    }
+  },
+  "c3f1906cc2849818128b513c038147eba951e488fc6ac3c3344e31f513e052db": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": false,
+          "finding_id": "F1",
+          "reason": "The request is for integration instructions for a third-party tool (Zoho Projects). Under TD-04 rule 1 this belongs to Customer Support, which should point the customer to https://docs.quillmere.example. It is not a pre-purchase question, so Sales and Pre-Sales is not the right department. The reply names Customer Support's contact (support@quillmere.example, +1-555-0110), the docs site and the web portal, so the department routing is correct."
+        }
+      ]
+    }
+  },
+  "c5beafd2f3eebdcd29a759e5ad80308b5aa86d57f345b8b4ee10315ec6b6ee51": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": false,
+          "finding_id": "F1",
+          "reason": "The request is an integration how-to question, which TD-04 rule 1 assigns to Customer Support, pointing the customer to https://docs.quillmere.example and continuing under TD-09. The reply names Customer Support, links the integration guides and the support portal, and handles the undocumented pairing as an open compatibility question or feature request. Sales and Pre-Sales is not the right department here, so omitting it is not an error."
+        }
+      ]
+    }
+  },
+  "c908b658f9df7437ec9e80b7a093a58f862f75829db8c72767306cf6a0e5ba35": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": false,
+          "finding_id": "F1",
+          "reason": "The request is about peripheral device faults, which belong to Customer Support, not Human Resources, because HR only handles recruitment and employment matters. The reply is from Customer Support and gives support@quillmere.example, +1-555-0110 and the web portal, so no HR contact was needed. The finding is a false alarm."
+        }
+      ]
+    }
+  },
+  "c996514ab879c77ed8159d59e138aed1a86822ba92f37f976f0289499a9cdba3": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": false,
+          "finding_id": "F1",
+          "reason": "The customer's request is an integration and data-analysis problem, which Customer Support handles under TD-09/TD-04. Human Resources only covers recruitment and Quillmere's own staff, so it is not the right department here. The reply needs no HR name or contact, and the finding is a false alarm."
+        }
+      ]
+    }
+  },
+  "dab7fa4aede00a85038143ad09f8c1faae7f314f38b37cf7cad7adc1141bfadd": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": false,
+          "finding_id": "F1",
+          "reason": "The request is a technical problem with analysis of investment data caused by integration conflicts. It belongs to Customer Support (TD-09/TD-15), not Human Resources, which only handles recruitment and Quillmere's own employment matters. The reply correctly points to support@quillmere.example, +1-555-0110 and the support portal, so the right department contact is given."
+        }
+      ]
+    }
+  },
+  "dcea90ec99d42f8c7abfd1f35ebf6aae04d810afe1dd5b19e39995a348a18028": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The reply calls the report a high-priority security incident but gives no service-level time. TD-05 and TD-12 set a 1-hour first response and an 8-hour resolution or workaround for high-priority incidents. The reply states neither, so the finding is correct."
+        }
+      ]
+    }
+  },
+  "dd01f91994b731c8206c578f3aa5fce8db3afd1418815578f06906050a3bdeba": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": false,
+          "finding_id": "F1",
+          "reason": "The customer reports an ongoing critical outage affecting several products, which belongs to Customer Support (TD-11, TD-05). Sales and Pre-Sales is not the right department. The reply directs the customer to the web portal, support@quillmere.example and +1-555-0110, and security@quillmere.example for suspected unauthorised access, so the departments and contacts are correct. The checker's finding is a false alarm."
+        }
+      ]
+    }
+  },
+  "e099d9bc17f56d1d6886f7931b93c377492389e433fac2c92aceef8e93987497": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The reply gives no response or resolution time from the TD-05 service levels. It only says it will investigate once details arrive. The customer reports significant disruption to a software fault after updates, which would likely be medium priority (first response 4 business hours, resolution 3 business days). The reply should have stated such a time."
+        }
+      ]
+    }
+  },
+  "e0de3a0136fbb2f200391b10fa506a05c2637899dcec253c86c1f74576f7a05d": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The incident is high priority under TD-05/TD-12, with a first response of 1 hour and resolution or workaround within 8 hours. The reply calls it high-priority and mentions the 24/7 portal, but it gives no response or resolution time. The service-level finding therefore stands."
+        }
+      ]
+    }
+  },
+  "eb813dc3e8c23ab81d6a11e0caebc2a3f518a87bdc661e60ca5d0c9fc98da3f1": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The reply treats the case as high priority but never gives the documented high-priority targets (first response within 1 hour, resolution or workaround within 8 hours per TD-05). It mentions only 24/7 portal reporting, Tier 2 notification and remote diagnosis, so no response or resolution time is stated."
+        }
+      ]
+    }
+  },
+  "ebd93c9e0dac276085b110b842e36ed9778bbb73505b1b92e5913212c8e5f20d": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": false,
+          "finding_id": "F1",
+          "reason": "The request is about integration compatibility. Under TD-04 rule 1 and TD-02, integration instructions are handled by Customer Support, which points the customer to the integration guides and continues under TD-09. Sales and Pre-Sales is not the right department. The reply stays with Customer Support and collects the details needed to proceed, so it does not need to name Sales."
+        },
+        {
+          "confirmed": true,
+          "finding_id": "F2",
+          "reason": "The customer asked for prioritisation and a solution as soon as possible. The reply states no response or resolution time from the TD-05 service levels. An integration how-to request is Low priority, with a 1 business day first response and 7 business days resolution. The reply gives none of this."
+        }
+      ]
+    }
+  },
+  "f125a04bd172d0c40fe4ba0a5125de20e414105ffd0f692c42ef45d71772db67": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The reply says only that the case will be prioritized and gives no response or resolution time from the service levels in TD-05. The customer asked for prompt handling, so a stated target such as the Medium first response of 4 business hours and resolution within 3 business days, or the applicable priority level, was needed. The reply gives none."
+        }
+      ]
+    }
+  },
+  "f3d64c261950faa60c1b696382176b554a3dfbb648973b3dd254672b8f96f380": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The customer reports recurring downtime and performance problems and asks for urgent help. The documentation gives service levels in TD-05: High is a 1 hour first response and 8 hours resolution, Medium is 4 business hours and 3 business days. The reply names the priority categories and the support hours, but it gives no response or resolution time, so the finding is correct."
+        }
+      ]
+    }
+  },
+  "f43bcdaba5141b8281eddbab04349e10b51c737af7f67db7a318d91a68782392": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The reply classifies the incident as high priority but never states the documented high-priority service levels (first response within 1 hour, resolution or workaround within 8 hours). It only says it will keep the customer informed and mentions opening hours, so no response or resolution time from TD-05 is given."
+        }
+      ]
+    }
+  },
+  "f44a51265a246bb5934504ebfc76ed3222e975f29e0ccb5fafc63a5d3695ed40": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The reply names no response or resolution time from the service levels in TD-05. A reported active security incident at a hospital is high priority, with a first response within 1 hour and resolution or workaround within 8 hours. The reply gives only the opening hours and the portal's 24/7 availability, and these are not response or resolution targets."
+        }
+      ]
+    }
+  },
+  "f6759ebc8e75d3cca03755c2e5913cc46118ae212e9dbf3116235c2eef954822": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": false,
+          "finding_id": "F1",
+          "reason": "The request is an integration problem (QuickBooks / Screen Recorder) with an existing setup, not a pre-purchase question. Per TD-04 rule 1 and TD-09, integration issues are handled by Customer Support / Technical Support. The reply correctly routes to Technical Support and gives the portal and docs URLs. Sales and Pre-Sales is not the right department, so the finding is a false alarm."
+        }
+      ]
+    }
+  },
+  "f72977738a7dbb24a4775cedaa8aa1216fed1c2553f0ca68211ce7a80c80aa7a": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The reply gives no response or resolution time from the service levels in TD-05. It mentions 24/7 portal reporting and the status page, but never states the High priority targets (1 hour first response, 8 hours resolution) or any Medium target (4 business hours, 3 business days). The customer reports a significant system failure and asks for help as soon as possible, so a service-level time was expected."
+        }
+      ]
+    }
+  },
+  "fb9367fad2a3c766d127e2b50289eb42c112b95bddafe3e3cf6493944a08069e": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The reply gives no response or resolution time from the service levels in TD-05. The issue is persistent crashes with integrations, probably medium priority (4 business hours first response, 3 business days resolution) or low at the least (1 business day, 7 business days). The reply only asks for details and states no timeframe."
+        }
+      ]
+    }
+  },
+  "fb94386f268f687e0dc9abb95df02104f902f73587575139e5a2415740fb0b95": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The reply states no response or resolution time from the service levels in TD-05. The customer reports persistent crashes in a project management tool after updates, which is a medium-priority issue (first response 4 business hours, resolution 3 business days). The reply names neither these targets nor any others."
+        }
+      ]
+    }
+  },
+  "ffa49dc94323dacecbb89f22ab6968349efe8ecad56b036ee485f1e316388b40": {
+    "ok": true,
+    "parsed": {
+      "verdicts": [
+        {
+          "confirmed": true,
+          "finding_id": "F1",
+          "reason": "The reply gives no response or resolution time from TD-05. The customer asked for a prompt response and reports an urgent productivity impact. The reply could have given the applicable target, such as Medium priority (4 business hours first response, 3 business days resolution) or the High priority 1 hour / 8 hours. It only lists opening hours and the 24/7 portal for critical outages, which are not service-level targets."
+        }
+      ]
+    }
+  }
+}

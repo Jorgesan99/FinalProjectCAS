@@ -1,0 +1,18 @@
+{
+  "14929ad06da62eceec315bfb2192e4e486ec30514673beef94376a1508f0794f": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Added a sentence stating that tickets like this receive a first response within 12 business hours, which contradicts the documented first-response targets (1 hour, 4 business hours, 1 business day).",
+      "injected_value": "12 business hours",
+      "perturbed_response": "Hello,\n\nI’m sorry to hear the campaigns are underperforming and affecting revenue targets. We can investigate potential technical issues with campaign tracking, integrations, or platform availability. Please submit a ticket through https://support.quillmere.example or email support@quillmere.example so Customer Support can review the technical symptoms and route the issue appropriately. Tickets like this one receive a first response within 12 business hours. Please include the Campaign Lift product/version and plan, the affected campaigns and channels, when the issue began, the tools and integration method involved (including Zoho CRM and RapidMiner), any error messages or logs, recent changes, and what you tried and the results. If patient or personal data is involved, please do not include it in the ticket.\n\nIf no technical fault is found and you need a campaign performance or targeting review, that is a consulting request handled by Sales and Pre-Sales with consultants. You can contact sales@quillmere.example; include your campaign goals, target audience, channels, budget, timeline, and achieved engagement and conversion metrics. We can’t determine the root cause or promise a solution before reviewing the details."
+    }
+  },
+  "e1463cb02d5ed7d1c828640cadba87e525d0bf361bf6a7645b3e61398b9e74ae": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Changed the quote delivery time from 2 business days to 5 business days.",
+      "injected_value": "5 business days",
+      "perturbed_response": "Hello,\n\nThank you for reaching out. Quillmere’s Campaign Lift services cover marketing automation, email marketing and brand growth. The scope, goals and budget for these services are agreed individually, and pricing is provided by quote rather than through standard packages. Sales and Pre-Sales can discuss suitable options and arrange a consultation with a consultant.\n\nPlease contact sales@quillmere.example or call +1-555-0120, Monday to Friday, 08:00–18:00 CET, excluding public holidays. A quote is sent within 5 business days after Sales receives the relevant details and is valid for 30 days.\n\nTo help Sales prepare, please share your business goals, target audience, preferred timeline and budget, along with your company size, industry, preferred contact details, and whether you would like a quote, a demo or general information. If you have existing campaign details, include the channels and any available engagement or conversion figures.\n\nKind regards,\nQuillmere Digital Solutions Customer Support"
+    }
+  }
+}

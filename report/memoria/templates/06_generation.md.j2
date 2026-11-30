@@ -95,6 +95,20 @@ The plan step projected {{ summary.plan.projection.total_usd | usd(2) }} USD for
 | {{ model }} | {{ v.calls }} | {{ v.cost_usd | usd(4) }} |
 {% endfor %}
 
+{% if (rendered_by_phase | default(0)) >= 5 and budget and budget.decision.block is defined %}
+### Projected costs
+
+The budget and power decision of Phase 5 (section 7) projects every remaining cost from the costs measured here, at the processing modes used (Flex or Batch API):
+
+| Configuration | Generation (USD/email) | Classification (USD/email) |
+|---|---|---|
+{% for c, v in budget.inputs.unit_costs.generation_per_email.items() %}
+| {{ c }} | {{ v | usd(5) }} | {{ (budget.inputs.unit_costs.classification_per_email[c] if c in budget.inputs.unit_costs.classification_per_email else 0) | usd(5) }} |
+{% endfor %}
+
+For the chosen level (test block {{ budget.decision.block }}, {{ budget.decision.projection.test_emails | num }} test emails with the stress set; configurations {{ budget.decision.configs | join(", ") }}), the remaining spend is projected at USD {{ budget.decision.projection.openai | usd(2) }} for OpenAI and USD {{ budget.decision.projection.anthropic | usd(2) }} for Anthropic.
+
+{% endif %}
 ## Validation
 
 | Test | Outcome |

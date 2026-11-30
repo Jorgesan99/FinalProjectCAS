@@ -1,0 +1,70 @@
+{
+  "dev/A-6L": {
+    "checks": 6086,
+    "jis_mean": 0.9970423400947319
+  },
+  "dev/D-6L": {
+    "checks": 3896,
+    "jis_mean": 0.9408404000869754
+  },
+  "dev/F-6L": {
+    "checks": 5311,
+    "jis_mean": 0.9818631724238132
+  },
+  "dev_b/A-4.1m": {
+    "checks": 1950,
+    "jis_mean": 0.9538988095238095
+  },
+  "dev_b/D-4.1m": {
+    "checks": 1413,
+    "jis_mean": 0.8866666666666667
+  },
+  "dev_b/D-6S": {
+    "checks": 1496,
+    "jis_mean": 0.9248333333333332
+  },
+  "pilot/A-4.1m": {
+    "checks": 191,
+    "jis_mean": 0.9366666666666665
+  },
+  "pilot/A-5.4m": {
+    "checks": 191,
+    "jis_mean": 0.9341666666666667
+  },
+  "pilot/A-6L": {
+    "checks": 272,
+    "jis_mean": 0.99375
+  },
+  "pilot/A-6S": {
+    "checks": 223,
+    "jis_mean": 1.0
+  },
+  "pilot/D-4.1m": {
+    "checks": 144,
+    "jis_mean": 0.8333333333333333
+  },
+  "pilot/D-5.4m": {
+    "checks": 143,
+    "jis_mean": 0.8583333333333332
+  },
+  "pilot/D-6L": {
+    "checks": 179,
+    "jis_mean": 0.9436904761904763
+  },
+  "pilot/D-6S": {
+    "checks": 148,
+    "jis_mean": 0.8958333333333334
+  },
+  "pilot/D-6S-min": {
+    "checks": 149,
+    "jis_mean": 0.8958333333333334
+  },
+  "pilot/D0-6L": {
+    "checks": 132,
+    "jis_mean": 0.85
+  },
+  "pilot/F-6L": {
+    "checks": 242,
+    "jis_mean": 0.975
+  }
+}

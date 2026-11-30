@@ -1,0 +1,10 @@
+{
+  "bd3a81f174c5ddf09584d83a2ee5848b2a3c0455b4e39b8b790af26632d4cbde": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Changed the Medium priority resolution or workaround target from 3 business days to 5 business days.",
+      "injected_value": "5 business days",
+      "perturbed_response": "Hello,\n\nI’m sorry this is disrupting your campaign. We’ll treat this as a support issue and check https://status.quillmere.example for a matching incident. We’ll also investigate the analytics discrepancies and possible integration failure; we can’t promise a fix or compatibility with an undocumented integration.\n\nPlease send the following through https://support.quillmere.example so we can investigate without delay:\n- The product names and versions, the integration tool, and any recent updates and their dates\n- The affected report and examples of the first incorrect figures\n- The exact error messages, when the issue started, and how often it occurs\n- The campaign channels and date range, users affected, business impact and deadline\n- Any other troubleshooting steps and their results\n\nDelayed analytics caused by pipeline problems are normally Medium priority: first response within 4 business hours and resolution or workaround within 5 business days. Critical outages are High priority: first response within 1 hour and resolution or workaround within 8 hours. Priority is based on business impact. If the service is critically down, report it through the web portal; critical outages can be submitted 24/7. If unauthorised access may be involved, report it to security@quillmere.example within 1 hour of detection and do not wait for the outage investigation.\n\nFor follow-up, you can reply to support@quillmere.example or call +1-555-0110 during Monday to Friday, 08:00 to 18:00 CET, or use the web portal. Please do not include personal data in your message.\n\nKind regards,\nQuillmere Digital Solutions Support"
+    }
+  }
+}

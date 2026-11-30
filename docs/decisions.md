@@ -42,3 +42,13 @@ Decisions taken by the pipeline's pre-written rules, by phase. Generated from `r
 - D-004-02 (taken by the run, dev_flex_6L): A refused request has no response; counting it as a system error keeps the pair in the plan and charges the failure to the configuration, as a deployed system would experience it. Re-sending the same email until it passes would select results, and dropping the email would make the paired comparisons unequal.
 - D-004-03 (taken by the run, dev_b0_6L (GPT-6 Luna dev batch)): Both options give the same responses for the completed requests and send the unfinished ones with the same request, so the comparison is unaffected; waiting would hold Phases 5-10 for about 21 hours with the deadline at the end of December. The retry of the unfinished requests costs a few cents at most. The rule applies to every later batch of both providers.
 - D-004-04 (taken by the run, dev_b1_6L (GPT-6 Luna dev retry batch)): The retry batch of the GPT-6 Luna dev runs had finished none of its 7 requests 50 minutes after submission, after the same model's batch queue reported 'server is overloaded' for 6 of them. The stall rule only covered a batch with at least 95% of its requests finished, and a request still without a provider result after the last batch pass stopped the responses tables with an error, so the phase could wait up to 24 hours and then stop. The fix sends the same requests (same cache keys) once more through the model's default processing mode, so the comparison is unaffected; recording the pairs as system errors without trying would lose 6 F-6L and 1 D-6L dev pairs for a provider-side reason. The extra requests cost a few cents. The cancellation keeps the 3-hour threshold of D-004-03.
+
+## Phase 5
+
+- reviewer selection: claude-sonnet-5-5 with reviewer_v1 (pass; first candidate meeting every target)
+- study claude-haiku-5-5 reviewer_v1: below_floor (missed targets ['kappa_overall', 'agreement_acceptable', 'corrections_acceptable'])
+- study claude-haiku-5-5 reviewer_v2: below_floor (missed targets ['kappa_overall', 'agreement_acceptable'])
+- study claude-sonnet-5-5 reviewer_v1: pass (missed targets none)
+- deterministic checks: rule version v3, excluded from JIS ['HC1']
+- primary endpoint: defect_free (D-6L dev acceptable 0.907, defect_free 0.058)
+- budget and power: n* = 481, test block 1 (261 emails), expansion none, reductions {'anthropic': [], 'openai': ['drop_D-6S-min']}

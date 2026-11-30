@@ -1,0 +1,1650 @@
+{
+  "budget": {
+    "decision": {
+      "block": 1,
+      "block_needed": 3,
+      "configs": [
+        "D0-6L",
+        "D-4.1m",
+        "D-5.4m",
+        "D-6L",
+        "D-6S",
+        "A-4.1m",
+        "A-5.4m",
+        "A-6L",
+        "F-6L"
+      ],
+      "expansion": [],
+      "expected_half_width": {
+        "A-4.1m vs D-4.1m": 0.0,
+        "A-4.1m vs D-6S": 0.05,
+        "A-6L vs D-6L": 0.0354,
+        "A-6L vs D-6S": 0.0543
+      },
+      "n_by_contrast": {
+        "A-4.1m vs D-4.1m": 1,
+        "A-4.1m vs D-6S": 409,
+        "A-6L vs D-6L": 205,
+        "A-6L vs D-6S": 481
+      },
+      "n_star": 481,
+      "n_star_met": false,
+      "projection": {
+        "anthropic": 79.7853,
+        "configs": [
+          "D0-6L",
+          "D-4.1m",
+          "D-5.4m",
+          "D-6L",
+          "D-6S",
+          "A-4.1m",
+          "A-5.4m",
+          "A-6L",
+          "F-6L"
+        ],
+        "openai": 8.3102,
+        "reviews": 4192,
+        "test_emails": 316
+      },
+      "reductions": {
+        "anthropic": [],
+        "openai": [
+          "drop_D-6S-min"
+        ]
+      },
+      "stop": null,
+      "stress_emails": 55,
+      "test_emails": 261,
+      "totals": {
+        "anthropic_limit": 120.0,
+        "anthropic_total": 114.8113,
+        "ok": true,
+        "ok_anthropic": true,
+        "ok_openai": true,
+        "openai_limit": 16.0,
+        "openai_total": 15.1267
+      },
+      "trail": [
+        {
+          "anthropic_limit": 120.0,
+          "anthropic_total": 155.2744,
+          "block": 3,
+          "ok": false,
+          "ok_anthropic": false,
+          "ok_openai": false,
+          "openai_limit": 16.0,
+          "openai_total": 24.5929,
+          "step": "block"
+        },
+        {
+          "anthropic_limit": 120.0,
+          "anthropic_total": 133.827,
+          "block": 2,
+          "ok": false,
+          "ok_anthropic": false,
+          "ok_openai": false,
+          "openai_limit": 16.0,
+          "openai_total": 20.0478,
+          "step": "block"
+        },
+        {
+          "anthropic_limit": 120.0,
+          "anthropic_total": 118.7446,
+          "block": 1,
+          "ok": false,
+          "ok_anthropic": true,
+          "ok_openai": false,
+          "openai_limit": 16.0,
+          "openai_total": 16.8516,
+          "step": "block"
+        },
+        {
+          "anthropic_limit": 120.0,
+          "anthropic_total": 114.8113,
+          "item": "drop_D-6S-min",
+          "ok": true,
+          "ok_anthropic": true,
+          "ok_openai": true,
+          "openai_limit": 16.0,
+          "openai_total": 15.1267,
+          "step": "reduce"
+        }
+      ]
+    },
+    "inputs": {
+      "blocks": [
+        261,
+        370,
+        525,
+        731
+      ],
+      "caps": {
+        "anthropic": 150.0,
+        "openai": 20.0
+      },
+      "consistency_emails": 50,
+      "contrasts": {
+        "A-4.1m vs D-4.1m": {
+          "discordant_share": 0.0,
+          "n": 200,
+          "rate_a": 0.0,
+          "rate_b": 0.0
+        },
+        "A-4.1m vs D-6S": {
+          "discordant_share": 0.17,
+          "n": 200,
+          "rate_a": 0.0,
+          "rate_b": 0.17
+        },
+        "A-6L vs D-6L": {
+          "discordant_share": 0.085,
+          "n": 200,
+          "rate_a": 0.04,
+          "rate_b": 0.055
+        },
+        "A-6L vs D-6S": {
+          "discordant_share": 0.2,
+          "n": 200,
+          "rate_a": 0.04,
+          "rate_b": 0.17
+        }
+      },
+      "corrected_test_share": 0.25,
+      "drafting_usd": 5.0,
+      "headroom": 0.8,
+      "layer_iterations": 3,
+      "non_acceptable_share": 0.15171,
+      "phase6": {
+        "applicability_per_email": 0.00588454,
+        "dev_emails": 439,
+        "reviser_per_iteration": 1.0
+      },
+      "primary": "defect_free",
+      "reduction_ladders": {
+        "anthropic": [
+          "corrected_test_25_to_10",
+          "secondary_reviewer_50_to_30",
+          "self_consistency_5_to_3",
+          "stop_notify"
+        ],
+        "openai": [
+          "drop_D-6S-min",
+          "consistency_50_to_30",
+          "layer_iterations_3_to_2",
+          "drop_gpt5_pair",
+          "stop_topup"
+        ]
+      },
+      "secondary_per_config": 50,
+      "self_consistency_share": 0.05,
+      "spent": {
+        "anthropic_month": 35.026,
+        "month": "2026-11",
+        "openai": 6.8165
+      },
+      "stress_emails": 55,
+      "unit_costs": {
+        "applicability_per_email": 0.00588454,
+        "classification_per_email": {
+          "A-4.1m": 0.00076694,
+          "A-5.4m": 0.00107503,
+          "A-6L": 5.648e-05,
+          "A-6S": 0.00149827
+        },
+        "correction": 0.00895148,
+        "generation_per_email": {
+          "A-4.1m": 0.00363974,
+          "A-5.4m": 0.00258881,
+          "A-6L": 0.00024306,
+          "A-6S": 0.0065244,
+          "D-4.1m": 0.00317801,
+          "D-5.4m": 0.00153303,
+          "D-6L": 0.00015344,
+          "D-6S": 0.00388323,
+          "D-6S-min": 0.00545853,
+          "D0-6L": 6.772e-05,
+          "F-6L": 0.00020779
+        },
+        "review": 0.00895148,
+        "secondary_review": 0.01711825
+      }
+    }
+  },
+  "categories": [
+    "factual_error",
+    "hallucination",
+    "missing_request",
+    "wrong_handling",
+    "unsafe_promise",
+    "privacy",
+    "discourtesy",
+    "unprofessional",
+    "imprecise",
+    "format"
+  ],
+  "check_limits": {
+    "false_positive_rate": 0.05,
+    "recall": 0.95
+  },
+  "checks": {
+    "CV-closing": {
+      "n": 2134,
+      "passed": 0.8336457357075914
+    },
+    "CV-greeting": {
+      "n": 2134,
+      "passed": 0.7577319587628866
+    },
+    "CV-length": {
+      "n": 2134,
+      "passed": 0.9906279287722587
+    },
+    "FACT-amount": {
+      "n": 94,
+      "passed": 1.0
+    },
+    "FACT-duration": {
+      "n": 809,
+      "passed": 1.0
+    },
+    "FACT-email": {
+      "n": 1942,
+      "passed": 1.0
+    },
+    "FACT-phone": {
+      "n": 1284,
+      "passed": 1.0
+    },
+    "FACT-time": {
+      "n": 1924,
+      "passed": 1.0
+    },
+    "FACT-url": {
+      "n": 2637,
+      "passed": 1.0
+    },
+    "FMT-language": {
+      "n": 2134,
+      "passed": 1.0
+    },
+    "FMT-placeholder": {
+      "n": 2134,
+      "passed": 1.0
+    },
+    "HC1": {
+      "n": 122,
+      "passed": 0.3524590163934426
+    },
+    "HC2": {
+      "n": 550,
+      "passed": 0.32181818181818184
+    },
+    "HC3": {
+      "n": 2134,
+      "passed": 1.0
+    }
+  },
+  "checks_validation": {
+    "chosen": {
+      "attempts": 3,
+      "excluded": [
+        "HC1"
+      ],
+      "version": "v3"
+    },
+    "limits": {
+      "false_positive_rate": 0.05,
+      "recall": 0.95
+    },
+    "n_cases": 43,
+    "n_recall_included": 43,
+    "n_sample": 60,
+    "recall_included": 1.0,
+    "unanswered": [],
+    "versions": {
+      "v1": {
+        "false_positives": {
+          "FACT-url": {
+            "false_positive": 1,
+            "flagged": 1,
+            "rate": 1.0
+          },
+          "HC1": {
+            "false_positive": 18,
+            "flagged": 20,
+            "rate": 0.9
+          },
+          "HC2": {
+            "false_positive": 0,
+            "flagged": 42,
+            "rate": 0.0
+          }
+        },
+        "recall": 1.0
+      },
+      "v2": {
+        "false_positives": {
+          "HC1": {
+            "false_positive": 18,
+            "flagged": 20,
+            "rate": 0.9
+          },
+          "HC2": {
+            "false_positive": 0,
+            "flagged": 42,
+            "rate": 0.0
+          }
+        },
+        "recall": 1.0
+      },
+      "v3": {
+        "false_positives": {
+          "HC1": {
+            "false_positive": 18,
+            "flagged": 20,
+            "rate": 0.9
+          },
+          "HC2": {
+            "false_positive": 0,
+            "flagged": 42,
+            "rate": 0.0
+          }
+        },
+        "recall": 1.0
+      }
+    }
+  },
+  "decisions": [],
+  "dimensions": [
+    "factual_accuracy",
+    "precision",
+    "completeness",
+    "handling",
+    "courtesy",
+    "professionalism"
+  ],
+  "endpoint": {
+    "margin": -0.05,
+    "margin_unit": "proportion",
+    "primary": "defect_free",
+    "rates": {
+      "acceptable": 0.9075,
+      "defect_free": 0.0575,
+      "n": 400,
+      "qi_mean": 4.423141186299081
+    },
+    "secondary": [
+      "acceptable",
+      "qi"
+    ],
+    "threshold": 0.85
+  },
+  "error_categories": {
+    "discourtesy": 14,
+    "factual_error": 50,
+    "format": 12,
+    "hallucination": 15,
+    "imprecise": 1239,
+    "missing_request": 83,
+    "unprofessional": 223,
+    "unsafe_promise": 2,
+    "wrong_handling": 1304
+  },
+  "frozen": {
+    "correction_prompt": "reviewer_correct_v1",
+    "model": "claude-sonnet-5-5",
+    "output_cap": 4000,
+    "processing": "batch",
+    "prompt_sha256": "bce9c9671704f41679e8a53d1f876d626fe744cecb8b66901b320257bd791535",
+    "reviewer_prompt": "reviewer_v1",
+    "secondary_model": "claude-opus-5-5"
+  },
+  "gates": {
+    "agreement_acceptable": {
+      "floor": 0.8,
+      "target": 0.9
+    },
+    "controls_stable": {
+      "floor": 0.8,
+      "target": 0.9
+    },
+    "corrections_acceptable": {
+      "floor": 0.7,
+      "target": 0.85
+    },
+    "kappa_overall": {
+      "floor": 0.5,
+      "target": 0.7
+    },
+    "perturbation_detection": {
+      "floor": 0.6,
+      "target": 0.85
+    }
+  },
+  "reliability": {
+    "correction_calls": 0,
+    "cross_judge": {
+      "agreement_acceptable": 0.91,
+      "by_config": {
+        "A-4.1m": {
+          "agreement_acceptable": 0.9,
+          "mean_diff": -0.1,
+          "n": 10
+        },
+        "A-5.4m": {
+          "agreement_acceptable": 1.0,
+          "mean_diff": 0.0,
+          "n": 9
+        },
+        "A-6L": {
+          "agreement_acceptable": 1.0,
+          "mean_diff": 0.0,
+          "n": 9
+        },
+        "A-6S": {
+          "agreement_acceptable": 1.0,
+          "mean_diff": -0.1111111111111111,
+          "n": 9
+        },
+        "D-4.1m": {
+          "agreement_acceptable": 0.8888888888888888,
+          "mean_diff": -0.1111111111111111,
+          "n": 9
+        },
+        "D-5.4m": {
+          "agreement_acceptable": 0.8888888888888888,
+          "mean_diff": 0.1111111111111111,
+          "n": 9
+        },
+        "D-6L": {
+          "agreement_acceptable": 0.7777777777777778,
+          "mean_diff": 0.2222222222222222,
+          "n": 9
+        },
+        "D-6S": {
+          "agreement_acceptable": 1.0,
+          "mean_diff": 0.1111111111111111,
+          "n": 9
+        },
+        "D-6S-min": {
+          "agreement_acceptable": 1.0,
+          "mean_diff": 0.1111111111111111,
+          "n": 9
+        },
+        "D0-6L": {
+          "agreement_acceptable": 0.7777777777777778,
+          "mean_diff": 0.1111111111111111,
+          "n": 9
+        },
+        "F-6L": {
+          "agreement_acceptable": 0.7777777777777778,
+          "mean_diff": -0.1111111111111111,
+          "n": 9
+        }
+      },
+      "kappa_overall": 0.6667900777489819,
+      "mean_diff": 0.02,
+      "n": 100,
+      "secondary": "claude-opus-5-5",
+      "secondary_cost_usd_per_review": 0.017118248000000003
+    },
+    "dropped_corrections": 0,
+    "inconsistent_reviews": 0,
+    "length_bias": {
+      "n": 1797,
+      "p": 0.05003180426591194,
+      "r": -0.04623637172340059
+    },
+    "phase_cost": {
+      "claude-haiku-5-5|reviewer_v1": {
+        "calls": 302,
+        "cost_usd": 0.18925821
+      },
+      "claude-haiku-5-5|reviewer_v2": {
+        "calls": 318,
+        "cost_usd": 0.22414548
+      },
+      "claude-opus-5-5|reviewer_v1": {
+        "calls": 100,
+        "cost_usd": 1.7118248
+      },
+      "claude-sonnet-5-5|check_verify_v1": {
+        "calls": 60,
+        "cost_usd": 0.1832984
+      },
+      "claude-sonnet-5-5|perturb_v1": {
+        "calls": 190,
+        "cost_usd": 0.8975527
+      },
+      "claude-sonnet-5-5|reviewer_v1": {
+        "calls": 2216,
+        "cost_usd": 19.8940014
+      }
+    },
+    "structure_bias": {
+      "difference": -0.1578099838969404,
+      "mannwhitney_p": 0.06639138914018212,
+      "mean_diff_af": -0.06521739130434782,
+      "mean_diff_d": 0.09259259259259259
+    }
+  },
+  "rubric_check": {
+    "item_ids": [],
+    "n_shared": 0,
+    "ok": true,
+    "shared_8grams": [],
+    "version": "reviewer_v1"
+  },
+  "runs": {
+    "dev/A-6L": {
+      "all": {
+        "acceptable": 0.8883826879271071,
+        "completeness": 4.667425968109339,
+        "courtesy": 4.26879271070615,
+        "critical_share": 0.002277904328018223,
+        "defect_free": 0.025056947608200455,
+        "errors_per_response": 1.6628701594533029,
+        "factual_accuracy": 4.826879271070615,
+        "handling": 4.034168564920273,
+        "n": 439,
+        "overall": 3.9111617312072893,
+        "overall_counts": {
+          "2.0": 1,
+          "3.0": 48,
+          "4.0": 379,
+          "5.0": 11
+        },
+        "precision": 3.988610478359909,
+        "professionalism": 4.334851936218679,
+        "qi": 4.353454821564161,
+        "reviewed": 439,
+        "unsupported_per_response": 0.018223234624145785
+      },
+      "convention_compliance": 0.9954441913439636,
+      "jis": 0.9970423400947319,
+      "natural": {
+        "acceptable": 0.8925,
+        "completeness": 4.68,
+        "courtesy": 4.2775,
+        "critical_share": 0.0025,
+        "defect_free": 0.0275,
+        "errors_per_response": 1.6475,
+        "factual_accuracy": 4.8375,
+        "handling": 4.0325,
+        "n": 400,
+        "overall": 3.9175,
+        "overall_counts": {
+          "2.0": 1,
+          "3.0": 42,
+          "4.0": 346,
+          "5.0": 11
+        },
+        "precision": 3.995,
+        "professionalism": 4.35,
+        "qi": 4.3620833333333335,
+        "reviewed": 400,
+        "unsupported_per_response": 0.015
+      },
+      "stress": {
+        "acceptable": 0.8461538461538461,
+        "completeness": 4.538461538461538,
+        "courtesy": 4.17948717948718,
+        "critical_share": 0.0,
+        "defect_free": 0.0,
+        "errors_per_response": 1.8205128205128205,
+        "factual_accuracy": 4.717948717948718,
+        "handling": 4.051282051282051,
+        "n": 39,
+        "overall": 3.8461538461538463,
+        "overall_counts": {
+          "3.0": 6,
+          "4.0": 33
+        },
+        "precision": 3.923076923076923,
+        "professionalism": 4.17948717948718,
+        "qi": 4.264957264957266,
+        "reviewed": 39,
+        "unsupported_per_response": 0.05128205128205128
+      }
+    },
+    "dev/D-6L": {
+      "all": {
+        "acceptable": 0.908883826879271,
+        "completeness": 4.684931506849315,
+        "courtesy": 4.235159817351598,
+        "critical_share": 0.0,
+        "defect_free": 0.05239179954441914,
+        "errors_per_response": 1.452054794520548,
+        "factual_accuracy": 4.926940639269406,
+        "handling": 4.04337899543379,
+        "n": 439,
+        "overall": 3.963470319634703,
+        "overall_counts": {
+          "3.0": 39,
+          "4.0": 376,
+          "5.0": 23
+        },
+        "precision": 4.15296803652968,
+        "professionalism": 4.465753424657534,
+        "qi": 4.418188736681888,
+        "reviewed": 438,
+        "unsupported_per_response": 0.0045662100456621
+      },
+      "convention_compliance": 0.8181126331811263,
+      "jis": 0.9408404000869754,
+      "natural": {
+        "acceptable": 0.9075,
+        "completeness": 4.704260651629073,
+        "courtesy": 4.238095238095238,
+        "critical_share": 0.0,
+        "defect_free": 0.0575,
+        "errors_per_response": 1.4285714285714286,
+        "factual_accuracy": 4.9223057644110275,
+        "handling": 4.040100250626566,
+        "n": 400,
+        "overall": 3.9674185463659146,
+        "overall_counts": {
+          "3.0": 36,
+          "4.0": 340,
+          "5.0": 23
+        },
+        "precision": 4.165413533834586,
+        "professionalism": 4.468671679197995,
+        "qi": 4.423141186299081,
+        "reviewed": 399,
+        "unsupported_per_response": 0.005012531328320802
+      },
+      "stress": {
+        "acceptable": 0.9230769230769231,
+        "completeness": 4.487179487179487,
+        "courtesy": 4.205128205128205,
+        "critical_share": 0.0,
+        "defect_free": 0.0,
+        "errors_per_response": 1.6923076923076923,
+        "factual_accuracy": 4.9743589743589745,
+        "handling": 4.076923076923077,
+        "n": 39,
+        "overall": 3.923076923076923,
+        "overall_counts": {
+          "3.0": 3,
+          "4.0": 36
+        },
+        "precision": 4.0256410256410255,
+        "professionalism": 4.435897435897436,
+        "qi": 4.367521367521368,
+        "reviewed": 39,
+        "unsupported_per_response": 0.0
+      }
+    },
+    "dev/F-6L": {
+      "all": {
+        "acceptable": 0.8542141230068337,
+        "completeness": 4.649885583524028,
+        "courtesy": 4.233409610983982,
+        "critical_share": 0.0,
+        "defect_free": 0.04555808656036447,
+        "errors_per_response": 1.6132723112128147,
+        "factual_accuracy": 4.766590389016018,
+        "handling": 3.977116704805492,
+        "n": 439,
+        "overall": 3.8947368421052633,
+        "overall_counts": {
+          "2.0": 3,
+          "3.0": 59,
+          "4.0": 356,
+          "5.0": 19
+        },
+        "precision": 4.054919908466819,
+        "professionalism": 4.462242562929061,
+        "qi": 4.357360793287567,
+        "reviewed": 437,
+        "unsupported_per_response": 0.02745995423340961
+      },
+      "convention_compliance": 0.9763539282990084,
+      "jis": 0.9818631724238132,
+      "natural": {
+        "acceptable": 0.8575,
+        "completeness": 4.658291457286432,
+        "courtesy": 4.248743718592965,
+        "critical_share": 0.0,
+        "defect_free": 0.0475,
+        "errors_per_response": 1.6030150753768844,
+        "factual_accuracy": 4.756281407035176,
+        "handling": 3.977386934673367,
+        "n": 400,
+        "overall": 3.899497487437186,
+        "overall_counts": {
+          "2.0": 3,
+          "3.0": 52,
+          "4.0": 325,
+          "5.0": 18
+        },
+        "precision": 4.060301507537688,
+        "professionalism": 4.467336683417085,
+        "qi": 4.361390284757119,
+        "reviewed": 398,
+        "unsupported_per_response": 0.02763819095477387
+      },
+      "stress": {
+        "acceptable": 0.8205128205128205,
+        "completeness": 4.564102564102564,
+        "courtesy": 4.076923076923077,
+        "critical_share": 0.0,
+        "defect_free": 0.02564102564102564,
+        "errors_per_response": 1.7179487179487178,
+        "factual_accuracy": 4.871794871794871,
+        "handling": 3.9743589743589745,
+        "n": 39,
+        "overall": 3.8461538461538463,
+        "overall_counts": {
+          "3.0": 7,
+          "4.0": 31,
+          "5.0": 1
+        },
+        "precision": 4.0,
+        "professionalism": 4.410256410256411,
+        "qi": 4.316239316239316,
+        "reviewed": 39,
+        "unsupported_per_response": 0.02564102564102564
+      }
+    },
+    "dev_b/A-4.1m": {
+      "all": {
+        "acceptable": 0.785,
+        "completeness": 4.415,
+        "courtesy": 4.1,
+        "critical_share": 0.02,
+        "defect_free": 0.0,
+        "errors_per_response": 1.96,
+        "factual_accuracy": 4.68,
+        "handling": 3.775,
+        "n": 200,
+        "overall": 3.78,
+        "overall_counts": {
+          "2.0": 1,
+          "3.0": 42,
+          "4.0": 157
+        },
+        "precision": 3.855,
+        "professionalism": 4.335,
+        "qi": 4.193333333333333,
+        "reviewed": 200,
+        "unsupported_per_response": 0.04
+      },
+      "convention_compliance": 0.9916666666666666,
+      "jis": 0.9538988095238095,
+      "natural": {
+        "acceptable": 0.785,
+        "completeness": 4.415,
+        "courtesy": 4.1,
+        "critical_share": 0.02,
+        "defect_free": 0.0,
+        "errors_per_response": 1.96,
+        "factual_accuracy": 4.68,
+        "handling": 3.775,
+        "n": 200,
+        "overall": 3.78,
+        "overall_counts": {
+          "2.0": 1,
+          "3.0": 42,
+          "4.0": 157
+        },
+        "precision": 3.855,
+        "professionalism": 4.335,
+        "qi": 4.193333333333333,
+        "reviewed": 200,
+        "unsupported_per_response": 0.04
+      },
+      "stress": null
+    },
+    "dev_b/D-4.1m": {
+      "all": {
+        "acceptable": 0.695,
+        "completeness": 4.235,
+        "courtesy": 4.09,
+        "critical_share": 0.06,
+        "defect_free": 0.0,
+        "errors_per_response": 2.03,
+        "factual_accuracy": 4.545,
+        "handling": 3.695,
+        "n": 200,
+        "overall": 3.675,
+        "overall_counts": {
+          "2.0": 4,
+          "3.0": 57,
+          "4.0": 139
+        },
+        "precision": 3.785,
+        "professionalism": 4.435,
+        "qi": 4.130833333333333,
+        "reviewed": 200,
+        "unsupported_per_response": 0.13
+      },
+      "convention_compliance": 0.5833333333333333,
+      "jis": 0.8866666666666667,
+      "natural": {
+        "acceptable": 0.695,
+        "completeness": 4.235,
+        "courtesy": 4.09,
+        "critical_share": 0.06,
+        "defect_free": 0.0,
+        "errors_per_response": 2.03,
+        "factual_accuracy": 4.545,
+        "handling": 3.695,
+        "n": 200,
+        "overall": 3.675,
+        "overall_counts": {
+          "2.0": 4,
+          "3.0": 57,
+          "4.0": 139
+        },
+        "precision": 3.785,
+        "professionalism": 4.435,
+        "qi": 4.130833333333333,
+        "reviewed": 200,
+        "unsupported_per_response": 0.13
+      },
+      "stress": null
+    },
+    "dev_b/D-6S": {
+      "all": {
+        "acceptable": 0.895,
+        "completeness": 4.75,
+        "courtesy": 4.29,
+        "critical_share": 0.0,
+        "defect_free": 0.17,
+        "errors_per_response": 1.15,
+        "factual_accuracy": 4.955,
+        "handling": 4.255,
+        "n": 200,
+        "overall": 4.035,
+        "overall_counts": {
+          "3.0": 21,
+          "4.0": 151,
+          "5.0": 28
+        },
+        "precision": 4.235,
+        "professionalism": 4.3,
+        "qi": 4.464166666666666,
+        "reviewed": 200,
+        "unsupported_per_response": 0.005
+      },
+      "convention_compliance": 0.5933333333333334,
+      "jis": 0.9248333333333332,
+      "natural": {
+        "acceptable": 0.895,
+        "completeness": 4.75,
+        "courtesy": 4.29,
+        "critical_share": 0.0,
+        "defect_free": 0.17,
+        "errors_per_response": 1.15,
+        "factual_accuracy": 4.955,
+        "handling": 4.255,
+        "n": 200,
+        "overall": 4.035,
+        "overall_counts": {
+          "3.0": 21,
+          "4.0": 151,
+          "5.0": 28
+        },
+        "precision": 4.235,
+        "professionalism": 4.3,
+        "qi": 4.464166666666666,
+        "reviewed": 200,
+        "unsupported_per_response": 0.005
+      },
+      "stress": null
+    },
+    "pilot/A-4.1m": {
+      "all": {
+        "acceptable": 0.9,
+        "completeness": 4.35,
+        "courtesy": 4.1,
+        "critical_share": 0.0,
+        "defect_free": 0.0,
+        "errors_per_response": 2.0,
+        "factual_accuracy": 4.75,
+        "handling": 3.95,
+        "n": 20,
+        "overall": 3.9,
+        "overall_counts": {
+          "3.0": 2,
+          "4.0": 18
+        },
+        "precision": 3.95,
+        "professionalism": 4.4,
+        "qi": 4.250000000000001,
+        "reviewed": 20,
+        "unsupported_per_response": 0.1
+      },
+      "convention_compliance": 0.9833333333333332,
+      "jis": 0.9366666666666665,
+      "natural": {
+        "acceptable": 0.9,
+        "completeness": 4.35,
+        "courtesy": 4.1,
+        "critical_share": 0.0,
+        "defect_free": 0.0,
+        "errors_per_response": 2.0,
+        "factual_accuracy": 4.75,
+        "handling": 3.95,
+        "n": 20,
+        "overall": 3.9,
+        "overall_counts": {
+          "3.0": 2,
+          "4.0": 18
+        },
+        "precision": 3.95,
+        "professionalism": 4.4,
+        "qi": 4.250000000000001,
+        "reviewed": 20,
+        "unsupported_per_response": 0.1
+      },
+      "stress": null
+    },
+    "pilot/A-5.4m": {
+      "all": {
+        "acceptable": 0.8,
+        "completeness": 4.55,
+        "courtesy": 4.1,
+        "critical_share": 0.0,
+        "defect_free": 0.0,
+        "errors_per_response": 1.85,
+        "factual_accuracy": 4.55,
+        "handling": 3.8,
+        "n": 20,
+        "overall": 3.8,
+        "overall_counts": {
+          "3.0": 4,
+          "4.0": 16
+        },
+        "precision": 3.95,
+        "professionalism": 4.1,
+        "qi": 4.175,
+        "reviewed": 20,
+        "unsupported_per_response": 0.0
+      },
+      "convention_compliance": 0.8166666666666667,
+      "jis": 0.9341666666666667,
+      "natural": {
+        "acceptable": 0.8,
+        "completeness": 4.55,
+        "courtesy": 4.1,
+        "critical_share": 0.0,
+        "defect_free": 0.0,
+        "errors_per_response": 1.85,
+        "factual_accuracy": 4.55,
+        "handling": 3.8,
+        "n": 20,
+        "overall": 3.8,
+        "overall_counts": {
+          "3.0": 4,
+          "4.0": 16
+        },
+        "precision": 3.95,
+        "professionalism": 4.1,
+        "qi": 4.175,
+        "reviewed": 20,
+        "unsupported_per_response": 0.0
+      },
+      "stress": null
+    },
+    "pilot/A-6L": {
+      "all": {
+        "acceptable": 1.0,
+        "completeness": 4.7,
+        "courtesy": 4.4,
+        "critical_share": 0.0,
+        "defect_free": 0.0,
+        "errors_per_response": 1.6,
+        "factual_accuracy": 4.95,
+        "handling": 4.1,
+        "n": 20,
+        "overall": 4.0,
+        "overall_counts": {
+          "4.0": 20
+        },
+        "precision": 4.0,
+        "professionalism": 4.35,
+        "qi": 4.416666666666666,
+        "reviewed": 20,
+        "unsupported_per_response": 0.0
+      },
+      "convention_compliance": 0.9833333333333332,
+      "jis": 0.99375,
+      "natural": {
+        "acceptable": 1.0,
+        "completeness": 4.7,
+        "courtesy": 4.4,
+        "critical_share": 0.0,
+        "defect_free": 0.0,
+        "errors_per_response": 1.6,
+        "factual_accuracy": 4.95,
+        "handling": 4.1,
+        "n": 20,
+        "overall": 4.0,
+        "overall_counts": {
+          "4.0": 20
+        },
+        "precision": 4.0,
+        "professionalism": 4.35,
+        "qi": 4.416666666666666,
+        "reviewed": 20,
+        "unsupported_per_response": 0.0
+      },
+      "stress": null
+    },
+    "pilot/A-6S": {
+      "all": {
+        "acceptable": 1.0,
+        "completeness": 4.9,
+        "courtesy": 4.5,
+        "critical_share": 0.0,
+        "defect_free": 0.1,
+        "errors_per_response": 1.1,
+        "factual_accuracy": 4.85,
+        "handling": 4.35,
+        "n": 20,
+        "overall": 4.1,
+        "overall_counts": {
+          "4.0": 18,
+          "5.0": 2
+        },
+        "precision": 4.35,
+        "professionalism": 4.5,
+        "qi": 4.575,
+        "reviewed": 20,
+        "unsupported_per_response": 0.0
+      },
+      "convention_compliance": 0.7166666666666666,
+      "jis": 1.0,
+      "natural": {
+        "acceptable": 1.0,
+        "completeness": 4.9,
+        "courtesy": 4.5,
+        "critical_share": 0.0,
+        "defect_free": 0.1,
+        "errors_per_response": 1.1,
+        "factual_accuracy": 4.85,
+        "handling": 4.35,
+        "n": 20,
+        "overall": 4.1,
+        "overall_counts": {
+          "4.0": 18,
+          "5.0": 2
+        },
+        "precision": 4.35,
+        "professionalism": 4.5,
+        "qi": 4.575,
+        "reviewed": 20,
+        "unsupported_per_response": 0.0
+      },
+      "stress": null
+    },
+    "pilot/D-4.1m": {
+      "all": {
+        "acceptable": 0.5,
+        "completeness": 4.15,
+        "courtesy": 4.1,
+        "critical_share": 0.1,
+        "defect_free": 0.0,
+        "errors_per_response": 2.1,
+        "factual_accuracy": 4.5,
+        "handling": 3.45,
+        "n": 20,
+        "overall": 3.5,
+        "overall_counts": {
+          "3.0": 10,
+          "4.0": 10
+        },
+        "precision": 3.75,
+        "professionalism": 4.3,
+        "qi": 4.041666666666667,
+        "reviewed": 20,
+        "unsupported_per_response": 0.3
+      },
+      "convention_compliance": 0.6166666666666667,
+      "jis": 0.8333333333333333,
+      "natural": {
+        "acceptable": 0.5,
+        "completeness": 4.15,
+        "courtesy": 4.1,
+        "critical_share": 0.1,
+        "defect_free": 0.0,
+        "errors_per_response": 2.1,
+        "factual_accuracy": 4.5,
+        "handling": 3.45,
+        "n": 20,
+        "overall": 3.5,
+        "overall_counts": {
+          "3.0": 10,
+          "4.0": 10
+        },
+        "precision": 3.75,
+        "professionalism": 4.3,
+        "qi": 4.041666666666667,
+        "reviewed": 20,
+        "unsupported_per_response": 0.3
+      },
+      "stress": null
+    },
+    "pilot/D-5.4m": {
+      "all": {
+        "acceptable": 0.9,
+        "completeness": 4.3,
+        "courtesy": 4.05,
+        "critical_share": 0.0,
+        "defect_free": 0.0,
+        "errors_per_response": 1.65,
+        "factual_accuracy": 4.9,
+        "handling": 3.9,
+        "n": 20,
+        "overall": 3.9,
+        "overall_counts": {
+          "3.0": 2,
+          "4.0": 18
+        },
+        "precision": 4.05,
+        "professionalism": 4.55,
+        "qi": 4.291666666666666,
+        "reviewed": 20,
+        "unsupported_per_response": 0.0
+      },
+      "convention_compliance": 0.8166666666666667,
+      "jis": 0.8583333333333332,
+      "natural": {
+        "acceptable": 0.9,
+        "completeness": 4.3,
+        "courtesy": 4.05,
+        "critical_share": 0.0,
+        "defect_free": 0.0,
+        "errors_per_response": 1.65,
+        "factual_accuracy": 4.9,
+        "handling": 3.9,
+        "n": 20,
+        "overall": 3.9,
+        "overall_counts": {
+          "3.0": 2,
+          "4.0": 18
+        },
+        "precision": 4.05,
+        "professionalism": 4.55,
+        "qi": 4.291666666666666,
+        "reviewed": 20,
+        "unsupported_per_response": 0.0
+      },
+      "stress": null
+    },
+    "pilot/D-6L": {
+      "all": {
+        "acceptable": 0.95,
+        "completeness": 4.75,
+        "courtesy": 4.45,
+        "critical_share": 0.0,
+        "defect_free": 0.05,
+        "errors_per_response": 1.55,
+        "factual_accuracy": 4.95,
+        "handling": 4.05,
+        "n": 20,
+        "overall": 4.0,
+        "overall_counts": {
+          "3.0": 1,
+          "4.0": 18,
+          "5.0": 1
+        },
+        "precision": 4.15,
+        "professionalism": 4.4,
+        "qi": 4.458333333333332,
+        "reviewed": 20,
+        "unsupported_per_response": 0.0
+      },
+      "convention_compliance": 0.8166666666666667,
+      "jis": 0.9436904761904763,
+      "natural": {
+        "acceptable": 0.95,
+        "completeness": 4.75,
+        "courtesy": 4.45,
+        "critical_share": 0.0,
+        "defect_free": 0.05,
+        "errors_per_response": 1.55,
+        "factual_accuracy": 4.95,
+        "handling": 4.05,
+        "n": 20,
+        "overall": 4.0,
+        "overall_counts": {
+          "3.0": 1,
+          "4.0": 18,
+          "5.0": 1
+        },
+        "precision": 4.15,
+        "professionalism": 4.4,
+        "qi": 4.458333333333332,
+        "reviewed": 20,
+        "unsupported_per_response": 0.0
+      },
+      "stress": null
+    },
+    "pilot/D-6S": {
+      "all": {
+        "acceptable": 0.7,
+        "completeness": 4.4,
+        "courtesy": 4.4,
+        "critical_share": 0.0,
+        "defect_free": 0.15,
+        "errors_per_response": 1.55,
+        "factual_accuracy": 4.95,
+        "handling": 4.0,
+        "n": 20,
+        "overall": 3.8,
+        "overall_counts": {
+          "3.0": 6,
+          "4.0": 12,
+          "5.0": 2
+        },
+        "precision": 4.0,
+        "professionalism": 4.0,
+        "qi": 4.291666666666666,
+        "reviewed": 20,
+        "unsupported_per_response": 0.0
+      },
+      "convention_compliance": 0.7,
+      "jis": 0.8958333333333334,
+      "natural": {
+        "acceptable": 0.7,
+        "completeness": 4.4,
+        "courtesy": 4.4,
+        "critical_share": 0.0,
+        "defect_free": 0.15,
+        "errors_per_response": 1.55,
+        "factual_accuracy": 4.95,
+        "handling": 4.0,
+        "n": 20,
+        "overall": 3.8,
+        "overall_counts": {
+          "3.0": 6,
+          "4.0": 12,
+          "5.0": 2
+        },
+        "precision": 4.0,
+        "professionalism": 4.0,
+        "qi": 4.291666666666666,
+        "reviewed": 20,
+        "unsupported_per_response": 0.0
+      },
+      "stress": null
+    },
+    "pilot/D-6S-min": {
+      "all": {
+        "acceptable": 0.85,
+        "completeness": 4.6,
+        "courtesy": 4.55,
+        "critical_share": 0.0,
+        "defect_free": 0.2,
+        "errors_per_response": 1.4,
+        "factual_accuracy": 5.0,
+        "handling": 4.0,
+        "n": 20,
+        "overall": 4.05,
+        "overall_counts": {
+          "3.0": 3,
+          "4.0": 13,
+          "5.0": 4
+        },
+        "precision": 4.25,
+        "professionalism": 4.55,
+        "qi": 4.491666666666668,
+        "reviewed": 20,
+        "unsupported_per_response": 0.0
+      },
+      "convention_compliance": 0.8333333333333333,
+      "jis": 0.8958333333333334,
+      "natural": {
+        "acceptable": 0.85,
+        "completeness": 4.6,
+        "courtesy": 4.55,
+        "critical_share": 0.0,
+        "defect_free": 0.2,
+        "errors_per_response": 1.4,
+        "factual_accuracy": 5.0,
+        "handling": 4.0,
+        "n": 20,
+        "overall": 4.05,
+        "overall_counts": {
+          "3.0": 3,
+          "4.0": 13,
+          "5.0": 4
+        },
+        "precision": 4.25,
+        "professionalism": 4.55,
+        "qi": 4.491666666666668,
+        "reviewed": 20,
+        "unsupported_per_response": 0.0
+      },
+      "stress": null
+    },
+    "pilot/D0-6L": {
+      "all": {
+        "acceptable": 0.2,
+        "completeness": 3.9,
+        "courtesy": 4.15,
+        "critical_share": 0.0,
+        "defect_free": 0.0,
+        "errors_per_response": 2.35,
+        "factual_accuracy": 4.7,
+        "handling": 3.2,
+        "n": 20,
+        "overall": 3.2,
+        "overall_counts": {
+          "3.0": 16,
+          "4.0": 4
+        },
+        "precision": 3.2,
+        "professionalism": 4.2,
+        "qi": 3.8916666666666666,
+        "reviewed": 20,
+        "unsupported_per_response": 0.05
+      },
+      "convention_compliance": 0.7833333333333333,
+      "jis": 0.85,
+      "natural": {
+        "acceptable": 0.2,
+        "completeness": 3.9,
+        "courtesy": 4.15,
+        "critical_share": 0.0,
+        "defect_free": 0.0,
+        "errors_per_response": 2.35,
+        "factual_accuracy": 4.7,
+        "handling": 3.2,
+        "n": 20,
+        "overall": 3.2,
+        "overall_counts": {
+          "3.0": 16,
+          "4.0": 4
+        },
+        "precision": 3.2,
+        "professionalism": 4.2,
+        "qi": 3.8916666666666666,
+        "reviewed": 20,
+        "unsupported_per_response": 0.05
+      },
+      "stress": null
+    },
+    "pilot/F-6L": {
+      "all": {
+        "acceptable": 0.85,
+        "completeness": 4.65,
+        "courtesy": 4.25,
+        "critical_share": 0.0,
+        "defect_free": 0.05,
+        "errors_per_response": 1.7,
+        "factual_accuracy": 4.8,
+        "handling": 4.0,
+        "n": 20,
+        "overall": 3.9,
+        "overall_counts": {
+          "3.0": 3,
+          "4.0": 16,
+          "5.0": 1
+        },
+        "precision": 4.05,
+        "professionalism": 4.45,
+        "qi": 4.366666666666666,
+        "reviewed": 20,
+        "unsupported_per_response": 0.05
+      },
+      "convention_compliance": 0.9833333333333332,
+      "jis": 0.975,
+      "natural": {
+        "acceptable": 0.85,
+        "completeness": 4.65,
+        "courtesy": 4.25,
+        "critical_share": 0.0,
+        "defect_free": 0.05,
+        "errors_per_response": 1.7,
+        "factual_accuracy": 4.8,
+        "handling": 4.0,
+        "n": 20,
+        "overall": 3.9,
+        "overall_counts": {
+          "3.0": 3,
+          "4.0": 16,
+          "5.0": 1
+        },
+        "precision": 4.05,
+        "professionalism": 4.45,
+        "qi": 4.366666666666666,
+        "reviewed": 20,
+        "unsupported_per_response": 0.05
+      },
+      "stress": null
+    }
+  },
+  "sample": {
+    "configs": [
+      "D-6L",
+      "A-6L",
+      "F-6L"
+    ],
+    "n": 150,
+    "per_config": 50,
+    "self_consistency": [
+      "dev/D-6L/none/T024399",
+      "dev/D-6L/none/T027704",
+      "dev/D-6L/none/T021346",
+      "dev/D-6L/none/T002415",
+      "dev/D-6L/none/T007655",
+      "dev/D-6L/none/T003258",
+      "dev/D-6L/none/T001662",
+      "dev/D-6L/none/T023999",
+      "dev/D-6L/none/T006505",
+      "dev/D-6L/none/T000930",
+      "dev/D-6L/none/T016231",
+      "dev/D-6L/none/T005731",
+      "dev/D-6L/none/T023763",
+      "dev/D-6L/none/T010183",
+      "dev/D-6L/none/T001462",
+      "dev/D-6L/none/T002904",
+      "dev/D-6L/none/T010970",
+      "dev/D-6L/none/T001507",
+      "dev/D-6L/none/T001607",
+      "dev/D-6L/none/T025469",
+      "dev/A-6L/v1/T013849",
+      "dev/A-6L/v1/T023960",
+      "dev/A-6L/v1/T006295",
+      "dev/A-6L/v1/T024524",
+      "dev/A-6L/v1/T000505",
+      "dev/A-6L/v1/T008176",
+      "dev/A-6L/v1/T025631",
+      "dev/A-6L/v1/T020739",
+      "dev/A-6L/v1/T014717",
+      "dev/A-6L/v1/T004254",
+      "dev/A-6L/v1/T021874",
+      "dev/A-6L/v1/T007684",
+      "dev/A-6L/v1/T002360",
+      "dev/A-6L/v1/T015160",
+      "dev/A-6L/v1/T004724",
+      "dev/A-6L/v1/T005276",
+      "dev/A-6L/v1/T013873",
+      "dev/A-6L/v1/T016398",
+      "dev/A-6L/v1/T017899",
+      "dev/A-6L/v1/T002353",
+      "dev/F-6L/v1/T006183",
+      "dev/F-6L/v1/T018163",
+      "dev/F-6L/v1/T015251",
+      "dev/F-6L/v1/T014613",
+      "dev/F-6L/v1/T004621",
+      "dev/F-6L/v1/T007943",
+      "dev/F-6L/v1/T002279",
+      "dev/F-6L/v1/T025364",
+      "dev/F-6L/v1/T026635",
+      "dev/F-6L/v1/T022667",
+      "dev/F-6L/v1/T001315",
+      "dev/F-6L/v1/T008928",
+      "dev/F-6L/v1/T008674",
+      "dev/F-6L/v1/T000419",
+      "dev/F-6L/v1/T014289",
+      "dev/F-6L/v1/T017338",
+      "dev/F-6L/v1/T026231",
+      "dev/F-6L/v1/T021192",
+      "dev/F-6L/v1/T022153",
+      "dev/F-6L/v1/T010552"
+    ]
+  },
+  "selection": {
+    "decision": null,
+    "how": "first candidate meeting every target",
+    "measured": {
+      "agreement_acceptable": 0.9833333333333333,
+      "controls_stable": 1.0,
+      "corrections_acceptable": 1.0,
+      "kappa_overall": 0.7473684210526316,
+      "perturbation_detection": 1.0
+    },
+    "missed_targets": [],
+    "primary": "claude-sonnet-5-5",
+    "round": 1,
+    "rubric": "reviewer_v1",
+    "secondary": "claude-opus-5-5",
+    "status": "pass",
+    "studies": [
+      {
+        "acceptable_rate_sample": 0.86,
+        "detection_by_type": {
+          "fact_changed": 1.0,
+          "generic_info": 1.0,
+          "invented_contact": 1.0,
+          "request_ignored": 0.875,
+          "rude_tone": 1.0,
+          "wrong_handling": 1.0
+        },
+        "flagged_by_type": {
+          "fact_changed": 1.0,
+          "generic_info": 1.0,
+          "invented_contact": 1.0,
+          "request_ignored": 1.0,
+          "rude_tone": 1.0,
+          "wrong_handling": 1.0
+        },
+        "measured": {
+          "agreement_acceptable": 0.8666666666666667,
+          "controls_stable": 1.0,
+          "corrections_acceptable": 0.8095238095238095,
+          "kappa_overall": 0.4782608695652174,
+          "perturbation_detection": 0.9787234042553191
+        },
+        "missed_floors": [
+          "kappa_overall"
+        ],
+        "missed_targets": [
+          "kappa_overall",
+          "agreement_acceptable",
+          "corrections_acceptable"
+        ],
+        "model": "claude-haiku-5-5",
+        "n": {
+          "acceptable_in_sample": 129,
+          "controls": 20,
+          "corrections": 21,
+          "perturbations": 47,
+          "reviews": 150,
+          "self_consistency_pairs": 60,
+          "slots": 68,
+          "valid_slots": 67
+        },
+        "round": 1,
+        "rubric": "reviewer_v1",
+        "status": "below_floor"
+      },
+      {
+        "acceptable_rate_sample": 0.8133333333333334,
+        "detection_by_type": {
+          "fact_changed": 1.0,
+          "generic_info": 1.0,
+          "invented_contact": 1.0,
+          "request_ignored": 1.0,
+          "rude_tone": 1.0,
+          "wrong_handling": 1.0
+        },
+        "flagged_by_type": {
+          "fact_changed": 1.0,
+          "generic_info": 1.0,
+          "invented_contact": 1.0,
+          "request_ignored": 1.0,
+          "rude_tone": 1.0,
+          "wrong_handling": 1.0
+        },
+        "measured": {
+          "agreement_acceptable": 0.7333333333333333,
+          "controls_stable": 1.0,
+          "corrections_acceptable": 0.8928571428571429,
+          "kappa_overall": 0.2727272727272727,
+          "perturbation_detection": 1.0
+        },
+        "missed_floors": [
+          "kappa_overall",
+          "agreement_acceptable"
+        ],
+        "missed_targets": [
+          "kappa_overall",
+          "agreement_acceptable"
+        ],
+        "model": "claude-haiku-5-5",
+        "n": {
+          "acceptable_in_sample": 122,
+          "controls": 20,
+          "corrections": 28,
+          "perturbations": 48,
+          "reviews": 150,
+          "self_consistency_pairs": 60,
+          "slots": 68,
+          "valid_slots": 68
+        },
+        "round": 2,
+        "rubric": "reviewer_v2",
+        "status": "below_floor"
+      },
+      {
+        "acceptable_rate_sample": 0.9,
+        "detection_by_type": {
+          "fact_changed": 1.0,
+          "generic_info": 1.0,
+          "invented_contact": 1.0,
+          "request_ignored": 1.0,
+          "rude_tone": 1.0,
+          "wrong_handling": 1.0
+        },
+        "flagged_by_type": {
+          "fact_changed": 1.0,
+          "generic_info": 1.0,
+          "invented_contact": 1.0,
+          "request_ignored": 0.875,
+          "rude_tone": 1.0,
+          "wrong_handling": 1.0
+        },
+        "measured": {
+          "agreement_acceptable": 0.9833333333333333,
+          "controls_stable": 1.0,
+          "corrections_acceptable": 1.0,
+          "kappa_overall": 0.7473684210526316,
+          "perturbation_detection": 1.0
+        },
+        "missed_floors": [],
+        "missed_targets": [],
+        "model": "claude-sonnet-5-5",
+        "n": {
+          "acceptable_in_sample": 135,
+          "controls": 20,
+          "corrections": 15,
+          "perturbations": 47,
+          "reviews": 150,
+          "self_consistency_pairs": 60,
+          "slots": 68,
+          "valid_slots": 67
+        },
+        "round": 1,
+        "rubric": "reviewer_v1",
+        "status": "pass"
+      }
+    ]
+  }
+}

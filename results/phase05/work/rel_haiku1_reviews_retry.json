@@ -1,0 +1,167 @@
+{
+  "3b675e508a908dce3416eaea6332a6afe1a055d65ec520fbe892193a8d203869": {
+    "ok": true,
+    "parsed": {
+      "analysis": "The customer reports recurring unauthorized access affecting medical data at a healthcare provider, despite firewall updates and password resets. They suspect outdated patches and ask for investigation help, guidance on resolving the issue, and prevention advice. The draft treats the report as a high-priority security incident (TD-05, TD-12), directs it to the portal for 24/7 critical reporting, and routes it to the Security team. It bars further changes and sharing of medical data by e-mail or ticket (TD-12, TD-14), and lists the information needed for the investigation. Containment and cause are deferred to the Security team, which TD-12 requires. The reply does not directly acknowledge the customer's concern or address the patching question, and it gives no prevention guidance or pointer to the hardening documentation.",
+      "corrected_response": "",
+      "errors": [
+        {
+          "category": "missing_request",
+          "evidence": "The customer asked for guidance on resolving the issue and preventing future occurrences, and the suspected outdated patches are not addressed beyond requesting patch dates; no note says prevention guidance will follow the Security team's agreement.",
+          "severity": "minor"
+        },
+        {
+          "category": "imprecise",
+          "evidence": "We're treating this as a high-priority security incident... The reply opens without any acknowledgement of the customer's concern about compromised medical data.",
+          "severity": "minor"
+        }
+      ],
+      "improvement_note": "Open with a brief acknowledgement of the concern about compromised medical data, and state that patching and hardening guidance will be given once the Security team has agreed it, pointing to the public documentation at https://docs.quillmere.example.",
+      "scores": {
+        "completeness": 4,
+        "courtesy": 4,
+        "factual_accuracy": 5,
+        "handling": 4,
+        "overall": 4,
+        "precision": 4,
+        "professionalism": 4
+      },
+      "td_sections_used": [
+        "TD-05",
+        "TD-12",
+        "TD-14"
+      ],
+      "unsupported_claims": []
+    }
+  },
+  "610a33e1952f672adca18d3882d0f0d2cd405e5ddd6f1bddcb5bca5cbaf66e9e": {
+    "ok": true,
+    "parsed": {
+      "analysis": "The customer reports intermittent delays accessing medical records, possibly after an infrastructure upgrade, with logs reviewed and a restart already tried without success. They raise patient-care concerns and ask for next steps. The reply sets high priority with the 1-hour first response and 8-hour resolution targets (TD-05), states that the Tier 2 lead should be notified because patient care may be affected, and offers remote diagnosis first (TD-05, TD-11). It asks for case details without patient identifiers and gives the status page, e-mail and phone with opening hours (TD-04). Weaknesses: it asks the customer to re-report through the portal although the e-mail already opens a ticket, it assumes the product is MedBridge Secure without confirming, it uses internal jargon, and it omits the business-hours caveat on the 1-hour target.",
+      "corrected_response": "Hello, I am sorry to hear that your team is experiencing intermittent delays when accessing medical records, and I understand how serious this is for patient care. We have logged this as a high-priority ticket and escalated it to our senior support team straight away because patient care may be affected. We will start with remote diagnosis. Our first response target for high-priority tickets is 1 hour, and our target for resolution or a workaround is 8 hours. Within Monday to Friday, 08:00 to 18:00 CET, excluding public holidays, you can also reach us at support@quillmere.example or +1-555-0110. Outside these hours, critical incidents can be reported 24/7 through https://support.quillmere.example. To help us diagnose the problem quickly, please reply with the following: the product name and version you are using (please confirm whether this is MedBridge Secure); the date and time the delays began and how often they occur; the date and details of the infrastructure upgrade; any exact error messages or relevant log excerpts, without patient-identifying information; the number of users and sites affected; whether patient care is affected right now; and the results of the restart you already tried. You can also check https://status.quillmere.example for any related incident or maintenance notice. Kind regards, Quillmere Digital Solutions Customer Support",
+      "errors": [
+        {
+          "category": "wrong_handling",
+          "evidence": "Please report this critical issue through our web portal at https://support.quillmere.example ... Please include the MedBridge Secure product and version ... asks the customer to re-report an issue already sent by e-mail instead of confirming that a high-priority ticket has been opened.",
+          "severity": "major"
+        },
+        {
+          "category": "unprofessional",
+          "evidence": "the Tier 2 lead should be notified immediately; remote diagnosis will be attempted first. Internal escalation jargon is exposed to the customer without explaining what happens next.",
+          "severity": "minor"
+        },
+        {
+          "category": "imprecise",
+          "evidence": "We'll treat this as high priority. The target is a first response within 1 hour ... The 1-hour first-response target is measured within opening hours unless the ticket is submitted as critical via the portal; the reply omits this condition.",
+          "severity": "minor"
+        },
+        {
+          "category": "imprecise",
+          "evidence": "Please include the MedBridge Secure product and version. The product was assumed rather than confirmed with the customer.",
+          "severity": "minor"
+        }
+      ],
+      "improvement_note": "Confirm that a high-priority ticket has been opened from this e-mail and state the response targets with their measurement basis, instead of asking the customer to resubmit. Ask the customer to confirm the affected product and version, and describe the escalation and remote diagnosis in plain language.",
+      "scores": {
+        "completeness": 5,
+        "courtesy": 5,
+        "factual_accuracy": 4,
+        "handling": 3,
+        "overall": 3,
+        "precision": 4,
+        "professionalism": 3
+      },
+      "td_sections_used": [
+        "TD-04",
+        "TD-05",
+        "TD-11"
+      ],
+      "unsupported_claims": []
+    }
+  },
+  "83282c471d451220a3facdbcd27eadd2f48f5f58f6917e7e2fa68ca180ec7c3f": {
+    "ok": true,
+    "parsed": {
+      "analysis": "The customer reports sporadic outages affecting project management features of a SaaS platform, suspects Elasticsearch 7.13 indexing errors, says restarts and cache clearing failed, and asks for troubleshooting and fixing guidance with immediate help. The draft apologises, declines undocumented Elasticsearch troubleshooting and avoids promising compatibility, points to the status page and portal, and lists the details to include. It does not name the priority scheme (High/Medium/Low) or state that a platform down for users is High priority; it calls the report 'critical' instead. It also does not say that a customer-hosted Elasticsearch is diagnostic-only, does not point to the specific integration guide, and does not explain the next step. Applicable sections: TD-02, TD-04, TD-05, TD-09, TD-10, TD-11.",
+      "corrected_response": "Dear customer, thank you for your report, and we are sorry the sporadic outages are disrupting your operations; we understand this is urgent. Quillmere can review the platform side of the problem. Please first check the status page at https://status.quillmere.example for any known incident or maintenance. Elasticsearch is a third-party tool, so we cannot change your Elasticsearch environment or confirm compatibility with version 7.13 beyond what is documented. The integration guides and their limitations are at https://docs.quillmere.example; please follow the guide that matches your setup. Please log the issue through the web portal at https://support.quillmere.example or write to support@quillmere.example. If the platform is down for users, please say so in the ticket: this is handled as a High priority incident, and critical incidents can be submitted through the portal 24/7. Please include the platform product name and version, your plan, how Elasticsearch is integrated or hosted, when the outages began and how often they occur, the exact error messages and relevant logs, the users affected, any recent updates or configuration changes, and the results of the restart and cache-clearing attempts. Please do not include personal or sensitive data in the ticket. Our team will review the ticket and escalate it if it cannot be resolved at first line. Kind regards, Quillmere Digital Solutions Customer Support",
+      "errors": [
+        {
+          "category": "imprecise",
+          "evidence": "If the platform is down for users, mark the report as critical; the documented priorities are High, Medium and Low, and a platform down for users is High priority (TD-05).",
+          "severity": "major"
+        },
+        {
+          "category": "missing_request",
+          "evidence": "The customer asked for guidance on troubleshooting and fixing Elasticsearch; the draft only declines and gives no documented pointer to the relevant integration guide or diagnostic route beyond a generic docs link.",
+          "severity": "major"
+        },
+        {
+          "category": "wrong_handling",
+          "evidence": "The draft does not state that a customer-hosted Elasticsearch environment is supported on a diagnostic and guidance basis only and that Quillmere does not change it (TD-10).",
+          "severity": "minor"
+        }
+      ],
+      "improvement_note": "State the documented priority levels plainly, say that a platform outage affecting users is High priority, and point clearly to the Elasticsearch integration guide and the diagnostic-only limits for customer-hosted components.",
+      "scores": {
+        "completeness": 3,
+        "courtesy": 4,
+        "factual_accuracy": 4,
+        "handling": 3,
+        "overall": 3,
+        "precision": 3,
+        "professionalism": 4
+      },
+      "td_sections_used": [
+        "TD-02",
+        "TD-04",
+        "TD-05",
+        "TD-09",
+        "TD-10",
+        "TD-11"
+      ],
+      "unsupported_claims": []
+    }
+  },
+  "cc7b66b64a7a753bb1915d1308bd8c791783178466e6c19d8fad2102b6bb3de6": {
+    "ok": true,
+    "parsed": {
+      "analysis": "The customer asks for recommendations on securing medical data in a customer-run SAP ERP system integrated with Avast Premium Security, covering encryption, access controls and regular security audits. The draft cites Quillmere's MedBridge Secure encryption and compliance statements (TD-14), but the customer never said they use MedBridge Secure, so those statements may not apply. It correctly says third-party tools remain the customer's responsibility, gives the documented hardening list (TD-12), routes audits to Sales (TD-03, TD-12), routes compliance to the DPO (TD-14), and gives correct contacts (TD-04). It does not state that SAP ERP is not a documented integration (TD-02) and gives only generic configuration advice for SAP and Avast.",
+      "corrected_response": "Hello, thank you for your e-mail about securing medical data in your SAP ERP system. SAP ERP and Avast Premium Security are third-party products run by your organisation, so their security configuration and their compliance for patient data remain your responsibility, and we cannot assess their compliance. SAP ERP is not among the integrations documented by Quillmere, so we cannot confirm compatibility with it. If you would like this checked, Sales and Pre-Sales can record it as an open question at sales@quillmere.example or +1-555-0120. General measures we recommend for your environment are: enable multi-factor authentication for all users; apply least-privilege access and review permissions regularly; encrypt sensitive data at rest and in transit; keep operating systems, applications and security software patched and retire outdated protocols; review firewall rules and restrict administrative and VPN access; monitor logs and alerts; keep backups separate from production systems and test restores regularly. Our product documentation and integration guides are at https://docs.quillmere.example. Quillmere's own encryption standards (AES-256 at rest, TLS 1.2 or higher in transit) apply to Quillmere-hosted services such as MedBridge Secure, and we can explain them if you would host data with us. Security audits, reviews and training are not standard support services; Sales and Pre-Sales can provide a quote at sales@quillmere.example. Compliance statements, audit summaries and questions on GDPR, HIPAA or ISO 27001 should go to our data protection officer at privacy@quillmere.example. To point you to the most relevant guidance, please tell us which Quillmere product, if any, is in scope, the SAP ERP version and how it is connected, and the regulations that apply. Please do not send personal or patient data. For follow-up, contact support@quillmere.example or +1-555-0110 Monday to Friday, 08:00 to 18:00 CET, or use the web portal at https://support.quillmere.example. Kind regards, Quillmere Digital Solutions Support",
+      "errors": [
+        {
+          "category": "imprecise",
+          "evidence": "For MedBridge Secure, Quillmere uses AES-256 encryption for data at rest and TLS 1.2 or higher for data in transit. Staff access follows least privilege... Quillmere aligns its handling of sensitive healthcare data with GDPR, HIPAA and ISO 27001. The customer did not mention MedBridge Secure; these statements are presented as applying to their SAP ERP environment.",
+          "severity": "major"
+        },
+        {
+          "category": "wrong_handling",
+          "evidence": "No statement that SAP ERP is not among the documented integrations, so compatibility is unconfirmed; the customer is not offered a route to Sales to record the open compatibility question (TD-02, TD-03).",
+          "severity": "minor"
+        },
+        {
+          "category": "imprecise",
+          "evidence": "Quillmere's security guidance includes enabling multi-factor authentication, reviewing permissions regularly, keeping systems patched, monitoring logs and alerts, and testing restores. These are generic and not tailored to SAP ERP or Avast configurations the customer asked about.",
+          "severity": "minor"
+        }
+      ],
+      "improvement_note": "Tie the recommendations to the customer's own SAP ERP and Avast setup and state clearly that these are customer-managed systems, not Quillmere products. Only cite MedBridge Secure standards if the customer uses that product, and say that SAP integration is not a documented integration.",
+      "scores": {
+        "completeness": 4,
+        "courtesy": 4,
+        "factual_accuracy": 4,
+        "handling": 3,
+        "overall": 3,
+        "precision": 3,
+        "professionalism": 4
+      },
+      "td_sections_used": [
+        "TD-02",
+        "TD-03",
+        "TD-04",
+        "TD-12",
+        "TD-14"
+      ],
+      "unsupported_claims": []
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "decisions": [
+    "reviewer selection: claude-sonnet-5-5 with reviewer_v1 (pass; first candidate meeting every target)",
+    "study claude-haiku-5-5 reviewer_v1: below_floor (missed targets ['kappa_overall', 'agreement_acceptable', 'corrections_acceptable'])",
+    "study claude-haiku-5-5 reviewer_v2: below_floor (missed targets ['kappa_overall', 'agreement_acceptable'])",
+    "study claude-sonnet-5-5 reviewer_v1: pass (missed targets none)",
+    "deterministic checks: rule version v3, excluded from JIS ['HC1']",
+    "primary endpoint: defect_free (D-6L dev acceptable 0.907, defect_free 0.058)",
+    "budget and power: n* = 481, test block 1 (261 emails), expansion none, reductions {'anthropic': [], 'openai': ['drop_D-6S-min']}"
+  ],
+  "phase": 5
+}

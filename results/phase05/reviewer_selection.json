@@ -1,0 +1,157 @@
+{
+  "decision": null,
+  "how": "first candidate meeting every target",
+  "measured": {
+    "agreement_acceptable": 0.9833333333333333,
+    "controls_stable": 1.0,
+    "corrections_acceptable": 1.0,
+    "kappa_overall": 0.7473684210526316,
+    "perturbation_detection": 1.0
+  },
+  "missed_targets": [],
+  "primary": "claude-sonnet-5-5",
+  "round": 1,
+  "rubric": "reviewer_v1",
+  "secondary": "claude-opus-5-5",
+  "status": "pass",
+  "studies": [
+    {
+      "acceptable_rate_sample": 0.86,
+      "detection_by_type": {
+        "fact_changed": 1.0,
+        "generic_info": 1.0,
+        "invented_contact": 1.0,
+        "request_ignored": 0.875,
+        "rude_tone": 1.0,
+        "wrong_handling": 1.0
+      },
+      "flagged_by_type": {
+        "fact_changed": 1.0,
+        "generic_info": 1.0,
+        "invented_contact": 1.0,
+        "request_ignored": 1.0,
+        "rude_tone": 1.0,
+        "wrong_handling": 1.0
+      },
+      "measured": {
+        "agreement_acceptable": 0.8666666666666667,
+        "controls_stable": 1.0,
+        "corrections_acceptable": 0.8095238095238095,
+        "kappa_overall": 0.4782608695652174,
+        "perturbation_detection": 0.9787234042553191
+      },
+      "missed_floors": [
+        "kappa_overall"
+      ],
+      "missed_targets": [
+        "kappa_overall",
+        "agreement_acceptable",
+        "corrections_acceptable"
+      ],
+      "model": "claude-haiku-5-5",
+      "n": {
+        "acceptable_in_sample": 129,
+        "controls": 20,
+        "corrections": 21,
+        "perturbations": 47,
+        "reviews": 150,
+        "self_consistency_pairs": 60,
+        "slots": 68,
+        "valid_slots": 67
+      },
+      "round": 1,
+      "rubric": "reviewer_v1",
+      "status": "below_floor"
+    },
+    {
+      "acceptable_rate_sample": 0.8133333333333334,
+      "detection_by_type": {
+        "fact_changed": 1.0,
+        "generic_info": 1.0,
+        "invented_contact": 1.0,
+        "request_ignored": 1.0,
+        "rude_tone": 1.0,
+        "wrong_handling": 1.0
+      },
+      "flagged_by_type": {
+        "fact_changed": 1.0,
+        "generic_info": 1.0,
+        "invented_contact": 1.0,
+        "request_ignored": 1.0,
+        "rude_tone": 1.0,
+        "wrong_handling": 1.0
+      },
+      "measured": {
+        "agreement_acceptable": 0.7333333333333333,
+        "controls_stable": 1.0,
+        "corrections_acceptable": 0.8928571428571429,
+        "kappa_overall": 0.2727272727272727,
+        "perturbation_detection": 1.0
+      },
+      "missed_floors": [
+        "kappa_overall",
+        "agreement_acceptable"
+      ],
+      "missed_targets": [
+        "kappa_overall",
+        "agreement_acceptable"
+      ],
+      "model": "claude-haiku-5-5",
+      "n": {
+        "acceptable_in_sample": 122,
+        "controls": 20,
+        "corrections": 28,
+        "perturbations": 48,
+        "reviews": 150,
+        "self_consistency_pairs": 60,
+        "slots": 68,
+        "valid_slots": 68
+      },
+      "round": 2,
+      "rubric": "reviewer_v2",
+      "status": "below_floor"
+    },
+    {
+      "acceptable_rate_sample": 0.9,
+      "detection_by_type": {
+        "fact_changed": 1.0,
+        "generic_info": 1.0,
+        "invented_contact": 1.0,
+        "request_ignored": 1.0,
+        "rude_tone": 1.0,
+        "wrong_handling": 1.0
+      },
+      "flagged_by_type": {
+        "fact_changed": 1.0,
+        "generic_info": 1.0,
+        "invented_contact": 1.0,
+        "request_ignored": 0.875,
+        "rude_tone": 1.0,
+        "wrong_handling": 1.0
+      },
+      "measured": {
+        "agreement_acceptable": 0.9833333333333333,
+        "controls_stable": 1.0,
+        "corrections_acceptable": 1.0,
+        "kappa_overall": 0.7473684210526316,
+        "perturbation_detection": 1.0
+      },
+      "missed_floors": [],
+      "missed_targets": [],
+      "model": "claude-sonnet-5-5",
+      "n": {
+        "acceptable_in_sample": 135,
+        "controls": 20,
+        "corrections": 15,
+        "perturbations": 47,
+        "reviews": 150,
+        "self_consistency_pairs": 60,
+        "slots": 68,
+        "valid_slots": 67
+      },
+      "round": 1,
+      "rubric": "reviewer_v1",
+      "status": "pass"
+    }
+  ]
+}

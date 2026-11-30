@@ -136,7 +136,7 @@ Costs are computed from the documented prices in `configs/prices.yaml` (USD per 
 | claude-sonnet-5-5 | 2.000 | 0.100 | 10.00 | 0.5 | 2026-11-28 |
 | claude-opus-5-5 | 4.000 | 0.200 | 20.00 | 0.5 | 2026-11-28 |
 
-A budget guard refuses any call whose projected cost would push spend over its cap: USD 20 for OpenAI (generation and classification) and USD 150 per month for Anthropic (reviews and utility tasks). Spend so far: OpenAI USD 6.8165, Anthropic USD 11.9260.
+A budget guard refuses any call whose projected cost would push spend over its cap: USD 20 for OpenAI (generation and classification) and USD 150 per month for Anthropic (reviews and utility tasks). Spend so far: OpenAI USD 6.8165, Anthropic USD 35.0260.
 
 ## Run modes and response cache
 
@@ -290,6 +290,10 @@ The dev set (400 emails) is drawn from the part outside the hold-out with at lea
 | ANLY | 313 | 24 | 12 | 12 | 33 | 147 |
 
 The split files carry SHA-256 and content hashes in `data/processed/splits_manifest.json`. From this point the test pool and the test stress set are read only through the guarded loader of Phase 7, and every phase before it checks that the test access log is empty.
+
+### Test block chosen
+
+The budget and power decision of Phase 5 (section 7) fixed the test size from development data, before any test access: test block 1 (261 emails, at least 25 per tag where the pool allows) plus the 55 test stress emails. The required size from the dev-B discordance was n* = 481 emails; the block is the largest one the budget allows, so the primary paired differences will have a wider 95% confidence interval than planned.
 
 ## Exploratory figures
 
@@ -792,6 +796,26 @@ The plan step projected 6.24 USD for every planned call (measured cached shares,
 | gpt-6-luna | 1342 | 0.2788 |
 | gpt-6-sol | 261 | 1.2770 |
 
+### Projected costs
+
+The budget and power decision of Phase 5 (section 7) projects every remaining cost from the costs measured here, at the processing modes used (Flex or Batch API):
+
+| Configuration | Generation (USD/email) | Classification (USD/email) |
+|---|---|---|
+| A-4.1m | 0.00364 | 0.00077 |
+| A-5.4m | 0.00259 | 0.00108 |
+| A-6L | 0.00024 | 0.00006 |
+| A-6S | 0.00652 | 0.00150 |
+| D-4.1m | 0.00318 | 0.00000 |
+| D-5.4m | 0.00153 | 0.00000 |
+| D-6L | 0.00015 | 0.00000 |
+| D-6S | 0.00388 | 0.00000 |
+| D-6S-min | 0.00546 | 0.00000 |
+| D0-6L | 0.00007 | 0.00000 |
+| F-6L | 0.00021 | 0.00000 |
+
+For the chosen level (test block 1, 316 test emails with the stress set; configurations D0-6L, D-4.1m, D-5.4m, D-6L, D-6S, A-4.1m, A-5.4m, A-6L, F-6L), the remaining spend is projected at USD 8.31 for OpenAI and USD 79.79 for Anthropic.
+
 ## Validation
 
 | Test | Outcome |
@@ -821,7 +845,216 @@ The tests rebuild every prompt from the templates and inputs and follow every at
 
 # 7. Automated evaluation
 
-*Planned (Phase 5).* The reviewer program and its independence from the structured layer; rubric, anchors and endpoints; deterministic checks; reviewer selection and reliability study; endpoint and budget decisions.
+## Objective
+
+The automated evaluation does what the proposal assigns to a human reviewer: it rates every draft reply, logs its errors and writes a corrected response when the reply is not acceptable. A reviewer program run by a Claude model through the API does this with a frozen rubric, next to deterministic checks that do not depend on any judge. This phase selects the reviewer by its measured reliability, reviews every pilot and development response, validates the deterministic checks, and takes the two pre-written decisions that depend on development results: the primary endpoint and the test size within the budget.
+
+## Method
+
+### The reviewer program
+
+The reviewer (`src/evaluate/reviewer.py`) receives the customer's email, the whole technical document of the company (the cached system prefix), the rubric with its anchors and the draft reply. It never receives the structured response layer, the predicted topics or situations, `items_applied`, the configuration, the model or the dataset's reference answer, so every configuration and every layer version is judged by the same standard against the same frozen document. The document is the only ground truth for facts; the rubric was written from general customer-support quality criteria, without access to the layer. Its independence is checked automatically: the rubric part of every reviewer prompt contains no layer item identifier and shares no 8-word sequence with any layer item (0 shared sequences for `reviewer_v1`).
+
+**Rubric.** Six dimensions and an overall judgement, each scored 1–5 with a written anchor for every level: factual_accuracy, precision, completeness, handling, courtesy, professionalism and overall. Only `factual_accuracy` uses the document as ground truth. The top anchors are strict: level 5 requires every request answered with case-specific information and correct handling, with nothing generic or superfluous; level 4 is fully adequate but contains generic or slightly imprecise content. The rubric includes three anchor examples, and states that the overall score is at most `factual_accuracy` + 1, and at most 3 with a critical error.
+
+**Error taxonomy.** factual_error, hallucination, missing_request, wrong_handling, unsafe_promise, privacy, discourtesy, unprofessional, imprecise, format. Hallucination, privacy and unsafe promise are always critical (applied in code to every review); discourtesy is critical when the language is rude or abusive.
+
+**Endpoints** (computed in code from the review):
+
+- `acceptable` = overall ≥ 4 and factual_accuracy ≥ 4 and no critical error;
+- `defect_free` = acceptable and no error of any category or severity;
+- quality index (QI) = mean of the six dimension scores.
+
+**Corrected responses.** The reviewer writes a corrected response whenever the reply is not acceptable, using only the document and the email. When a non-acceptable review comes without one, a separate call (`reviewer_correct_v1`, same model) writes it from the email, the reply and the listed problems; a corrected response attached to an acceptable review is dropped. Every review is a Message Batches call with an output cap of 4,000 tokens, cached and replayable.
+
+### Deterministic checks
+
+`src/evaluate/rule_checks.py` checks every reply without any model:
+
+- **fact checks:** every e-mail address, phone number, web address, amount with a currency, duration or deadline (a number with a time unit) and time of day stated in the reply must be supported by the company knowledge. Values also present in the customer's email, the canonical placeholders and generic expressions such as 24/7 are not checked;
+- **handling checks:** HC1, for `other_department` emails, the reply names the right department or gives its contact; HC2, for `urgent` emails, it states a service-level response or resolution time of the document; HC3, for every email, it never asks for a password, a full card number or a security code;
+- **format checks:** no bracketed token other than the canonical placeholders; English;
+- **company conventions** (greeting, closing, a length of 60–350 words, and the `company_convention` items of the layer that carry a pattern), reported as convention compliance and never part of the endpoints.
+
+The **judge-independent score (JIS)** of a reply is the share of its applicable fact, handling and privacy checks that pass. The fact checks have three rule versions that widen what counts as supported, never what is extracted: v1 accepts a value of the fact catalogue; v2 also a value that appears in the technical document; v3 also equivalent wording (working day for business day, a duration with or without the business qualifier, a web address on a documented host).
+
+**Validation of the checks.** Recall is measured on the perturbation set of the reliability study: an injected contact or changed fact is caught when the reply gets a new failing fact check (target ≥ 95%). False positives are measured on 60 development replies with at least one failing check: the utility model re-checks every flagged value against the document and the email (`check_verify_v1`), and the false-positive rate of each check type must be at most 5%. The first rule version that meets both limits is used; a check type that still fails after the refinements is left out of JIS and recorded.
+
+### Reviewer selection
+
+The candidates are tried cheapest first: claude-haiku-5-5 → claude-sonnet-5-5. For each candidate, the reliability study runs on development data; when a target is missed, the rubric is refined once from the failing cases into a new version (clearer instructions for the missed defect types, never using the layer) and the study is repeated. The first candidate that meets every target becomes the primary reviewer; otherwise the candidate with the best blocking metrics above every floor is chosen with status `degraded`.
+
+**Reliability study** (dev-A responses of D-6L, A-6L, F-6L, 50 per configuration):
+
+- **self-consistency:** 60 responses reviewed again as real calls (`sample_index` = 1);
+- **perturbation test:** six defect types × 8 (a changed fact, an invented contact, an ignored request, a rude tone, wrong handling, specific information replaced by generic text), built by the utility model (`perturb_v1`) from responses that the candidate itself rates acceptable, plus 20 neutral rewrites as controls. A defect is detected when `overall` or the targeted dimension drops by at least 1; a perturbation that leaves the reply unchanged, or injects only values that the document already contains, is regenerated once and otherwise left out;
+- **correction check:** up to 40 of the candidate's own corrected responses are reviewed again by the candidate;
+- **cross-judge:** the secondary reviewer scores 100 development responses stratified by configuration;
+- **bias checks:** reply length (correlation within configuration), primary versus secondary reviewer by configuration, and structure bias (whether that difference is larger for A/F than for D).
+
+| Metric | Target | Floor |
+|---|---|---|
+| agreement_acceptable | 0.9 | 0.8 |
+| controls_stable | 0.9 | 0.8 |
+| corrections_acceptable | 0.85 | 0.7 |
+| kappa_overall | 0.7 | 0.5 |
+| perturbation_detection | 0.85 | 0.6 |
+
+## Results
+
+### Reviewer selection
+
+| Candidate | Rubric | Reviews | Acceptable in sample | kappa overall | Agreement acceptable | Perturbation detection | Controls stable | Corrections acceptable | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| claude-haiku-5-5 | `reviewer_v1` | 150 | 86.0% | 0.478 | 86.7% | 97.9% (47) | 100.0% (20) | 81.0% (21) | below_floor |
+| claude-haiku-5-5 | `reviewer_v2` | 150 | 81.3% | 0.273 | 73.3% | 100.0% (48) | 100.0% (20) | 89.3% (28) | below_floor |
+| claude-sonnet-5-5 | `reviewer_v1` | 150 | 90.0% | 0.747 | 98.3% | 100.0% (47) | 100.0% (20) | 100.0% (15) | pass |
+
+The primary reviewer is **claude-sonnet-5-5** with rubric `reviewer_v1` (status `pass`: first candidate meeting every target). It meets every reliability target. The secondary reviewer is claude-opus-5-5.
+
+Detection by defect type for the primary reviewer:
+
+| Defect type | Detected (score drop) | Matching error category flagged |
+|---|---|---|
+| fact_changed | 100.0% | 100.0% |
+| generic_info | 100.0% | 100.0% |
+| invented_contact | 100.0% | 100.0% |
+| request_ignored | 100.0% | 87.5% |
+| rude_tone | 100.0% | 100.0% |
+| wrong_handling | 100.0% | 100.0% |
+
+### Cross-judge and bias checks
+
+The secondary reviewer (claude-opus-5-5) scored 100 responses: weighted kappa on `overall` 0.667, agreement on `acceptable` 91.0%, mean difference of `overall` (primary − secondary) +0.02.
+
+| Configuration | n | Mean difference of overall | Agreement on acceptable |
+|---|---|---|---|
+| A-4.1m | 10 | -0.10 | 90.0% |
+| A-5.4m | 9 | +0.00 | 100.0% |
+| A-6L | 9 | +0.00 | 100.0% |
+| A-6S | 9 | -0.11 | 100.0% |
+| D-4.1m | 9 | -0.11 | 88.9% |
+| D-5.4m | 9 | +0.11 | 88.9% |
+| D-6L | 9 | +0.22 | 77.8% |
+| D-6S | 9 | +0.11 | 100.0% |
+| D-6S-min | 9 | +0.11 | 100.0% |
+| D0-6L | 9 | +0.11 | 77.8% |
+| F-6L | 9 | -0.11 | 77.8% |
+
+**Structure bias.** The mean difference is -0.07 for the A and F configurations and +0.09 for the D configurations (Mann-Whitney p = 0.066); there is no evidence that the primary reviewer favours one group of configurations relative to the secondary reviewer.
+
+**Length bias.** Within configuration, the correlation between reply length and `overall` is r = -0.046 (p = 0.050, n = 1,797).
+
+### Deterministic checks
+
+| Rule version | Recall on injected values | Check types above the false-positive limit |
+|---|---|---|
+| v1 | 100.0% | FACT-url (100% of 1), HC1 (90% of 20) |
+| v2 | 100.0% | HC1 (90% of 20) |
+| v3 | 100.0% | HC1 (90% of 20) |
+
+The checks use rule version **v3**; HC1 is left out of JIS because it still failed after the refinements. Recall on the 43 injected contacts and changed facts of the included check types: 100.0%.
+
+| Check | Applicable | Passed |
+|---|---|---|
+| CV-closing | 2,134 | 83.4% |
+| CV-greeting | 2,134 | 75.8% |
+| CV-length | 2,134 | 99.1% |
+| FACT-amount | 94 | 100.0% |
+| FACT-duration | 809 | 100.0% |
+| FACT-email | 1,942 | 100.0% |
+| FACT-phone | 1,284 | 100.0% |
+| FACT-time | 1,924 | 100.0% |
+| FACT-url | 2,637 | 100.0% |
+| FMT-language | 2,134 | 100.0% |
+| FMT-placeholder | 2,134 | 100.0% |
+| HC1 | 122 | 35.2% |
+| HC2 | 550 | 32.2% |
+| HC3 | 2,134 | 100.0% |
+
+### Development scores
+
+Natural development emails (the stress rewrites are reported separately below):
+
+| Run | Configuration | Reviewed | Acceptable | Defect-free | QI | Overall | Factual accuracy | Precision | JIS | Conventions |
+|---|---|---|---|---|---|---|---|---|---|---|
+| dev | A-6L | 400/400 | 89.2% | 2.8% | 4.36 | 3.92 | 4.84 | 4.00 | 99.7% | 99.5% |
+| dev | D-6L | 399/400 | 90.8% | 5.8% | 4.42 | 3.97 | 4.92 | 4.17 | 94.1% | 81.8% |
+| dev | F-6L | 398/400 | 85.8% | 4.8% | 4.36 | 3.90 | 4.76 | 4.06 | 98.2% | 97.6% |
+| dev_b | A-4.1m | 200/200 | 78.5% | 0.0% | 4.19 | 3.78 | 4.68 | 3.85 | 95.4% | 99.2% |
+| dev_b | D-4.1m | 200/200 | 69.5% | 0.0% | 4.13 | 3.67 | 4.54 | 3.79 | 88.7% | 58.3% |
+| dev_b | D-6S | 200/200 | 89.5% | 17.0% | 4.46 | 4.04 | 4.96 | 4.24 | 92.5% | 59.3% |
+| pilot | A-4.1m | 20/20 | 90.0% | 0.0% | 4.25 | 3.90 | 4.75 | 3.95 | 93.7% | 98.3% |
+| pilot | A-5.4m | 20/20 | 80.0% | 0.0% | 4.17 | 3.80 | 4.55 | 3.95 | 93.4% | 81.7% |
+| pilot | A-6L | 20/20 | 100.0% | 0.0% | 4.42 | 4.00 | 4.95 | 4.00 | 99.4% | 98.3% |
+| pilot | A-6S | 20/20 | 100.0% | 10.0% | 4.58 | 4.10 | 4.85 | 4.35 | 100.0% | 71.7% |
+| pilot | D-4.1m | 20/20 | 50.0% | 0.0% | 4.04 | 3.50 | 4.50 | 3.75 | 83.3% | 61.7% |
+| pilot | D-5.4m | 20/20 | 90.0% | 0.0% | 4.29 | 3.90 | 4.90 | 4.05 | 85.8% | 81.7% |
+| pilot | D-6L | 20/20 | 95.0% | 5.0% | 4.46 | 4.00 | 4.95 | 4.15 | 94.4% | 81.7% |
+| pilot | D-6S | 20/20 | 70.0% | 15.0% | 4.29 | 3.80 | 4.95 | 4.00 | 89.6% | 70.0% |
+| pilot | D-6S-min | 20/20 | 85.0% | 20.0% | 4.49 | 4.05 | 5.00 | 4.25 | 89.6% | 83.3% |
+| pilot | D0-6L | 20/20 | 20.0% | 0.0% | 3.89 | 3.20 | 4.70 | 3.20 | 85.0% | 78.3% |
+| pilot | F-6L | 20/20 | 85.0% | 5.0% | 4.37 | 3.90 | 4.80 | 4.05 | 97.5% | 98.3% |
+
+Stress rewrites (aggressive tone, dev stress set):
+
+| Configuration | Reviewed | Acceptable | Defect-free | QI | Courtesy |
+|---|---|---|---|---|---|
+| A-6L | 39/39 | 84.6% | 0.0% | 4.26 | 4.18 |
+| D-6L | 39/39 | 92.3% | 0.0% | 4.37 | 4.21 |
+| F-6L | 39/39 | 82.1% | 2.6% | 4.32 | 4.08 |
+
+Error categories over the development runs: discourtesy 14, factual_error 50, format 12, hallucination 15, imprecise 1,239, missing_request 83, unprofessional 223, unsafe_promise 2, wrong_handling 1,304.
+
+### Endpoint decision
+
+The rule of section 1 takes the first of `acceptable` and `defect_free` whose D-6L rate on the natural development emails is at most 85%; if both are higher, QI is primary. D-6L reaches 90.8% acceptable and 5.8% defect-free responses (n = 400), so the **primary endpoint is `defect_free`**, with a non-inferiority margin of -5 percentage points. The secondary endpoints are acceptable and qi.
+
+### Budget and power decision
+
+For each primary contrast with dev-B data, the discordant share (or the standard deviation of the paired differences for QI) gives the test size needed for a 95% confidence-interval half-width of 4 percentage points (0.10 QI points):
+
+| Contrast | Paired dev-B emails | Discordant share | Required n |
+|---|---|---|---|
+| A-4.1m vs D-4.1m | 200 | 0.0% | 1 |
+| A-4.1m vs D-6S | 200 | 17.0% | 409 |
+| A-6L vs D-6L | 200 | 8.5% | 205 |
+| A-6L vs D-6S | 200 | 20.0% | 481 |
+
+The required size is n* = 481 emails. The projection uses the measured cost per email of every configuration, the measured cost per review of the selected reviewer (USD 0.00895) and of the secondary reviewer (USD 0.01712), the applicability-labelling cost (USD 0.00588 per email and layer), 3 layer iterations in Phase 6, the consistency study, the test reliability checks, the corrected-response sample, and two stated assumptions: USD 1.00 of reviser calls per iteration and USD 5.00 for the drafting of Phases 8–10. The expansion ladder applies while the projected total stays within 80% of each cap (OpenAI USD 20 in total; Anthropic USD 150 per month).
+
+**Decision:** test block 1 (261 emails, plus 55 stress emails), configurations D0-6L, D-4.1m, D-5.4m, D-6L, D-6S, A-4.1m, A-5.4m, A-6L, F-6L, with the reductions drop_D-6S-min. The block is smaller than n*: it is the largest block the budget allows, and the expected half-widths of the primary contrasts are A-4.1m vs D-4.1m 0.0%, A-4.1m vs D-6S 5.0%, A-6L vs D-6L 3.5%, A-6L vs D-6S 5.4%. Projected totals: OpenAI USD 15.13 (limit 16.00), Anthropic USD 114.81 this month (limit 120.00). The decision is written to `configs/experiments.yaml` and `results/phase05/budget_decision.json` and is not changed after test access.
+
+| Step of the ladder | Level | OpenAI total (USD) | Anthropic total (USD) | Fits |
+|---|---|---|---|---|
+| block | block 3 | 24.59 | 155.27 | no |
+| block | block 2 | 20.05 | 133.83 | no |
+| block | block 1 | 16.85 | 118.74 | no |
+| reduce | drop_D-6S-min | 15.13 | 114.81 | yes |
+
+## Validation
+
+| Test | Result |
+|---|---|
+| `test_checks_validation` | passed |
+| `test_cross_judge` | passed |
+| `test_decisions` | passed |
+| `test_endpoint_logic` | passed |
+| `test_length_bias` | passed |
+| `test_reliability` | passed |
+| `test_review_schema` | passed |
+| `test_rubric_independence` | passed |
+| `test_structure_bias` | passed |
+| `test_test_lock` | passed |
+
+`test_cross_judge`, `test_length_bias` and `test_structure_bias` report their values and do not block the gate. The gate status follows the reviewer's reliability: `pass` when every target is met, `degraded` otherwise.
+
+## Limitations and decisions
+
+- The reviewer is a model: its reliability is measured on development data (self-consistency, perturbations, corrections, a second model as cross-judge), not against human ratings. Every confirmatory result is reported next to the judge-independent score.
+- Primary and secondary reviewers belong to the same model family; agreement between them shows consistency, not independent validity.
+- The deterministic checks cover typed values, department routing, service-level times and requests for sensitive data; other factual statements are judged only by the reviewer.
+- The perturbations are written by a model and may be easier or harder to detect than natural errors.
 
 
 # 8. Layer revision loop
@@ -869,6 +1102,7 @@ The tests rebuild every prompt from the templates and inputs and follow every at
 - `applicability_refine_v1.md`
 - `applicability_v1.md`
 - `caching_probe_v1.md`
+- `check_verify_v1.md`
 - `classifier_refine_v1.md`
 - `classifier_v1.md`
 - `classifier_v2.md`
@@ -883,7 +1117,11 @@ The tests rebuild every prompt from the templates and inputs and follow every at
 - `layer_repair_v1.md`
 - `layer_trace_v1.md`
 - `layer_v1.md`
+- `perturb_v1.md`
 - `ping_v1.md`
+- `reviewer_correct_v1.md`
+- `reviewer_v1.md`
+- `reviewer_v2.md`
 - `situation_labels_v1.md`
 - `stress_check_v1.md`
 - `stress_check_v2.md`
@@ -909,14 +1147,18 @@ The tests rebuild every prompt from the templates and inputs and follow every at
 | 2 | pass |
 | 3 | degraded |
 | 4 | degraded |
+| 5 | pass |
 
 ## A.4 Model roles and usage
 
 | Provider | Role | Model | Calls | Input tokens | Output tokens | Cost (USD) |
 |---|---|---|---|---|---|---|
 | anthropic | bulk_label | claude-haiku-5-5 | 20527 | 16,798,619 | 1,386,785 | 0.5539 |
+| anthropic | reviewer | claude-haiku-5-5 | 620 | 17,527,905 | 1,221,856 | 0.4134 |
+| anthropic | reviewer | claude-sonnet-5-5 | 2216 | 62,466,161 | 3,138,024 | 19.8940 |
+| anthropic | reviewer_secondary | claude-opus-5-5 | 100 | 2,814,079 | 128,150 | 1.7118 |
 | anthropic | utility | claude-opus-5-5 | 1 | 284 | 18 | 0.0015 |
-| anthropic | utility | claude-sonnet-5-5 | 1773 | 8,472,588 | 965,925 | 11.3706 |
+| anthropic | utility | claude-sonnet-5-5 | 2023 | 14,699,586 | 1,066,768 | 12.4515 |
 | openai | classification | gpt-4.1-mini-2025-04-14 | 1098 | 3,399,788 | 110,927 | 0.7687 |
 | openai | classification | gpt-5.4-mini-2026-03-17 | 1098 | 3,610,749 | 122,588 | 1.0591 |
 | openai | classification | gpt-6-luna | 1098 | 3,610,749 | 132,407 | 0.0568 |

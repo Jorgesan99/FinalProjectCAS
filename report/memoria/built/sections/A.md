@@ -18,6 +18,7 @@
 - `applicability_refine_v1.md`
 - `applicability_v1.md`
 - `caching_probe_v1.md`
+- `check_verify_v1.md`
 - `classifier_refine_v1.md`
 - `classifier_v1.md`
 - `classifier_v2.md`
@@ -32,7 +33,11 @@
 - `layer_repair_v1.md`
 - `layer_trace_v1.md`
 - `layer_v1.md`
+- `perturb_v1.md`
 - `ping_v1.md`
+- `reviewer_correct_v1.md`
+- `reviewer_v1.md`
+- `reviewer_v2.md`
 - `situation_labels_v1.md`
 - `stress_check_v1.md`
 - `stress_check_v2.md`
@@ -58,14 +63,18 @@
 | 2 | pass |
 | 3 | degraded |
 | 4 | degraded |
+| 5 | pass |
 
 ## A.4 Model roles and usage
 
 | Provider | Role | Model | Calls | Input tokens | Output tokens | Cost (USD) |
 |---|---|---|---|---|---|---|
 | anthropic | bulk_label | claude-haiku-5-5 | 20527 | 16,798,619 | 1,386,785 | 0.5539 |
+| anthropic | reviewer | claude-haiku-5-5 | 620 | 17,527,905 | 1,221,856 | 0.4134 |
+| anthropic | reviewer | claude-sonnet-5-5 | 2216 | 62,466,161 | 3,138,024 | 19.8940 |
+| anthropic | reviewer_secondary | claude-opus-5-5 | 100 | 2,814,079 | 128,150 | 1.7118 |
 | anthropic | utility | claude-opus-5-5 | 1 | 284 | 18 | 0.0015 |
-| anthropic | utility | claude-sonnet-5-5 | 1773 | 8,472,588 | 965,925 | 11.3706 |
+| anthropic | utility | claude-sonnet-5-5 | 2023 | 14,699,586 | 1,066,768 | 12.4515 |
 | openai | classification | gpt-4.1-mini-2025-04-14 | 1098 | 3,399,788 | 110,927 | 0.7687 |
 | openai | classification | gpt-5.4-mini-2026-03-17 | 1098 | 3,610,749 | 122,588 | 1.0591 |
 | openai | classification | gpt-6-luna | 1098 | 3,610,749 | 132,407 | 0.0568 |

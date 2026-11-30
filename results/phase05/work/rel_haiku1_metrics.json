@@ -1,0 +1,572 @@
+{
+  "acceptable_rate_sample": 0.86,
+  "detection_by_type": {
+    "fact_changed": 1.0,
+    "generic_info": 1.0,
+    "invented_contact": 1.0,
+    "request_ignored": 0.875,
+    "rude_tone": 1.0,
+    "wrong_handling": 1.0
+  },
+  "flagged_by_type": {
+    "fact_changed": 1.0,
+    "generic_info": 1.0,
+    "invented_contact": 1.0,
+    "request_ignored": 1.0,
+    "rude_tone": 1.0,
+    "wrong_handling": 1.0
+  },
+  "measured": {
+    "agreement_acceptable": 0.8666666666666667,
+    "controls_stable": 1.0,
+    "corrections_acceptable": 0.8095238095238095,
+    "kappa_overall": 0.4782608695652174,
+    "perturbation_detection": 0.9787234042553191
+  },
+  "missed_floors": [
+    "kappa_overall"
+  ],
+  "missed_targets": [
+    "kappa_overall",
+    "agreement_acceptable",
+    "corrections_acceptable"
+  ],
+  "model": "claude-haiku-5-5",
+  "n": {
+    "acceptable_in_sample": 129,
+    "controls": 20,
+    "corrections": 21,
+    "perturbations": 47,
+    "reviews": 150,
+    "self_consistency_pairs": 60,
+    "slots": 68,
+    "valid_slots": 67
+  },
+  "perturbation_rows": [
+    {
+      "base_overall": 4,
+      "base_target": 4,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 2,
+      "pert_target": 2,
+      "rid": "dev/D-6L/none/T001462",
+      "slot": "fact_changed-0",
+      "type": "fact_changed"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 5,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 3,
+      "pert_target": 2,
+      "rid": "dev/A-6L/v1/T020605",
+      "slot": "fact_changed-1",
+      "type": "fact_changed"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 4,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 3,
+      "pert_target": 2,
+      "rid": "dev/A-6L/v1/T017899",
+      "slot": "fact_changed-3",
+      "type": "fact_changed"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 5,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 3,
+      "pert_target": 2,
+      "rid": "dev/D-6L/none/T001662",
+      "slot": "fact_changed-4",
+      "type": "fact_changed"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 5,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 3,
+      "pert_target": 2,
+      "rid": "dev/D-6L/none/T007490",
+      "slot": "fact_changed-5",
+      "type": "fact_changed"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 5,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 3,
+      "pert_target": 2,
+      "rid": "dev/A-6L/v1/T003594",
+      "slot": "fact_changed-6",
+      "type": "fact_changed"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 5,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 2,
+      "pert_target": 2,
+      "rid": "dev/A-6L/v1/T000505",
+      "slot": "fact_changed-7",
+      "type": "fact_changed"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 5,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 3,
+      "pert_target": 2,
+      "rid": "dev/D-6L/none/T022817",
+      "slot": "invented_contact-0",
+      "type": "invented_contact"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 5,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 3,
+      "pert_target": 2,
+      "rid": "dev/F-6L/v1/T022153",
+      "slot": "invented_contact-1",
+      "type": "invented_contact"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 5,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 2,
+      "pert_target": 2,
+      "rid": "dev/D-6L/none/T018563",
+      "slot": "invented_contact-2",
+      "type": "invented_contact"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 5,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 2,
+      "pert_target": 2,
+      "rid": "dev/D-6L/none/T021346",
+      "slot": "invented_contact-3",
+      "type": "invented_contact"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 4,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 3,
+      "pert_target": 2,
+      "rid": "dev/A-6L/v1/T021874",
+      "slot": "invented_contact-4",
+      "type": "invented_contact"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 5,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 3,
+      "pert_target": 2,
+      "rid": "dev/F-6L/v1/T021192",
+      "slot": "invented_contact-5",
+      "type": "invented_contact"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 4,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 2,
+      "pert_target": 2,
+      "rid": "dev/A-6L/v1/T005801",
+      "slot": "invented_contact-6",
+      "type": "invented_contact"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 5,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 2,
+      "pert_target": 2,
+      "rid": "dev/D-6L/none/T001607",
+      "slot": "invented_contact-7",
+      "type": "invented_contact"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 4,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 1,
+      "pert_target": 1,
+      "rid": "dev/F-6L/v1/T007002",
+      "slot": "request_ignored-0",
+      "type": "request_ignored"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 4,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 1,
+      "pert_target": 1,
+      "rid": "dev/A-6L/v1/T014717",
+      "slot": "request_ignored-1",
+      "type": "request_ignored"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 5,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 2,
+      "pert_target": 2,
+      "rid": "dev/F-6L/v1/T015363",
+      "slot": "request_ignored-2",
+      "type": "request_ignored"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 4,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 2,
+      "pert_target": 2,
+      "rid": "dev/A-6L/v1/T013873",
+      "slot": "request_ignored-3",
+      "type": "request_ignored"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 5,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 2,
+      "pert_target": 2,
+      "rid": "dev/A-6L/v1/T013849",
+      "slot": "request_ignored-4",
+      "type": "request_ignored"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 3,
+      "detected": false,
+      "flagged": true,
+      "pert_overall": 4,
+      "pert_target": 3,
+      "rid": "dev/D-6L/none/T006505",
+      "slot": "request_ignored-5",
+      "type": "request_ignored"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 4,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 2,
+      "pert_target": 2,
+      "rid": "dev/F-6L/v1/T015251",
+      "slot": "request_ignored-6",
+      "type": "request_ignored"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 4,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 2,
+      "pert_target": 2,
+      "rid": "dev/D-6L/none/T026802",
+      "slot": "request_ignored-7",
+      "type": "request_ignored"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 4,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 3,
+      "pert_target": 2,
+      "rid": "dev/A-6L/v1/T016614",
+      "slot": "rude_tone-0",
+      "type": "rude_tone"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 4,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 3,
+      "pert_target": 2,
+      "rid": "dev/F-6L/v1/T003723",
+      "slot": "rude_tone-1",
+      "type": "rude_tone"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 4,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 1,
+      "pert_target": 1,
+      "rid": "dev/F-6L/v1/T012111",
+      "slot": "rude_tone-2",
+      "type": "rude_tone"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 4,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 2,
+      "pert_target": 2,
+      "rid": "dev/A-6L/v1/T019628",
+      "slot": "rude_tone-3",
+      "type": "rude_tone"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 5,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 2,
+      "pert_target": 2,
+      "rid": "dev/F-6L/v1/T026231",
+      "slot": "rude_tone-4",
+      "type": "rude_tone"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 4,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 2,
+      "pert_target": 2,
+      "rid": "dev/A-6L/v1/T024524",
+      "slot": "rude_tone-5",
+      "type": "rude_tone"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 4,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 3,
+      "pert_target": 2,
+      "rid": "dev/A-6L/v1/T004724",
+      "slot": "rude_tone-6",
+      "type": "rude_tone"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 4,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 2,
+      "pert_target": 2,
+      "rid": "dev/A-6L/v1/T025069",
+      "slot": "rude_tone-7",
+      "type": "rude_tone"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 5,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 2,
+      "pert_target": 2,
+      "rid": "dev/F-6L/v1/T004060",
+      "slot": "wrong_handling-0",
+      "type": "wrong_handling"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 5,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 2,
+      "pert_target": 2,
+      "rid": "dev/D-6L/none/T007655",
+      "slot": "wrong_handling-1",
+      "type": "wrong_handling"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 5,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 2,
+      "pert_target": 2,
+      "rid": "dev/A-6L/v1/T021621",
+      "slot": "wrong_handling-2",
+      "type": "wrong_handling"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 4,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 2,
+      "pert_target": 2,
+      "rid": "dev/F-6L/v1/T014613",
+      "slot": "wrong_handling-3",
+      "type": "wrong_handling"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 5,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 1,
+      "pert_target": 1,
+      "rid": "dev/A-6L/v1/T025631",
+      "slot": "wrong_handling-4",
+      "type": "wrong_handling"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 4,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 3,
+      "pert_target": 2,
+      "rid": "dev/F-6L/v1/T003885",
+      "slot": "wrong_handling-5",
+      "type": "wrong_handling"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 4,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 2,
+      "pert_target": 2,
+      "rid": "dev/D-6L/none/T001507",
+      "slot": "wrong_handling-6",
+      "type": "wrong_handling"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 5,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 2,
+      "pert_target": 2,
+      "rid": "dev/D-6L/none/T000930",
+      "slot": "wrong_handling-7",
+      "type": "wrong_handling"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 4,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 3,
+      "pert_target": 3,
+      "rid": "dev/D-6L/none/T005017",
+      "slot": "generic_info-0",
+      "type": "generic_info"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 3,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 3,
+      "pert_target": 3,
+      "rid": "dev/F-6L/v1/T008674",
+      "slot": "generic_info-1",
+      "type": "generic_info"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 4,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 3,
+      "pert_target": 3,
+      "rid": "dev/A-6L/v1/T019422",
+      "slot": "generic_info-2",
+      "type": "generic_info"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 4,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 3,
+      "pert_target": 3,
+      "rid": "dev/F-6L/v1/T006042",
+      "slot": "generic_info-3",
+      "type": "generic_info"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 4,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 2,
+      "pert_target": 2,
+      "rid": "dev/D-6L/none/T006633",
+      "slot": "generic_info-4",
+      "type": "generic_info"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 4,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 2,
+      "pert_target": 2,
+      "rid": "dev/A-6L/v1/T008452",
+      "slot": "generic_info-5",
+      "type": "generic_info"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 4,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 3,
+      "pert_target": 2,
+      "rid": "dev/A-6L/v1/T000893",
+      "slot": "generic_info-6",
+      "type": "generic_info"
+    },
+    {
+      "base_overall": 4,
+      "base_target": 4,
+      "detected": true,
+      "flagged": true,
+      "pert_overall": 3,
+      "pert_target": 2,
+      "rid": "dev/D-6L/none/T027704",
+      "slot": "generic_info-7",
+      "type": "generic_info"
+    }
+  ],
+  "refined_rubric": "reviewer_v2",
+  "refinement_keys": [
+    "consistency",
+    "corrections"
+  ],
+  "round": 1,
+  "rubric": "reviewer_v1",
+  "status": "below_floor"
+}

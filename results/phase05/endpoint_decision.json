@@ -1,0 +1,16 @@
+{
+  "margin": -0.05,
+  "margin_unit": "proportion",
+  "primary": "defect_free",
+  "rates": {
+    "acceptable": 0.9075,
+    "defect_free": 0.0575,
+    "n": 400,
+    "qi_mean": 4.423141186299081
+  },
+  "secondary": [
+    "acceptable",
+    "qi"
+  ],
+  "threshold": 0.85
+}

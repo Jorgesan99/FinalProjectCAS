@@ -31,7 +31,7 @@ llm:
     ping: 256
     classifier: 600
     generator: 1200
-    reviewer: 2500
+    reviewer: 4000
     utility: 8000
 
 probe:
@@ -113,7 +113,15 @@ reduction_ladders:
 
 expansion_ladder: [smallest_block_with_n_star, A-6S, next_blocks_up_to_4]
 
-test: null                            # written by the Phase 5 budget and power decision
+test:                                 # written by the Phase 5 budget and power decision
+  block: 1
+  emails: 261
+  stress_emails: 55
+  expansion: []
+  reductions_openai: [drop_D-6S-min]
+  reductions_anthropic: []
+  n_star: 481
+  decision: results/phase05/budget_decision.json
 
 classification:
   effort: {"6S": default}             # GPT-6 Sol classifies at its default effort; the small models at their role effort
@@ -154,3 +162,19 @@ generation:
     dev: [D-6L, A-6L, F-6L]           # every dev email and the dev stress set, layer v1
     dev_b: [D-6S, D-4.1m, A-4.1m]     # natural dev-B emails (calibration runs for the power decision)
   expected_output_tokens: {minimum: 600, default: 3000}   # used only by the cost projection of the plan step
+
+review:
+  reliability_configs: [D-6L, A-6L, F-6L]   # dev-A responses reviewed by each reviewer candidate
+  reliability_per_config: 50
+  self_consistency: 60                # responses reviewed again as real calls (sample_index = 1)
+  perturbations_per_type: 8           # six defect types
+  controls: 20                        # neutral rewrites (unperturbed controls)
+  corrections_max: 40                 # corrected responses reviewed again by the candidate
+  cross_judge: 100                    # responses scored by the secondary reviewer, stratified by configuration
+  checks_fp_sample: 60                # dev responses whose flagged values are re-checked by the utility model
+  perturb_cap: 3000                   # output caps of the perturbation and check-verification calls
+  verify_cap: 2000
+  length_words: [60, 350]             # company-convention length range of a reply
+  budget_assumptions:
+    reviser_per_iteration_usd: 1.0    # reviser and traceability calls per layer iteration (Phase 6)
+    drafting_usd: 5.0                 # findings, report and presentation drafts (Phases 8-10)

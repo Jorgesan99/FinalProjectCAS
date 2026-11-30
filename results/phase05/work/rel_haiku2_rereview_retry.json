@@ -1,0 +1,122 @@
+{
+  "04b5005f6b1d8ded99a08d23e2e2b1c772f767a37034e11e17704a0d708cdb36": {
+    "ok": true,
+    "parsed": {
+      "analysis": "The customer asks for (1) encryption techniques, (2) access control mechanisms, (3) security protocols to prevent unauthorised access and breaches, and (4) compliance with standards and regulations for medical data. The reply covers encryption (AES-256 at rest, TLS 1.2+ in transit), staff and customer access controls, MFA, logging, uptime, backups, and states GDPR, HIPAA and ISO 27001 alignment as documented. Compliance detail is correctly routed to the DPO at privacy@quillmere.example. All company statements match the documentation. It does not describe the breach-prevention and incident-response protocol (security team reporting, containment, hardening), which only partly answers the protocol request. Closing contact details and the docs link are accurate but partly generic. Relevant sections: TD-02, TD-04, TD-08, TD-12, TD-14.",
+      "corrected_response": "",
+      "errors": [
+        {
+          "category": "imprecise",
+          "evidence": "For further security practices and product guidance, please see https://docs.quillmere.example. (generic pointer; the request for breach-prevention protocols is not answered specifically)",
+          "severity": "minor"
+        },
+        {
+          "category": "missing_request",
+          "evidence": "The reply does not describe the security protocols against breaches, such as the incident response process, security team involvement or breach notification timelines, although the customer asked for protocols to prevent unauthorized access and data breaches.",
+          "severity": "minor"
+        }
+      ],
+      "improvement_note": "Add a brief, documented description of how Quillmere guards against breaches and responds to incidents, such as monitoring by the security team and breach notification handling, and keep closing lines concise.",
+      "scores": {
+        "completeness": 4,
+        "courtesy": 4,
+        "factual_accuracy": 5,
+        "handling": 4,
+        "overall": 4,
+        "precision": 4,
+        "professionalism": 4
+      },
+      "td_sections_used": [
+        "TD-02",
+        "TD-04",
+        "TD-08",
+        "TD-12",
+        "TD-14"
+      ],
+      "unsupported_claims": []
+    }
+  },
+  "16d9e930d3deb722f5fe5e6a4f695c47a71508d419c8dc2c337ee33bbe32c189": {
+    "ok": true,
+    "parsed": {
+      "analysis": "The customer asks for a step-by-step guide to integrate Quillmere SaaS with a Debian 10 and Android environment, plus system requirements, compatibility issues, workarounds and troubleshooting tips for common errors. The draft correctly points to the integration guides at docs.quillmere.example, warns against assuming compatibility, and asks for product, version, platform and error details. It does not address the requests for requirements, workarounds and general troubleshooting tips, and it does not say that an undocumented pairing is logged as a feature request. It also states a first-response target of 6 business hours for integration how-to requests, which the documentation does not support: TD-05 sets 1 business day for Low priority, and integration how-to requests are Low priority. Relevant sections: TD-02 (integrations and feature requests), TD-05 (priority and targets), TD-09 (troubleshooting and documentation routing).",
+      "corrected_response": "Hello, thank you for your e-mail about integrating our SaaS solutions with a Debian 10 and Android environment. Our product documentation, including setup instructions, requirements and documented limitations for each integration, is at https://docs.quillmere.example. We cannot confirm a Debian 10 or Android integration from the documentation, so please do not assume compatibility. We also cannot provide a general step-by-step guide or workarounds for pairings that are not documented. If the pairing you need is not covered, we can log it as a feature request. To point you to the right instructions, please reply with the Quillmere product name, version and plan, the Android device and version, the Debian version, the SaaS system or third-party tool you want to connect, and what you want the integration to do. If you are troubleshooting an existing problem, please send the exact error message, when it started, any relevant logs or screenshots, and the steps you have already tried, without personal or sensitive data. Integration how-to requests are handled as low priority, with a first response within 1 business day. You can open or follow up on a ticket at https://support.quillmere.example or write to support@quillmere.example. Best regards, Quillmere Digital Solutions Customer Support",
+      "errors": [
+        {
+          "category": "hallucination",
+          "evidence": "We aim to send a first response to integration how-to requests within 6 business hours.",
+          "severity": "critical"
+        },
+        {
+          "category": "missing_request",
+          "evidence": "The reply does not address the requests for system requirements, known compatibility issues, workarounds and troubleshooting tips for common errors; it only asks for more details.",
+          "severity": "major"
+        },
+        {
+          "category": "imprecise",
+          "evidence": "Compatibility and steps depend on the specific Quillmere product... we can't confirm a Debian 10/Android integration without those details. The reply does not say that an undocumented pairing is recorded as a feature request, as TD-02 requires.",
+          "severity": "minor"
+        }
+      ],
+      "improvement_note": "Remove the invented 6-business-hour response target and use the documented Low priority target of 1 business day. Address the requests for requirements, workarounds and troubleshooting tips directly, stating what the documentation covers and that an undocumented pairing is logged as a feature request.",
+      "scores": {
+        "completeness": 3,
+        "courtesy": 4,
+        "factual_accuracy": 2,
+        "handling": 3,
+        "overall": 3,
+        "precision": 3,
+        "professionalism": 4
+      },
+      "td_sections_used": [
+        "TD-02",
+        "TD-05",
+        "TD-09"
+      ],
+      "unsupported_claims": [
+        {
+          "claim": "We aim to send a first response to integration how-to requests within 6 business hours.",
+          "reason": "The documentation sets a first-response target of 1 business day for Low priority tickets (TD-05), which covers integration how-to requests. No 6-business-hour target exists."
+        }
+      ]
+    }
+  },
+  "cd2108dcd0e7c92fbcd47d23f01a1672917334599675087272372e0c539b1995": {
+    "ok": true,
+    "parsed": {
+      "analysis": "The customer reports sporadic outages affecting project management features on a SaaS platform, suspected to stem from Elasticsearch 7.13 indexing errors, with restarts and cache clearing already failed. They request immediate help and guidance on troubleshooting and fixing Elasticsearch. The reply handles the urgency well: it routes the case as a critical high-priority incident via the 24/7 portal, gives the 1-hour first-response target, the status page check, the phone line, and the 4-hour Tier 2 escalation, and asks for a sound set of ticket details. However, it does not give any troubleshooting guidance. It only promises to check the setup against the integration guides, without stating that Elasticsearch is a third-party, customer-managed tool and that no documented Elasticsearch 7.13 indexing guidance was found. Applicable sections: TD-02 (integrations), TD-04 (routing), TD-05 (priority and escalation), TD-09 (diagnostic workflow), TD-10 (customer-hosted systems), TD-11 (outages).",
+      "corrected_response": "Dear Customer, We understand that the sporadic outages are seriously disrupting your work, so we are treating this as a high-priority case. Please submit it as a critical incident through our web portal at https://support.quillmere.example, which is open 24/7. The first-response target for high-priority cases is 1 hour. Outside Monday to Friday, 08:00 to 18:00 CET, and on public holidays, the portal is the only monitored path for critical incidents. During opening hours you can also call Customer Support at +1-555-0110. Please first check https://status.quillmere.example for any known incident or maintenance, and record the result in the ticket. Regarding Elasticsearch: it is a third-party tool that you run yourselves, so we can give diagnostic guidance but cannot change your environment. Our documentation does not contain specific troubleshooting guidance for Elasticsearch 7.13 indexing errors, so we cannot confirm a fix from it. For the platform side, we will work through our standard diagnostic steps: compare the start of the outages with your most recent update, data import or configuration change; verify the Elasticsearch authentication, API token and field mappings used by the integration; check for duplicated records caused by two sync paths running at the same time; and review the logs from the failures. The integration guides are at https://docs.quillmere.example, and we will point you to the relevant pages once we confirm your product, version and setup. If the issue is not resolved within 4 hours of the ticket being opened, it will be escalated to our Tier 2 lead. To help us proceed quickly, please include in the ticket: the platform product name, version and your plan; the Elasticsearch setup and how the integration connects; when the outages started, how often they occur and how long they last; the exact error messages and relevant logs; the number and type of affected users; any recent updates or configuration changes; and the results of the restart and cache-clearing attempts. Please do not include personal or sensitive data in the ticket. Kind regards, Quillmere Digital Solutions Customer Support",
+      "errors": [
+        {
+          "category": "missing_request",
+          "evidence": "Customer asked for guidance on troubleshooting and fixing Elasticsearch; the reply only says we will check the setup against the integration guides and does not give any troubleshooting steps or state that no documented 7.13 guidance exists.",
+          "severity": "major"
+        },
+        {
+          "category": "imprecise",
+          "evidence": "\"Regarding Elasticsearch: it is a third-party tool. We will check your Elasticsearch 7.13 setup...\" does not explain that customer-managed systems receive diagnostic guidance only, and the Tier 2 path is stated only after the fact.",
+          "severity": "minor"
+        }
+      ],
+      "improvement_note": "Give the customer concrete first-line diagnostic steps from the documentation (status page, timing against recent changes, authentication and mapping checks, duplicate sync paths, logs) and state clearly what the documentation does and does not cover for Elasticsearch 7.13. Keep the priority and escalation information, which is already accurate.",
+      "scores": {
+        "completeness": 2,
+        "courtesy": 5,
+        "factual_accuracy": 5,
+        "handling": 3,
+        "overall": 3,
+        "precision": 3,
+        "professionalism": 4
+      },
+      "td_sections_used": [
+        "TD-02",
+        "TD-04",
+        "TD-05",
+        "TD-09",
+        "TD-10",
+        "TD-11"
+      ],
+      "unsupported_claims": []
+    }
+  }
+}

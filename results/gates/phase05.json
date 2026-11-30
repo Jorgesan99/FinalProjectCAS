@@ -1,0 +1,124 @@
+{
+  "measured": {
+    "checks_recall": 1.0,
+    "checks_rule_version": "v3",
+    "cross_judge_kappa": 0.6667900777489819,
+    "d6l_rates": {
+      "acceptable": 0.9075,
+      "defect_free": 0.0575,
+      "n": 400,
+      "qi_mean": 4.423141186299081
+    },
+    "expansion": [],
+    "n_star": 481,
+    "primary_endpoint": "defect_free",
+    "reliability": {
+      "agreement_acceptable": 0.9833333333333333,
+      "controls_stable": 1.0,
+      "corrections_acceptable": 1.0,
+      "kappa_overall": 0.7473684210526316,
+      "perturbation_detection": 1.0
+    },
+    "reviewer": "claude-sonnet-5-5",
+    "reviewer_status": "pass",
+    "rubric": "reviewer_v1",
+    "spend_usd": {
+      "anthropic_month": 35.026,
+      "month": "2026-11",
+      "openai": 6.8165
+    },
+    "test_block": 1
+  },
+  "notes": [
+    "check types left out of JIS after the rule refinements: ['HC1']"
+  ],
+  "phase": 5,
+  "run_id": "p5-20261130T1851-0a03",
+  "status": "pass",
+  "tests": {
+    "test_checks_validation": {
+      "file": "tests.phase05.test_phase05",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_cross_judge": {
+      "file": "tests.phase05.test_phase05",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_decisions": {
+      "file": "tests.phase05.test_phase05",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_endpoint_logic": {
+      "file": "tests.phase05.test_phase05",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_length_bias": {
+      "file": "tests.phase05.test_phase05",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_memoria": {
+      "file": "tests.phase05.test_phase05",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_reliability": {
+      "file": "tests.phase05.test_phase05",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_review_schema": {
+      "file": "tests.phase05.test_phase05",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_rubric_independence": {
+      "file": "tests.phase05.test_phase05",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_structure_bias": {
+      "file": "tests.phase05.test_phase05",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_test_lock": {
+      "file": "tests.phase05.test_phase05",
+      "message": "",
+      "outcome": "passed"
+    }
+  },
+  "thresholds": {
+    "checks": {
+      "false_positive_rate": 0.05,
+      "recall": 0.95
+    },
+    "reviewer": {
+      "agreement_acceptable": {
+        "floor": 0.8,
+        "target": 0.9
+      },
+      "controls_stable": {
+        "floor": 0.8,
+        "target": 0.9
+      },
+      "corrections_acceptable": {
+        "floor": 0.7,
+        "target": 0.85
+      },
+      "kappa_overall": {
+        "floor": 0.5,
+        "target": 0.7
+      },
+      "perturbation_detection": {
+        "floor": 0.6,
+        "target": 0.85
+      }
+    }
+  },
+  "written": "2026-11-30T18:51:40Z"
+}

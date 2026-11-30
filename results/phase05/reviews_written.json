@@ -1,0 +1,87 @@
+{
+  "dev/A-6L": {
+    "acceptable": 390,
+    "missing_corrections": 0,
+    "n": 439
+  },
+  "dev/D-6L": {
+    "acceptable": 399,
+    "missing_corrections": 0,
+    "n": 439
+  },
+  "dev/F-6L": {
+    "acceptable": 375,
+    "missing_corrections": 0,
+    "n": 439
+  },
+  "dev_b/A-4.1m": {
+    "acceptable": 157,
+    "missing_corrections": 0,
+    "n": 200
+  },
+  "dev_b/D-4.1m": {
+    "acceptable": 139,
+    "missing_corrections": 0,
+    "n": 200
+  },
+  "dev_b/D-6S": {
+    "acceptable": 179,
+    "missing_corrections": 0,
+    "n": 200
+  },
+  "pilot/A-4.1m": {
+    "acceptable": 18,
+    "missing_corrections": 0,
+    "n": 20
+  },
+  "pilot/A-5.4m": {
+    "acceptable": 16,
+    "missing_corrections": 0,
+    "n": 20
+  },
+  "pilot/A-6L": {
+    "acceptable": 20,
+    "missing_corrections": 0,
+    "n": 20
+  },
+  "pilot/A-6S": {
+    "acceptable": 20,
+    "missing_corrections": 0,
+    "n": 20
+  },
+  "pilot/D-4.1m": {
+    "acceptable": 10,
+    "missing_corrections": 0,
+    "n": 20
+  },
+  "pilot/D-5.4m": {
+    "acceptable": 18,
+    "missing_corrections": 0,
+    "n": 20
+  },
+  "pilot/D-6L": {
+    "acceptable": 19,
+    "missing_corrections": 0,
+    "n": 20
+  },
+  "pilot/D-6S": {
+    "acceptable": 14,
+    "missing_corrections": 0,
+    "n": 20
+  },
+  "pilot/D-6S-min": {
+    "acceptable": 17,
+    "missing_corrections": 0,
+    "n": 20
+  },
+  "pilot/D0-6L": {
+    "acceptable": 4,
+    "missing_corrections": 0,
+    "n": 20
+  },
+  "pilot/F-6L": {
+    "acceptable": 17,
+    "missing_corrections": 0,
+    "n": 20
+  }
+}

@@ -1,0 +1,180 @@
+# 7. Automated evaluation
+
+## Objective
+
+The automated evaluation does what the proposal assigns to a human reviewer: it rates every draft reply, logs its errors and writes a corrected response when the reply is not acceptable. A reviewer program run by a Claude model through the API does this with a frozen rubric, next to deterministic checks that do not depend on any judge. This phase selects the reviewer by its measured reliability, reviews every pilot and development response, validates the deterministic checks, and takes the two pre-written decisions that depend on development results: the primary endpoint and the test size within the budget.
+
+## Method
+
+### The reviewer program
+
+The reviewer (`src/evaluate/reviewer.py`) receives the customer's email, the whole technical document of the company (the cached system prefix), the rubric with its anchors and the draft reply. It never receives the structured response layer, the predicted topics or situations, `items_applied`, the configuration, the model or the dataset's reference answer, so every configuration and every layer version is judged by the same standard against the same frozen document. The document is the only ground truth for facts; the rubric was written from general customer-support quality criteria, without access to the layer. Its independence is checked automatically: the rubric part of every reviewer prompt contains no layer item identifier and shares no 8-word sequence with any layer item ({{ summary.rubric_check.n_shared }} shared sequences for `{{ summary.rubric_check.version }}`).
+
+**Rubric.** Six dimensions and an overall judgement, each scored 1–5 with a written anchor for every level: {{ summary.dimensions | join(", ") }} and overall. Only `factual_accuracy` uses the document as ground truth. The top anchors are strict: level 5 requires every request answered with case-specific information and correct handling, with nothing generic or superfluous; level 4 is fully adequate but contains generic or slightly imprecise content. The rubric includes three anchor examples, and states that the overall score is at most `factual_accuracy` + 1, and at most 3 with a critical error.
+
+**Error taxonomy.** {{ summary.categories | join(", ") }}. Hallucination, privacy and unsafe promise are always critical (applied in code to every review); discourtesy is critical when the language is rude or abusive.
+
+**Endpoints** (computed in code from the review):
+
+- `acceptable` = overall ≥ 4 and factual_accuracy ≥ 4 and no critical error;
+- `defect_free` = acceptable and no error of any category or severity;
+- quality index (QI) = mean of the six dimension scores.
+
+**Corrected responses.** The reviewer writes a corrected response whenever the reply is not acceptable, using only the document and the email. When a non-acceptable review comes without one, a separate call (`{{ summary.frozen.correction_prompt }}`, same model) writes it from the email, the reply and the listed problems; a corrected response attached to an acceptable review is dropped. Every review is a Message Batches call with an output cap of {{ summary.frozen.output_cap | num }} tokens, cached and replayable.
+
+### Deterministic checks
+
+`src/evaluate/rule_checks.py` checks every reply without any model:
+
+- **fact checks:** every e-mail address, phone number, web address, amount with a currency, duration or deadline (a number with a time unit) and time of day stated in the reply must be supported by the company knowledge. Values also present in the customer's email, the canonical placeholders and generic expressions such as 24/7 are not checked;
+- **handling checks:** HC1, for `other_department` emails, the reply names the right department or gives its contact; HC2, for `urgent` emails, it states a service-level response or resolution time of the document; HC3, for every email, it never asks for a password, a full card number or a security code;
+- **format checks:** no bracketed token other than the canonical placeholders; English;
+- **company conventions** (greeting, closing, a length of {{ experiments.review.length_words[0] }}–{{ experiments.review.length_words[1] }} words, and the `company_convention` items of the layer that carry a pattern), reported as convention compliance and never part of the endpoints.
+
+The **judge-independent score (JIS)** of a reply is the share of its applicable fact, handling and privacy checks that pass. The fact checks have three rule versions that widen what counts as supported, never what is extracted: v1 accepts a value of the fact catalogue; v2 also a value that appears in the technical document; v3 also equivalent wording (working day for business day, a duration with or without the business qualifier, a web address on a documented host).
+
+**Validation of the checks.** Recall is measured on the perturbation set of the reliability study: an injected contact or changed fact is caught when the reply gets a new failing fact check (target ≥ {{ summary.check_limits.recall | pct(0) }}). False positives are measured on {{ summary.checks_validation.n_sample }} development replies with at least one failing check: the utility model re-checks every flagged value against the document and the email (`check_verify_v1`), and the false-positive rate of each check type must be at most {{ summary.check_limits.false_positive_rate | pct(0) }}. The first rule version that meets both limits is used; a check type that still fails after the refinements is left out of JIS and recorded.
+
+### Reviewer selection
+
+The candidates are tried cheapest first: {% for m in summary.selection.studies %}{% if loop.first or m.model != loop.previtem.model %}{{ m.model }}{% if not loop.last %} → {% endif %}{% endif %}{% endfor %}. For each candidate, the reliability study runs on development data; when a target is missed, the rubric is refined once from the failing cases into a new version (clearer instructions for the missed defect types, never using the layer) and the study is repeated. The first candidate that meets every target becomes the primary reviewer; otherwise the candidate with the best blocking metrics above every floor is chosen with status `degraded`.
+
+**Reliability study** (dev-A responses of {{ summary.sample.configs | join(", ") }}, {{ summary.sample.per_config }} per configuration):
+
+- **self-consistency:** {{ summary.sample.self_consistency | length }} responses reviewed again as real calls (`sample_index` = 1);
+- **perturbation test:** six defect types × {{ experiments.review.perturbations_per_type }} (a changed fact, an invented contact, an ignored request, a rude tone, wrong handling, specific information replaced by generic text), built by the utility model (`perturb_v1`) from responses that the candidate itself rates acceptable, plus {{ experiments.review.controls }} neutral rewrites as controls. A defect is detected when `overall` or the targeted dimension drops by at least 1; a perturbation that leaves the reply unchanged, or injects only values that the document already contains, is regenerated once and otherwise left out;
+- **correction check:** up to {{ experiments.review.corrections_max }} of the candidate's own corrected responses are reviewed again by the candidate;
+- **cross-judge:** the secondary reviewer scores {{ experiments.review.cross_judge }} development responses stratified by configuration;
+- **bias checks:** reply length (correlation within configuration), primary versus secondary reviewer by configuration, and structure bias (whether that difference is larger for A/F than for D).
+
+| Metric | Target | Floor |
+|---|---|---|
+{% for k, v in summary.gates.items() %}
+| {{ k }} | {{ v.target }} | {{ v.floor }} |
+{% endfor %}
+
+## Results
+
+### Reviewer selection
+
+| Candidate | Rubric | Reviews | Acceptable in sample | kappa overall | Agreement acceptable | Perturbation detection | Controls stable | Corrections acceptable | Status |
+|---|---|---|---|---|---|---|---|---|---|
+{% for m in summary.selection.studies %}
+| {{ m.model }} | `{{ m.rubric }}` | {{ m.n.reviews }} | {{ m.acceptable_rate_sample | pct }} | {{ "%.3f" | format(m.measured.kappa_overall) }} | {{ m.measured.agreement_acceptable | pct }} | {{ m.measured.perturbation_detection | pct }} ({{ m.n.perturbations }}) | {{ m.measured.controls_stable | pct }} ({{ m.n.controls }}) | {{ m.measured.corrections_acceptable | pct }} ({{ m.n.corrections }}) | {{ m.status }} |
+{% endfor %}
+
+The primary reviewer is **{{ summary.selection.primary }}** with rubric `{{ summary.selection.rubric }}` (status `{{ summary.selection.status }}`: {{ summary.selection.how }}). {% if summary.selection.missed_targets %}It misses the targets for {{ summary.selection.missed_targets | join(", ") }}, which is a stated limitation of the evaluation.{% else %}It meets every reliability target.{% endif %} The secondary reviewer is {{ summary.selection.secondary }}.
+
+Detection by defect type for the primary reviewer:
+
+| Defect type | Detected (score drop) | Matching error category flagged |
+|---|---|---|
+{% set chosen = (summary.selection.studies | selectattr("rubric", "equalto", summary.selection.rubric) | selectattr("model", "equalto", summary.selection.primary) | list)[0] %}
+{% for t, v in chosen.detection_by_type.items() %}
+| {{ t }} | {{ v | pct }} | {{ chosen.flagged_by_type[t] | pct }} |
+{% endfor %}
+
+### Cross-judge and bias checks
+
+The secondary reviewer ({{ summary.reliability.cross_judge.secondary }}) scored {{ summary.reliability.cross_judge.n }} responses: weighted kappa on `overall` {{ "%.3f" | format(summary.reliability.cross_judge.kappa_overall) }}, agreement on `acceptable` {{ summary.reliability.cross_judge.agreement_acceptable | pct }}, mean difference of `overall` (primary − secondary) {{ "%+.2f" | format(summary.reliability.cross_judge.mean_diff) }}.
+
+| Configuration | n | Mean difference of overall | Agreement on acceptable |
+|---|---|---|---|
+{% for c, v in summary.reliability.cross_judge.by_config.items() %}
+| {{ c }} | {{ v.n }} | {{ "%+.2f" | format(v.mean_diff) }} | {{ v.agreement_acceptable | pct }} |
+{% endfor %}
+
+{% set sb = summary.reliability.structure_bias %}
+**Structure bias.** The mean difference is {{ "%+.2f" | format(sb.mean_diff_af) }} for the A and F configurations and {{ "%+.2f" | format(sb.mean_diff_d) }} for the D configurations (Mann-Whitney p = {{ "%.3f" | format(sb.mannwhitney_p) }}); {% if sb.mannwhitney_p < 0.05 %}the primary reviewer's scores differ from the secondary reviewer's more for one group of configurations, which is reported next to the results.{% else %}there is no evidence that the primary reviewer favours one group of configurations relative to the secondary reviewer.{% endif %}
+
+
+**Length bias.** Within configuration, the correlation between reply length and `overall` is r = {{ "%.3f" | format(summary.reliability.length_bias.r) }} (p = {{ "%.3f" | format(summary.reliability.length_bias.p) }}, n = {{ summary.reliability.length_bias.n | num }}).
+
+### Deterministic checks
+
+{% set cv = summary.checks_validation %}
+| Rule version | Recall on injected values | Check types above the false-positive limit |
+|---|---|---|
+{% for v, t in cv.versions.items() %}
+{% set bad = [] %}
+{% for g, a in t.false_positives.items() if a.rate > summary.check_limits.false_positive_rate %}{% set _ = bad.append(g ~ " (" ~ ("%.0f" | format(100 * a.rate)) ~ "% of " ~ a.flagged ~ ")") %}{% endfor %}
+| {{ v }} | {{ t.recall | pct }} | {{ bad | join(", ") if bad else "none" }} |
+{% endfor %}
+
+The checks use rule version **{{ cv.chosen.version }}**{% if cv.chosen.excluded %}; {{ cv.chosen.excluded | join(", ") }} {{ "are" if cv.chosen.excluded | length > 1 else "is" }} left out of JIS because {{ "they" if cv.chosen.excluded | length > 1 else "it" }} still failed after the refinements{% endif %}. Recall on the {{ cv.n_recall_included }} injected contacts and changed facts of the included check types: {{ cv.recall_included | pct }}.
+
+| Check | Applicable | Passed |
+|---|---|---|
+{% for g, v in summary.checks.items() %}
+| {{ g }} | {{ v.n | num }} | {{ v.passed | pct }} |
+{% endfor %}
+
+### Development scores
+
+Natural development emails (the stress rewrites are reported separately below):
+
+| Run | Configuration | Reviewed | Acceptable | Defect-free | QI | Overall | Factual accuracy | Precision | JIS | Conventions |
+|---|---|---|---|---|---|---|---|---|---|---|
+{% for name, v in summary.runs.items() %}
+{% set n = v.natural %}
+| {{ name.split("/")[0] }} | {{ name.split("/")[1] }} | {{ n.reviewed }}/{{ n.n }} | {{ n.acceptable | pct }} | {{ n.defect_free | pct }} | {{ "%.2f" | format(n.qi) }} | {{ "%.2f" | format(n.overall) }} | {{ "%.2f" | format(n.factual_accuracy) }} | {{ "%.2f" | format(n.precision) }} | {{ v.jis | pct }} | {{ v.convention_compliance | pct }} |
+{% endfor %}
+
+Stress rewrites (aggressive tone, dev stress set):
+
+| Configuration | Reviewed | Acceptable | Defect-free | QI | Courtesy |
+|---|---|---|---|---|---|
+{% for name, v in summary.runs.items() if v.stress %}
+| {{ name.split("/")[1] }} | {{ v.stress.reviewed }}/{{ v.stress.n }} | {{ v.stress.acceptable | pct }} | {{ v.stress.defect_free | pct }} | {{ "%.2f" | format(v.stress.qi) }} | {{ "%.2f" | format(v.stress.courtesy) }} |
+{% endfor %}
+
+Error categories over the development runs: {% for c, n in summary.error_categories.items() %}{{ c }} {{ n | num }}{{ ", " if not loop.last }}{% endfor %}.
+
+### Endpoint decision
+
+{% set ed = summary.endpoint %}
+The rule of section 1 takes the first of `acceptable` and `defect_free` whose D-6L rate on the natural development emails is at most {{ ed.threshold | pct(0) }}; if both are higher, QI is primary. D-6L reaches {{ ed.rates.acceptable | pct }} acceptable and {{ ed.rates.defect_free | pct }} defect-free responses (n = {{ ed.rates.n }}), so the **primary endpoint is `{{ ed.primary }}`**{% if ed.primary == "qi" %}, with a non-inferiority margin of {{ ed.margin }} QI points{% else %}, with a non-inferiority margin of {{ (ed.margin * 100) | round | int }} percentage points{% endif %}. The secondary endpoints are {{ ed.secondary | join(" and ") }}.
+
+### Budget and power decision
+
+{% set bd = summary.budget.decision %}
+{% set bi = summary.budget.inputs %}
+For each primary contrast with dev-B data, the discordant share (or the standard deviation of the paired differences for QI) gives the test size needed for a 95% confidence-interval half-width of 4 percentage points (0.10 QI points):
+
+| Contrast | Paired dev-B emails | {% if bi.primary == "qi" %}SD of differences{% else %}Discordant share{% endif %} | Required n |
+|---|---|---|---|
+{% for name, s in bi.contrasts.items() %}
+| {{ name }} | {{ s.n }} | {% if bi.primary == "qi" %}{{ "%.3f" | format(s.sd_diff) }}{% else %}{{ s.discordant_share | pct }}{% endif %} | {{ bd.n_by_contrast[name] | num }} |
+{% endfor %}
+
+The required size is n* = {{ bd.n_star | num }} emails. The projection uses the measured cost per email of every configuration, the measured cost per review of the selected reviewer (USD {{ bi.unit_costs.review | usd(5) }}) and of the secondary reviewer (USD {{ bi.unit_costs.secondary_review | usd(5) }}), the applicability-labelling cost (USD {{ bi.unit_costs.applicability_per_email | usd(5) }} per email and layer), {{ bi.layer_iterations }} layer iterations in Phase 6, the consistency study, the test reliability checks, the corrected-response sample, and two stated assumptions: USD {{ bi.phase6.reviser_per_iteration | usd(2) }} of reviser calls per iteration and USD {{ bi.drafting_usd | usd(2) }} for the drafting of Phases 8–10. The expansion ladder applies while the projected total stays within {{ bi.headroom | pct(0) }} of each cap (OpenAI USD {{ bi.caps.openai | usd(0) }} in total; Anthropic USD {{ bi.caps.anthropic | usd(0) }} per month).
+
+{% if bd.block is defined %}
+**Decision:** test block {{ bd.block }} ({{ bd.test_emails | num }} emails, plus {{ bd.stress_emails }} stress emails), configurations {{ bd.configs | join(", ") }}{% if bd.expansion %}, with the expansion items {{ bd.expansion | join(", ") }}{% endif %}{% if bd.reductions.openai or bd.reductions.anthropic %}, with the reductions {{ (bd.reductions.openai + bd.reductions.anthropic) | join(", ") }}{% endif %}. {% if bd.n_star_met %}The block meets n*.{% else %}The block is smaller than n*: it is the largest block the budget allows, and the expected half-widths of the primary contrasts are {% for k, v in bd.expected_half_width.items() %}{{ k }} {% if bi.primary == "qi" %}{{ "%.2f" | format(v) }}{% else %}{{ v | pct }}{% endif %}{{ ", " if not loop.last }}{% endfor %}.{% endif %} Projected totals: OpenAI USD {{ bd.totals.openai_total | usd(2) }} (limit {{ bd.totals.openai_limit | usd(2) }}), Anthropic USD {{ bd.totals.anthropic_total | usd(2) }} this month (limit {{ bd.totals.anthropic_limit | usd(2) }}). The decision is written to `configs/experiments.yaml` and `results/phase05/budget_decision.json` and is not changed after test access.
+{% endif %}
+
+| Step of the ladder | Level | OpenAI total (USD) | Anthropic total (USD) | Fits |
+|---|---|---|---|---|
+{% for t in bd.trail %}
+| {{ t.step }} | {{ t.item if t.item is defined else "block " ~ t.block }} | {{ t.openai_total | usd(2) }} | {{ t.anthropic_total | usd(2) }} | {{ t.ok | yesno }} |
+{% endfor %}
+
+## Validation
+
+| Test | Result |
+|---|---|
+{% for name, t in tests.tests.items() %}
+| `{{ name }}` | {{ t.outcome }} |
+{% endfor %}
+
+`test_cross_judge`, `test_length_bias` and `test_structure_bias` report their values and do not block the gate. The gate status follows the reviewer's reliability: `pass` when every target is met, `degraded` otherwise.
+
+## Limitations and decisions
+
+- The reviewer is a model: its reliability is measured on development data (self-consistency, perturbations, corrections, a second model as cross-judge), not against human ratings{% if summary.selection.status == "degraded" %}, and it misses at least one reliability target{% endif %}. Every confirmatory result is reported next to the judge-independent score.
+- Primary and secondary reviewers belong to the same model family; agreement between them shows consistency, not independent validity.
+- The deterministic checks cover typed values, department routing, service-level times and requests for sensitive data; other factual statements are judged only by the reviewer.
+- The perturbations are written by a model and may be easier or harder to detect than natural errors.
+{% for d in summary.decisions %}
+- Decision {{ d.id }} ({{ d.step }}): {{ d.reason }}
+{% endfor %}

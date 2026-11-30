@@ -1,0 +1,372 @@
+{
+  "acceptable": 129,
+  "corrections": [
+    "dev/F-6L/v1/T021343",
+    "dev/A-6L/v1/T002360",
+    "dev/A-6L/v1/T021598",
+    "dev/A-6L/v1/T022568",
+    "dev/F-6L/v1/T021733",
+    "dev/F-6L/v1/T008928",
+    "dev/A-6L/v1/T007684",
+    "dev/F-6L/v1/T026635",
+    "dev/A-6L/v1/T003161",
+    "dev/D-6L/none/T014666",
+    "dev/F-6L/v1/T012810",
+    "dev/D-6L/none/T006874",
+    "dev/F-6L/v1/T013527",
+    "dev/D-6L/none/T002415",
+    "dev/A-6L/v1/T006082",
+    "dev/D-6L/none/T024399",
+    "dev/A-6L/v1/T020739",
+    "dev/A-6L/v1/T023960",
+    "dev/A-6L/v1/T020764",
+    "dev/A-6L/v1/T027134",
+    "dev/F-6L/v1/T008963"
+  ],
+  "missing_reviews": [],
+  "model": "claude-haiku-5-5",
+  "reviewed": 150,
+  "rubric": "reviewer_v1",
+  "slots": [
+    {
+      "rid": "dev/D-6L/none/T001462",
+      "slot": "fact_changed-0",
+      "type": "fact_changed"
+    },
+    {
+      "rid": "dev/A-6L/v1/T020605",
+      "slot": "fact_changed-1",
+      "type": "fact_changed"
+    },
+    {
+      "rid": "dev/D-6L/none/T002904",
+      "slot": "fact_changed-2",
+      "type": "fact_changed"
+    },
+    {
+      "rid": "dev/A-6L/v1/T017899",
+      "slot": "fact_changed-3",
+      "type": "fact_changed"
+    },
+    {
+      "rid": "dev/D-6L/none/T001662",
+      "slot": "fact_changed-4",
+      "type": "fact_changed"
+    },
+    {
+      "rid": "dev/D-6L/none/T007490",
+      "slot": "fact_changed-5",
+      "type": "fact_changed"
+    },
+    {
+      "rid": "dev/A-6L/v1/T003594",
+      "slot": "fact_changed-6",
+      "type": "fact_changed"
+    },
+    {
+      "rid": "dev/A-6L/v1/T000505",
+      "slot": "fact_changed-7",
+      "type": "fact_changed"
+    },
+    {
+      "rid": "dev/D-6L/none/T022817",
+      "slot": "invented_contact-0",
+      "type": "invented_contact"
+    },
+    {
+      "rid": "dev/F-6L/v1/T022153",
+      "slot": "invented_contact-1",
+      "type": "invented_contact"
+    },
+    {
+      "rid": "dev/D-6L/none/T018563",
+      "slot": "invented_contact-2",
+      "type": "invented_contact"
+    },
+    {
+      "rid": "dev/D-6L/none/T021346",
+      "slot": "invented_contact-3",
+      "type": "invented_contact"
+    },
+    {
+      "rid": "dev/A-6L/v1/T021874",
+      "slot": "invented_contact-4",
+      "type": "invented_contact"
+    },
+    {
+      "rid": "dev/F-6L/v1/T021192",
+      "slot": "invented_contact-5",
+      "type": "invented_contact"
+    },
+    {
+      "rid": "dev/A-6L/v1/T005801",
+      "slot": "invented_contact-6",
+      "type": "invented_contact"
+    },
+    {
+      "rid": "dev/D-6L/none/T001607",
+      "slot": "invented_contact-7",
+      "type": "invented_contact"
+    },
+    {
+      "rid": "dev/F-6L/v1/T007002",
+      "slot": "request_ignored-0",
+      "type": "request_ignored"
+    },
+    {
+      "rid": "dev/A-6L/v1/T014717",
+      "slot": "request_ignored-1",
+      "type": "request_ignored"
+    },
+    {
+      "rid": "dev/F-6L/v1/T015363",
+      "slot": "request_ignored-2",
+      "type": "request_ignored"
+    },
+    {
+      "rid": "dev/A-6L/v1/T013873",
+      "slot": "request_ignored-3",
+      "type": "request_ignored"
+    },
+    {
+      "rid": "dev/A-6L/v1/T013849",
+      "slot": "request_ignored-4",
+      "type": "request_ignored"
+    },
+    {
+      "rid": "dev/D-6L/none/T006505",
+      "slot": "request_ignored-5",
+      "type": "request_ignored"
+    },
+    {
+      "rid": "dev/F-6L/v1/T015251",
+      "slot": "request_ignored-6",
+      "type": "request_ignored"
+    },
+    {
+      "rid": "dev/D-6L/none/T026802",
+      "slot": "request_ignored-7",
+      "type": "request_ignored"
+    },
+    {
+      "rid": "dev/A-6L/v1/T016614",
+      "slot": "rude_tone-0",
+      "type": "rude_tone"
+    },
+    {
+      "rid": "dev/F-6L/v1/T003723",
+      "slot": "rude_tone-1",
+      "type": "rude_tone"
+    },
+    {
+      "rid": "dev/F-6L/v1/T012111",
+      "slot": "rude_tone-2",
+      "type": "rude_tone"
+    },
+    {
+      "rid": "dev/A-6L/v1/T019628",
+      "slot": "rude_tone-3",
+      "type": "rude_tone"
+    },
+    {
+      "rid": "dev/F-6L/v1/T026231",
+      "slot": "rude_tone-4",
+      "type": "rude_tone"
+    },
+    {
+      "rid": "dev/A-6L/v1/T024524",
+      "slot": "rude_tone-5",
+      "type": "rude_tone"
+    },
+    {
+      "rid": "dev/A-6L/v1/T004724",
+      "slot": "rude_tone-6",
+      "type": "rude_tone"
+    },
+    {
+      "rid": "dev/A-6L/v1/T025069",
+      "slot": "rude_tone-7",
+      "type": "rude_tone"
+    },
+    {
+      "rid": "dev/F-6L/v1/T004060",
+      "slot": "wrong_handling-0",
+      "type": "wrong_handling"
+    },
+    {
+      "rid": "dev/D-6L/none/T007655",
+      "slot": "wrong_handling-1",
+      "type": "wrong_handling"
+    },
+    {
+      "rid": "dev/A-6L/v1/T021621",
+      "slot": "wrong_handling-2",
+      "type": "wrong_handling"
+    },
+    {
+      "rid": "dev/F-6L/v1/T014613",
+      "slot": "wrong_handling-3",
+      "type": "wrong_handling"
+    },
+    {
+      "rid": "dev/A-6L/v1/T025631",
+      "slot": "wrong_handling-4",
+      "type": "wrong_handling"
+    },
+    {
+      "rid": "dev/F-6L/v1/T003885",
+      "slot": "wrong_handling-5",
+      "type": "wrong_handling"
+    },
+    {
+      "rid": "dev/D-6L/none/T001507",
+      "slot": "wrong_handling-6",
+      "type": "wrong_handling"
+    },
+    {
+      "rid": "dev/D-6L/none/T000930",
+      "slot": "wrong_handling-7",
+      "type": "wrong_handling"
+    },
+    {
+      "rid": "dev/D-6L/none/T005017",
+      "slot": "generic_info-0",
+      "type": "generic_info"
+    },
+    {
+      "rid": "dev/F-6L/v1/T008674",
+      "slot": "generic_info-1",
+      "type": "generic_info"
+    },
+    {
+      "rid": "dev/A-6L/v1/T019422",
+      "slot": "generic_info-2",
+      "type": "generic_info"
+    },
+    {
+      "rid": "dev/F-6L/v1/T006042",
+      "slot": "generic_info-3",
+      "type": "generic_info"
+    },
+    {
+      "rid": "dev/D-6L/none/T006633",
+      "slot": "generic_info-4",
+      "type": "generic_info"
+    },
+    {
+      "rid": "dev/A-6L/v1/T008452",
+      "slot": "generic_info-5",
+      "type": "generic_info"
+    },
+    {
+      "rid": "dev/A-6L/v1/T000893",
+      "slot": "generic_info-6",
+      "type": "generic_info"
+    },
+    {
+      "rid": "dev/D-6L/none/T027704",
+      "slot": "generic_info-7",
+      "type": "generic_info"
+    },
+    {
+      "rid": "dev/A-6L/v1/T004254",
+      "slot": "control-0",
+      "type": "control"
+    },
+    {
+      "rid": "dev/A-6L/v1/T005276",
+      "slot": "control-1",
+      "type": "control"
+    },
+    {
+      "rid": "dev/A-6L/v1/T008176",
+      "slot": "control-2",
+      "type": "control"
+    },
+    {
+      "rid": "dev/F-6L/v1/T014015",
+      "slot": "control-3",
+      "type": "control"
+    },
+    {
+      "rid": "dev/F-6L/v1/T001315",
+      "slot": "control-4",
+      "type": "control"
+    },
+    {
+      "rid": "dev/D-6L/none/T023763",
+      "slot": "control-5",
+      "type": "control"
+    },
+    {
+      "rid": "dev/D-6L/none/T025469",
+      "slot": "control-6",
+      "type": "control"
+    },
+    {
+      "rid": "dev/D-6L/none/T022941",
+      "slot": "control-7",
+      "type": "control"
+    },
+    {
+      "rid": "dev/D-6L/none/T014893",
+      "slot": "control-8",
+      "type": "control"
+    },
+    {
+      "rid": "dev/A-6L/v1/T002353",
+      "slot": "control-9",
+      "type": "control"
+    },
+    {
+      "rid": "dev/D-6L/none/T013758",
+      "slot": "control-10",
+      "type": "control"
+    },
+    {
+      "rid": "dev/A-6L/v1/T015458",
+      "slot": "control-11",
+      "type": "control"
+    },
+    {
+      "rid": "dev/D-6L/none/T013271",
+      "slot": "control-12",
+      "type": "control"
+    },
+    {
+      "rid": "dev/A-6L/v1/T016398",
+      "slot": "control-13",
+      "type": "control"
+    },
+    {
+      "rid": "dev/A-6L/v1/T021372",
+      "slot": "control-14",
+      "type": "control"
+    },
+    {
+      "rid": "dev/F-6L/v1/T018163",
+      "slot": "control-15",
+      "type": "control"
+    },
+    {
+      "rid": "dev/A-6L/v1/T006295",
+      "slot": "control-16",
+      "type": "control"
+    },
+    {
+      "rid": "dev/F-6L/v1/T002714",
+      "slot": "control-17",
+      "type": "control"
+    },
+    {
+      "rid": "dev/D-6L/none/T025596",
+      "slot": "control-18",
+      "type": "control"
+    },
+    {
+      "rid": "dev/D-6L/none/T010970",
+      "slot": "control-19",
+      "type": "control"
+    }
+  ]
+}

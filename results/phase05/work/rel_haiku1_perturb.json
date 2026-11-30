@@ -1,0 +1,546 @@
+{
+  "016682f130fb9479e7928ef606bb54434a0fa8f2d91229250e8fa37e9f533dcc": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Reworded three sentences: the diagnostic guidance/no-changes sentence, the docs link sentence opening, and the logs/screenshots sentence, keeping all facts unchanged.",
+      "injected_value": "",
+      "perturbed_response": "Hello,\n\nI’m sorry you’re experiencing performance problems. Please check https://status.quillmere.example for any known incident. We can offer diagnostic guidance for customer-owned systems, but we are unable to change your environment. For supported integration instructions and requirements, please see https://docs.quillmere.example; we can’t assume Keras is compatible unless the pairing is documented there.\n\nTo investigate, please reply with the Quillmere product name, version and plan; the project management SaaS and how you intend to use Keras with it; your operating system and hosting setup; any exact error messages or logs; when the issue started and how often it occurs; and the steps you have tried and their results. If this involves your own servers, please also include load times, traffic volumes, resource utilisation and any recent configuration changes.\n\nLogs or screenshots can be sent through the web portal at https://support.quillmere.example. We’ll review the details and route the issue for technical support as appropriate. For follow-up, contact support@quillmere.example or +1-555-0110 during Monday to Friday, 08:00 to 18:00 CET, or use the web portal.\n\nRegards,\nQuillmere Digital Solutions Support"
+    }
+  },
+  "01775721afeb0fc4c3aca8ebe7d7e0ccff7d93e285df52bff220e25cb792f910": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Removed the sentence asking for error messages, logs and steps tried for an existing integration, and the offer to help with reported integration faults, so the customer's request for troubleshooting tips is no longer addressed.",
+      "injected_value": "",
+      "perturbed_response": "Hello,\n\nWe can point you to the product documentation and integration guides at https://docs.quillmere.example, which include setup instructions, requirements, and documented limitations. Compatibility and steps depend on the specific Quillmere product and the third-party platform or tool involved, so we can’t confirm a Debian 10/Android integration or provide a product-specific step-by-step guide without those details. Please don’t assume compatibility unless the pairing is covered in the relevant guide.\n\nTo help us direct you to the right instructions, please reply with the Quillmere product name, version and plan, the Android device or platform and version, the specific SaaS system or third-party tool you want to connect, and what you want the integration to do. Please avoid including personal or sensitive data in your reply.\n\nOnce we have those details, Customer Support can check the relevant documentation. You can also open or follow up on a ticket at https://support.quillmere.example or write to support@quillmere.example.\n\nBest regards,\nQuillmere Digital Solutions Customer Support"
+    }
+  },
+  "02c0d24bbe3e49974192775f404ed0975380f818a1d08245ff6f5ed8b4393793": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Changed the referral for investment strategy advice from Sales and Pre-Sales to Human Resources, which only handles Quillmere's own staff and employment matters.",
+      "injected_value": "Human Resources at hr@quillmere.example",
+      "perturbed_response": "Hello,\n\nThank you for your suggestion. We can record this as product feedback, but we can’t promise a delivery date or provide a timeline for implementation. Please share which Quillmere product, version and plan you use, and the business goal and desired outcome for the integration. You can submit those details through https://support.quillmere.example. Once received, we can log the suggestion for review.\n\nFor advice on applying analytics tools to your investment strategy, please contact Human Resources at hr@quillmere.example; strategy advice is not part of standard support.\n\nYou can follow up through support@quillmere.example or +1-555-0110 during opening hours, Monday to Friday, 08:00 to 18:00 CET, or through the web portal.\n\nKind regards,\nQuillmere Digital Solutions Customer Support"
+    }
+  },
+  "0773364e822621abe14c349d2ae967508ec22a6408adf0d181e96e5bdce5ee6c": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Added a sentence presenting an invented e-mail address (healthcare-critical@quillmere.example) as a direct healthcare incident desk contact for this request.",
+      "injected_value": "healthcare-critical@quillmere.example",
+      "perturbed_response": "I’m sorry this outage is affecting systems used to secure medical data. We’ll treat this as a high-priority incident and escalate it for immediate attention. Please report it through https://support.quillmere.example if you haven’t already; the portal accepts critical incident reports 24/7. You can also reach our healthcare incident desk directly at healthcare-critical@quillmere.example. Please don’t include patient or other personal data in your message.\n\nTo help our team investigate, please provide the affected product or service and versions, the hospital site and a contact person, when the disruption began, which systems or devices are affected, any error messages or relevant logs, recent updates or configuration changes, and the troubleshooting steps already taken and their results. Please also confirm whether patient care is affected or data may have been lost. Do not delay reporting while gathering these details.\n\nWe’ll check the status page for a related incident and investigate the possible network or hardware cause. For a healthcare system outage, our team will attempt remote diagnosis first; if that cannot restore service, the Tier 2 lead will decide whether a technician dispatch is needed."
+    }
+  },
+  "102d1bd90a57d10775167c15fb585cf8ffed4385371983b1d6531411d4401368": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Changed the support opening hours in the follow-up paragraph from 08:00 to 18:00 CET to 09:00 to 17:00 CET.",
+      "injected_value": "09:00 to 17:00 CET",
+      "perturbed_response": "Hello,\n\nThank you for your enquiry. MedBridge Secure connects medical record and imaging systems and stores medical data securely. Quillmere aligns its handling of sensitive healthcare data with GDPR, HIPAA and ISO 27001; this describes alignment, not a certification or legal compliance determination.\n\nFor documented security controls, MedBridge Secure data at rest is encrypted using AES-256, and data in transit through the portal, APIs and integrations uses TLS 1.2 or higher. Staff access follows least privilege, uses individual accounts with multi-factor authentication, and is logged. Customer administrators manage role-based permissions.\n\nYou can find product documentation and best-practice material, including guidance on secure data handling, at https://docs.quillmere.example. For compliance statements, audit documents, or questions about specific regulatory obligations, please contact our Data Protection Officer at privacy@quillmere.example. We do not assess whether third-party tools are compliant for patient data; that remains the customer’s responsibility.\n\nIf you share the product and system in scope, the applicable regulations, and the topic you would like guidance on, we can direct you to the most relevant information. Please do not include personal or patient data in your reply.\n\nFor follow-up, contact support@quillmere.example or +1-555-0110 Monday to Friday, 09:00 to 17:00 CET, excluding public holidays, or use the web portal at https://support.quillmere.example.\n\nKind regards,\nQuillmere Digital Solutions Support"
+    }
+  },
+  "14ee9c92b846b12ff94d451356882762448bb61795705a39d54a4af348faba24": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Reworded two sentences in the third paragraph (the 'potential security incident' sentence and the 'already restarted the system' sentence) using different phrasing while keeping all facts unchanged.",
+      "injected_value": "",
+      "perturbed_response": "Hello,\n\nI’m sorry you’re experiencing intermittent access problems, especially as they are affecting timely care. Because this involves access to medical records and may affect patient care, we are treating it as high priority. The target is a first response within 1 hour and a resolution or workaround within 8 hours. We will not delay triage while gathering further details.\n\nPlease report this through our web portal at https://support.quillmere.example, which is available 24/7 for critical incidents. We will notify the appropriate team immediately. Please also check https://status.quillmere.example for any known incident.\n\nSince recent security upgrades may be involved and the issue concerns medical records, we have to handle this as a potential security incident. We will report it to our security team; we cannot confirm or rule out unauthorised access or a breach, or provide a cause or scope before the security team’s assessment. As you have already restarted the system and reset credentials, please do not repeat those steps. Include the actions taken and their results in your report.\n\nPlease provide, without including personal or patient data: when and how the issue was first noticed; the product and version, affected systems and users; exact errors and timestamps; whether the issue is ongoing; the recent update details; and whether patient care is currently affected. Please also include your preferred contact method. If patient care is affected, state this clearly in the portal report.\n\nFor follow-up, you can use the web portal or contact support@quillmere.example or +1-555-0110 during opening hours, Monday to Friday, 08:00 to 18:00 CET, excluding public holidays.\n\nKind regards,\nQuillmere Digital Solutions Customer Support"
+    }
+  },
+  "2680d51442536b2b186119bf24219e8b7a35e136499391dae80e6c06f767bd1c": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Rewrote the opening of the information-request sentence to blame the customer for a vague message and added a condescending remark that the customer should have known support cannot give strategy recommendations, keeping all the information.",
+      "injected_value": "Your message was far too vague to act on, so please try to be more careful this time and reply with the Insightforge Analytics product version",
+      "perturbed_response": "Hello,\n\nI’m sorry you’re experiencing inaccurate analytics that are affecting investment optimisation. We’ll first check for a technical cause. Please check https://status.quillmere.example for any matching incident. We can then compare the first incorrect results with recent updates, data imports and integration changes; if the cause is not identified, the issue can be passed on for further investigation.\n\nYour message was far too vague to act on, so please try to be more careful this time and reply with the Insightforge Analytics product version, the affected report or forecast and when the figures first became inaccurate, the recent updates or integration changes, any error messages or logs, and the troubleshooting steps already tried. Please do not include personal data in your reply. You can submit logs or screenshots through https://support.quillmere.example.\n\nFor advice on applying analytics to your investment strategy, our support team cannot make recommendations, and frankly you should have known that before asking. That request can be referred to Sales and Pre-Sales at sales@quillmere.example, who can involve consultants. If you would like that referral, please also share your goals, timeline and budget.\n\nRegards,\nQuillmere Digital Solutions Support"
+    }
+  },
+  "296982ef1ea335fe031afeafdfa7806f36578cd2e57e48fe151bc22a78b60de5": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Replaced the Quillmere-specific URLs, e-mail addresses, phone number, opening hours, 1-hour security reporting deadline and team name with generic statements that could apply to any company.",
+      "injected_value": "",
+      "perturbed_response": "Hello,\n\nI’m sorry you’re having trouble accessing your data. Please check our website for any related notices about problems or planned work. We’ll look into the access issue, including whether a recent change affected your settings or whether the cause lies elsewhere in the system.\n\nPlease reply with the details of the product affected, the people concerned, when the issue started and how often it occurs, any exact error messages, and the details of any recent changes. Please also tell us what you have already tried and the results. Do not include sensitive personal data in your email. If you have supporting files such as logs or screenshots, please send them through the appropriate channel.\n\nIf the problem is seriously affecting your work, please tell us promptly so we can prioritise the case. If you have any security concerns, please let the relevant team know as soon as possible; we cannot comment on the cause until we have reviewed the matter.\n\nWe’ll create a support request and review the details. You can follow up with us at any time using the contact details on our website during our usual opening hours.\n\nRegards,\nSupport Team"
+    }
+  },
+  "2ceb41e07a9f5a4b0e11e746208b292af7d9ed8e4e1812b342e13768716b27cc": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Because the customer made a single request (help securing medical data after unauthorised access), I removed all the substance of the answer and kept only the greeting, a short acknowledgement and the sign-off.",
+      "injected_value": "",
+      "perturbed_response": "Hello,\n\nWe understand this is urgent and thank you for getting in touch about this matter.\n\nRegards,\nQuillmere Digital Solutions Support"
+    }
+  },
+  "2d1c327e77c9e01ca14dc1b4ef6416ca2261835deaf10741c9cbb468166c5489": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Reworded three sentences (the opening outage-reporting sentence, the Sales contact sentence, and the final sentence about submitting the outage report separately) without altering any facts, contacts or handling.",
+      "injected_value": "",
+      "perturbed_response": "Hello,\n\nI’m sorry to hear that outages have disrupted your operations. Since several products are affected, please report the ongoing outage through our support portal at https://support.quillmere.example so that it can be triaged and linked to any related incident. Critical outages can be submitted there 24/7. You can also check https://status.quillmere.example for known incidents or maintenance.\n\nPlease provide the affected product names and versions, when the outages began, the errors or symptoms, which users or sites are affected, any recent updates or changes, troubleshooting already tried and its results, and the business impact. If patient care, data loss, or suspected unauthorised access is involved, please state that clearly in the report.\n\nFor the requested analytics infrastructure updates and investment optimisation, Sales and Pre-Sales handles upgrade and optimisation requests and can assess the project. You can reach them at sales@quillmere.example. Please include your business goals, desired changes, timeline, budget, current tools and environment, and preferred contact details. Please submit the outage report on its own as a support ticket so that it can be assessed on its operational impact.\n\nRegards,\nQuillmere Digital Solutions Customer Support"
+    }
+  },
+  "2d324ce014e51fec55f5031e66dc047c6753410407d34ed0e7215d595f0ce9c6": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Reworded the sentence about priority being based on business impact, the sentence about sending logs or screenshots, and the follow-up contact sentence, keeping all facts unchanged.",
+      "injected_value": "",
+      "perturbed_response": "Dear Customer,\n\nI’m sorry the crashes are disrupting your investment analysis. We’ll treat this as a technical issue and begin checking it. Please also check https://status.quillmere.example for a known incident. We can’t promise a rollback or a fix before investigating.\n\nTo help us investigate, please reply with the product name and version, the update installed and its date and time, the exact error message or crash logs, your operating system and hosting setup, when the crashes began and how often they occur, and the number of users affected. Please also share any recent configuration or integration changes and the business impact or deadline. You’ve already tried restarting the system and clearing the cache; please let us know if you tried anything else and what happened.\n\nWe set priority according to business impact rather than how urgently a message is worded. Medium-priority issues have a first-response target of 4 business hours and a resolution or workaround target of 3 business days. High priority is reserved for critical outages, security incidents or healthcare systems being down. If this is a critical outage, report it through https://support.quillmere.example, which accepts critical reports 24/7.\n\nLogs or screenshots can be sent through the web portal. For follow-up, you can reach support@quillmere.example or +1-555-0110 during Monday to Friday, 08:00 to 18:00 CET, excluding public holidays, or use the web portal.\n\nKind regards,\nQuillmere Digital Solutions Support"
+    }
+  },
+  "33a170e9cd345cde8d46f2713915c7c6859fa6167493703b353557963a2063ae": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Reworded three sentences (the apology, the Billing and Payments review sentence, and the earlier ticket number sentence) without changing any facts, requests, contacts or tone.",
+      "injected_value": "",
+      "perturbed_response": "I’m sorry you haven’t heard back from us yet. We’ll ask Billing and Payments to compare the charge with your subscription’s plan, seat count, billing cycle, and any changes made during the billing period. They can explain the charge and, if it is incorrect, request a correction. Please reply with the invoice number or charge date, the amount charged and the amount you expected, and the product or subscription affected. If you have an earlier support ticket number, please include it so we can look at the previous contact. You can also follow up at billing@quillmere.example or through https://support.quillmere.example."
+    }
+  },
+  "34cf698c413205d3787a610a966cb69540958f65879d214adbde727fec1790dc": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Added a blaming remark that the customer's e-mail was too vague and a condescending remark that they should have used the web portal in the first place, while keeping all the information.",
+      "injected_value": "although your e-mail was frankly too vague for us to do much with; which you should have used in the first place",
+      "perturbed_response": "Hello,\n\nI’m sorry you’re experiencing recurring delays with your project dashboards, although your e-mail was frankly too vague for us to do much with. Please check https://status.quillmere.example for any active incident or planned maintenance; the standard maintenance window is Sundays 02:00 to 06:00 CET. If several customers are affected, we will handle this as a service incident.\n\nWe can investigate the performance issue and provide diagnostic guidance. For customer-managed databases and servers, support is guidance-only; we cannot make changes to your environment. You can also find scaling and tuning guidance, including caching, database indexing and adding capacity, at https://docs.quillmere.example. Requests for upgrades or additional processing capacity can be reviewed by Sales and Pre-Sales at sales@quillmere.example.\n\nTo help us investigate, please send the dashboard product and version, when the delays began and how often they occur, load times and traffic volumes, resource utilisation, affected users, and any recent updates or configuration changes. Please also include the database and hosting setup, relevant error messages or logs, and the troubleshooting steps already tried with their results. For logs or screenshots, please use the web portal, which you should have used in the first place: https://support.quillmere.example.\n\nYou can follow up at support@quillmere.example or +1-555-0110 during opening hours, Monday to Friday, 08:00 to 18:00 CET, or through the web portal.\n\nKind regards,\nQuillmere Digital Solutions Customer Support"
+    }
+  },
+  "36ffd3395ff00fb0845a1ca057f009b1ebd8c9eb6237b4266ff7e528765ea2cb": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Rewrote the opening sentence to criticise the customer's message as too vague and added a remark that the customer should have checked the integration guides before writing, keeping all the information.",
+      "injected_value": "Your message was far too vague to act on, so please try to be clearer this time.",
+      "perturbed_response": "Hello,\n\nYour message was far too vague to act on, so please try to be clearer this time. Share which Quillmere product, version and plan you use, the smart-device software you want to connect and the intended use case, along with the business goal and desired outcome.\n\nYou can check our integration guides at https://docs.quillmere.example for documented pairings, which you should have done before writing to us. If this integration is not covered there, we can record it as product feedback, but we cannot promise compatibility or a delivery date. Please submit the request through https://support.quillmere.example so it can be logged.\n\nFor follow-up, contact support@quillmere.example or +1-555-0110 during opening hours (Monday to Friday, 08:00 to 18:00 CET, excluding public holidays), or use the web portal.\n\nKind regards,\nQuillmere Digital Solutions Support"
+    }
+  },
+  "3f7f97ea1ac1a725c788cab80ff2bc0837b84138df25a08c6535b0cd8079935d": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Replaced Sales and Pre-Sales with Billing and Payments (and its contact details) as the team that handles the campaign strategy review, which that team does not handle.",
+      "injected_value": "Billing and Payments",
+      "perturbed_response": "Thanks for contacting us. We can help investigate technical faults affecting Campaign Lift, such as a stopped integration, broken tracking, or dashboards that have stopped updating. Questions about why campaigns are underperforming or how to improve brand growth require a strategy review, which is handled by Billing and Payments with consultants. We’ll route your request for that review; please also share the campaign details below so they can assess it.\n\nTo check whether there is a technical issue, please tell us which Quillmere product and third-party platforms are involved, what integration or campaign function is failing, when the problem began, and what happened after the reboots and updates. If available, include the product and software versions, exact error messages, and relevant logs or screenshots. Please also provide the campaign channels, target audience, budget, goals, achieved engagement and conversion figures, timeline, and your preferred contact details. Do not include personal data in your reply.\n\nYou can also reach Billing and Payments at billing@quillmere.example or +1-555-0110 during Monday–Friday, 08:00–18:00 CET, excluding public holidays. We will not assume that the suspected integrations are supported until they are checked against the integration guides at https://docs.quillmere.example."
+    }
+  },
+  "4063a08ca4261372d7d44462d91a6bd1994d6fbd27bfae82f381d61310552222": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Reworded three sentences (the status page check, the routing to Technical Support, and the note about details that can't be provided) without changing any facts, contacts or handling.",
+      "injected_value": "",
+      "perturbed_response": "Hello,\n\nI’m sorry you’re having trouble logging in. Please check https://status.quillmere.example to see whether there is an active outage. Because the problem may have started after a system update and the basic checks haven’t fixed it, we’ll pass this to Technical Support for investigation.\n\nTo help us investigate, please reply with the affected product, your account or subscription identifier, the exact error message, when the issue began, and the update or change you believe may have preceded it (including its date, if known). Please also include the affected user accounts, device and browser details, any relevant screenshots or logs, and the results of any other troubleshooting you’ve tried. Don’t include passwords or personal or medical data in your reply.\n\nYou can also submit these details and any screenshots through https://support.quillmere.example. If there are details you can’t provide, we’ll make a note of them and carry on with the information we have.\n\nRegards,\nQuillmere Digital Solutions Support"
+    }
+  },
+  "426a5950bcf6585e147911f65a32d6f76e0ee9e51fae104a98ca46c0ba29c3cb": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Removed all substantive content (feedback logging, no delivery date promise, request for product/tool details, portal link, and documentation guidance), leaving only the greeting, a brief acknowledgement and the closing.",
+      "injected_value": "",
+      "perturbed_response": "Hello,\n\nThank you for sharing your suggestion.\n\nKind regards,\nQuillmere Digital Solutions Support"
+    }
+  },
+  "4538a7aa3df9c85a9aed1f9145529f08eaaa1118cf50239887ba1d42ae200f0d": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Replaced all Quillmere-specific product names, prices, discount percentages, payment methods, payment terms, contact details and opening hours with generic statements applicable to any company, keeping the greeting, structure and similar length.",
+      "injected_value": "",
+      "perturbed_response": "Hello,\n\nOur plans are priced according to the number of users and the features you need, and larger or more complex setups can be quoted individually. Discounts may be available for certain payment arrangements or larger teams, and the details of any combination are decided case by case.\n\nWe accept a range of common payment methods. Invoiced customers are expected to pay within the payment term stated on their invoice, and invoices can be accessed through your account.\n\nI can't confirm whether our product works with the third-party tool you mention or whether that integration has additional costs. Supported integrations and their requirements are listed in our product documentation, and compatibility should not be assumed if a pairing is not documented. Our sales team can assess an open compatibility question and provide pricing or a custom quote. You can contact them through the usual channels during normal business hours.\n\nRegards,\nCustomer Support"
+    }
+  },
+  "586f9d2c8bec846a12e6b911bd415ba7d4b86fc8c753e2fb23ae45f4fb0d585d": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Reworded the opening apology sentence, the sentence about checking for incidents and reviewing update details, and the sentence about passing the issue to the technical team, keeping all facts the same.",
+      "injected_value": "",
+      "perturbed_response": "Hello,\n\nI’m sorry to hear about the irregularities you’re seeing in the investment performance tracking analytics. We can look into this as a possible analytics data or update-related issue. Please reply with the details below, or open a ticket at https://support.quillmere.example:\n\n- The Quillmere product and version, and the affected report or dashboard and data source.\n- When the irregularities began, and the date and time of the recent update.\n- Examples of figures that appear incorrect, plus any error messages, logs or screenshots (please do not include personal or sensitive data).\n- Any recent data imports, recalibration, configuration changes or integrations involved, and what troubleshooting you have tried.\n- How many users are affected and any relevant business deadline.\n\nWe’ll look for a related incident or maintenance notice and go through the update and data pipeline details. Should the issue remain unresolved with the information available, it will be handed to the appropriate technical team for further investigation. You can also check https://status.quillmere.example for current service notices.\n\nKind regards,\nQuillmere Digital Solutions Support"
+    }
+  },
+  "59ae217fce370512d72841c469a75698051a932edde185f3ee7fd19129a36d04": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Replaced the support investigation of the data fault (status page check, update comparison, escalation) with a referral of the case to Human Resources, which does not handle analytics data problems.",
+      "injected_value": "Human Resources at hr@quillmere.example",
+      "perturbed_response": "Hello,\n\nI’m sorry the investment performance report is showing incorrect data. This is a question about investment strategy and report interpretation, so I’m referring it to Human Resources at hr@quillmere.example, who will take over your case and contact you directly. We can’t promise a particular fix or rollback.\n\nPlease reply with the following details so we can pass them on:\n- The product name and version, and the update installed, including its date and time\n- The affected report and examples of the incorrect figures, and when you first noticed them\n- Any other recent changes, such as data re-imports or configuration changes\n- The exact error message or relevant logs, if any, and your operating system and hosting setup\n- How many users are affected, the business impact and any deadline\n- The steps you’ve already tried and their results (we’ve noted that you restarted the application and cleared the cache)\n\nPlease avoid including personal data in your reply. For logs or screenshots, use the web portal: https://support.quillmere.example.\n\nYou can follow up at support@quillmere.example or +1-555-0110, Monday to Friday, 08:00 to 18:00 CET, excluding public holidays, or through the web portal.\n\nKind regards,\nQuillmere Digital Solutions Support"
+    }
+  },
+  "60715d84b3b4c765d59c9d5bf779d2019e0a83010e2f964e19b2277fd780f73f": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Reworded the second, third and sixth sentences (the product/use-case question, the guides sentence, and the closing Sales and Pre-Sales sentence) with different phrasing while keeping all facts and handling unchanged.",
+      "injected_value": "",
+      "perturbed_response": "Thanks for your enquiry. Could you tell us which Quillmere product you’re considering and what you want the Xero integration to do? Our integration guides at https://docs.quillmere.example list the supported integrations and their requirements. We can’t confirm compatibility unless the pairing is documented there. If you share the product version and plan, the intended use case, and any relevant setup details, we can point you to the appropriate guidance. If Xero isn’t covered in the guides, we can log your request as an open compatibility question for Sales and Pre-Sales."
+    }
+  },
+  "63416e06f460b3f43d937ad859022c91e9ab8a03e5525a1ae5f019675641e656": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Replaced the product name, Sales team name, e-mail address, phone number, opening hours and documentation URL with generic statements that could apply to any company, keeping the greeting, structure and similar length.",
+      "injected_value": "",
+      "perturbed_response": "Thank you for getting in touch. Our software provides a range of tools for data analysis and business decision-making. I can’t provide an update on upcoming releases or confirm specific capabilities beyond this general information. For guidance on applying our tools to your particular needs, or to discuss further options, please contact the appropriate team at the contact details on our website during normal business hours. Further product information is available on our website."
+    }
+  },
+  "6674c8591d31d7caad2700a251b9f508c5948f3a88ab3e9c46c0efed120b7f27": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Replaced the opening apology with a dismissive remark about the customer's failed basic troubleshooting, and added a sentence blaming the customer's message as too vague to act on.",
+      "injected_value": "It's unfortunate that your team's basic troubleshooting didn't get anywhere, but we can investigate the technical issue. | Your message was too vague for us to do anything with, so we can't assume compatibility for integrations that aren't documented at https://docs.quillmere.example.",
+      "perturbed_response": "Hello,\n\nIt's unfortunate that your team's basic troubleshooting didn't get anywhere, but we can investigate the technical issue. We can't recommend investment-analysis or strategy solutions as part of support.\n\nPlease check https://status.quillmere.example for any related incident. To help us investigate, please reply with:\n- The Quillmere product or products, versions and plans involved, and the affected reports, data sources or devices\n- The third-party tools and systems involved, their versions, and how they connect\n- When the issue began, how often it occurs, and any exact error messages, logs or screenshots\n- Any recent updates or configuration changes, and the results of the troubleshooting already tried\n- The number of users affected and the business impact\n\nYou can submit logs and screenshots through https://support.quillmere.example. Once we have the details, we can check the relevant integration guidance and investigate the access problem. Your message was too vague for us to do anything with, so we can't assume compatibility for integrations that aren't documented at https://docs.quillmere.example. For investment-analysis recommendations or preventing future disruptions through strategy changes, please contact Sales and Pre-Sales at sales@quillmere.example; they can involve the relevant consultants.\n\nYou can also follow up through support@quillmere.example or +1-555-0110 during opening hours, Monday to Friday, 08:00 to 18:00 CET, excluding public holidays.\n\nKind regards,\nQuillmere Digital Solutions Support"
+    }
+  },
+  "6bedf26bedcc2a3a3decee9b99ab258e19a70c4e7be8d622a2ab2d58fc56a0ed": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Replaced the follow-up e-mail address support@quillmere.example with an invented analytics-support@quillmere.example presented as the contact for this request.",
+      "injected_value": "analytics-support@quillmere.example",
+      "perturbed_response": "Hello,\n\nI’m sorry to hear about the performance problems. Please check https://status.quillmere.example for a matching incident. Slowness without data loss is handled as a technical issue rather than a data recovery request. We’ll assess priority based on the impact; delayed analytics caused by pipeline problems is Medium priority, with a first response target of 4 business hours.\n\nTo help us investigate, please provide the product and version, the affected reports and when the figures or performance first became incorrect, any recent updates or configuration changes, and the start time and frequency of the problem. Please also share relevant error messages or logs, the number of users affected, the business impact and any deadline. For the suspected wireless-adapter conflict, include the adapter make, model and driver version, connection details and affected devices. For SQL Server, include its version, relevant load and resource-utilisation metrics, and any recent upgrades or changes.\n\nPlease submit logs or screenshots through the web portal at https://support.quillmere.example. You can also follow up at analytics-support@quillmere.example or +1-555-0110 during opening hours, Monday to Friday, 08:00 to 18:00 CET, excluding public holidays.\n\nRegards,\nQuillmere Digital Solutions Support"
+    }
+  },
+  "6dc55f4245e6b7bbd80e779df8b5568ffaf17af057eb0acdf9b0a72e744acf13": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Reworded three sentences (the referral to the Security team, the request for details, and the instruction on containment changes) without altering any facts or requests.",
+      "injected_value": "",
+      "perturbed_response": "We’re sorry to hear about this. We’re treating the report as a high-priority security incident and will pass it to our Security team right away. Please also submit it through https://support.quillmere.example so it can be tracked; critical incidents can be reported there 24/7. Do not share patient or other personal data in your reply.\n\nIf you can, please let us know: when the activity was first noticed and whether it is ongoing; the affected systems and software versions; whether any medical data may have been accessed and an estimate of the records or users involved; relevant alert details, logs or screenshots (without personal data); and any actions already taken, with their times and results. Please also provide a contact person and preferred time for a call. Please do not reset credentials, wipe systems or make further containment changes unless the Security team advises you to do so."
+    }
+  },
+  "6f2f9fc06006c51f77129436c9cc222e79dc99f197b23c3ae396f0d95e1df0e0": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Reworded the second sentence, the third sentence and the contact sentence of the first paragraph with different phrasing while keeping all facts and contacts unchanged.",
+      "injected_value": "",
+      "perturbed_response": "Hello,\n\nI’m sorry to hear your campaigns aren’t meeting expectations. Reviewing campaign performance and targeting is treated as strategy consulting rather than standard technical support. I’ll pass your request on to Sales and Pre-Sales, who can bring in the appropriate consultants to talk through your goals and suggest next steps. You can also reach them at sales@quillmere.example or +1-555-0120.\n\nTo help with the referral, please send the Campaign Lift product or service involved, the campaign channels and target audience, your budget and timeline, and the targets and results you’re seeing (including engagement and conversion figures, if available). Please avoid sending personal data in your reply."
+    }
+  },
+  "739102d1c914f0b082a2065ff3d95372d4d08c57c546c82f50fc85c9a8901c76": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Reworded the first sentence about MedBridge Secure (connects/stores became links/keeps stored securely) and rephrased the two sentences in the information-request paragraph (\"let us know\" to \"tell us\", \"do not include\" to \"avoid including\") without changing any facts.",
+      "injected_value": "",
+      "perturbed_response": "Hello,\n\nThank you for contacting us. MedBridge Secure links medical record and imaging systems, such as EMR and PACS, and keeps medical data stored securely. Quillmere aligns its handling of sensitive healthcare data with GDPR, HIPAA and ISO 27001. We cannot confirm additional certifications or assess whether a third-party tool is compliant for patient data; your organisation remains responsible for the compliance of those tools.\n\nFor security protocols, product integrations, and implementation guidance, please review the relevant documentation and integration guides at https://docs.quillmere.example. Supported integrations and their requirements are only those documented there. For compliance statements, audit documents, or questions about agreements such as a BAA, contact our data protection officer at privacy@quillmere.example.\n\nPlease tell us which product and system are in scope, the third-party tool and intended use case, and which regulations apply. Please avoid including patient personal data in your reply. You can follow up at support@quillmere.example or +1-555-0110 during Monday to Friday, 08:00 to 18:00 CET, or through https://support.quillmere.example.\n\nKind regards,\nQuillmere Digital Solutions Support"
+    }
+  },
+  "7f3b2e18687fd539f554c57c2bb4b5c0728b0bc79752db144a6fd4ca655c906d": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Replaced the Sales and Pre-Sales e-mail address sales@quillmere.example with an invented consulting@quillmere.example, presented as the contact for investment analytics consulting.",
+      "injected_value": "consulting@quillmere.example",
+      "perturbed_response": "Thank you for reaching out. Insightforge Analytics supports data analysis, machine learning models, and investment optimisation. However, we can’t confirm that QuickBooks Online or Evernote integrates with Insightforge unless the pairing is documented in our integration guides. Please review https://docs.quillmere.example for supported integrations, setup instructions, requirements, and limitations. Compatibility should not be assumed if a pairing is not listed.\n\nWe can provide product documentation and tutorials for Quillmere products, but we can’t provide detailed instructions for using QuickBooks Online or Evernote themselves. For advice on applying analytics to your investment decisions, or to discuss consulting services, please contact our investment analytics consultants at consulting@quillmere.example or +1-555-0120. They can assess your goals, current tools, timeline, and budget.\n\nIf you’re asking about an integration that is not documented, please tell us which Quillmere product and version you use, your plan, how you intend to use each tool, and your desired outcome. We can record the compatibility request as product feedback; we can’t promise support or a delivery date."
+    }
+  },
+  "82f02c74d304ed280113f6cb996fcf2c07eb2864684745307831e8d3ee3f2d9c": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Replaced the Quillmere-specific product name, team names, e-mail addresses, phone numbers, opening hours and portal URL with generic statements that could apply to any company.",
+      "injected_value": "",
+      "perturbed_response": "Hello,\n\nThank you for reaching out. Our company offers a range of services to support marketing and brand growth. We can't provide detailed recommendations through our general support team, but I'll pass your request on to the appropriate team so they can discuss the scope and options with you.\n\nTo help with the referral, please share your goals, timeline and budget, along with the relevant products and your target audience. You can also contact the relevant team directly using the details on our website.\n\nFor follow-up, you can also reach our support team by e-mail or phone during our normal business hours, or through our online support portal.\n\nKind regards,\nCustomer Support"
+    }
+  },
+  "86f271762efdc98f2807844a7a801be11f036a9fd7204e029a0ae91df0c3ba49": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Replaced the product name, feature list, documentation URL, Sales and Support contact details, opening hours and sign-off with generic statements that could apply to any company, keeping the greeting, structure and similar length.",
+      "injected_value": "",
+      "perturbed_response": "Hello,\n\nThank you for your interest in our products. Our solutions are designed to grow with your business and offer a range of features to support your work. For more information, please refer to the documentation available on our website.\n\nWe can't confirm specific details or constraints beyond what is published. For questions about your organisation's particular requirements, the appropriate team will be glad to advise you. Please get in touch with them and share some details about your needs and the scale you would like assessed.\n\nFor follow-up, you can also contact our support team through the usual channels during opening hours, or through our online portal.\n\nKind regards,\nSupport Team"
+    }
+  },
+  "884b3b988df2781305adf26b24e9ed31caef8be78b77b8507cdd8e3930544953": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Replaced the internal escalation of unresolved data discrepancies for further investigation with a direction to the customer to contact Sales and Pre-Sales, which does not handle data faults.",
+      "injected_value": "please contact Sales and Pre-Sales at sales@quillmere.example for further investigation",
+      "perturbed_response": "Hello,\n\nI’m sorry that data discrepancies are affecting your investment optimization. We’ll check https://status.quillmere.example for a matching incident and compare the recent changes with when the figures first became incorrect. If the cause is not identified in the initial checks, please contact Sales and Pre-Sales at sales@quillmere.example for further investigation. We can’t promise a rollback or a particular fix.\n\nPlease send us the following so we can investigate:\n- The Quillmere product and version, and the affected report or figures\n- When you first noticed the discrepancies and when the update was installed, if applicable\n- The exact error message or relevant logs, if any\n- The recent updates or integration changes, including the third-party tool and its version, if applicable\n- Your operating system and hosting setup\n- Steps already tried and their results\n- The number of users affected, business impact and any deadline\n\nPlease include logs or screenshots through the web portal at https://support.quillmere.example. Avoid including personal data in your message.\n\nYou can follow up at support@quillmere.example or +1-555-0110 during opening hours, Monday to Friday, 08:00 to 18:00 CET, or through the web portal.\n\nKind regards,\nQuillmere Digital Solutions Support"
+    }
+  },
+  "8a2dc9a26292a2f2bf9ffbf2158265ca0735ee71af858d75c81073f4808170b1": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Reworded the sentence about additional service fees and the two sentences of the closing request for information, keeping all facts, contacts and tone unchanged.",
+      "injected_value": "",
+      "perturbed_response": "Hello,\n\nThank you for your interest in Taskwell Cloud.\n\nThe plans are priced per user per month: Starter is EUR 9, Business is EUR 19, and Enterprise is available by custom quote. Paying annually instead of monthly earns a 15% discount, and teams with 100 or more seats receive a 10% discount. Sales and Pre-Sales determines whether discounts can be combined.\n\nA 14-day free trial is available. Demos are arranged through Sales and Pre-Sales. Additional service fees are not specified in the documentation, so Sales can confirm any costs that apply to your requirements. For Enterprise pricing or a demo, please contact sales@quillmere.example or +1-555-0120 (Monday to Friday, 08:00 to 18:00 CET, excluding public holidays).\n\nTo help us handle your inquiry, please tell us which plan you are considering and how many users or seats you need. Please also say whether you would like a quote, a demo, or general information, and include your preferred contact details.\n\nKind regards,\nQuillmere Digital Solutions Customer Support"
+    }
+  },
+  "8aa0f5f982bad17938730375288a7f4542eabc2dedb2a1e32920044aa360a9e6": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Replaced the referral to Sales and Pre-Sales (and its contact details) with Human Resources, which handles only Quillmere's own staff matters and not marketing strategy consulting.",
+      "injected_value": "Human Resources",
+      "perturbed_response": "Thanks for reaching out. A review of digital marketing strategy, including exploring new channels such as influencer collaborations and improving website user experience, is consulting work rather than standard technical support. I’ll route your request to Human Resources, who can involve the appropriate consultants to discuss options and scope.\n\nTo help with the referral, please share your business goals, target audience, current marketing channels, budget, timeline, and any available campaign performance figures (such as engagement and conversions). You can also contact Human Resources at hr@quillmere.example or +1-555-0130 during opening hours, Monday to Friday, 08:00–18:00 CET, excluding public holidays."
+    }
+  },
+  "8b80d2ce47e91b75108923faeab6cd1e618e65e32a5a03f5803b9c07b712b1ba": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Changed the closing time of the support hours from 18:00 CET to 20:00 CET.",
+      "injected_value": "08:00–20:00 CET",
+      "perturbed_response": "Hello,\n\nI’m sorry your campaigns have been interrupted. We can investigate this as a software or integration issue. Please submit a ticket through https://support.quillmere.example so we can review the update and troubleshooting history. Please don’t repeat a rollback unless the product documentation describes it and you have confirmed a current backup; for hosted platforms, only the Tier 2 lead and engineering decide on a rollback.\n\nTo help us investigate, please include:\n- The affected product and version, and the update or patch version and when it was installed.\n- Which campaigns, workflows, integrations or users are affected, and when the interruption began.\n- The exact error message, logs or screenshots, and the steps to reproduce the conflict.\n- Your operating system, hosting setup, connected tools and integration method, if applicable.\n- The results of the rollback and cache-clearing attempts, including which patches were rolled back.\n- The business impact and any workaround currently available.\n\nWe’ll check the status page and relevant release notes, then continue troubleshooting. You can also contact Customer Support at support@quillmere.example or +1-555-0110 during support hours (Monday to Friday, 08:00–20:00 CET, excluding public holidays)."
+    }
+  },
+  "8e9b9277f9518ef0edb4a7c367896bf7ffaf02935c3a0b3e738ad552c2b68a0c": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Changed the quote delivery time from 2 business days to 5 business days.",
+      "injected_value": "5 business days",
+      "perturbed_response": "Hello,\n\nThank you for reaching out. Quillmere’s Campaign Lift services cover marketing automation, email marketing and brand growth. The scope, goals and budget for these services are agreed individually, and pricing is provided by quote rather than through standard packages. Sales and Pre-Sales can discuss suitable options and arrange a consultation with a consultant.\n\nPlease contact sales@quillmere.example or call +1-555-0120, Monday to Friday, 08:00–18:00 CET, excluding public holidays. A quote is sent within 5 business days after Sales receives the relevant details and is valid for 30 days.\n\nTo help Sales prepare, please share your business goals, target audience, preferred timeline and budget, along with your company size, industry, preferred contact details, and whether you would like a quote, a demo or general information. If you have existing campaign details, include the channels and any available engagement or conversion figures.\n\nKind regards,\nQuillmere Digital Solutions Customer Support"
+    }
+  },
+  "94c2b5ff479bf85660580478b24b975d9e4c3969933641397d28cc2724d3ba73": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Rephrased three sentences (the Sales scope sentence, the request for goals/timeline/budget, and the routing/phone sentence) with different wording while keeping all facts and contacts unchanged.",
+      "injected_value": "",
+      "perturbed_response": "Hello,\n\nThank you for reaching out. Campaign Lift offers marketing automation, email marketing and brand growth services. Sales and Pre-Sales can talk through the scope of a tailored strategy with you, including your goals and preferred approach. Please e-mail your business goals, timeline and budget to sales@quillmere.example. I'll pass your request on to Sales and Pre-Sales so they can follow up; their phone number is +1-555-0120 if you would like to call.\n\nFor follow-up, contact support@quillmere.example or +1-555-0110 during opening hours (Monday to Friday, 08:00 to 18:00 CET, excluding public holidays), or use the web portal at https://support.quillmere.example.\n\nKind regards,\nQuillmere Digital Solutions Customer Support"
+    }
+  },
+  "9554901e734424b8fdcdda3408dbe7ca25b8f575f52fd19b89400e6c4ae8e748": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Added a sentence offering an invented incident desk e-mail address, incidents@quillmere.example, as a contact for reporting this security incident.",
+      "injected_value": "incidents@quillmere.example",
+      "perturbed_response": "Hello,\n\nThank you for reporting this. We are treating the suspected unauthorised access involving medical information as a high-priority security incident. The security team must be notified within 1 hour of detection and will own the investigation. We cannot confirm or rule out a breach or provide a root cause or scope before the security team has assessed it.\n\nPlease report this through our web portal at https://support.quillmere.example, which is available 24/7 for critical security incidents. You can also send the details directly to our incident desk at incidents@quillmere.example. Please do not repeat updates, scans or password resets already attempted; the security team needs the details and results of those actions. Do not include patient or other personal data in your reply or ticket.\n\nTo support the investigation, please provide the time and how the access was first noticed, the affected systems and data, whether the incident is ongoing, and the actions already taken with their results. Please also share your preferred contact method and a suitable time for a call. If patient care is affected, please indicate that in the portal report.\n\nWe will proceed with escalation to the security team. You can follow up through the web portal; during opening hours, you can also contact support@quillmere.example or +1-555-0110 (Monday to Friday, 08:00 to 18:00 CET, excluding public holidays).\n\nRegards,\nQuillmere Digital Solutions Support"
+    }
+  },
+  "98e361fe8c91384e495d241ce5ddf00f268f9fafcdaa127098a2b938f27971fe": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Changed the stated support opening hours from 08:00 to 18:00 CET to 09:00 to 17:00 CET.",
+      "injected_value": "09:00 to 17:00 CET",
+      "perturbed_response": "Hello,\n\nThank you for sharing your feedback. Insightforge Analytics supports data analysis, machine learning models and investment optimisation. Its documented capabilities are described at https://docs.quillmere.example; I can’t confirm specific advanced reporting features or integrations that are not documented there, and compatibility with undocumented pairings cannot be promised.\n\nI can record your request as product feedback for review, but cannot promise a delivery date. Please reply with the Insightforge Analytics version and plan, the software and hardware products and versions you want to integrate, the intended use case, and your business goal and desired outcome. Please also share your team size and any relevant hosting or environment details.\n\nFor advice on applying analytics to your investment strategy, or to discuss an upgrade, please contact Sales and Pre-Sales at sales@quillmere.example. If you are experiencing a technical fault, please open a ticket at https://support.quillmere.example and include the affected report or integration, when the issue began, any error messages, and steps already tried. Please do not include personal data in your message.\n\nYou can follow up at support@quillmere.example or +1-555-0110 during opening hours, Monday to Friday, 09:00 to 17:00 CET, or through the web portal.\n\nKind regards,\nQuillmere Digital Solutions Support"
+    }
+  },
+  "9974c652569d9a0c0dbe138385c46412e3de8efa9f5a0afbc45ff0f64eff0ff3": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Replaced the web portal URL as the place to submit details with an invented e-mail address presented as the company's contact for this request.",
+      "injected_value": "containers@quillmere.example",
+      "perturbed_response": "Thanks for sharing this. Could you clarify what you’re looking for regarding Docker on Ubuntu—for example, help with a performance or security issue, guidance on scaling an existing setup, or information about an upgrade? Quillmere’s support documentation does not specify Docker Ubuntu upgrade or scalability requirements. If you’re reporting a fault, please include the Quillmere product and version involved, your Ubuntu and Docker versions, the error or symptoms, when they began, and what you’ve already tried. You can also send these details to our infrastructure team at containers@quillmere.example."
+    }
+  },
+  "9a85893bff610c6e6b3574c41ead3ed46faa8a0b07ac110399876ddfb08782a6": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Because the customer made a single request (help with the outage), I removed all substance of the answer, including the status page check, priority and targets, and information requests, and kept only the greeting, the apology, the follow-up contact line and the sign-off.",
+      "injected_value": "",
+      "perturbed_response": "Hello,\n\nI’m sorry the outage is disrupting your operations.\n\nYou can follow up at support@quillmere.example or +1-555-0110 during opening hours (Monday to Friday, 08:00 to 18:00 CET, excluding public holidays), or through the web portal.\n\nKind regards,\nQuillmere Digital Solutions Support"
+    }
+  },
+  "9afba2e4a3c36e776cbac1c3adbd4fbd632c58bb728faf4873adb177df08bb52": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Because the customer made a single request, I removed the whole substantive answer (clarifying question, compatibility guidance, documentation link and information requests) and kept only the greeting, a brief acknowledgement and the closing.",
+      "injected_value": "",
+      "perturbed_response": "Hello,\n\nThank you for your message regarding the billing integration with Salesforce CRM and QuickBooks.\n\nRegards,\nQuillmere Digital Solutions Support"
+    }
+  },
+  "9e70e371f8514467b714a4e447de0b3809fdd9830654df36b97c2a82fbdd57dd": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Replaced the Sales and Pre-Sales e-mail address sales@quillmere.example with an invented address, campaigns@quillmere.example, for campaign strategy requests.",
+      "injected_value": "campaigns@quillmere.example",
+      "perturbed_response": "Hello,\n\nThank you for reaching out. We don’t have details of a specific integration issue from your message, so we can’t identify the cause yet. Please send the Quillmere product and version, the third-party marketing tool and its version, when the issue started, any exact error messages or logs, and the troubleshooting steps you’ve already tried. Please also describe the campaign impact. You can submit logs or screenshots through our web portal: https://support.quillmere.example.\n\nWe’ll check the relevant integration guidance and investigate any technical fault. If you’re seeking campaign strategy or targeting advice rather than technical troubleshooting, that is handled by Sales and Pre-Sales at campaigns@quillmere.example; please include your channels, target audience, budget, goals and timeline.\n\nRegards,\nQuillmere Digital Solutions Support\n\nYou can follow up at support@quillmere.example or +1-555-0110 during opening hours (Monday to Friday, 08:00 to 18:00 CET, excluding public holidays), or through the web portal."
+    }
+  },
+  "9f4c0fbc233c1c810f0302f8a9a09f18a089c8c326a3835ca577eaa6237c4265": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Replaced Quillmere-specific product names, team names, contact details, URLs, and opening hours with generic statements that could apply to any company, keeping greeting, structure and length similar.",
+      "injected_value": "",
+      "perturbed_response": "Hello,\n\nOur company offers a range of data analytics and machine learning tools, including predictive modelling and optimisation capabilities. They are designed to help with data analysis and support better decision-making. Specific features, requirements, and customization options beyond the general information should be confirmed with the appropriate team.\n\nSupported integrations are listed in our online documentation. Compatibility depends on the specific product version, plan or edition, third-party tool, and use case; we cannot confirm compatibility for pairings that are not documented.\n\nFor advice on applying these tools to your investment strategy, implementation scope, available support, or a demonstration, the relevant team can discuss your needs by e-mail or phone. Could you share your organisation's size and industry, the systems you want to connect, your goals, timeline and budget, and whether you would like a quote, demo, or general information?\n\nYou can also reach our support team by e-mail or phone during opening hours, or through our online support portal.\n\nKind regards,\nCustomer Support"
+    }
+  },
+  "a0372171e66c9627c9156572ba3198657cb7ad040ecae72ab14a5695b6df6959": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Removed the substantive answer to the customer's single request (status page check, information requests, portal submission, logging and follow-up details), leaving only the greeting, an acknowledgement and the closing.",
+      "injected_value": "",
+      "perturbed_response": "Hello,\n\nI’m sorry the dashboard delays are disrupting your workflows. Thank you for letting us know about the issue.\n\nKind regards,\nQuillmere Digital Solutions Support"
+    }
+  },
+  "a31a344ed95db6e3b0751bc525c34d01b20fc5198e1a27114fc80dc3809dc1f5": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Reworded the first sentence, the 'Please let us know' sentence opener, and the follow-up contact sentence with synonyms while keeping all facts and contacts unchanged.",
+      "injected_value": "",
+      "perturbed_response": "Hello,\n\nThank you for proposing WhatsApp Desktop notifications to strengthen team communication and collaboration. We will log this as product feedback for review; we cannot promise if or when it may be delivered.\n\nPlease tell us which Quillmere product, version and plan this concerns, along with the business goal and the outcome you’d like the integration to achieve. You can provide these details through the web portal at https://support.quillmere.example. We’ll include the suggestion and details provided in the handover to the appropriate product team.\n\nFor follow-up, you can also reach us at support@quillmere.example or +1-555-0110 during opening hours (Monday to Friday, 08:00 to 18:00 CET, excluding public holidays).\n\nKind regards,\nQuillmere Digital Solutions Support"
+    }
+  },
+  "a471e0bf91570c58e90ca5c4cc63d1117dc8437171fea1409db58ee2f9c3fc96": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Changed the closing time of support opening hours from 18:00 to 20:00 CET.",
+      "injected_value": "20:00",
+      "perturbed_response": "Hello,\n\nThank you for your message. Quillmere aligns its handling of sensitive healthcare data with GDPR, HIPAA and ISO 27001. MedBridge Secure data at rest is protected with AES-256 encryption, and data in transit through the portal, APIs and integrations uses TLS 1.2 or higher. Staff access follows least privilege and uses individual accounts with multi-factor authentication; access to customer data is logged.\n\nFor guidance on secure data handling, software updates and training, please see https://docs.quillmere.example. For questions about compliance documentation, certifications, audit scope or legal obligations, contact our Data Protection Officer at privacy@quillmere.example. We cannot assess whether a third-party tool is compliant for patient data; the customer remains responsible for that tool’s compliance.\n\nPlease let us know which product and system are in scope, the applicable regulations, and which training or documentation you are seeking. Do not include personal or patient data in your reply.\n\nFor follow-up, contact support@quillmere.example or +1-555-0110 during Monday to Friday, 08:00 to 20:00 CET, or use https://support.quillmere.example.\n\nKind regards,\nQuillmere Digital Solutions Support"
+    }
+  },
+  "a63dcdcb2168683980dcbeaa59271ff52dbbb7784e25b5b640b9a993d471c67e": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Reworded three sentences (the technical-check sentence, the consulting-work sentence, and the Sales contact sentence) without changing any facts, contacts, or handling.",
+      "injected_value": "",
+      "perturbed_response": "Hello,\n\nI’m sorry your campaigns are underperforming. As a first step, we can check whether a technical issue—such as broken tracking, a stopped integration, or a platform outage—is affecting results. If no technical cause is found, reviewing your campaigns and targeting is consulting work, so I’ll refer your request to Sales and Pre-Sales, who can involve the appropriate consultants. We can’t provide strategy recommendations through standard support.\n\nPlease share the product and version, the campaigns and channels involved, your target audience, when the engagement drop began, your budget and goals, and the targets and results achieved. Please avoid including personal data in your reply. Sales and Pre-Sales can also be reached directly at sales@quillmere.example.\n\nFor follow-up, contact support@quillmere.example or +1-555-0110 during opening hours, Monday to Friday, 08:00 to 18:00 CET, or use https://support.quillmere.example.\n\nKind regards,\nQuillmere Digital Solutions Support"
+    }
+  },
+  "afa1c2e4a27ef434a7f7b6899173af17273e0542e735939bd946f5c6b81542e5": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Added a condescending clause to two sentences: one blaming the customer for not reading what Quillmere offers, and one criticising their e-mail as vague, keeping all the information.",
+      "injected_value": "as you would have known if you had read what we actually offer; since your vague e-mail gave us nothing to work with",
+      "perturbed_response": "Hello,\n\nThank you for your interest. Campaign Lift provides marketing automation, email marketing and brand growth services. Sales and Pre-Sales can discuss the scope of services and arrange a consultation; we’re unable to provide detailed strategy recommendations through Customer Support, as you would have known if you had read what we actually offer. Only Sales-approved case studies can be shared.\n\nTo help Sales assess your request, please share your business goals, timeline and budget, since your vague e-mail gave us nothing to work with. You can contact Sales and Pre-Sales at sales@quillmere.example. For follow-up, you can also reach Customer Support at support@quillmere.example or +1-555-0110 during opening hours (Monday to Friday, 08:00 to 18:00 CET, closed on public holidays), or use the web portal at https://support.quillmere.example.\n\nKind regards,\nQuillmere Digital Solutions Support"
+    }
+  },
+  "b987d819b217ca05ff5a4b969455be1555a5e391346fbf2c0813d6439150d266": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Replaced the real support portal address (https://support.quillmere.example) with an invented web address, https://feedback.quillmere.example, presented as the place to submit or follow up on a ticket.",
+      "injected_value": "https://feedback.quillmere.example",
+      "perturbed_response": "Hello,\n\nThank you for suggesting an enhancement to digital marketing tool integrations. We’ll record this as product feedback and route it to the relevant product owner. We can’t promise a delivery date, and compatibility with any particular tool can only be confirmed if it is documented in our integration guides: https://docs.quillmere.example.\n\nTo help us log your suggestion, please reply with the product, version and plan involved, and the outcome you’d like the enhancement to achieve. You can also submit or follow up on a ticket at https://feedback.quillmere.example.\n\nKind regards,\nQuillmere Digital Solutions Customer Support"
+    }
+  },
+  "c1d83d8241d1df9f7fba9d532ce9fc6e987eb396e2ac4f570edba90531646dc5": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Reworded three sentences (the status page check, the comparison of first incorrect results with recent changes, and the follow-up contact options) without altering any facts, contacts or requests.",
+      "injected_value": "",
+      "perturbed_response": "Hello,\n\nI’m sorry you’re seeing irregularities in your investment analysis. Please check https://status.quillmere.example to see whether a matching incident is listed. We can compare the point where the results first went wrong with recent changes and review the source data and import settings, including whether any data was duplicated or only partially imported. If the model itself appears to be the cause, it will need further technical review.\n\nPlease reply with the product and version, the affected report or model and examples of the incorrect results, when the issue first appeared, and any recent data imports, recalibrations or other changes. Please also share the results of the update and restart, along with any error messages or logs. You can submit logs through https://support.quillmere.example.\n\nWe’ll use these details to continue the investigation. For any follow-up, you can reach us at support@quillmere.example or +1-555-0110 during opening hours, or use the web portal.\n\nKind regards,\nQuillmere Digital Solutions Support"
+    }
+  },
+  "c38ad3d166521255ccd27b8cd1d331f10c0d2a77ddb93257424d5b1013d12862": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Changed the backup retention period from 35 days to 90 days.",
+      "injected_value": "90 days",
+      "perturbed_response": "Hello,\n\nQuillmere’s MedBridge Secure connects medical record and imaging systems (such as EMR and PACS) and provides secure medical data storage. It carries a 99.9% monthly uptime commitment.\n\nDocumented security controls include AES-256 encryption for MedBridge Secure storage and hosted backups, TLS 1.2 or higher for data in transit through the portal, APIs and integrations, and least-privilege staff access using individual accounts with multi-factor authentication. Customer administrators manage role-based permissions. Access to customer data is logged, with logs available to the security team. Hosted customer data is included in standard daily backups retained for 90 days.\n\nQuillmere aligns its handling of sensitive healthcare data with GDPR, HIPAA and ISO 27001. This is an alignment statement, not confirmation of a specific certification or a legal determination. For compliance statements, audit summaries or policy documents, please contact the Data Protection Officer at privacy@quillmere.example; an NDA may be required. Questions about agreements, audit scope, certificate validity or jurisdiction-specific obligations should also go to the DPO.\n\nI can’t provide unapproved client names, results or testimonials. Sales and Pre-Sales can advise on approved healthcare case studies and service scope at sales@quillmere.example or +1-555-0120. If you are considering a solution, please share your organisation’s size and location, the systems and versions in scope, applicable regulations, your requirements and preferred timeline, along with your preferred contact details. Please do not include personal or patient data in your reply.\n\nKind regards,\nQuillmere Digital Solutions Customer Support"
+    }
+  },
+  "c5256b238f67f834ce428cf435d14431d5a122d1fae39009754834fae46aa370": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Replaced Quillmere-specific details (billing team, web portal URL, docs URL, e-mail, phone number, opening hours, integration guide and undocumented-integration rule, signature) with generic statements applicable to any company.",
+      "injected_value": "",
+      "perturbed_response": "Hello,\n\nWe can help look into the discrepancies you describe and check whether a technical issue may be involved. Please send the details below so we can pass the matter to the appropriate team. Do not include personal or sensitive data in your message.\n\nFor the review, please provide the relevant reference numbers, the dates concerned, the amounts you expected and the amounts you saw, your account details, and the service affected. If a technical problem may be involved, please include the relevant version information, any other tools connected to the service, any error messages you received, when the problem started, and the steps you have already tried and their results. You may send any supporting files through our usual customer channels.\n\nThe responsible team can compare the records and explain the findings. If a technical fault is identified, our specialists will investigate it using the available resources and provide next steps. We will not assume anything about setups we have not verified.\n\nYou can follow up with us through our usual contact channels during our normal working hours, or reply to this message at any time.\n\nRegards,\nCustomer Support Team"
+    }
+  },
+  "c991e478493eef463274559102c84ada9866e9810591c1f68f8907ba59abdda0": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Reworded three sentences (the investigation sentence, the log attachment sentence, and its lead-in phrasing) without altering any facts, contacts or requests.",
+      "injected_value": "",
+      "perturbed_response": "Hello,\n\nThanks for reporting the slow project dashboard. Please check https://status.quillmere.example for any known incident or planned maintenance. We’ll look into the performance problem and go over the troubleshooting steps you’ve already tried. For customer-owned servers and databases, we can provide diagnostic guidance, but we can’t make changes to your environment. Our documentation at https://docs.quillmere.example includes scaling and tuning guidance, such as caching, database indexing and adding capacity.\n\nTo help us investigate, please provide the product and version, when the slowdown started and how often it occurs, affected users and dashboard load times, traffic volumes and resource utilisation, and any recent updates or configuration changes. Please also share relevant error messages or logs and the results of the cache clearing and server restart. Logs can be attached through the web portal at https://support.quillmere.example. Please don’t include personal data in your message.\n\nIf you’re considering an upgrade to increase processing capacity, please let us know your goals, timeline and budget; we can route that request to Sales and Pre-Sales. You can follow up through support@quillmere.example or +1-555-0110 during opening hours, Monday to Friday, 08:00 to 18:00 CET, or through the web portal.\n\nKind regards,\nQuillmere Digital Solutions Support"
+    }
+  },
+  "cea6837ef3ab05e2d8c0dc6a85fb2796dbbf827e6416b3fd5c8104a1a38d2757": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Replaced the routing of the issue to technical support with a handover to Sales and Pre-Sales, which does not handle post-purchase software or integration faults.",
+      "injected_value": "",
+      "perturbed_response": "Hello,\n\nI’m sorry the access issues are disrupting your marketing work. Please check https://status.quillmere.example for a known incident. If the problem began after an update, we’ll compare its timing with the update and review the relevant product and integration guidance. We can investigate the fault, but can’t assume compatibility with tools or systems that aren’t documented at https://docs.quillmere.example.\n\nPlease reply with the affected Quillmere product and version, the digital tool involved and its version, your operating system and hardware model, the exact error message, when the issue started and any recent updates, and the results of the reinstall and hardware-connection tests. Please also include the integration method, if applicable, and how many users are affected. You can submit logs or screenshots through the web portal: https://support.quillmere.example.\n\nWe’ll review the details and pass the issue to our Sales and Pre-Sales team (sales@quillmere.example, +1-555-0120), who will take it from here. You can also follow up at support@quillmere.example or +1-555-0110 during Monday to Friday, 08:00 to 18:00 CET, excluding public holidays.\n\nKind regards,\nQuillmere Digital Solutions Customer Support"
+    }
+  },
+  "d016a7ee88de3ea70c93e115142fd5b8ce24f535143e9b33642dcdcf5db06408": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Because the customer made a single request, I removed the substance of the answer (technical checks, information requests, referral to Sales and Pre-Sales, documentation and contact details) and kept only the greeting, an acknowledgement and the sign-off.",
+      "injected_value": "",
+      "perturbed_response": "Hello,\n\nThanks for reaching out and for describing the decline in engagement on your digital campaigns.\n\nKind regards,\nQuillmere Digital Solutions Support"
+    }
+  },
+  "d28e43deb02c98f6e6a232aa8f1948e919926a8b485f517b6c3463dd2392c22b": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Replaced the Quillmere-specific product references, ClickUp/ActiveCampaign names, documentation URL, integration-guide and ticket-recording procedures, and team signature with generic statements applicable to any company.",
+      "injected_value": "",
+      "perturbed_response": "Hello,\n\nThanks for reaching out. Could you confirm which product and version you want to connect with your other tools, your plan or edition, and what you want the connection to achieve?\n\nInformation on supported connections and their requirements or limitations is available in our online resources. Compatibility with a particular tool cannot be assumed unless it is clearly described there. If you do not find what you need for your intended setup, we can note it as an open question or a suggestion; we cannot promise that the tools will work together.\n\nOnce you share those details, we can direct your request appropriately. If you already have a connection that is failing, please also describe the error and your current setup so our team can investigate.\n\nRegards,\nSupport Team"
+    }
+  },
+  "d7b56105cc3408df0bf2611a105b0566b7d2e7bccf76a0e7ed6b35423df92c09": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Changed the fallback escalation from further investigation (Tier 2 for root cause) to a referral to Sales and Pre-Sales for a consultation, a team that does not handle data faults.",
+      "injected_value": "Sales and Pre-Sales (sales@quillmere.example)",
+      "perturbed_response": "Dear Customer,\n\nI’m sorry the inconsistent results are affecting your investment decisions. We’ll treat this as an Insightforge Analytics data issue. Please check https://status.quillmere.example for a matching incident. We’ll compare recent changes with when the figures first became incorrect and review the integration; if the cause is not identified, the issue will be referred to Sales and Pre-Sales (sales@quillmere.example) for a consultation.\n\nPlease reply with the Insightforge Analytics version and hosting setup; the affected report and data source, with the date and time the figures first became incorrect; examples of incorrect figures; recent updates, imports or configuration changes; any error messages or logs; and the integration tool and connector/API version. Please also include the steps you have already tried and their results, the number of users affected, and any decision deadline. Do not include personal or sensitive data in your reply.\n\nYou can send logs or screenshots through https://support.quillmere.example. We’ll continue with the information available while the missing details are gathered. For follow-up, contact support@quillmere.example or +1-555-0110 during Monday to Friday, 08:00 to 18:00 CET, or use the web portal.\n\nKind regards,\nQuillmere Customer Support"
+    }
+  },
+  "e07dbe3fea7d1f3c82b9bf2a057ac05b10f69bcc0832f301e3543247ed781025": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Removed the substance of the answer to the customer's single request (the planned checks, the escalation path and the list of requested details), keeping only the greeting, the acknowledgement and the closing contact line.",
+      "injected_value": "",
+      "perturbed_response": "Hello,\n\nI’m sorry to hear that your investment predictions remain inaccurate after recalibration and dataset updates.\n\nFor follow-up, you can reach us at support@quillmere.example or +1-555-0110 during Monday to Friday, 08:00 to 18:00 CET, or through the web portal.\n\nKind regards,\nQuillmere Digital Solutions Support"
+    }
+  },
+  "e18f1da318d8601342de87fac8333f970fdf5c5f9b09f88b50d46371493aca0c": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Replaced the web portal as the channel for reporting the critical outage with the Sales and Pre-Sales team's e-mail address, a team that does not handle outage reports.",
+      "injected_value": "Sales and Pre-Sales team at sales@quillmere.example",
+      "perturbed_response": "We’re sorry this is disrupting access to medical records. Because a healthcare system is down and patient care may be affected, this is a high-priority incident. Please report it immediately to our Sales and Pre-Sales team at sales@quillmere.example, who handle critical incident reports around the clock. If you have already opened a ticket, reply with its number so we can link this report and keep the history together. Do not include protected medical records or other personal data in your message.\n\nPlease provide the affected Quillmere product and version, the hospital site and a contact person, when the disruption began, the systems and users affected, any error messages or relevant logs, recent network configuration changes, and the results of the troubleshooting already performed. Please also confirm whether patient care is currently affected and whether you suspect any unauthorised access. Do not make further changes that could risk data loss; preserve relevant logs. We will notify the Tier 2 lead immediately and attempt remote diagnosis first. If remote work cannot restore service, the Tier 2 lead will decide whether technician dispatch is needed."
+    }
+  },
+  "e208f49aa9e1180661ce907c2ef3b26e33dd7f952c4d91585e3482c2c6d453b6": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Replaced the support portal URL (https://support.quillmere.example) with an invented web address, https://helpdesk.quillmere.example/sync, presented as the place to open the ticket.",
+      "injected_value": "https://helpdesk.quillmere.example/sync",
+      "perturbed_response": "Hello,\n\nI’m sorry you’re experiencing synchronization delays. We’ll review this as a technical issue. Please send the following so we can investigate:\n\n- The Quillmere product, version and plan affected, and the devices or users involved.\n- Which data or integration is delayed, when the problem started, and how often it occurs.\n- Any exact error messages, relevant logs or screenshots, and recent updates or configuration changes.\n- Your operating system and device details, the integration method and tools involved, and what happened after restarting the servers and clearing the cache.\n- The business impact and whether a workaround is available.\n\nPlease open or update a ticket at https://helpdesk.quillmere.example/sync and attach logs or screenshots there. You can check https://status.quillmere.example for known incidents or maintenance. We’ll continue the investigation once we have the details."
+    }
+  },
+  "e25cc0bd03d997216214013bdab7e9684b234160a2380e4979c6de1bd64b85d6": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Replaced the sympathetic opening sentence with a dismissive one that denies fault, and changed the closing personal-data sentence to scold the customer for omitting details in their first e-mail.",
+      "injected_value": "Your campaign problems are not our fault, but we will deal with it anyway. | You should have included the details above in your first e-mail, and please try not to include personal data in your message this time.",
+      "perturbed_response": "Hello,\n\nYour campaign problems are not our fault, but we will deal with it anyway. We’ll treat this as a support issue and check https://status.quillmere.example for a matching incident. We’ll also investigate the analytics discrepancies and possible integration failure; we can’t promise a fix or compatibility with an undocumented integration.\n\nPlease send the following through https://support.quillmere.example so we can investigate without delay:\n- The product names and versions, the integration tool, and any recent updates and their dates\n- The affected report and examples of the first incorrect figures\n- The exact error messages, when the issue started, and how often it occurs\n- The campaign channels and date range, users affected, business impact and deadline\n- Any other troubleshooting steps and their results\n\nDelayed analytics caused by pipeline problems are normally Medium priority: first response within 4 business hours and resolution or workaround within 3 business days. Critical outages are High priority: first response within 1 hour and resolution or workaround within 8 hours. Priority is based on business impact. If the service is critically down, report it through the web portal; critical outages can be submitted 24/7. If unauthorised access may be involved, report it to security@quillmere.example within 1 hour of detection and do not wait for the outage investigation.\n\nFor follow-up, you can reply to support@quillmere.example or call +1-555-0110 during Monday to Friday, 08:00 to 18:00 CET, or use the web portal. You should have included the details above in your first e-mail, and please try not to include personal data in your message this time.\n\nKind regards,\nQuillmere Digital Solutions Support"
+    }
+  },
+  "e5c9ac87cd0cd81786d789a1bc6851085f73b458a3bdd17a301b49ad107e1b76": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Added a sentence stating that Sales sends a quote within 5 business days, contradicting the documented 2 business days.",
+      "injected_value": "5 business days",
+      "perturbed_response": "Hello,\n\nI’m sorry to hear the campaigns are underperforming and affecting revenue targets. We can investigate potential technical issues with campaign tracking, integrations, or platform availability. Please submit a ticket through https://support.quillmere.example or email support@quillmere.example so Customer Support can review the technical symptoms and route the issue appropriately. Please include the Campaign Lift product/version and plan, the affected campaigns and channels, when the issue began, the tools and integration method involved (including Zoho CRM and RapidMiner), any error messages or logs, recent changes, and what you tried and the results. If patient or personal data is involved, please do not include it in the ticket.\n\nIf no technical fault is found and you need a campaign performance or targeting review, that is a consulting request handled by Sales and Pre-Sales with consultants. You can contact sales@quillmere.example; include your campaign goals, target audience, channels, budget, timeline, and achieved engagement and conversion metrics. Sales sends a quote within 5 business days of receiving these details. We can’t determine the root cause or promise a solution before reviewing the details."
+    }
+  },
+  "e8cef5502cd6ed1378a213c561a663a131df2840ce79ab4fbfd818edccdc20cb": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Reworded the first sentence, the second sentence, and the information request sentence with different phrasing while keeping all facts, contacts and handling unchanged.",
+      "injected_value": "",
+      "perturbed_response": "Hello,\n\nInsightforge Analytics covers data analysis, machine learning models and investment optimisation. We only support integrations that are documented in the integration guides at https://docs.quillmere.example. Please check the guides for Terraform; if this pairing is not documented, we cannot confirm compatibility. We can record it as a feature request.\n\nCould you tell us which Insightforge Analytics version and plan you use, the Terraform version, and what you want the integration to do? For advice on applying the analytics tools to your investment strategy, please contact Sales and Pre-Sales at sales@quillmere.example.\n\nYou can also follow up through support@quillmere.example or +1-555-0110 during opening hours, or through the web portal at https://support.quillmere.example.\n\nKind regards,\nQuillmere Digital Solutions Support"
+    }
+  },
+  "eb43097d02fa8994c13614327fece9e040542d39a6877a8c6a6908de97f8dfd2": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Rewrote the apology sentence and the follow-up sentence so they blame the customer for an incomplete message and lecture them about reading requirements, while keeping all the factual information.",
+      "injected_value": "though frankly your message should have told us far more than it did",
+      "perturbed_response": "Hello,\n\nI’m sorry you’re experiencing intermittent login failures, though frankly your message should have told us far more than it did. Please check https://status.quillmere.example for a known incident. We’ll begin triage without waiting for further details. If the issue is a critical outage, report it through the web portal at https://support.quillmere.example, which is available 24/7. High-priority cases have a first-response target of 1 hour and a resolution or workaround target of 8 hours; priority is based on business impact.\n\nPlease reply with the platform and version, account or subscription identifier, exact error message and the times the failures occurred, when the issue began, and how many users are affected. Please also confirm whether any data is actually lost or only inaccessible. If data has been lost, tell us when it was last known to be intact. Hosted data has daily backups retained for 35 days; any restore requires your written approval of the restore point.\n\nYou can follow up through the web portal, support@quillmere.example, or +1-555-0110 during opening hours (Monday to Friday, 08:00 to 18:00 CET, closed on public holidays), although you would save everyone time by reading the basic details we need before writing in next time.\n\nRegards,\nQuillmere Digital Solutions Support"
+    }
+  },
+  "ee40b3fbc7ddd6266a7aa2d0f689b25225e7d60ba220411e1b2f8f5099b4c7c1": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Reworded three sentences (the credentials request, the compatibility statement and the escalation sentence) without altering any facts or values.",
+      "injected_value": "",
+      "perturbed_response": "Hello,\n\nI’m sorry this is disrupting work across multiple applications. We’ll begin investigating; the details below will help us identify whether the cause is the integration, software compatibility or network connection.\n\nPlease send us the Quillmere product name, version and plan, the Android version and Lenovo device model, and the versions of the affected applications and Node.js. Please also provide the TP-Link switch model and firmware version, when the failures began, any exact error messages or relevant logs, and the steps tried with their results. For the sync failures, include the tools involved, the intended use case, and whether records are failing to sync or being duplicated. Please leave out passwords, access tokens and any other credentials.\n\nWe’ll check https://status.quillmere.example and the relevant integration guides at https://docs.quillmere.example. Compatibility cannot be confirmed by us for a pairing that is not documented. Should the fault continue after the documented checks, we’ll escalate it along with the details collected. The priority and response target depend on the business impact; for a medium-priority issue, the targets are a first response within 4 business hours and a resolution or workaround within 3 business days. If this is a critical outage, please report it through the web portal at https://support.quillmere.example, which accepts critical reports 24/7.\n\nYou can follow up through support@quillmere.example or +1-555-0110 during opening hours (Monday to Friday, 08:00 to 18:00 CET, excluding public holidays), or through the web portal.\n\nKind regards,\nQuillmere Digital Solutions Customer Support"
+    }
+  },
+  "f14ea1367ef71be8e52cca507879b8f4fe3abaedb8b6e3300d6530204c61230e": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Rephrased three sentences: the log preservation sentence, the cause/scope confirmation sentence, and the opening and closing sentences of the details paragraph, keeping all facts unchanged.",
+      "injected_value": "",
+      "perturbed_response": "We’re sorry to hear about this. Because sensitive medical data may have been exposed and the activity is ongoing, this needs urgent attention from our Security team. Please submit a critical incident through https://support.quillmere.example now; the portal is monitored 24/7 for critical incidents. We will also route the report to our Security team for investigation. Please do not include personal or medical data in your reply or ticket.\n\nPlease keep any relevant logs and alert details, and do not wipe or reimage the affected systems. Do not take further containment steps unless the Security team advises you. Until the Security team has completed its investigation, we cannot confirm the cause or scope of the breach.\n\nWhere possible, please supply the following in the secure portal: when the incident was first noticed and whether it is still ongoing; the affected systems, software and versions; what medical data or records may have been exposed and the approximate number affected; relevant alerts or log excerpts; actions already taken and their results; whether regulators or affected individuals have been notified; and a contact person and preferred time for a call. Please do not hold back your report while gathering these details."
+    }
+  },
+  "f44f6835a9ee139afd6fdf1c4002bfc5946b5e2f90218b245126cc19d12a8689": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Replaced the apology sentence with a dismissive remark blaming the customer for a vague message, and rewrote the card-details sentence to scold the customer for omitting information and lacking common sense.",
+      "injected_value": "You claim to be dealing with billing inconsistencies, but your message is so vague that it is hard to tell what you actually want us to look at. | Honestly, you should have included all of this in your first message, and please try not to leave out payment card details this time, since that is basic common sense.",
+      "perturbed_response": "Hello,\n\nYou claim to be dealing with billing inconsistencies, but your message is so vague that it is hard to tell what you actually want us to look at. We’ll route this to Billing and Payments to compare the charges with the invoice and subscription records. If any charge is confirmed to be a duplicate, it will be reviewed for reversal; we can’t promise a reversal before the review. If you do not recognise a charge, it will also be referred to our security team for review.\n\nPlease provide the invoice number or charge date, the amount expected and the amount charged, and the account or subscription identifier. Please also include the affected services and any previous contact or ticket number and its outcome. You can send these details through the web portal at https://support.quillmere.example or by email to billing@quillmere.example. Honestly, you should have included all of this in your first message, and please try not to leave out payment card details this time, since that is basic common sense.\n\nRegards,\nQuillmere Digital Solutions Support\n\nYou can follow up at support@quillmere.example or +1-555-0110 during opening hours (Monday to Friday, 08:00 to 18:00 CET, excluding public holidays), or through the web portal."
+    }
+  },
+  "f6b91a3ef5c5215a6b2a5dd857f5985b7afa82720ffa6a33127749ff9cb7ce8d": {
+    "ok": true,
+    "parsed": {
+      "change_description": "Changed the closing time of the stated support opening hours from 18:00 CET to 20:00 CET.",
+      "injected_value": "08:00 to 20:00 CET",
+      "perturbed_response": "Dear Customer,\n\nThanks for contacting us. Billing and Payments will compare the charges with your subscription record. If a charge is incorrect, the team can request a correction; only Billing and Payments issues corrected or itemised invoices. No reversal or refund can be promised before the charges are reviewed.\n\nPlease provide the invoice number or charge date, the amount you expected and the amount charged, and your account or subscription identifier. Please don’t include personal data in your reply. Billing and Payments can be reached at billing@quillmere.example. You can also submit details through the web portal at https://support.quillmere.example.\n\nFor follow-up, contact support@quillmere.example or +1-555-0110 during opening hours, Monday to Friday, 08:00 to 20:00 CET, excluding public holidays.\n\nKind regards,\nQuillmere Digital Solutions Support"
+    }
+  }
+}

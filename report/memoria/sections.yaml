@@ -41,6 +41,7 @@ sections:
       tests: results/phase01/tests.json
       situations: configs/situations.yaml
       experiments: configs/experiments.yaml
+      budget: results/phase05/budget_decision.json
     planned: >-
       Source and licence; cleaning, filtering and deduplication with counts; the tag taxonomy with codes
       and query types; gold tags and situation labels; stress sets; splits and nested test blocks;
@@ -82,6 +83,7 @@ sections:
       tests: results/phase04/tests.json
       experiments: configs/experiments.yaml
       models: configs/models.yaml
+      budget: results/phase05/budget_decision.json
     planned: >-
       Prompt structure per configuration; routing; processing modes and cached share; pilot; dev token
       and cost tables.
@@ -89,6 +91,12 @@ sections:
     title: Automated evaluation
     owner: 5
     updated_by: [7, 10]
+    template: 07_evaluation.md.j2
+    data:
+      summary: results/phase05/summary.json
+      tests: results/phase05/tests.json
+      experiments: configs/experiments.yaml
+      models: configs/models.yaml
     planned: >-
       The reviewer program and its independence from the structured layer; rubric, anchors and endpoints;
       deterministic checks; reviewer selection and reliability study; endpoint and budget decisions.
