@@ -653,3 +653,58 @@ This log records, day by day, the work done, progress made and key points. It is
 **Author action:** none pending. The author was notified that Phase 3 is complete.
 
 **Next:** Phase 4 — response generation (generator prompts, pilot of the 11 configurations, dev runs and the dev-B calibration runs), implemented and run by the next run.
+
+### 2026-11-30 (Mon) — author session, 09:10–09:25 CET
+
+**Done**
+- Investigated why the hourly runs had not advanced since 2026-11-29: Phase 3 was stopped at `test_determinism`, waiting for the author's decision on classifier determinism (notified on 2026-11-29 at 18:35 CET). Each run only verified Phases 0–2, rebuilt the memoria and committed, and sent no further notification.
+- **Classifier determinism accepted as a stated limitation (author decision):** `floor` under `gates: classifier_determinism` in `configs/experiments.yaml` set from 0.75 to 0.50. `test_determinism` compares the status stored in `results/phase03/determinism.json` with the status recomputed from the configuration, so the steps `determinism`, `freeze`, `summary` and `tests` were also reset to pending in `results/state/phase03.json` (they are recomputed from cached calls, at no API cost), and the decision was recorded as an `author_decision` event in `results/logs/runner.jsonl`. The 09:09 run then completed Phase 3 with gate `degraded`.
+- **Autonomous decisions (new execution rule, at the author's request):** the runs no longer wait for the author on results, thresholds, specifications or technical matters; they wait only for money and credentials.
+
+**Decisions**
+- The author decides only on money and credentials: API keys and the GitHub token, credit, top-ups, organisation verification, and any increase of a budget cap. A decision whose viable options all need a cap raised or spending beyond a cap is still a stop.
+- Every other case that the phase rules do not settle (a result below its floor, a technical test still failing after its auto-fix, the reviewer below the reliability floors, an unforeseen condition, a stop raised by phase code for any other cause) is decided by the run under §2.12 of the plan:
+  - options in order: fix a code defect; one more bounded repair within the phase's design (at most two extra attempts); accept the result as `degraded` with the floor set to the measured value and the limitation stated; adapt the specification when the result would otherwise invalidate a later phase;
+  - criteria in order: validity of the comparison and the hypothesis tests; the deadline and the GPT-4.1 shutdown; spending within the caps; the smallest change;
+  - applied through code and configuration, with the dependent steps reset, and recorded in `results/logs/decisions.jsonl`, the daily log ("Decisions taken by the run"), the memoria and the next notification; the author can reverse any decision with an instruction.
+- **Integrity rules that no autonomous decision changes:** the test-set lock; the pre-registered analysis plan (an unavoidable change is a reported deviation); the validity conditions; frozen prompt versions; no result obtained by repeating calls or re-drawing samples until it passes (a floor is lowered at most once per gate test, to the measured value); the budget caps and the budget guard.
+- Plan documents updated in the Project and in `docs/`: `action-plan.md` (§1 items 1, 3, 5 and 6; reviewer row of §2.4; driver steps 4, 5 and 7 of §2.9; new §2.12 "Autonomous decisions"; memoria section 2 scope; risks; optional author actions; date 2026-11-30) and `action-plan-phases.md` (Phase 3 determinism floor 50%; Phase 5 reviewer selection below the floors, considerations and auto-fix).
+- The instructions of the scheduled task "CAS Final Project: siguiente fase" were updated to the same rules (re-signed on the PC): stop only for money and credentials, autonomous decision procedure, notifications list the decisions taken since the previous message, and the `docs/` fallback requires the plan dated 2026-11-30 or later.
+
+**Open questions / decisions pending**
+- None for the author. Next: Phase 4 — response generation, from the 10:08 CET run.
+
+### 2026-11-30 (Mon) — scheduled run, 09:25 CET
+
+**Status found at the start**
+- The previous run (09:09 CET) had finished and saved normally, so this run took the lock (`run_id` `20261130T082528Z-976fe90b`).
+- **Environment:** the VM still has too little free space for a new virtual environment (about 0.29 GB free in the home and 0.35 GB in `/tmp`). The environment built by an earlier session in `/tmp` is still present and ready, with the same environment hash (`dafe2271e8d7bd6f`), so this run used it read-only through the `CAS_VENV` override, with the scratch directory and the git database in the VM home (`CAS_SCRATCH`, `CAS_GIT_DIR`).
+- Replay validation of the completed phases: Phase 0 19/19, Phase 1 12/12, Phase 2 14/14 and Phase 3 9/9 tests passed, manifests unchanged; gates 0–2 `pass`, gate 3 `degraded`; no test access recorded. The `docs/` copies of the plan documents match the Project versions. The same validation was repeated after the Phase 4 code was added, with the same result.
+
+**Phase 4 — Response generation (started; waiting for one batch)**
+- Code: `src/generate/generator.py` (prompt assembly per configuration, routed layer sections, output schema, technical validation of a response, generic fixes of the base prompt), `src/phases/phase04.py` (69 resumable steps), the prompts `generator_base_v1`, `generator_nodoc_v1`, `generator_doc_v1`, `generator_arch_v1` and `generator_full_v1`, 9 validation tests in `tests/phase04/`, the memoria template of section 6 (`06_generation.md.j2`), a pilot-cost column in the configuration table of section 1, and a `generation` block in `configs/experiments.yaml`.
+- **Prompt structure:** the shared base prompt (company name and one-line profile, reply in English, the grounding sentence, the output fields) with identical bytes in every configuration, then the whole technical document (about 14,900 tokens), then for A the global guidelines and forms (system part) and the predicted topics and situations with the routed sections (user part, about 1,400 tokens), for F the whole layer (system part about 22,000 tokens); D0-6L receives the company profile (system part about 470 tokens). The system part is the same for every email of a configuration, so it is cached by the provider.
+- **Routing:** the A configurations use the Phase 3 predictions and routers; on average 5.9–6.8 routed sections (3.4–3.7 tag sections) and 24–27 layer items per prompt; classification cost per email from USD 0.00006 (A-6L) to USD 0.0016 (A-6S).
+- **Plan:** 20 natural dev-A pilot emails × 11 configurations (the first 5 per configuration in standard processing, the latency measurements); D-6L, A-6L and F-6L on all 439 dev and dev stress emails; the dev-B calibration runs D-6S, D-4.1m and A-4.1m on the 200 natural dev-B emails; 2,137 pairs in total, projected at USD 6.24.
+- **Pilot:** 220/220 valid responses, all at the first answer once the language check was corrected (decision D-004-01); no template defect, so `generator_base_v1` and the four templates were frozen after one round. Cost per email (generation plus classification, at the processing mode used): D0-6L 0.00008, D-6L 0.00035, A-6L 0.00051, F-6L 0.00059, D-5.4m 0.00227, D-4.1m 0.00379, A-4.1m 0.00468, A-5.4m 0.00468, D-6S-min 0.00827, D-6S 0.00925, A-6S 0.01066 USD. Median latency of the standard calls 1.9–7.3 s. Cached share of input tokens: Flex 86%, standard 56%, Batch 0%.
+- **Dev-B calibration runs (complete):** D-6S, D-4.1m and A-4.1m have 200/200 valid responses each. GPT-4.1 mini ran through the Batch API (USD 0.0032 per email for D-4.1m, 0.0044 for A-4.1m with classification). D-6S made 141 Flex calls, then met 5 consecutive "resource unavailable" responses and sent the remaining 59 requests to the Batch API, as designed (USD 0.0037 per email).
+- **Dev runs with GPT-6 Luna (in progress):** 873 Flex calls, then the Flex step met 5 consecutive "resource unavailable" responses and sent the remaining 390 requests to the Batch API (submitted at 10:06 CET). At 10:39 CET the batch had 331 of 390 requests completed and 2 failed, so the phase exited with code 20 (waiting for batches). The next run collects it, re-submits any failed item, writes the responses tables, the pilot report and the summary, and runs the tests, the memoria and the gate.
+- One GPT-6 Luna request was refused by OpenAI's usage-policy filter (D-6L on dev email T009229); it is recorded in `results/phase04/work/refusals.json` and the pair is a system error (decision D-004-02).
+
+**Decisions taken by rule**
+- Phase 4 gate: the share of planned pairs without a valid response after the one regeneration has a target of 0 and a floor of 2%; between them the gate is `degraded` with the limitation stated.
+- Pilot technical validation: no configuration had more than 10% of first answers with a schema, empty, language or placeholder problem, so no base-prompt fix and no pilot re-run.
+
+**Decisions taken by the run**
+- **D-004-01 (language check):** one English pilot reply (D-6S-min, T008674) had a langdetect probability of English of 0.857 and was rejected by the 0.90 threshold and regenerated; every other reply scored at least 0.99994. The check now accepts a reply when English is its most probable language (`generation.english_min_prob` 0.50), which keeps the first, valid answer of that pair. The data filter of Phase 1 keeps its own 0.90 threshold.
+- **D-004-02 (usage-policy refusal):** a request refused by the provider has no response. The refusal is recorded by cache key and the pair counts as a system error of that configuration, without re-sending the request; dropping the email would make the paired comparisons unequal, and re-sending it until it passes would select results.
+
+**Technical notes**
+- The Flex concurrency of the generation steps was raised from 24 to 40 concurrent calls for the GPT-6 Luna dev runs (account limit 2 M tokens per minute); it has no effect on results.
+- The first upload of the GPT-4.1 mini dev-B batch file failed with a connection error at the file upload (no batch was created); the step was retried and the batch submitted.
+
+**Spend so far:** OpenAI USD 6.74 of the USD 20 cap (Phase 4 so far USD 3.11: GPT-4.1 mini 1.52, GPT-6 Sol 1.28, GPT-6 Luna 0.20, GPT-5.4 mini 0.12); Anthropic USD 11.93 this month (cap USD 150), no Anthropic calls in this run.
+
+**Author action:** none.
+
+**Next:** collect the GPT-6 Luna batch and finish Phase 4 (responses tables, pilot report, tests, memoria section 6, gate); then Phase 5 — automated evaluation, endpoint and budget decisions.

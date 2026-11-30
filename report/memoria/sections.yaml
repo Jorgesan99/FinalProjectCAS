@@ -5,12 +5,13 @@ sections:
   - id: "1"
     title: Overview
     owner: 0
-    updated_by: [2, 5, 7]
+    updated_by: [2, 4, 5, 7]
     template: 01_overview.md.j2
     data:
       models: configs/models.yaml
       experiments: configs/experiments.yaml
       company: results/phase02/summary.json
+      generation: results/phase04/summary.json
     planned: Problem, hypothesis, architecture, configurations and how to run the project.
   - id: "2"
     title: Environment and reproducibility
@@ -75,6 +76,12 @@ sections:
     title: Response generation
     owner: 4
     updated_by: [5, 7]
+    template: 06_generation.md.j2
+    data:
+      summary: results/phase04/summary.json
+      tests: results/phase04/tests.json
+      experiments: configs/experiments.yaml
+      models: configs/models.yaml
     planned: >-
       Prompt structure per configuration; routing; processing modes and cached share; pilot; dev token
       and cost tables.

@@ -2,29 +2,29 @@
 
 **Project:** Generative AI Architecture for Classifying and Responding to Business Emails
 **Author:** Jorge de Santiago · CAS in Artificial Intelligence (Lugano)
-**Date:** 2026-11-29
+**Date:** 2026-11-30
 **Deadline:** end of December 2026
 **Based on:** the Final Project Proposal (`CAS Project Jorge de Santiago.pdf`) and the decisions recorded in the project log.
 
-This document holds the principles, global conventions, configurations, hypotheses, budget rules, execution model, memoria rules, risks and author actions. The detailed phase plans are in `action-plan-phases.md` (Phases 0–5) and `action-plan-phases-2.md` (Phases 6–10).
+This document holds the principles, global conventions, configurations, hypotheses, budget rules, execution model, memoria rules, autonomous decisions, risks and author actions. The detailed phase plans are in `action-plan-phases.md` (Phases 0–5) and `action-plan-phases-2.md` (Phases 6–10).
 
 ---
 
 ## 1. How the project runs
 
 0. **Everything is executable and reproducible.** Every result comes from a function in `src/`, run through the CLI (`python -m src.cli run <phase>` or `run-all`). Nothing is computed by hand or in a chat, including every LLM-based step (taxonomy, company documents, scoring, revisions, findings, report, presentation material). A third party can verify everything offline with `--mode replay`, or re-run it with their own keys with `--mode live`.
-1. **External inputs:** the two API keys with their credit, and the author actions in §6. Nothing else is waited for.
+1. **External inputs:** the API keys and the GitHub token, the credit, and the author actions in §6. The author decides only on money and credentials; nothing else is waited for.
 2. **Execution model (§2.9):** each phase is a sequence of resumable steps. One `run` call advances as far as a time limit allows and exits with a status: done, call again, or waiting for a batch. An interrupted run resumes where it stopped. Nothing depends on a long-lived process. A scheduled task drives the runs.
-3. **Decisions are encoded as rules,** with a default and a fallback in `configs/`. Decisions that depend on measurements (reviewer, router, primary endpoint, test size) are taken by pre-written rules on development data, before the test set is opened.
+3. **Decisions are encoded as rules,** with a default and a fallback in `configs/`. Decisions that depend on measurements (reviewer, router, primary endpoint, test size) are taken by pre-written rules on development data, before the test set is opened. A situation that no rule settles is decided by the run itself (§2.12).
 4. **Quality gates replace approvals.** Each phase ends with its validation tests and writes `results/gates/phaseNN.json` (`status: pass | degraded | fail`, measured values, thresholds). A phase starts only if every earlier gate is `pass` or `degraded`.
-5. **Automatic recovery.** A failing gate runs its bounded auto-fix loop. A statistical quality target that is missed above its minimum floor gives `degraded`: the run continues and the report states the limitation. Execution stops only in four cases:
-   - a missing key or credit;
-   - a technical test still failing after its auto-fix (a code defect);
-   - the reviewer below the minimum reliability floors (Phase 5);
-   - the budget decision requires a credit top-up (Phase 5).
+5. **Automatic recovery and decisions.** A failing gate runs its bounded auto-fix loop. A statistical quality target that is missed above its minimum floor gives `degraded`: the run continues and the report states the limitation. Every case that the auto-fix and gate rules do not resolve (a result below its floor, a technical test still failing after its auto-fix, the reviewer below the reliability floors, a threshold, specification or technical choice that no rule covers) is decided by the run through the autonomous decision procedure (§2.12), and the phase continues in the same run. Execution stops and waits for the author only for money and credentials:
+   - a missing, invalid or expired API key or GitHub token;
+   - missing credit, or an organisation verification required by a provider;
+   - a credit top-up required by the budget decision (Phase 5) or by a reduction ladder;
+   - a decision whose viable options all need a budget cap raised or spending beyond a cap.
 
    Each stop writes the reason and the exact author action to the log.
-6. **Documentation is automatic.** Each phase appends a log entry (work done, key numbers, decisions taken by rule).
+6. **Documentation is automatic.** Each phase appends a log entry (work done, key numbers, decisions taken by rule and by the run).
 7. **Every phase updates the project memoria** (§2.11) before its gate.
 
 ---
@@ -110,7 +110,7 @@ Values measured by the pipeline (resolved models, limits, Flex support, tools, c
 |---|---|---|
 | Utility model: taxonomy, query types, technical document, structured layer, fact extraction, traceability and consistency reviews, applicability labels, reviser agent, perturbations, stress sets, findings, report and presentation drafts | `claude-sonnet-5-5` | `claude-opus-5-5` |
 | Bulk labelling (`aggressive_tone`, explicit urgency if needed) | `claude-haiku-5-5` | `claude-sonnet-5-5` |
-| Primary reviewer | selected in Phase 5: the first of `claude-haiku-5-5` → `claude-sonnet-5-5` → `claude-opus-5-5` that meets the reliability targets; otherwise the best one above the floors (degraded) | stop only below the floors |
+| Primary reviewer | selected in Phase 5: the first of `claude-haiku-5-5` → `claude-sonnet-5-5` → `claude-opus-5-5` that meets the reliability targets; otherwise the best one above the floors (degraded) | below the floors: autonomous decision (§2.12) |
 | Secondary reviewer | `claude-opus-5-5` (or `claude-sonnet-5-5` if Opus is the primary) | the next model |
 
 The generators are all GPT models and the judge is a Claude model, so no generator is judged by its own family and every GPT model is judged by the same outside standard. The reviewer receives the technical document and never the structured layer.
@@ -275,10 +275,10 @@ Each verdict carries its robustness label.
   1. **Lock:** reads `results/state/run_lock.json`. Another run is active, and this run exits at once without changing anything, if the lock is not marked finished and its `heartbeat` is less than 25 minutes old (or, without a `heartbeat`, it started less than 4 hours ago). Otherwise the run writes its `run_id`, start time, `heartbeat` and `finished: false`; it refreshes the heartbeat at least every 10 minutes and stops at once, without saving, if it finds another `run_id` in the lock.
   2. **Environment:** rebuilds the virtual environment if it is missing (`bootstrap`).
   3. **Status:** determines the current phase from `results/gates/` and `results/state/`, and reads the latest log entries.
-  4. **Verify:** runs `validate <phase> --mode replay` for every completed phase and checks its outputs; a problem is repaired within the auto-fix rules and logged, and no new phase starts in that run.
-  5. **Advance one phase:** continues the phase in progress (calling `run` until exit code 0, 20 or 1), or implements and runs the next phase; never more than one new phase per run.
+  4. **Verify:** runs `validate <phase> --mode replay` for every completed phase and checks its outputs; a problem is repaired within the auto-fix rules or by an autonomous decision (§2.12) and logged, and no new phase starts in that run.
+  5. **Advance one phase:** continues the phase in progress (calling `run` until exit code 0, 20 or 1), or implements and runs the next phase; never more than one new phase per run. Exit code 1 with a money or credential cause is a stop (§1, item 5); with any other cause the run takes an autonomous decision (§2.12), applies it and calls `run` again.
   6. **Save:** builds the memoria, appends a dated entry to the daily log (in the Project and in `docs/project-log.md`), runs `git-sync`, and marks the lock finished.
-  7. **Notify:** sends the author a short message only when a phase is completed, the project stops, or an author action is needed (at most once a day for the same pending action).
+  7. **Notify:** sends the author a short message only when a phase is completed, the project stops for money or credentials, or such an author action is needed (at most once a day for the same pending action). The message lists the autonomous decisions taken since the previous message, one line each.
 - The PC must be on with the Claude app open while runs are due.
 
 **File handling** (deletion in the connected folder requires a per-session permission, so no run needs it)
@@ -320,7 +320,7 @@ Each verdict carries its robustness label.
 | # | Section | Created by | Updated by |
 |---|---|---|---|
 | 1 | Overview: problem, hypothesis, architecture diagram, configurations, how to run the project | 0 | 2, 5, 7 |
-| 2 | Environment and reproducibility: wrapper, providers and roles, execution model, run modes, cache, budget guard, gates, test lock, version control | 0 | every phase |
+| 2 | Environment and reproducibility: wrapper, providers and roles, execution model, run modes, cache, budget guard, gates, autonomous decisions, test lock, version control | 0 | every phase |
 | 3 | Data: source, cleaning, deduplication, taxonomy and query types, gold and situation labels, stress sets, nested test blocks, splits, exploratory figures | 1 | 5 (test block chosen) |
 | 4 | Simulated company: profile, technical document and fact catalogue, structured layer, traceability, applicability labels | 2 | 6 (layer versions) |
 | 5 | Classification: baseline, LLM classifiers, metrics, calibration, thresholds, router selection | 3 | 7 (test results) |
@@ -344,6 +344,40 @@ Each verdict carries its robustness label.
 - Interpretive sentences come from rules in the templates, so the text cannot contradict the data.
 - LLM-written passages (the findings in section 10) pass the numeric traceability check.
 - **Common gate test `test_memoria`:** the phase's sections exist, have no unresolved placeholders, reference only existing figures and tables, and their numbers equal the result files (each section re-rendered from its sources and the frozen snapshot must equal the built text); the .docx and .pdf build; the gate table includes the phase.
+
+### 2.12 Autonomous decisions
+
+**Scope.** Every decision on results, thresholds, specifications and technical matters that the phase rules do not settle is taken by the run itself, without waiting for the author:
+- a quality result below its floor, so that a gate would be `fail`;
+- a technical test still failing after its auto-fix;
+- the reviewer below the reliability floors (Phase 5);
+- an unforeseen condition in the data, a model or the environment (for example a model unavailable with no fallback left, a group with too few emails, a rule that cannot be applied as written);
+- a stop raised by phase code for any cause other than money or credentials.
+
+Money and credentials stay with the author (§1, item 5): keys, tokens, credit, top-ups, organisation verification and any increase of a budget cap. Every autonomous decision stays within the caps, and the budget guard remains in force.
+
+**Procedure**
+1. **Diagnose** the cause from the measured values, the state file and the logs: a code defect, a property of the data or the models, or a rule that is too strict for this data.
+2. **List the options,** considered in this order:
+   - (a) fix the code defect, always first when the cause is a defect;
+   - (b) one more bounded repair within the phase's design (for example one more prompt version tuned on dev-A), at most two extra attempts;
+   - (c) accept the result as `degraded`: the floor in `configs/experiments.yaml` is set to the measured value (rounded down to two decimals) and the limitation is stated;
+   - (d) adapt the specification (an alternative method or metric, or a reduced scope such as a configuration, a tag or a secondary analysis left out) when keeping the result as it is would make a later phase invalid.
+3. **Choose** by these criteria, in order: the validity of the comparison and of the hypothesis tests; the deadline (end of December 2026) and the GPT-4.1 shutdown; spending within the caps; the smallest change.
+4. **Apply** the choice through code and configuration, never by editing a result file by hand. The step that computed the result and every later step of the phase whose outputs depend on it are reset to `pending` in the state file, so that every stored output agrees with the new configuration, and the phase continues in the same run. A gate that is `degraded` through a decision records the decision ID.
+5. **Record** each decision in `results/logs/decisions.jsonl` (ID, time, phase, step, trigger with the measured values, options considered, choice, reason, files changed, steps reset). `docs/decisions.md` lists it with the decisions taken by rule; the daily log entry has it under "Decisions taken by the run"; the memoria section of the phase states it as a limitation or a deviation; and the next notification lists it. The author can reverse a decision with an instruction at any time; a decision is never waited for.
+
+**Reviewer below the floors (Phase 5).** By default, the candidate with the best blocking metrics becomes the primary reviewer with `reviewer_status: degraded`; the floors are set to its measured values and the missed floors are recorded; the report states the reviewer's reliability as a main limitation and presents the judge-independent results next to every confirmatory result.
+
+**Integrity rules** (never changed by an autonomous decision)
+- The test-set lock (§2.7): no decision uses test data, and every threshold or rule is set on development data.
+- After `analysis_plan.yaml` is written (Phase 6), its pre-registered elements are not changed; a change that cannot be avoided is recorded as a deviation from the analysis plan and reported as such.
+- The validity conditions: the same technical document for every configuration; the structured layer adds no facts; the reviewer never sees the layer, the tags, the situations, the configuration or the model; GPT models only under test, Claude models only for evaluation and utility tasks.
+- A used prompt version is never edited; a new version is created.
+- No result is obtained by repeating calls or re-drawing samples until it passes. A floor is lowered at most once per gate test, to the measured value, and only with the limitation stated.
+- The budget caps and the budget guard.
+
+**Phase code.** Phase code encodes technical decision points as rules (a `degraded` status with a stated limitation, or a fallback) and raises a stop only for money and credentials. A stop raised by the code of an earlier phase for any other cause is handled as a decision point of this section.
 
 ---
 
@@ -380,6 +414,7 @@ See `action-plan-phases.md` (Phases 0–5) and `action-plan-phases-2.md` (Phases
 | The strong baseline is seen as handicapped | GPT-6 Sol at default effort; grounding sentence shared by all configurations |
 | The automated reviewer is unreliable or biased | Reliability targets and floors; perturbation test with six defect types; self-consistency with real repetitions; cross-judge; length and structure bias checks; judge-independent checks with a robustness label; optional human calibration |
 | Long runs are interrupted | Resumable steps, time-boxed `run`, batches polled and never re-submitted |
+| A result or technical problem that no rule covers would hold the project | Autonomous decisions (§2.12) within the integrity rules and the budget caps; each decision recorded, stated in the memoria, listed in the notifications and reversible by the author |
 | Shell calls are limited to 180 seconds and background processes end with their call | Every job split into time-boxed resumable calls; environment rebuilt offline from the wheelhouse in about 30 seconds |
 | Files cannot be deleted in the connected folder | Code that never deletes; tools run in a scratch directory; the git database lives in the VM and travels as a bundle; obsolete files are moved into `_to_delete/` |
 | A secret reaches the git history | Token passed at run time by a credential helper; `.env` ignored; secret scan of staged files and of the commits before every push |
@@ -420,6 +455,7 @@ See `action-plan-phases.md` (Phases 0–5) and `action-plan-phases-2.md` (Phases
 | Action | When |
 |---|---|
 | Empty `_to_delete/` when a notification says that it holds files | Any time |
+| Read the autonomous decisions listed in the notifications, and reverse any of them with an instruction | Any time |
 | Rate the blind calibration sample (40–60 responses, Excel form, about 1 hour) | After Phase 5, before Phase 10 |
 | Confirm or change the cost-model assumptions | Before Phase 8 |
 | Add the CAS project guide (structure, length or presentation format) to the project | Any time before Phase 10 |

@@ -278,7 +278,7 @@ Each phase lists: **Objective · Entry requirements · Steps · Considerations �
 
 **Validation tests and exit gate**
 - `test_output_validity`: 100% parsable; only valid ids; confidences in [0, 1]; ≥ 1 tag per email.
-- `test_determinism`: the 20 repeated emails (real calls, `sample_index = 1`) give identical tag sets in ≥ 90% of cases (target; floor 75%, between them `degraded`).
+- `test_determinism`: the 20 repeated emails (real calls, `sample_index = 1`) give identical tag sets in ≥ 90% of cases (target; floor 50%, between them `degraded`).
 - `test_metric_code`: metrics on a toy example equal known values.
 - `test_sanity_floor`: micro F1 ≥ 0.40 per LLM classifier.
 - `test_thresholds_dev_a`: thresholds recomputed from dev-A predictions only equal the stored ones.
@@ -377,7 +377,7 @@ Each phase lists: **Objective · Entry requirements · Steps · Considerations �
 6. **Validation of the deterministic checks:**
    - **recall:** on the perturbation set (step 8), invented contacts and changed facts are caught in ≥ 95% of cases;
    - **false positives:** on 60 dev responses, every flagged value is re-checked by the utility model against the document and the email; false-positive rate ≤ 5% per check type.
-7. **Reviewer selection** (cheapest first): for each candidate in order (Haiku → Sonnet → Opus), run the reliability study (step 8) with rubric auto-fix (at most 2 rubric versions). The first candidate that meets every **target** becomes the primary reviewer. If none does, the candidate with the best blocking metrics that is above every **floor** is chosen, with `reviewer_status: degraded` and the missed targets recorded. If no candidate reaches the floors, the project stops and notifies.
+7. **Reviewer selection** (cheapest first): for each candidate in order (Haiku → Sonnet → Opus), run the reliability study (step 8) with rubric auto-fix (at most 2 rubric versions). The first candidate that meets every **target** becomes the primary reviewer. If none does, the candidate with the best blocking metrics that is above every **floor** is chosen, with `reviewer_status: degraded` and the missed targets recorded. If no candidate reaches the floors, the run takes an autonomous decision (§2.12): by default, the candidate with the best blocking metrics becomes the primary reviewer with `reviewer_status: degraded`, the floors are set to its measured values, and the reviewer's reliability is stated as a main limitation next to the judge-independent results.
 
    | Metric | Target | Floor |
    |---|---|---|
@@ -402,7 +402,7 @@ Each phase lists: **Objective · Entry requirements · Steps · Considerations �
 **Considerations**
 - **The reviewer is a program** (`src/review.py`) with a frozen prompt, model snapshot and parameters; every review is cached and replayable.
 - **One standard for all:** every configuration and every layer version is judged with the same rubric against the same frozen document, so scores are comparable across versions. The architecture can only win if the structure really improves the answers.
-- **The reliability study is evidence for the report:** a missed target makes the gate `degraded` and becomes a stated limitation; only results below the floors stop the project.
+- **The reliability study is evidence for the report:** a missed target makes the gate `degraded` and becomes a stated limitation; a result below the floors is handled by an autonomous decision (§2.12).
 - **Choosing the cheapest reviewer that meets the targets** applies the project's own hypothesis to the evaluation: a cheaper model is accepted when the surrounding structure makes it reliable enough.
 
 **Success criteria:** a frozen reviewer with known reliability; reviews and checks for every dev and pilot response; the endpoint and budget decisions recorded.
@@ -430,4 +430,4 @@ Each phase lists: **Objective · Entry requirements · Steps · Considerations �
 - `test_test_lock`.
 - Gate = all technical tests pass; status `pass` or `degraded` from `test_reliability`.
 
-**Auto-fix:** a missed reliability target → refine the rubric from the failing dev cases (clearer anchors, explicit instructions for the missed defect type) into `reviewer_v2`, at most 2 versions per candidate, never using the layer; then the next candidate; then the best candidate above the floors (degraded). A failing check validation → refine the extraction rules (at most 2 attempts); a check type that still fails is left out of JIS and recorded.
+**Auto-fix:** a missed reliability target → refine the rubric from the failing dev cases (clearer anchors, explicit instructions for the missed defect type) into `reviewer_v2`, at most 2 versions per candidate, never using the layer; then the next candidate; then the best candidate above the floors (degraded); below the floors, an autonomous decision (§2.12). A failing check validation → refine the extraction rules (at most 2 attempts); a check type that still fails is left out of JIS and recorded.

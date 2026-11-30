@@ -16,11 +16,21 @@ The simulated company is **{{ company.company.name }}**: {{ company.company.one_
 {% endif %}
 ## Configurations
 
+{% if generation %}
+| Configuration | Role | Reasoning effort | Technical document | Classification | Structured layer | Pilot cost per email (USD) |
+|---|---|---|---|---|---|---|
+{% for cid, c in models.configurations.items() %}
+| {{ cid }} | {{ c.role }}{% if models.resolved is defined and c.role in models.resolved %} ({{ models.resolved[c.role].snapshot }}){% endif %} | {{ c.effort }} | {{ c.document | yesno }} | {{ c.classification | yesno }} | {{ c.layer }} | {{ generation.pilot.configs[cid].total_cost_usd_per_email | usd(5) if cid in generation.pilot.configs else "-" }} |
+{% endfor %}
+
+The pilot cost per email is the measured generation cost plus, for the architecture configurations, the classification cost, at the processing mode used (section 6).
+{% else %}
 | Configuration | Role | Reasoning effort | Technical document | Classification | Structured layer |
 |---|---|---|---|---|---|
 {% for cid, c in models.configurations.items() %}
 | {{ cid }} | {{ c.role }}{% if models.resolved is defined and c.role in models.resolved %} ({{ models.resolved[c.role].snapshot }}){% endif %} | {{ c.effort }} | {{ c.document | yesno }} | {{ c.classification | yesno }} | {{ c.layer }} |
 {% endfor %}
+{% endif %}
 
 The small models are GPT-4.1 mini, GPT-5.4 mini and GPT-6 Luna, and the strong model is GPT-6 Sol; the role column shows the snapshot resolved in Phase 0. The generators are all OpenAI GPT models and every evaluation and utility task uses Anthropic Claude models, so no generator is judged by its own model family.
 

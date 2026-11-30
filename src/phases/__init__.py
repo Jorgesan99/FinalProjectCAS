@@ -3,7 +3,8 @@ from __future__ import annotations
 
 import importlib
 
-IMPLEMENTED = {0: "src.phases.phase00", 1: "src.phases.phase01", 2: "src.phases.phase02", 3: "src.phases.phase03"}
+IMPLEMENTED = {0: "src.phases.phase00", 1: "src.phases.phase01", 2: "src.phases.phase02", 3: "src.phases.phase03",
+               4: "src.phases.phase04"}
 
 
 def get_steps(phase: int):

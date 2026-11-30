@@ -1,0 +1,98 @@
+{
+  "active": true,
+  "base": "generator_base_v1",
+  "configs": {
+    "A-4.1m": {
+      "defect": false,
+      "first_attempt_problems": {},
+      "n": 20,
+      "persistent_failures": 0,
+      "template_defect_share": 0.0
+    },
+    "A-5.4m": {
+      "defect": false,
+      "first_attempt_problems": {},
+      "n": 20,
+      "persistent_failures": 0,
+      "template_defect_share": 0.0
+    },
+    "A-6L": {
+      "defect": false,
+      "first_attempt_problems": {},
+      "n": 20,
+      "persistent_failures": 0,
+      "template_defect_share": 0.0
+    },
+    "A-6S": {
+      "defect": false,
+      "first_attempt_problems": {},
+      "n": 20,
+      "persistent_failures": 0,
+      "template_defect_share": 0.0
+    },
+    "D-4.1m": {
+      "defect": false,
+      "first_attempt_problems": {},
+      "n": 20,
+      "persistent_failures": 0,
+      "template_defect_share": 0.0
+    },
+    "D-5.4m": {
+      "defect": false,
+      "first_attempt_problems": {},
+      "n": 20,
+      "persistent_failures": 0,
+      "template_defect_share": 0.0
+    },
+    "D-6L": {
+      "defect": false,
+      "first_attempt_problems": {},
+      "n": 20,
+      "persistent_failures": 0,
+      "template_defect_share": 0.0
+    },
+    "D-6S": {
+      "defect": false,
+      "first_attempt_problems": {},
+      "n": 20,
+      "persistent_failures": 0,
+      "template_defect_share": 0.0
+    },
+    "D-6S-min": {
+      "defect": false,
+      "first_attempt_problems": {},
+      "n": 20,
+      "persistent_failures": 0,
+      "template_defect_share": 0.0
+    },
+    "D0-6L": {
+      "defect": false,
+      "first_attempt_problems": {},
+      "n": 20,
+      "persistent_failures": 0,
+      "template_defect_share": 0.0
+    },
+    "F-6L": {
+      "defect": false,
+      "first_attempt_problems": {},
+      "n": 20,
+      "persistent_failures": 0,
+      "template_defect_share": 0.0
+    }
+  },
+  "defect": false,
+  "defect_categories": [],
+  "next_base": null,
+  "rerun": false,
+  "round": 1,
+  "rule": {
+    "categories": [
+      "schema",
+      "empty",
+      "language",
+      "placeholder"
+    ],
+    "defect_share": 0.1,
+    "rounds_max": 3
+  }
+}

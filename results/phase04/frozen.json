@@ -1,0 +1,19 @@
+{
+  "base": "generator_base_v1",
+  "layer_version": "v1",
+  "prompts": {
+    "generator_arch_v1": "c75e80558029d1e2b638b210ab0e6d9d592e3c7cbeaf36b4695be28eb126b667",
+    "generator_base_v1": "26c4768e60701cf92fe31d7a49e7e759702a8cd170308a43df32f2db824799d6",
+    "generator_doc_v1": "fe9487bbaf7518d5fe1de7b3a479ddebf496fb1599eb15bab99ec0c916044301",
+    "generator_full_v1": "a0886e80656f5b9aab3af488e69965e045f0e92540b412e13d38cede29460db5",
+    "generator_nodoc_v1": "97729119c9266580e63d9ce42bb0ba12c1c6783ac842de7d7fb7cad2d1e55e5e"
+  },
+  "rounds": 1,
+  "technical_doc_sha256": "9c3e8c6867c9e016d9e8899ccd05b71d204a1b8b9f38a9482e4a73739e0d9ca4",
+  "templates": {
+    "arch": "generator_arch_v1",
+    "doc": "generator_doc_v1",
+    "full": "generator_full_v1",
+    "nodoc": "generator_nodoc_v1"
+  }
+}

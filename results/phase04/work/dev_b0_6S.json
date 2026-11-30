@@ -1,0 +1,892 @@
+{
+  "D-6S|T017557": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Business goals",
+        "Target audience",
+        "Current marketing channels",
+        "Budget",
+        "Timeline",
+        "Name and company",
+        "Preferred contact details"
+      ],
+      "needs_escalation": true,
+      "response": "Thank you for your interest in growing your brand. Our Campaign Lift services cover marketing automation, email marketing and brand growth. You can explore our marketing resources at https://docs.quillmere.example. For advice on tactics suited to your business, I’ll refer your request to our Sales and Pre-Sales team, which handles strategy consultations. Could you share your business goals, target audience, current marketing channels, budget and timeline? Please also provide your name, company and preferred contact details so we can follow up."
+    }
+  },
+  "D-6S|T018930": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Whether Outlook connects to MedBridge Secure or another Quillmere product, and that product’s version",
+        "Organisation location and applicable regulations",
+        "Security measures already in place and steps already tried",
+        "Preferred contact method and desired timeline",
+        "Whether unauthorised access or patient-data exposure is suspected"
+      ],
+      "needs_escalation": true,
+      "response": "Dear customer,\n\nProtecting patient information is important. Outlook 2021 is third-party software, so we cannot confirm whether its use meets your organisation’s compliance requirements or provide a definitive Outlook configuration. I’ll refer your compliance question to our data protection officer for review. Please do not send patient information in your reply or in a support ticket.\n\nAs general safeguards, keep Outlook, the operating system and other connected software patched using the vendor’s current instructions; enable multi-factor authentication; limit access to authorised users according to their roles; review permissions regularly; and encrypt sensitive data in transit and at rest. Your IT team should also review how medical information is stored, shared, backed up and accessed through Outlook. For Outlook-specific update and configuration steps, use Microsoft’s official documentation. If a Quillmere product is involved, our product and integration guides are at https://docs.quillmere.example.\n\nTo help us route your request, could you tell us whether Outlook connects to MedBridge Secure or another Quillmere product, and provide that product’s version? Please also share your organisation’s location and applicable regulations, the security measures already in place, what you have tried, your preferred contact method and your desired timeline. We will not assume that an Outlook integration is supported or compliant without review.\n\nIf you suspect unauthorised access or exposure of patient data now, please tell us immediately. Critical security incidents can be reported at any time through https://support.quillmere.example."
+    }
+  },
+  "D-6S|T019009": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Account or subscription identifier and confirmation that the sender is an authorised billing contact",
+        "Affected products or equipment and relevant invoice numbers or charge dates",
+        "Expected and charged amounts",
+        "Details and dates of recent account changes",
+        "Earlier support ticket number, if available",
+        "Whether the discrepancy is blocking access to a service"
+      ],
+      "needs_escalation": true,
+      "response": "I’m sorry about the billing discrepancies. I’ll refer your request to our Billing and Payments team to review the charges against your subscription and transaction records, including any recent account changes. We’ll take your earlier contact with Support into account so you do not have to start over.\n\nPlease send the account or subscription identifier, the affected product or equipment, the relevant invoice numbers or charge dates, and the amounts you expected and were charged. It would also help to know what account changes were made, your earlier support ticket number if you have one, and whether the issue is blocking access to any service. Please do not send full card details. Billing information can only be discussed with an authorised billing contact."
+    }
+  },
+  "D-6S|T019201": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "When the activity was first noticed",
+        "Affected systems and locations",
+        "Whether the activity is ongoing",
+        "Isolation steps already tried and their results",
+        "Available logs or alerts, submitted without patient-identifiable information",
+        "Contact person and preferred time for a call"
+      ],
+      "needs_escalation": true,
+      "response": "Thank you for reporting this. We are treating the possible exposure of medical records as a high-priority security incident and escalating it to our security team and data protection officer. The security team will assess what happened and direct the next steps; we cannot yet confirm the cause or extent of any breach. Since isolation attempts have not worked, please do not wipe or reimage affected systems, and preserve available logs and alerts. Please submit any evidence through https://support.quillmere.example, which accepts critical reports 24/7. Do not include patient-identifiable information in the ticket. Please tell us when you first noticed the activity, which systems and locations are affected, whether it is still ongoing, what isolation steps were tried and their results, and a contact person and preferred time for a call."
+    }
+  },
+  "D-6S|T019247": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Whether you already use Insightforge Analytics",
+        "Your investment analytics goals",
+        "Your timeline and budget",
+        "Your preferred contact details"
+      ],
+      "needs_escalation": true,
+      "response": "Hello,\n\nInsightforge Analytics provides data analysis, predictive modelling and investment optimisation tools. To get started with the tools, you can find tutorials and product documentation at https://docs.quillmere.example.\n\nAdvice on applying analytics to your investment strategy is handled by our Sales and Pre-Sales team, which can involve a consultant. I’ll refer your request to them. Please let us know whether you already use Insightforge Analytics, what you hope to achieve, your timeline and budget, and your preferred contact details so they can follow up. We cannot provide a personalised investment recommendation through standard support."
+    }
+  },
+  "D-6S|T019274": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Whether data retrieval is still unavailable and whether a workaround exists",
+        "Number of affected users or sites and business impact",
+        "Aruba switch firmware version and analytics product and version",
+        "Problem start time, error messages and logs",
+        "Recent changes and troubleshooting steps already tried, with results"
+      ],
+      "needs_escalation": true,
+      "response": "I’m sorry the network outage is preventing investment analytics data retrieval. We’ll route this for technical investigation. Because the Aruba switch is third-party equipment, we can provide diagnostic guidance but cannot make changes to it. Please let us know whether retrieval is still unavailable, how many users or sites are affected, and whether a workaround exists. Please also provide the switch’s firmware version, the analytics product and version, when the problem began, any error messages or logs, recent changes, and the troubleshooting steps already tried and their results. You can attach logs securely through https://support.quillmere.example. If service is currently down, please report it there as a critical outage; the portal accepts critical reports 24/7."
+    }
+  },
+  "D-6S|T019489": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Product name and version",
+        "Account or subscription identifier and any previous ticket number",
+        "Times of several failures, with time zone, and number of users affected",
+        "Whether users can log in between failures and the business impact",
+        "Exact error message, relevant logs or screenshots",
+        "Browser, operating system and hosting environment details",
+        "Recent updates or configuration changes",
+        "Troubleshooting steps already tried and their results"
+      ],
+      "needs_escalation": true,
+      "response": "Dear Customer,\n\nI’m sorry your team is experiencing recurring login failures. We’ll treat this as a persistent access issue and refer the peak-hour pattern to Technical Support and Tier 2 for investigation. We won’t assume server overload or a session issue without checking the evidence. Please check https://status.quillmere.example for any reported incident; we’ll also review whether an outage or recent update may be related.\n\nTo help us investigate, please provide the product and version, your account or subscription identifier, the times of several failures (including your time zone), the number of users affected, and whether anyone can log in between failures. Please also send the exact error message or screenshots, browser and operating system details, any recent changes, and the results of the restart, cache clearing and other checks your team tried. Let us know whether the failures are blocking work entirely and whether you have a previous ticket number.\n\nYou can submit logs and screenshots through https://support.quillmere.example. Please do not include passwords or other sensitive personal data. We’ll assess priority based on the impact while the investigation continues.\n\nKind regards,\nQuillmere Digital Solutions Customer Support"
+    }
+  },
+  "D-6S|T019580": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Whether the software is working normally now or the crash has recurred",
+        "Product and version",
+        "Linux distribution and version",
+        "When the crash occurred",
+        "Error message or crash log",
+        "Approximate dataset size",
+        "Checks or changes already made and their results",
+        "Users or work still affected"
+      ],
+      "needs_escalation": false,
+      "response": "Hi,\n\nI’m glad restarting the system and checking resources may have helped. Is the investment optimisation software working normally now, or has the crash happened again? We can investigate the possible Linux compatibility issue if it persists.\n\nPlease send the product and version, your Linux distribution and version, when the crash occurred, any error message or crash log, the approximate dataset size, and what you checked or changed—including the results. Please also let us know whether any users or work are still affected. You can attach logs through https://support.quillmere.example; please do not include personal data.\n\nIf the crash recurs, these details will help us distinguish a software issue from a resource or driver issue."
+    }
+  },
+  "D-6S|T019674": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Software name and version",
+        "Whether the software is Quillmere-hosted or customer-hosted",
+        "When the crashes began and how often they occur",
+        "Number of users affected and whether the software is completely unavailable or a workaround exists",
+        "Exact error messages or logs",
+        "Recent updates or configuration changes",
+        "Troubleshooting steps already tried and their results",
+        "Server CPU and memory usage and load times, if available"
+      ],
+      "needs_escalation": true,
+      "response": "Dear Customer,\n\nI’m sorry the crash has delayed your project. Since restarting the application and adjusting system settings have not resolved it, I’ll refer the issue to Technical Support for investigation. Insufficient server resources are one possibility, but we need diagnostics before identifying the cause.\n\nPlease tell us the software name and version; whether it is hosted by Quillmere or on your own server; when the crashes began and how often they occur; and whether all users are affected or only some. Please also provide any exact error messages or logs, recent updates or configuration changes, and the results of the steps you have already tried. If you have them, server CPU and memory usage and load times would help. Please confirm whether the software is completely unavailable or whether a workaround exists.\n\nYou can provide logs or screenshots through https://support.quillmere.example. We’ll also check for a related incident or maintenance notice as part of the investigation.\n\nKind regards,\nQuillmere Digital Solutions Customer Support"
+    }
+  },
+  "D-6S|T020551": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Affected Quillmere product and version",
+        "When the disruption began and whether access is completely unavailable or intermittent",
+        "Number of users affected and business impact, including any patient-care or data impact",
+        "Exact error messages and any recent updates or changes",
+        "Troubleshooting already tried and its results",
+        "Account identifier"
+      ],
+      "needs_escalation": false,
+      "response": "I’m sorry your team is having trouble accessing its tools. To help us assess the disruption, please tell us which Quillmere product is affected, when the problem began, whether access is completely unavailable or intermittent, how many users are affected, and whether patient care or data may be affected. Please also send the exact error message, any recent updates or changes, and what you’ve already tried. Include your account identifier, but please don’t send passwords or personal data.\n\nYou can check https://status.quillmere.example for reported incidents. If service is completely down or patient care is affected, please report it as critical through https://support.quillmere.example, which accepts critical reports 24/7."
+    }
+  },
+  "D-6S|T020681": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Quillmere product and version",
+        "When the decline began and the affected campaigns, channels and date ranges",
+        "Target audience and campaign budget",
+        "Engagement targets and figures before and after the decline",
+        "Recent tool or integration updates",
+        "Error messages or relevant screenshots, if any",
+        "Troubleshooting already tried and its results",
+        "Account identifier and preferred contact details"
+      ],
+      "needs_escalation": true,
+      "response": "Thank you for letting us know. Since the decline followed recent changes and has persisted despite your checks, we can first investigate whether tracking, an integration or a platform fault is affecting the figures. If no technical cause is found, we’ll refer your request to Sales and Pre-Sales for a campaign and targeting review with a consultant.\n\nPlease share the Quillmere product you use and its version; when the decline began; the affected campaigns, channels and date ranges; your target audience, budget, engagement targets and figures before and after the decline; and any recent tool or integration updates. Please also include any error messages or relevant screenshots, what you’ve already tried and the results, and your account identifier and preferred contact details. Please avoid including personal data in screenshots or messages."
+    }
+  },
+  "D-6S|T020797": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Quillmere products and systems involved, including versions and hosting setup",
+        "Organisation location and applicable regulations",
+        "Existing security measures and any steps already tried",
+        "Desired security improvements and business goals",
+        "Desired timeline and budget",
+        "Preferred contact details and confirmation of authorised-contact status",
+        "Whether there is suspected unauthorised access or exposure of patient data"
+      ],
+      "needs_escalation": true,
+      "response": "Thank you for contacting us. We can arrange a review of your medical-data security protocols and refer the proposed software and hardware upgrades to Sales and Pre-Sales for scoping. We cannot provide an implementation plan until we understand your systems and requirements. Please do not send patient information by email or in a support ticket.\n\nCould you tell us which Quillmere products and systems are involved, their versions and hosting setup, your organisation’s location and applicable regulations, your existing security measures, and the changes you want to achieve? Please also provide your desired timeline, budget and preferred contact details. We will verify that you are an authorised contact before discussing account-specific details.\n\nIf this request follows suspected unauthorised access or exposure of patient data, please tell us immediately. Critical security incidents can be reported at any time through https://support.quillmere.example."
+    }
+  },
+  "D-6S|T020844": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Website and analytics tool or Quillmere product involved",
+        "When the traffic decline began and the traffic figures before and after",
+        "SEO measures already tried and when they were implemented",
+        "Whether tracking or integrations have stopped updating"
+      ],
+      "needs_escalation": true,
+      "response": "Thanks for reaching out. We don’t have the details of your traffic drop or the SEO steps you’ve already taken. Could you tell us when the decline began, which website and analytics tool you’re using, what traffic figures changed, and which SEO measures you tried and when? Please also let us know whether tracking or integrations have stopped updating, as that could indicate a technical issue. Once we have those details, we can route your request for a strategy review to Sales and Pre-Sales, or investigate a technical fault if one is involved."
+    }
+  },
+  "D-6S|T020950": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Quillmere product, version, plan and hosting setup involved",
+        "Integration method and connector or API versions for the tools involved",
+        "Exact error message or unexpected result, with logs or redacted screenshots",
+        "When the issue began and any recent changes",
+        "Troubleshooting steps already tried and their results",
+        "Affected users or reports, business impact, and whether data is missing or overwritten"
+      ],
+      "needs_escalation": true,
+      "response": "Hello,\n\nI’m sorry the integration problem is affecting your investment optimisation. Since updating Node.js and checking the Evernote–Salesforce CRM API connection have not resolved it, I’ll refer the issue to Technical Support for investigation.\n\nIn the meantime, please check https://status.quillmere.example for a related incident. If the connection uses a Quillmere product, check its integration guide at https://docs.quillmere.example for supported versions and limitations; we cannot assume a particular Evernote–Salesforce CRM pairing is supported. It may also help to compare the current setup with the last successful run, including connector versions, authentication permissions, data formats and field mappings. Please do not send API keys or sensitive investment data by email.\n\nTo help us investigate, could you provide the Quillmere product and version involved, your plan and hosting setup, how the tools are connected, the exact error or unexpected result, when it began, any recent changes, and what you have tried and observed? Please also tell us which users or reports are affected and whether any data appears to be missing or overwritten. Logs or redacted screenshots can be submitted through https://support.quillmere.example."
+    }
+  },
+  "D-6S|T021725": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Platform name and version",
+        "Account identifier",
+        "When the failures began, their frequency, and error timestamps",
+        "Number of affected users",
+        "Exact error messages and relevant logs or screenshots",
+        "Details and timing of the server configuration changes",
+        "Affected users’ browsers and operating systems, and whether SSO or MFA is used",
+        "Other troubleshooting steps tried and their results",
+        "Contact name and preferred contact method"
+      ],
+      "needs_escalation": true,
+      "response": "Hello,\n\nI’m sorry users are having trouble logging in. Since restarting the servers and clearing the cache did not help, I’ll refer this for technical investigation. We cannot yet determine whether the server configuration changes caused the issue. Please check https://status.quillmere.example for any related incident, and try another browser if you have not already. If you use single sign-on or MFA, please also check the SSO configuration and affected devices’ clocks.\n\nTo help us investigate, please provide the platform name and version, your account identifier, when the failures began and how often they occur, the number of affected users, and the exact error messages and timestamps. Please also describe the server changes and when they were made, the affected users’ browsers and operating systems, and the results of any other checks you have tried. You can submit logs or screenshots through https://support.quillmere.example; please do not include passwords or personal data.\n\nPlease provide a contact name and preferred way to reach you so we can follow up."
+    }
+  },
+  "D-6S|T021735": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Product or service involved",
+        "Target audience and campaign channels",
+        "Budget, growth goals and timeline",
+        "Engagement and conversion figures before and after the changes",
+        "Any tracking, reporting or integration problems",
+        "Name, organisation and preferred contact details"
+      ],
+      "needs_escalation": true,
+      "response": "Thank you for explaining the challenge. It is encouraging that adjusting ad spend has brought some improvement. A review of targeting and digital strategy is handled by our Sales and Pre-Sales team, which can involve consultants. I’ll refer your request to them; I won’t assume the cause of the results without a review.\n\nTo help them understand the campaign, please share the product or service involved, your target audience and channels, budget, growth goals and timeline, and the engagement and conversion figures before and after the changes. Please also let us know whether you have noticed any tracking, reporting or integration problems, so Support can investigate a possible technical issue separately. As your message does not include a signature, please provide your name, organisation and preferred contact details."
+    }
+  },
+  "D-6S|T021954": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Quillmere product, version, plan and hosting setup",
+        "What the customer wants to connect to Salesforce CRM and the intended workflow"
+      ],
+      "needs_escalation": false,
+      "response": "Thank you for reaching out. Our integration guides and product documentation are available at https://docs.quillmere.example. I can help identify the relevant guidance, but I can’t confirm a Salesforce CRM integration without checking the guide for your specific setup. Which Quillmere product are you using, and what are its version, plan and hosting setup? Please also tell us what you want to connect to Salesforce and what you want the workflow to do. We can then check the documented requirements and limitations for that pairing."
+    }
+  },
+  "D-6S|T021988": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Affected product and account or subscription ID",
+        "Invoice number or billing period",
+        "Expected and charged amounts",
+        "When the discrepancy was first noticed",
+        "Systems involved in any suspected integration issue",
+        "Relevant error codes or log timestamps",
+        "Findings from the software-update and transaction-log review",
+        "Whether access to a service is blocked"
+      ],
+      "needs_escalation": true,
+      "response": "I’m sorry the discrepancy remains unresolved. I’ll refer this to our Billing and Payments team to compare the charges with your subscription and transaction records. They can involve technical support if the evidence points to an integration fault.\n\nPlease provide the affected product and account or subscription ID, the invoice number or billing period, the amount expected and the amount charged, and when you first noticed the discrepancy. If an integration is involved, please identify the systems and any error codes or relevant log timestamps. Let us know what your review of the updates and transaction logs found, and whether the issue is blocking access to a service. Please do not send full card details or passwords."
+    }
+  },
+  "D-6S|T022447": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "When the activity was first noticed and whether it is ongoing",
+        "Affected systems, devices and software versions",
+        "Whether patient care or system availability is affected",
+        "What data may have been accessed and the approximate number of records or users involved",
+        "Relevant alerts or log excerpts, without personal data",
+        "Dates and results of actions already taken",
+        "Contact person and preferred time for a call"
+      ],
+      "needs_escalation": true,
+      "response": "Thank you for reporting this. We are treating the reported compromise of access to medical data as a high-priority security incident and escalating it to our Security team and data protection officer. We have noted that you disconnected affected devices and updated the VPN configuration. The Security team will direct any further containment steps; we cannot yet confirm the cause or extent of the incident.\n\nPlease submit the incident through https://support.quillmere.example if you have not already done so. Critical incidents can be reported there 24/7. Please tell us when you first noticed the activity, whether it is ongoing, which systems and versions are affected, whether patient care or system availability is affected, what data may have been accessed and approximately how many records or users may be involved. Please also provide relevant alerts or log excerpts, the dates and results of actions already taken, and a contact person and preferred time for a call. Do not include patient records or other personal data in the ticket or email."
+    }
+  },
+  "D-6S|T022641": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Your account identifier and confirmation of the product and version",
+        "The affected report, metrics and data source, with examples of expected and incorrect figures",
+        "When the upload occurred and when the figures were last correct",
+        "The mapping or import settings used, any recent changes, and the result of the re-upload",
+        "Any error messages or relevant logs or screenshots",
+        "The business impact and any deadline"
+      ],
+      "needs_escalation": true,
+      "response": "I’m sorry the latest upload has left your investment performance metrics incorrect. Since re-uploading did not fix the issue, I’ll refer this to Technical Support to investigate the data mapping, compare the import settings with the last correct run, and check for partial or duplicate imports. Please avoid further re-uploads until we’ve assessed whether any data was overwritten.\n\nPlease send the details below through https://support.quillmere.example. You can attach logs or screenshots there, but please do not include personal or sensitive data. We’ll use the information to investigate and escalate to Tier 2 if the cause cannot be found in the initial checks."
+    }
+  },
+  "D-6S|T022698": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "When the activity was first noticed and how it was detected",
+        "Affected product and systems",
+        "Whether the activity appears to be ongoing",
+        "Types of medical data that may be involved, without patient-identifiable details",
+        "Relevant logs or alerts, without patient-identifiable details",
+        "Actions already taken and their results",
+        "Account identifier",
+        "Contact person and preferred time for a call"
+      ],
+      "needs_escalation": true,
+      "response": "Thank you for alerting us. We are treating this as a high-priority suspected security incident and will escalate it immediately to our security team and data protection officer. We cannot yet confirm the scope of the access or whether a breach occurred.\n\nPlease tell us when you first noticed it, which product and systems are affected, whether the access appears to be ongoing, what types of medical data may be involved, and what actions you have already taken. Please also provide an account identifier and a contact person with a preferred time for a call. Preserve any relevant logs or alerts, but do not include patient-identifiable information in your reply. Please wait for guidance from the security team before taking further containment steps.\n\nCritical incidents can be reported at any time through https://support.quillmere.example."
+    }
+  },
+  "D-6S|T022716": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Quillmere product, version, plan or edition, and hosting setup",
+        "Names of the project management tools",
+        "Intended integration use case",
+        "Current setup and intended connection method, if known",
+        "Any error messages and steps already tried, if applicable",
+        "Account or organisation name and contact name"
+      ],
+      "needs_escalation": false,
+      "response": "Dear Customer,\n\nWe can help you find the right integration steps. Our integration guides are available at https://docs.quillmere.example, but we’ll need to confirm your product and the project management tools involved before pointing you to a specific guide. We cannot confirm compatibility until that pairing has been checked.\n\nPlease tell us which Quillmere product you use, including its version, plan or edition, and hosting setup; the names of the project management tools; and what you want the integration to do. Please also describe your current setup and intended connection method, if known. If you have already tried connecting them, include any error messages and what you have tried. Finally, please provide your account or organisation name and a contact name so we can identify your request.\n\nKind regards,\nQuillmere Digital Solutions Support"
+    }
+  },
+  "D-6S|T022726": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Time the attempt was detected and whether suspicious activity is ongoing",
+        "Affected application and systems, including versions",
+        "Whether patient care is affected",
+        "Whether there is evidence of data access and what data may be involved",
+        "Results of the patches and access-log review, with relevant logs or screenshots submitted through the support portal",
+        "Hospital contact and preferred time for a call"
+      ],
+      "needs_escalation": true,
+      "response": "Thank you for reporting this. We are treating the attempted access to the hospital system as a high-priority security incident and escalating it to our security team immediately. We cannot yet determine whether any data was accessed or whether a breach occurred.\n\nPlease tell us when the attempt was detected, whether suspicious activity is ongoing, which application and systems are affected (including versions), whether patient care is affected, and whether you have evidence that any data was accessed. Please also provide the results of the patches and log review, along with a hospital contact and preferred time for a call. Do not include patient information in your reply. Logs or screenshots can be attached to a ticket at https://support.quillmere.example; critical incidents can be reported there 24/7."
+    }
+  },
+  "D-6S|T022822": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Quillmere product and version, account identifier, and contact details",
+        "Whether the platform is Quillmere-hosted or customer-hosted, and how Ruby on Rails and BigCommerce connect to it",
+        "Update versions and times, and when the interruptions began",
+        "Exact error messages or logs",
+        "Number of affected users and whether service is fully unavailable",
+        "Rollback and reboot steps taken and their results",
+        "Whether a workaround exists or any data may have been lost"
+      ],
+      "needs_escalation": true,
+      "response": "Hello,\n\nI’m sorry your team is experiencing interruptions. We’ll route this for urgent technical investigation. If the platform is down for users, we’ll treat it as a high-priority outage. Please check https://status.quillmere.example for any reported incident. Critical outages can also be reported through https://support.quillmere.example at any time; the portal is the only monitored channel outside support hours.\n\nTo help us investigate without repeating the rollback and reboot you’ve already tried, please provide the Quillmere product and version involved, whether it is Quillmere-hosted or customer-hosted, and how Ruby on Rails and BigCommerce connect to it. Please also send the update versions and times, when the interruptions began, exact errors or logs, how many users are affected, and the results of your rollback and reboot. Let us know whether the service is fully unavailable, whether a workaround exists, and whether any data may have been lost. Please include an account identifier and a contact we can reach.\n\nWe won’t assume the integration is supported or recommend another rollback before checking the relevant documentation and your environment."
+    }
+  },
+  "D-6S|T023139": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "The Quillmere product, version and plan, and whether it is Quillmere-hosted or customer-hosted",
+        "When the slowdowns began, how often they occur, affected users and business impact",
+        "Timestamps and monitoring data for CPU spikes, slow requests and PostgreSQL or Git activity, plus relevant error messages or logs",
+        "Your PostgreSQL and Git integration setup, including versions and how Git is connected to the application",
+        "Recent updates or configuration changes, and the query optimisations and resource increases already tried, with their results"
+      ],
+      "needs_escalation": true,
+      "response": "Thanks for reporting the persistent slowdowns. We’ll route this to Technical Support for investigation and escalate it to Tier 2, since query optimisation and increased server resources have not resolved the issue. We’ll check for a related service incident and examine the timing of the CPU spikes alongside the database and Git activity. If PostgreSQL or the servers are customer-managed, we can provide diagnostic guidance but cannot make changes to your environment.\n\nPlease send the details below through https://support.quillmere.example, where you can attach logs and screenshots. Please do not include personal data. You can also check https://status.quillmere.example for a known incident."
+    }
+  },
+  "D-6S|T023145": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Platform or service used",
+        "When the decline began",
+        "Campaign channels and target audience",
+        "Budget before and after the change",
+        "Reach, engagement and conversion figures before and after",
+        "Any tracking or dashboard problems or errors",
+        "Account or company name and preferred contact method"
+      ],
+      "needs_escalation": true,
+      "response": "I’m sorry your campaign reach has declined. We can check whether a tracking or platform issue is affecting the results and pass your campaign and targeting review to our Sales and Pre-Sales team, which works with our consultants. We can’t determine the cause from budget changes alone.\n\nCould you share which platform or service you use, when the decline began, your campaign channels and target audience, your budget before and after the change, and your reach, engagement and conversion figures before and after? Please also let us know whether tracking or dashboards have stopped updating or shown any errors, and provide your account or company name and a preferred contact method."
+    }
+  },
+  "D-6S|T023874": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Affected product names and account or subscription identifiers",
+        "Invoice numbers or billing periods, charge dates, amounts charged and amounts expected",
+        "Any error messages and when the issue began",
+        "Suspected updates or integrations",
+        "Reconciliation or account checks already tried and their results",
+        "Whether access to a service is blocked"
+      ],
+      "needs_escalation": true,
+      "response": "Hello,\n\nI’m sorry the billing discrepancies are still unresolved. I’ll refer this to our Billing and Payments team to review the charges against your subscriptions and investigate whether the recent updates or an integration issue are involved. We’ll verify that you’re an authorised billing contact before discussing account-specific details.\n\nPlease send the affected product names and account or subscription identifiers; the invoice numbers or billing periods; the dates and amounts charged versus what you expected; and any error messages. Please also tell us when the issue began, which updates or integrations you suspect, what you’ve already tried and the results, and whether the discrepancies are blocking access to a service. Please don’t send full payment-card details.\n\nKind regards,\nQuillmere Digital Solutions Customer Support"
+    }
+  },
+  "D-6S|T023965": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "SaaS product of interest",
+        "Approximate number of users",
+        "Business goals",
+        "Preferred contact details"
+      ],
+      "needs_escalation": true,
+      "response": "Hello,\n\nIf you mean Taskwell Cloud, our SaaS project management platform, it offers dashboards, task tracking, workflows, real-time reporting and integrations. The plans are Starter at EUR 9 per user per month, Business at EUR 19 per user per month, and Enterprise by custom quote. A 14-day free trial is available.\n\nPaying annually instead of monthly earns a 15% discount, and teams with 100 or more seats receive a 10% discount. No other promotion is documented, and Sales can confirm whether discounts can be combined. We accept credit cards, SEPA direct debit and bank transfers. Invoiced customers pay within 30 days of the invoice date; I cannot confirm an additional online payment platform.\n\nI’ll refer your questions about setup fees, cancellation terms, contracts and the best fit for your business to Sales and Pre-Sales rather than assume terms that are not documented. Could you confirm which SaaS product you mean, your approximate number of users, your business goals, and your preferred contact details? Sales can then discuss your requirements with you at sales@quillmere.example or +1-555-0120."
+    }
+  },
+  "D-6S|T023996": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Product or service involved",
+        "Campaign channels and target audience",
+        "Campaign goals and timeframe",
+        "Campaign budget",
+        "Engagement and conversion figures before and after the drop",
+        "Whether tracking, integrations or dashboards have stopped working, including any errors",
+        "Company name and preferred contact details"
+      ],
+      "needs_escalation": true,
+      "response": "Thank you for explaining what you’ve tried. A review of targeting, content and the reasons for an engagement drop is strategy consulting, so I’ll refer your request to Sales and Pre-Sales for a consultation. We cannot identify the root cause from the information available yet. If you’ve also noticed broken tracking, a stopped integration or a dashboard that is not updating, please let us know so Customer Support can investigate that as a technical issue.\n\nTo help the team review your request, please share the product or service involved, your campaign channels and target audience, your goals and timeframe, your budget, and engagement and conversion figures from before and after the drop. Please also provide your company name and preferred contact details."
+    }
+  },
+  "D-6S|T024431": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Quillmere product to connect with Smartsheet",
+        "Intended integration use case and desired benefits",
+        "Quillmere product version and plan or edition",
+        "Hosting setup"
+      ],
+      "needs_escalation": false,
+      "response": "Thanks for your question. Smartsheet is a third-party product, so I can’t confirm specific integration requirements or benefits without knowing what you want to connect it to. Which Quillmere product are you using, and what would you like the integration to do? Please also share your product version and plan or edition, and how it is hosted. We can then check the relevant integration guide at https://docs.quillmere.example for supported requirements and limitations. I don’t want to assume compatibility if that pairing is not documented."
+    }
+  },
+  "D-6S|T024459": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Quillmere product, version and plan",
+        "Screens or tasks that are hardest to navigate, including the desired dashboard overview",
+        "Number of users affected"
+      ],
+      "needs_escalation": true,
+      "response": "Thank you for the feedback. I’m sorry the project-management interface is slowing your team down. We’ll log your suggestions for clearer navigation, menus and labels, and forward them to the product team. Taskwell Cloud already has dashboards, so it would help to know what you’d like to see in a dashboard overview. We can’t promise a particular change or delivery date.\n\nCould you confirm which Quillmere product, version and plan you use, which screens or tasks are hardest to navigate, and how many users are affected?"
+    }
+  },
+  "D-6S|T024629": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Confirmation of the Quillmere product, and plan and version if already in use",
+        "Intended MySQL integration use case and connection method",
+        "Hosting setup and authentication method",
+        "Expected data volume",
+        "Project goals and number of users",
+        "Timeline and budget",
+        "Whether a demo or quote is wanted"
+      ],
+      "needs_escalation": true,
+      "response": "Taskwell Cloud is our scalable SaaS project-management platform. We cannot confirm MySQL 8.0 compatibility or give specific integration requirements without checking the integration guide for your product version and setup. The guides are at https://docs.quillmere.example. For a customer-managed database, general performance areas to review include indexing, caching and capacity; our team can provide diagnostic guidance but does not change customer environments.\n\nTo help us assess the integration, please tell us whether Taskwell Cloud is the product you have in mind, your plan and version if you already use it, how you intend to connect MySQL, your hosting setup, authentication method and expected data volume. Please also share your project goals, number of users, timeline, budget and whether you would like a demo or quote. We will pass the compatibility and project-scoping questions to Sales and Pre-Sales rather than assume the integration is supported."
+    }
+  },
+  "D-6S|T024886": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Organisation size and location",
+        "Medical record or imaging systems currently in use",
+        "Security concerns and requirements",
+        "Desired timeline and budget",
+        "Preferred contact details"
+      ],
+      "needs_escalation": true,
+      "response": "Thank you for contacting Quillmere. MedBridge Secure connects medical record and imaging systems and provides secure medical data storage. Its storage and hosted backups use AES-256 encryption, and data in transit through our portal, APIs and integrations uses TLS 1.2 or higher. It has a 99.9% monthly uptime commitment. NetGuard Edge offers network protection options, including firewalls and VPNs. These measures can help protect patient information, but no product can guarantee that a breach will not occur.\n\nFor a hospital-specific solution, I’ll refer your enquiry to Sales and Pre-Sales to discuss your systems, requirements and available options. Please let us know your organisation’s size and location, the medical record or imaging systems you use, the threats or requirements you are most concerned about, your desired timeline and budget, and your preferred contact details. You can also review our public documentation at https://docs.quillmere.example."
+    }
+  },
+  "D-6S|T024888": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "When the activity was first noticed and whether it is ongoing",
+        "Affected systems, software products and versions",
+        "Available alerts, logs or other evidence, without patient-identifiable information",
+        "Updates, audits and other actions already taken, with their results",
+        "Whether any notifications have already been made",
+        "An authorised hospital contact and preferred time for a call"
+      ],
+      "needs_escalation": true,
+      "response": "Thank you for reporting this. A suspected breach involving patient records is a high-priority security incident. I’m escalating your report to our Security team immediately and involving our data protection officer. Because the issue persists despite updates and initial audits, we will pass those actions to the team rather than ask you to repeat them. The Security team will direct the investigation and any containment steps; we cannot yet confirm the cause or extent of exposure.\n\nPlease submit any further incident details through https://support.quillmere.example, which accepts critical reports 24/7. Tell us when the activity was first noticed, whether it is ongoing, which systems and software versions are affected, what evidence or alerts you have, what updates and audits were performed and their results, and whether any notifications have already been made. Please also provide an authorised hospital contact and a preferred time for a call. Do not include patient-identifiable information in the ticket or by email."
+    }
+  },
+  "D-6S|T024936": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Quillmere software and hardware products in scope, including versions and deployment setup",
+        "Organisation location and applicable regulations",
+        "Existing safeguards and specific security or compliance questions"
+      ],
+      "needs_escalation": true,
+      "response": "We can provide general guidance, but a compliance assessment needs review by our data protection officer. For MedBridge Secure, documented safeguards include AES-256 encryption for stored data and hosted backups, TLS 1.2 or higher for data in transit, and role-based access. We also recommend multi-factor authentication, least-privilege permissions, regular patching, firewall reviews and tested backups. Quillmere aligns its handling of sensitive healthcare data with GDPR, HIPAA and ISO 27001; we cannot confirm that a particular setup meets your legal obligations without review.\n\nPlease tell us which Quillmere software and hardware products you use, how they are deployed, your organisation’s location and applicable regulations, and which safeguards or compliance questions you would like reviewed. Please do not send patient information by email or in a support ticket. We will refer the compliance questions to our data protection officer at privacy@quillmere.example."
+    }
+  },
+  "D-6S|T025169": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Whether SendGrid is used with Campaign Lift, another Quillmere product, or on its own",
+        "Target audience and campaign goals",
+        "Budget and timeline",
+        "Current delivery, engagement and conversion figures",
+        "Approaches already tried and their results",
+        "Name, organisation and preferred contact details"
+      ],
+      "needs_escalation": true,
+      "response": "Thank you for reaching out. Guidance on improving campaign deliverability, engagement and measurement is a strategy consultation, so I’ll refer your request to our Sales and Pre-Sales team rather than offer SendGrid-specific recommendations without knowing your setup.\n\nAre you using SendGrid with Campaign Lift or another Quillmere product, or on its own? Please also share your target audience, campaign goals, budget and timeline; your current delivery, engagement and conversion figures; what you’ve already tried; and your name, organisation and preferred contact details. This will help the team understand what you need. We won’t assume a SendGrid integration is supported without checking the relevant integration guide."
+    }
+  },
+  "D-6S|T025270": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Quillmere product and affected systems",
+        "When the issues began and whether connectivity is completely unavailable or intermittent",
+        "Number of affected users or sites and business impact",
+        "Exact error messages, logs or screenshots",
+        "VPN and network equipment models and firmware versions",
+        "Operating system and application versions",
+        "Recent changes and results of troubleshooting already tried",
+        "Account identifier and contact person"
+      ],
+      "needs_escalation": true,
+      "response": "I’m sorry these connectivity issues are disrupting your agency’s work. Since resetting the VPN and restarting the applications have not resolved them, we’ll route this for technical investigation. Please check https://status.quillmere.example for any reported incident, and send any logs or screenshots through https://support.quillmere.example.\n\nTo help us assess the impact and investigate, please tell us which Quillmere product and systems are affected, when the issues began, whether service is completely unavailable or intermittent, and how many users or sites are affected. Please also provide any exact error messages, your VPN and network equipment models and firmware versions, relevant operating system and application versions, any recent changes, and the results of the steps you’ve already tried. Please include your account identifier and a contact person. We’ll assess priority based on the impact while collecting these details."
+    }
+  },
+  "D-6S|T025648": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Whether the projector is the BenQ TK850 or a Quillmere Devices model",
+        "Accessories or maintenance services of interest",
+        "Intended IFTTT use",
+        "Name and preferred contact details"
+      ],
+      "needs_escalation": true,
+      "response": "Thank you for your enquiry. We cannot confirm from our product documentation that Quillmere sells the BenQ TK850, so I cannot provide a price, discounts, accessory or maintenance costs, or confirm IFTTT compatibility for it. I’ll refer your enquiry to our General Inquiry team. Could you confirm whether you mean the BenQ TK850 or a Quillmere Devices projector, which accessories or maintenance services you have in mind, and what you want to do with IFTTT? Please also provide your name and preferred contact details so we can follow up."
+    }
+  },
+  "D-6S|T025683": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Campaign and platform involved",
+        "Campaign channels and target audience",
+        "Campaign budget",
+        "Engagement and conversion targets and actual results",
+        "When the decline began",
+        "Any tracking or integration issues noticed",
+        "Marketing goals and timeline",
+        "Account or company name and preferred contact details"
+      ],
+      "needs_escalation": true,
+      "response": "Hello,\n\nI’m sorry the campaign is falling short of your goals. We can check whether broken tracking, a stopped integration or a platform issue is affecting the results. A review of targeting and content strategy is handled by our Sales and Pre-Sales team, which can involve our consultants. I’ll pass your request to them with the details you provide.\n\nPlease tell us which campaign and platform are involved, the channels and target audience, your budget, your engagement and conversion targets and actual results, and when the decline began. Please also share any tracking or integration issues you’ve noticed, your goals and timeline, and your account or company name and preferred contact details so we can identify your account.\n\nKind regards,\nQuillmere Digital Solutions Customer Support"
+    }
+  },
+  "D-6S|T025703": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Product name and version",
+        "Operating system and device model",
+        "Exact error message, crash logs or screenshots",
+        "When the crashes began and how often they occur",
+        "Updates or configuration changes before the crashes began",
+        "Analysis step that triggers the crash",
+        "Number of users affected",
+        "Business deadline and whether a workaround is available"
+      ],
+      "needs_escalation": true,
+      "response": "I’m sorry the crashes are disrupting your investment optimization analysis. I’ll refer this to Technical Support for investigation. Since restarting devices and reinstalling the application did not help, we won’t ask you to repeat those steps. We cannot confirm a compatibility issue without checking the crash details.\n\nPlease provide the product name and version, your operating system and device model, any error message or crash log, when the crashes began and how often they occur, and whether an update or configuration change preceded them. Please also tell us which analysis step triggers the crash, how many users are affected, and whether you have a deadline or workaround. You can attach logs or screenshots through https://support.quillmere.example; please do not include personal data in them."
+    }
+  },
+  "D-6S|T025926": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "The remainder of the question after ‘Additionally,’",
+        "The Quillmere product or system and version in scope",
+        "The healthcare organisation’s location and applicable regulations",
+        "The desired timeline",
+        "Details needed to identify and verify an authorised account contact"
+      ],
+      "needs_escalation": true,
+      "response": "Thank you for your inquiry. For MedBridge Secure, data at rest and hosted backups use AES-256 encryption, and data in transit through our portal, APIs and integrations uses TLS 1.2 or higher. Staff use individual accounts with multi-factor authentication and least-privilege access; customer administrators manage role-based permissions. Access to customer data is logged. Hosted customer data is backed up daily, with backups retained for 35 days.\n\nQuillmere aligns its handling of sensitive healthcare data with GDPR, HIPAA and ISO 27001. We cannot confirm a certification or assess your organisation’s legal obligations from this inquiry. Suspected security incidents are reported internally to our security team within one hour of detection. If a personal data breach is confirmed, our data protection officer coordinates notification of affected customers and, where required, authorities within 72 hours of confirmation.\n\nI’ll refer your request for compliance information and incident-response documentation to our data protection officer. We’ll need to verify that you are an authorised contact before sharing any restricted materials. Please tell us which Quillmere product or system and version you’re considering, your organisation’s location and applicable regulations, and your desired timeline. Your email appears to end after ‘Additionally,’—could you resend the rest of your question? Please do not send patient data by email."
+    }
+  },
+  "D-6S|T026002": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Product name and version",
+        "Whether the servers are Quillmere-hosted or customer-managed",
+        "Whether the service is currently down or intermittent, and outage times",
+        "Number of users affected and reporting deadline",
+        "Error messages or logs and server load or resource readings",
+        "Recent configuration changes and results of restarts and updates",
+        "Account identifier and follow-up contact"
+      ],
+      "needs_escalation": true,
+      "response": "I’m sorry these outages are disrupting your investment reporting. I’ll refer this to Technical Support for investigation and priority assessment. We won’t ask you to repeat the restarts or updates you’ve already tried.\n\nIs the analytics service down now, or is it intermittent? Please provide the product name and version, whether the servers are Quillmere-hosted or customer-managed, when each outage occurred, the number of users affected, and your reporting deadline. Please also share any error messages or logs, server load or resource readings, recent configuration changes, and the results of the restarts and updates. Your account identifier and a contact for follow-up would help us route the investigation.\n\nYou can check https://status.quillmere.example for a reported incident. If the service is currently down, please also report it as critical at https://support.quillmere.example; critical reports can be submitted there 24/7."
+    }
+  },
+  "D-6S|T026220": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Quillmere product, system and version in scope",
+        "Specific security enhancements or documents requested",
+        "Applicable regulatory requirements",
+        "Desired timeline",
+        "Organisation and authorised account contact"
+      ],
+      "needs_escalation": true,
+      "response": "Thank you for your request. For MedBridge Secure, medical data in storage and hosted backups is encrypted with AES-256. Data in transit through our portal, APIs and integrations uses TLS 1.2 or higher. Staff use individual accounts with multi-factor authentication and access customer data only when needed for a support ticket. Customer administrators manage role-based permissions, and access to customer data is logged.\n\nThese details describe Quillmere’s documented controls; they do not establish the security of every connected hospital system or third-party product. We cannot confirm future enhancements or implementation dates. We can record the improvements you have in mind and refer your request for a security protocol review to our security team. Requests for detailed policies or compliance statements are handled by our data protection officer after contact verification.\n\nPlease tell us which Quillmere product, system and version you mean, what enhancements or documents you need, any applicable regulatory requirements, and your desired timeline. Please also provide your organisation and an authorised account contact so we can route the request. Do not send patient information by email or in a ticket."
+    }
+  },
+  "D-6S|T026287": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Quillmere product name, version and plan",
+        "Affected third-party platforms and integrations",
+        "Update version and installation time",
+        "Failure start time",
+        "Exact error messages and relevant logs or screenshots",
+        "Affected users or workflows and whether any integrations still work",
+        "Business impact",
+        "Results of the restarts and API-key checks already completed"
+      ],
+      "needs_escalation": true,
+      "response": "Thanks for reporting this. Since the integrations remain broken after your checks, we’ll route the issue to Technical Support for investigation. We’ll compare the timing with recent updates and check for a related incident at https://status.quillmere.example.\n\nPlease send the Quillmere product name, version and plan; the third-party platforms and integrations affected; the update version and when it was installed; and when the failures began. Please also include the exact error messages and relevant logs, which users or workflows are affected, whether any integrations still work, and the business impact. Let us know the results of the restarts and API-key checks you’ve already completed. You can attach logs or screenshots to a ticket at https://support.quillmere.example; please do not send API keys or other credentials."
+    }
+  },
+  "D-6S|T026594": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "When the unauthorised access was first noticed and whether it is ongoing",
+        "Affected systems, products and versions",
+        "What medical data may be involved, without patient-identifying details",
+        "Relevant alerts or log excerpts",
+        "Updates, firewall changes and other steps already taken, with their results",
+        "Whether patient care or system availability is affected",
+        "Hospital or account identifier, contact person and preferred time for a call"
+      ],
+      "needs_escalation": true,
+      "response": "Thank you for reporting this. We are treating the continuing unauthorised access as a high-priority suspected security incident and escalating it to our Security team. Because medical data may be involved, we are also referring it to our data protection officer. The Security team will direct the investigation and any further containment steps; we cannot yet confirm the cause or scope.\n\nPlease submit the incident through https://support.quillmere.example so it can be handled as a critical report, including outside standard support hours. Please do not include patient-identifying information in the ticket. Tell us when you first noticed the access, which systems and versions are affected, whether it is still ongoing, what data may be involved, and what the updates and firewall changes achieved. Please include relevant alerts or log excerpts, whether patient care or system availability is affected, and a contact person and preferred time for a call."
+    }
+  },
+  "D-6S|T026677": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Quillmere product name, version and plan",
+        "Operating system and hosting setup",
+        "Recent update version and installation time",
+        "When the failure began",
+        "Exact error messages, logs or screenshots",
+        "Steps to reproduce and affected users or runs",
+        "Whether data appears lost or overwritten",
+        "Business deadline"
+      ],
+      "needs_escalation": true,
+      "response": "I’m sorry the investment optimization run is delaying your outputs. Since restarting the application and checking for system errors did not resolve it, this needs a Technical Support investigation. Please check https://status.quillmere.example for any related incident or maintenance notice. We won’t recommend another restart or a rollback without checking the update details first.\n\nTo help us investigate, please provide the Quillmere product name, version and plan; your operating system and hosting setup; the update version and when it was installed; when the failure began; and any exact error messages, logs or screenshots. Please also tell us how to reproduce the failure, which users or runs are affected, whether any data appears lost or overwritten rather than delayed, and your business deadline. You can submit logs and screenshots through https://support.quillmere.example."
+    }
+  },
+  "D-6S|T026691": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Company size",
+        "Expected number of users",
+        "Preferred plan",
+        "Budget",
+        "Timeline",
+        "Preferred contact details"
+      ],
+      "needs_escalation": true,
+      "response": "Hello,\n\nOur SaaS project management tool is Taskwell Cloud. It offers Starter at EUR 9 per user per month, Business at EUR 19 per user per month, and Enterprise by custom quote. You can pay by credit card, SEPA direct debit or bank transfer. Paying annually instead of monthly earns a 15% discount, and teams with 100 or more seats receive a 10% discount. Sales can confirm whether discounts can be combined.\n\nTaskwell Cloud is designed to scale from small teams to large organisations; Sales handles Enterprise sizing. A 14-day free trial is available. The 99.9% monthly uptime commitment applies to Business and Enterprise, but not Starter.\n\nSupport is available by e-mail, phone, web portal and live chat Monday to Friday, 08:00–18:00 CET, excluding public holidays. Critical outage and security incidents can be reported through the web portal 24/7. Support response targets depend on the issue’s priority.\n\nTo protect hosted data, access is limited to what staff need for support, staff use individual accounts with multi-factor authentication, and customer administrators manage role-based permissions. Portal, API and integration traffic uses TLS 1.2 or higher; hosted backups are encrypted with AES-256. Standard daily backups of hosted customer data are retained for 35 days.\n\nI’ll pass your pre-purchase enquiry to Sales and Pre-Sales for any plan-specific guidance. To help them advise you, could you share your company size, expected number of users, preferred plan, budget and timeline, and preferred contact details? You can also reach them at sales@quillmere.example."
+    }
+  },
+  "D-6S|T026753": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Product and dashboard name, version and plan if known",
+        "When the delays began, their frequency and approximate load times",
+        "Number of affected users and business impact",
+        "Any error messages, screenshots or logs",
+        "Browser, operating system and whether the issue occurs on another browser or network",
+        "Recent updates or configuration changes",
+        "Other troubleshooting steps tried and their results"
+      ],
+      "needs_escalation": false,
+      "response": "Dear Customer,\n\nI’m sorry the dashboard is loading slowly. Since clearing your cache and refreshing did not help, please check https://status.quillmere.example for any reported incident or maintenance, and, if possible, try another browser or network to see whether the delay persists. We won’t assume this is a known issue or a server-capacity problem without investigating.\n\nCould you tell us which product and dashboard you use, when the delays began, approximately how long pages take to load, and whether other users are affected? Please also share any error messages, your browser and operating system, recent changes, and the results of any other steps you’ve tried. You can submit screenshots or logs through https://support.quillmere.example. We’ll use these details to investigate without repeating the checks you’ve already done.\n\nKind regards,\nQuillmere Digital Solutions Support"
+    }
+  },
+  "D-6S|T026765": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Whether the sender is offering services or asking about Quillmere’s services",
+        "Name and organisation",
+        "Preferred contact details",
+        "If asking about Quillmere’s services: requirements and systems involved, without patient data"
+      ],
+      "needs_escalation": false,
+      "response": "Thank you for your email. It reads as an offer of medical-data security services, but the subject suggests you may be asking about ours. Could you clarify which you intended? Please also provide your name, organisation and preferred contact details. If you are interested in Quillmere’s services, let us know your requirements and the systems involved, without sending patient data, so we can direct your enquiry appropriately."
+    }
+  },
+  "D-6S|T026923": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Relevant regulations and locations",
+        "Whether a Quillmere product is involved",
+        "Security measures already in place",
+        "Desired timeline",
+        "Name and contact details of an authorised contact"
+      ],
+      "needs_escalation": true,
+      "response": "Hello,\n\nWe can share general security practices, but we cannot certify a WordPress site, plugin, or theme as compliant or recommend a specific one for patient data. For a healthcare site, keep WordPress and its components patched, use multi-factor authentication and least-privilege access, review permissions regularly, encrypt sensitive data at rest and in transit, monitor access logs, and test restores from backups kept separate from the live site. Assess any plugin or theme—including how it handles patient data—before using it. Please consult its vendor documentation for specific WordPress features and security claims.\n\nYour organisation is responsible for backups of its WordPress site; Quillmere does not back up customer-managed sites. Our backup and encryption guidance is at https://docs.quillmere.example. If you are considering a connection to MedBridge Secure, we can help identify the relevant integration guide, but we cannot assess the WordPress components’ compliance.\n\nI’ll refer your regulatory and third-party compliance questions to our data protection officer at privacy@quillmere.example. To help us route the request, please tell us which regulations and locations are relevant, whether a Quillmere product is involved, what security measures you already have in place, your desired timeline, and the name and contact details of an authorised contact. Please do not send patient information by email or in a support ticket."
+    }
+  },
+  "D-6S|T027208": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Whether a Quillmere product is involved, and its name and version if so",
+        "Surface Pro model and Windows version",
+        "Scikit-learn version and approximate dataset size",
+        "Processing times and when the delays began",
+        "Recent changes and optimizations already tried, with their results"
+      ],
+      "needs_escalation": false,
+      "response": "I’m sorry processing is still slow after you optimized and reinstalled Scikit-learn. Is this work connected to a Quillmere product, such as Insightforge Analytics, or is it running entirely on your Surface Pro? Please share the Surface Pro model, Windows version, Scikit-learn version, approximate dataset size, processing times, when the delays began, and any recent changes. It would also help to know which optimizations you tried and what happened, so we do not ask you to repeat them. If a Quillmere product is involved, we can use those details to investigate; support for a standalone Scikit-learn setup is limited to diagnostic guidance."
+    }
+  },
+  "D-6S|T027328": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Affected account or subscription identifiers and confirmation of authority for each account",
+        "Invoice numbers or charge dates, with expected and charged amounts",
+        "Billing update date or version, if known",
+        "Relevant transaction-log excerpts submitted through the support portal without personal or payment-card data",
+        "Whether any affected customer has lost access to a service"
+      ],
+      "needs_escalation": true,
+      "response": "Thank you for reporting the overcharges and the transaction-log findings. We’ll route this to Billing and Payments to review the affected invoices and charges, and investigate whether the recent billing update contributed. If charges are confirmed to be incorrect, the team will arrange corrections and assess any refunds. Please let us know if any customer has lost access to a service, as that affects the ticket’s priority.\n\nTo help us investigate, please provide the affected account or subscription identifiers, invoice numbers or charge dates, the amounts expected and charged, and the billing update date or version if known. Please also provide the relevant log excerpts through https://support.quillmere.example, without including personal or payment-card data. Billing changes and account-specific details can be handled only after the requester’s authority for each affected account is verified."
+    }
+  },
+  "D-6S|T027618": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Current tools or Quillmere products in use",
+        "Specific campaign limitations",
+        "Growth and reporting goals",
+        "Target audience",
+        "Timeline",
+        "Budget",
+        "Company name",
+        "Preferred contact details"
+      ],
+      "needs_escalation": true,
+      "response": "Thank you for explaining how outdated tools are affecting your marketing campaigns. I’ll refer your request to our Sales and Pre-Sales team for a consultation about suitable upgrades; they can assess your needs before recommending a solution. To help them prepare, please tell us which tools or Quillmere products you currently use, what is limiting your campaigns, your growth and reporting goals, and your target audience, timeline and budget. Please also provide your company name and preferred contact details, as your message did not include a signature."
+    }
+  },
+  "D-6S|T027763": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Investment goals",
+        "Current tools or data sources",
+        "Timeline",
+        "Budget",
+        "Preferred contact details"
+      ],
+      "needs_escalation": true,
+      "response": "Hello, yes—Insightforge Analytics supports data analysis, predictive modelling and investment optimisation. For guidance on applying it to your investment goals, I can pass your request to our Sales and Pre-Sales team for a consultation. Please share your goals, the tools or data sources you currently use, your timeline and budget, and your preferred contact details."
+    }
+  },
+  "D-6S|T028334": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Your account or subscription identifier and the name and version of the analytics product",
+        "The update installed and when it was installed",
+        "When the slowdown began, how often it occurs, and any error messages or relevant logs",
+        "Your hosting setup, operating system, and any available server resource or load measurements",
+        "How many users are affected, the business impact, and any deadline",
+        "Any other troubleshooting steps tried and their results"
+      ],
+      "needs_escalation": true,
+      "response": "Thank you for reporting the intermittent performance issues. I’m sorry they continue after you restarted the tool and cleared the cache. We’ll refer this to Technical Support to investigate whether the recent update, server load or another issue is involved. You can check https://status.quillmere.example for any reported incident or maintenance.\n\nPlease send the details below, preferably through https://support.quillmere.example, where you can attach logs or screenshots. Please don’t include personal data in them."
+    }
+  },
+  "D-6S|T028437": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Quillmere product, version and plan",
+        "Whether this is an existing integration needing help or a request for a new integration",
+        "Desired access and notification workflow in Microsoft Teams",
+        "Account or company name"
+      ],
+      "needs_escalation": false,
+      "response": "Thanks for describing the integration you’d like. Subversion, Bitbucket and Microsoft Teams are third-party tools, so I can’t confirm that this connection is supported without checking the integration guides for the specific Quillmere product and setup. Please tell us which Quillmere product, version and plan you use, whether you already have an integration that needs help or are requesting a new one, and how you want access and notifications to work in Teams. Please also provide your account or company name so we can follow up. Our integration guides are at https://docs.quillmere.example. If the pairing is not documented, we can record your proposal as a feature request, but we cannot promise availability or a delivery date."
+    }
+  },
+  "D-6S|T028454": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "The Quillmere product, version and plan involved, if any",
+        "How Zoom and Adobe Premiere Pro 2021 are connected to the Quillmere product",
+        "The exact error message or relevant logs or screenshots without personal data",
+        "When the issue began and how often it occurs",
+        "Who is affected",
+        "The software versions and the results of clearing caches and updating software"
+      ],
+      "needs_escalation": true,
+      "response": "Thanks for reporting the sync difficulties. Zoom and Adobe Premiere Pro 2021 are third-party tools, so could you clarify whether a Quillmere product is involved and how the tools are connected? We cannot confirm that this integration is supported without those details. Since clearing caches and updating the software did not resolve the issue, we’ll route the report for technical review if a Quillmere product is involved. Please send the exact error message, when the issue began, who is affected, and the results of the steps you’ve already tried. Please do not include personal data in any logs or screenshots."
+    }
+  },
+  "D-6S|T028490": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Campaign platform and whether Campaign Lift is involved",
+        "When the engagement drop began",
+        "Campaign channels and target audience",
+        "Campaign budget and goals",
+        "Engagement and conversion figures before and after the drop",
+        "Any tracking or integration problems noticed",
+        "Agency name and account or contact details",
+        "Preferred contact method"
+      ],
+      "needs_escalation": true,
+      "response": "I’m sorry your campaign engagement has dropped despite the changes you’ve made. We can pass your request to Sales and Pre-Sales for a campaign and targeting review with the appropriate consultants. We would also want to check whether a tracking issue, stopped integration or platform outage could be affecting the reported results before treating the drop as a strategy issue.\n\nCould you tell us which campaign platform you use, whether Campaign Lift is involved, and when the drop began? Please include the channels, target audience, budget, campaign goals, and engagement and conversion figures before and after the drop. Let us know whether you’ve noticed any tracking or integration problems. Please also provide your agency name, account or contact details, and your preferred way to be reached so we can route the request."
+    }
+  },
+  "D-6S|T028519": {
+    "ok": true,
+    "parsed": {
+      "info_requested": [
+        "Affected Quillmere product or service",
+        "Outage start time, frequency, error messages, affected users and business impact",
+        "Troubleshooting already tried and its results",
+        "Current marketing channels, target audience and campaign results",
+        "Business goals, budget and desired timeline",
+        "Account or company name and preferred contact method"
+      ],
+      "needs_escalation": true,
+      "response": "Thank you for explaining the situation. We’ll treat the reported service outages as the immediate issue and refer your request for a digital strategy review to Sales and Pre-Sales, which works with consultants on strategy plans. We cannot confirm the cause of the outages or recommend a revised strategy until we have more details.\n\nPlease tell us which Quillmere product or service is affected, when the outages started, how often they occur, any error messages, who is affected, and what you have already tried. For the strategy review, please share your current channels, target audience, campaign results, business goals, budget and desired timeline. Please also provide your account or company name and a preferred contact method. If the service is currently down and the issue is critical, you can report it at https://support.quillmere.example at any time; you can check https://status.quillmere.example for published incidents."
+    }
+  }
+}

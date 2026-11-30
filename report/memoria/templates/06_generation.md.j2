@@ -1,0 +1,118 @@
+# 6. Response generation
+
+## Objective
+
+The generation pipeline produces one draft reply per email and configuration, with full token and cost accounting. This phase runs a pilot of every configuration of section 1, validates the generator prompts technically and freezes them, and runs the development-set generations used by the automated evaluation (section 7), the layer revision loop (section 8) and the power estimate behind the test size.
+
+## Method
+
+**Shared base prompt.** Every configuration starts with the same base prompt (`{{ summary.frozen.base }}`), rendered with identical bytes for all of them:
+
+{% for line in summary.base_text.split("\n") %}
+> {{ line }}
+{% endfor %}
+
+It names the company and its one-line profile, asks for a reply in English, adds one grounding sentence and lists the output fields. It says nothing about tone, structure or wording: in the architecture configurations these come from the structured layer. The reference configuration D0-6L receives the company profile in place of the documentation.
+
+**Prompt structure.** The static part of every prompt comes first, so that the provider caches it across emails: base prompt, then the whole technical document (the same bytes in every configuration that has it), then the static part of the layer (A: the global guidelines and the forms and language; F: the whole layer), then the part that changes per email (A: the predicted topics and situations and the routed layer sections) and finally the email. The architecture and whole-layer prompts also ask for `items_applied`, the identifiers of the layer items the model says it applied; this field is kept for analysis only and is never shown to the reviewer.
+
+| Configuration | Model snapshot | Reasoning effort | Template | Layer | System tokens | Per-email tokens |
+|---|---|---|---|---|---|---|
+{% for cid, c in summary.configs.items() %}
+| {{ cid }} | {{ c.model }} | {{ c.effort_label }} | `{{ c.template }}` | {{ c.layer }} | {{ summary.prompt_sizes[cid].system_tokens | num }} | {{ summary.prompt_sizes[cid].user_tokens | num }} |
+{% endfor %}
+
+Token counts are estimates (o200k tokenizer) for the first pilot email; the system part is the same for every email of a configuration.
+
+**Routing (A configurations).** Each architecture configuration receives the layer sections chosen by its router (section 5): the global guidelines and the forms always, the sections of at most {{ experiments.classification.router.max_tag_sections }} predicted tags (the primary tag when no tag passes its threshold) and the sections of the predicted situations. For the development emails the classifications are the Phase 3 predictions, and the cost of the classification call is added to the configuration's cost whenever the router uses the LLM classifier.
+
+| Configuration | Router | Mean sections | Mean tag sections | Mean situation sections | Mean items | Classification cost per email (USD) |
+|---|---|---|---|---|---|---|
+{% for cid, r in summary.routing.items() %}
+| {{ cid }} | {{ r.router }} | {{ r.sections_mean }} | {{ r.tag_sections_mean }} | {{ r.situation_sections_mean }} | {{ r.items_mean }} | {{ r.classification_cost_usd_per_email | usd(6) }} |
+{% endfor %}
+
+Example (A-6L, first pilot email, subject "{{ summary.example_routed.subject }}"): predicted topics {{ summary.example_routed.topics | join(", ") }}; situations {{ summary.example_routed.situations | join(", ") if summary.example_routed.situations else "none" }}. The prompt receives the sections {{ summary.example_routed.sections | join(", ") }}, with {{ summary.example_routed.item_count }} layer items in total.
+
+**Processing modes.** Models that support Flex processing run in Flex; GPT-4.1 mini runs through the Batch API. The first {{ summary.plan.standard_emails }} pilot emails of every configuration use standard processing, and they are the latency measurements. After {{ experiments.llm.flex_to_batch_after }} consecutive "resource unavailable" responses in Flex, a step moves its remaining requests to the Batch API. Batches are submitted once, then polled and collected; every response is cached, so a replay reproduces every table without any call.
+
+**Technical validation and regeneration.** A response is technically valid when it matches the output schema, is not cut at the output limit, has a non-empty reply written in English (English is the most probable language of the reply), and contains no bracketed token other than the dataset's canonical placeholders or tokens already present in the customer's email. An invalid response is regenerated once, with a short technical message and a doubled output cap; the message never contains response guidance. A response still invalid after the regeneration is kept and flagged as a system error. On the pilot, a template defect is a configuration with more than {{ summary.config.pilot_defect_share | pct(0) }} of its first answers showing a schema, empty, language or placeholder problem; a defect is fixed generically in the shared base prompt and the pilot re-run, at most {{ summary.config.pilot_rounds_max - 1 }} times.
+
+| Pilot round | Base prompt | Template defect | Configurations with first-answer problems | Re-run |
+|---|---|---|---|---|
+{% for v in summary.rounds %}
+{% set probs = [] %}
+{% for cid, c in v.configs.items() if c.first_attempt_problems %}{% set _ = probs.append(cid ~ " (" ~ (c.first_attempt_problems.values() | sum) ~ ")") %}{% endfor %}
+| {{ v.round }} | `{{ v.base }}` | {{ v.defect | yesno }} | {{ probs | join(", ") if probs else "none" }} | {{ v.rerun | yesno }} |
+{% endfor %}
+
+The generator prompts frozen for the rest of the project are `{{ summary.frozen.base }}` with {{ summary.frozen.templates.values() | sort | map("string") | join(", ") }}.
+
+**Runs.** The pilot uses {{ summary.plan.pilot_emails }} natural dev-A emails for each of the {{ summary.configs | length }} configurations. The development runs use layer {{ summary.frozen.layer_version }}: {{ summary.config.dev_runs.dev | join(", ") }} on every dev email and the dev stress set, and the dev-B calibration runs {{ summary.config.dev_runs.dev_b | join(", ") }} on the natural dev-B emails, which give the discordance estimates of the power decision (section 7) and an early view of the model-power gap. In total {{ summary.plan.pairs | num }} (email, configuration) pairs were planned.
+
+## Results
+
+### Pilot
+
+| Configuration | Valid | Regenerated | System errors | Input tokens | Cached share | Output tokens | Reasoning tokens | Generation (USD/email) | Classification (USD/email) | Total (USD/email) | Median latency (ms) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+{% for cid, c in summary.pilot.configs.items() %}
+| {{ cid }} | {{ c.valid }}/{{ c.n }} | {{ c.regenerated }} | {{ c.system_errors }} | {{ c.tokens_in_mean | num }} | {{ c.cached_share | pct }} | {{ c.tokens_out_mean | num }} | {{ c.tokens_reasoning_mean | num }} | {{ c.cost_usd_per_email | usd(5) }} | {{ c.classification_cost_usd_per_email | usd(5) }} | {{ c.total_cost_usd_per_email | usd(5) }} | {{ "%.0f" | format(c.latency_ms_median) }} |
+{% endfor %}
+
+Latency is the median over the {{ summary.plan.standard_emails }} standard-processing calls of each configuration. Costs are actual spend at the processing mode used (Flex and Batch are billed at half the standard price); section 10 compares configurations on a common price basis.
+
+{% set rank = summary.cost_rank %}
+The cheapest configuration per email in the pilot is {{ rank[0] }} ({{ summary.pilot.configs[rank[0]].total_cost_usd_per_email | usd(5) }} USD) and the most expensive is {{ rank[-1] }} ({{ summary.pilot.configs[rank[-1]].total_cost_usd_per_email | usd(5) }} USD).{% if summary.strong_cost_ratio %} Per email, D-6S costs {% for c, ratio in summary.strong_cost_ratio.items() %}{{ ratio }} times as much as {{ c }}{{ ", " if loop.revindex > 2 else (" and " if loop.revindex == 2 else ".") }}{% endfor %}{% endif %}
+
+
+| Processing mode | Calls | Cached share of input tokens |
+|---|---|---|
+{% for mode, v in summary.pilot.cached_share_by_mode.items() %}
+| {{ mode }} | {{ v.calls }} | {{ v.cached_share | pct }} |
+{% endfor %}
+
+### Development runs
+
+| Run | Emails | Valid | Regenerated | System errors | Input tokens | Cached share | Output tokens | Generation (USD/email) | Total (USD/email) | Total (USD) |
+|---|---|---|---|---|---|---|---|---|---|---|
+{% for name, r in summary.runs.items() if not name.startswith("pilot/") %}
+| {{ name }} | {{ r.n }} | {{ r.valid }} | {{ r.regenerated }} | {{ r.system_errors }} | {{ r.tokens_in_mean | num }} | {{ r.cached_share | pct }} | {{ r.tokens_out_mean | num }} | {{ r.cost_usd_per_email | usd(5) }} | {{ r.total_cost_usd_per_email | usd(5) }} | {{ r.cost_usd_total | usd(4) }} |
+{% endfor %}
+
+Processing modes of the development runs: {% for mode, v in summary.dev_mode_shares.items() %}{{ mode }} {{ v.calls }} calls (cached share {{ v.cached_share | pct }}){{ "; " if not loop.last else "." }}{% endfor %}
+
+
+Across all runs, {{ summary.system_errors.errors }} of {{ summary.system_errors.pairs | num }} planned pairs have no valid response after the regeneration (status `{{ summary.system_errors.status }}`; target {{ summary.system_errors.rule.target | pct }}, floor {{ summary.system_errors.rule.floor | pct }}).
+
+### Cost
+
+The plan step projected {{ summary.plan.projection.total_usd | usd(2) }} USD for every planned call (measured cached shares, expected output tokens), with {{ summary.plan.projection.openai_spent_usd | usd(2) }} USD already spent against the OpenAI cap of {{ summary.plan.projection.openai_cap_usd }} USD. The generation calls of this phase cost {{ summary.phase_spend_total_usd | usd(4) }} USD:
+
+| Model | Calls | Cost (USD) |
+|---|---|---|
+{% for model, v in summary.phase_spend.items() %}
+| {{ model }} | {{ v.calls }} | {{ v.cost_usd | usd(4) }} |
+{% endfor %}
+
+## Validation
+
+| Test | Outcome |
+|---|---|
+{% for name, t in tests.tests.items() %}
+| `{{ name }}` | {{ t.outcome }} |
+{% endfor %}
+
+The tests rebuild every prompt from the templates and inputs and follow every attempt chain through the response cache: each D, A and F prompt contains the same document bytes, D0 prompts contain no document, D prompts no layer text, A prompts exactly the global items and the routed sections, and F prompts the whole layer; the routed sections equal the router's output; response costs equal the call log; and re-running the pilot makes no new call.
+
+## Limitations and decisions
+
+- `items_applied` is reported by the generating model itself and is not verified; it is used only to analyse the use of the layer.
+- The GPT-4.1 mini runs cannot be repeated live after the model's shutdown on 14 January 2027; their responses stay replayable from the cache.
+{% if summary.refusals %}
+- {{ summary.refusals | length }} request{{ "s were" if summary.refusals | length > 1 else " was" }} refused by the provider's usage-policy filter ({% for r in summary.refusals %}{{ r.config }} on {{ r.key }}{{ ", " if not loop.last }}{% endfor %}); a refused request has no response, so its pair is a system error and counts as a failure of that configuration in the evaluation.
+{% endif %}
+- Flex capacity varies: a Flex step that meets repeated "resource unavailable" responses finishes through the Batch API, so latency is measured only on the standard-processing pilot calls.
+{% for d in summary.decisions %}
+- Decision {{ d.id }} ({{ d.step }}): {{ d.reason }}
+{% endfor %}
