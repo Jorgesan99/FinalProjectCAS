@@ -893,17 +893,20 @@ class LLMClient:
         return "ended" if all_done else "pending"
 
     def _cancel_if_stalled(self, adapter, ch: dict) -> bool:
-        """Cancel a batch whose last requests have stalled: still in progress `batch_stall_hours` after
-        submission with at least `batch_stall_finished_share` of its requests finished. The cancelled
-        batch keeps its completed requests, which are collected; the requests without a result go to the
-        retry pass with the same request. Requests are never re-sent while the batch is running."""
+        """Cancel a stalled batch: still in progress `batch_stall_hours` after submission with either at
+        least `batch_stall_finished_share` of its requests finished (its last requests have stalled) or none
+        finished (it has not started). The cancelled batch keeps its completed requests, which are
+        collected; the requests without a result go to the step's next pass with the same request.
+        Requests are never re-sent while the batch is running."""
         if ch.get("cancel_requested") or not hasattr(adapter, "batch_progress"):
             return False
         prog = adapter.batch_progress(ch["batch_id"])
         if not prog or prog["total"] <= 0:
             return False
         share = prog["finished"] / prog["total"]
-        if prog["age_hours"] < self.batch_stall_hours or share < self.batch_stall_finished_share:
+        if prog["age_hours"] < self.batch_stall_hours:
+            return False
+        if prog["finished"] > 0 and share < self.batch_stall_finished_share:
             return False
         adapter.batch_cancel(ch["batch_id"])
         ch["cancel_requested"] = _now()

@@ -788,3 +788,35 @@ This log records, day by day, the work done, progress made and key points. It is
 **Author action:** none.
 
 **Next:** collect the retry batch and finish Phase 4 (responses tables, pilot report, summary, tests, memoria section 6 with the section 2 sentence above, gate); then Phase 5 — automated evaluation, endpoint and budget decisions.
+
+### 2026-11-30 (Mon) — scheduled run, 14:12 CET
+
+**Status found at the start**
+- The previous run (13:10 CET) had finished and saved normally, so this run took the lock (`run_id` `20261130T131214Z-6eff3d9e`).
+- **Environment:** the VM still has too little free space for a new virtual environment (about 0.28 GB free in the home and 0.34 GB in `/tmp`). The environment built by an earlier session in `/tmp` is still present and ready, with the same environment hash (`dafe2271e8d7bd6f`), so this run used it read-only through the `CAS_VENV` override, with the scratch directory and the git database in the VM home (`CAS_SCRATCH`, `CAS_GIT_DIR`).
+- Replay validation of the completed phases: Phase 0 19/19, Phase 1 12/12, Phase 2 14/14 and Phase 3 9/9 tests passed, manifests unchanged; gates 0–2 `pass`, gate 3 `degraded`; no test access recorded. The `docs/` copies of the plan documents matched the Project versions. After the code changes below, Phase 0 (19/19) and Phase 3 (9/9) were validated again, manifests unchanged.
+
+**Phase 4 — Response generation (in progress; waiting for the retry batch)**
+- The GPT-6 Luna retry batch (`dev_b1_6L`, 7 requests: 6 F-6L first answers and 1 D-6L regeneration, submitted at 13:27 CET) had finished none of its requests at 14:18 and 14:27 CET. `run 4` exited with code 20 (waiting for batches).
+- Under decision D-004-04 (below), the batch is cancelled once it has been in progress for 3 hours without any finished request (from 16:28 CET), and its 7 requests then go through the new completion pass in Flex. The run at about 17:08 CET is the first that can do this, unless the batch finishes earlier; that run then writes the responses tables and finishes the phase.
+
+**Code changes (D-004-04)**
+- **Stall rule** (`_cancel_if_stalled` in `src/llm.py`): a batch still in progress `llm.batch_stall_hours` (3) after submission is cancelled when none of its requests has finished, as well as when at least 95% have finished. `test_batch_chunking` (Phase 0) checks both cases and the recent or still-progressing batches that are left running.
+- **Completion pass** (`src/phases/phase04.py`): after the batch passes of every run, the step `<run>_complete_<model>` sends the requests still without a provider result (a cancelled or expired batch, or a provider error) once more through Flex, for models with Flex support; each request is sent at most once, and a regeneration that a completed first answer calls for is sent too. A smaller batch pass `<run>_b2_<model>` follows for the rest (models without Flex, or Flex unavailable). A request still without a result when the responses tables are written is recorded in `results/phase04/work/no_result.json`, and its pair is a system error (`no_result`), like a usage-policy refusal. Usage-policy refusals returned by the last batch pass are absorbed before the tables are written.
+- The 30 new steps of the pilot rounds and of the GPT-4.1 mini and GPT-6 Sol dev runs completed at once without any request. A check with a simulated client selected exactly the 7 requests of the retry batch (the same cache keys).
+- The Phase 4 tests accept `no_result` as a system-error category; the Phase 4 gate also lists the decisions taken by the run in `docs/decisions.md`.
+- **Memoria:** the section 6 template describes the stall rule, the completion pass and any pairs without a result. The section 2 sentence on the stall rule is now in the template and is rendered from the Phase 4 memoria step on (`rendered_by_phase` ≥ 4), so the stored Phase 3 rendering stays valid and no manual template change is left for the run that reaches the memoria step.
+- **Plan documents** updated in the Project and in `docs/`: `action-plan.md` (§2.9, account limits: the stall rule) and `action-plan-phases.md` (Phase 4: the completion pass in the runner step, the gate status with the system-error floor, the auto-fix for refusals and requests without a result).
+
+**Decisions taken by the run**
+- **D-004-04 (requests without a provider result):** the GPT-6 Luna retry batch had finished none of its 7 requests 50 minutes after submission, after the same model's batch queue had reported "server is overloaded" for 6 of them. The stall rule covered only a batch with at least 95% of its requests finished, and a request still without a result after the last batch pass stopped the responses tables with an error. Options: (a) fix the gap: cancel a batch without progress at 3 hours, send the remaining requests once more through Flex (otherwise as a smaller batch) and record a pair that still has no result as a system error; (c) record the 7 pairs as system errors at once; (d) wait for the end of the batch's 24-hour window. Chosen (a): the same requests (same cache keys) go through the model's default processing mode, so the comparison is unaffected, while (c) would lose 6 F-6L and 1 D-6L dev pairs for a provider-side reason and (d) could hold the project for up to 24 hours and then stop. Cost: a few cents. Recorded in `results/logs/decisions.jsonl`.
+
+**Saved**
+- The memoria was rebuilt (Word and PDF); its content is unchanged (rendered Markdown `c6006f15…`).
+- Git: this run's `git-sync` restores the database from `vcs/repo.bundle`, commits the code changes, the decision, the plan documents and this log entry, pushes to `Jorgesan99/FinalProjectCAS` and writes the bundle back. The git database and the scratch directory in the VM home are then cleared.
+
+**Spend so far:** OpenAI USD 6.81 of the USD 20 cap; Anthropic USD 11.93 this month (cap USD 150). No model calls in this run (batch status checks only).
+
+**Author action:** none.
+
+**Next:** cancel the retry batch at its stall limit (or collect it if it finishes), send its requests through the completion pass, and finish Phase 4 (responses tables, pilot report, summary, tests, memoria section 6, gate); then Phase 5 — automated evaluation, endpoint and budget decisions.

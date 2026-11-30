@@ -11,7 +11,10 @@ tables -> pilot report -> summary -> validation tests -> memoria -> gate.
 
 Every response is followed through the response cache by its attempt chain (first answer, then at
 most one regeneration with a technical message), so Flex, standard and batch calls give the same chain
-and a replay reproduces every table. The test pool is never read.
+and a replay reproduces every table. After the batch passes of a run, a completion pass sends the
+requests still without a provider result (a cancelled or expired batch, or a provider error) once more,
+through Flex where the model supports it and otherwise as a smaller batch; a pair that still has no
+result is recorded as a system error. The test pool is never read.
 """
 from __future__ import annotations
 
@@ -191,6 +194,31 @@ def record_refusal(key: str, ref: dict, error) -> None:
     write_json(refusals_path(), dict(sorted(d.items())))
 
 
+# A request that still has no provider result after the batch passes and the completion pass (cancelled,
+# expired or a provider error) is recorded here (by cache key) when the responses tables are written; its
+# pair is a system error.
+_NO_RESULT: dict = {"mtime": None, "data": {}}
+
+
+def no_result_path():
+    return R("work") / "no_result.json"
+
+
+def no_results() -> dict:
+    p = no_result_path()
+    mt = p.stat().st_mtime_ns if p.exists() else None
+    if mt != _NO_RESULT["mtime"]:
+        _NO_RESULT.update(mtime=mt, data=read_json(p, {}) or {})
+    return _NO_RESULT["data"]
+
+
+def record_no_results(entries: dict) -> None:
+    d = dict(no_results())
+    d.update({k: v for k, v in entries.items() if k not in d})
+    (R("work")).mkdir(parents=True, exist_ok=True)
+    write_json(no_result_path(), dict(sorted(d.items())))
+
+
 # ------------------------------------------------------------------------------------------
 # 1. Routing and plan
 # ------------------------------------------------------------------------------------------
@@ -324,10 +352,14 @@ def walk(cache, item: Item):
     hits: list[dict] = []
     kind = gen.kind_of(cfgs()[item.cfg_id])
     ref = refusals()
+    nores = no_results()
     for k in range(int(gc()["attempts"])):
         req = make(item, k, reason)
         if req.cache_key() in ref:
             hits.append({"key": req.cache_key(), "hit": None, "category": "refused", "reason": ref[req.cache_key()]["error"]})
+            return "failed", k + 1, None, None, hits
+        if req.cache_key() in nores:
+            hits.append({"key": req.cache_key(), "hit": None, "category": "no_result", "reason": nores[req.cache_key()]["reason"]})
             return "failed", k + 1, None, None, hits
         hit = cache.get(req.cache_key())
         if hit is None:
@@ -452,6 +484,60 @@ def batch_step(name: str, m: str, items_fn, j: int, after: list[str]) -> Step:
     return _make_step(PHASE, name, name, build, 0, after, None)
 
 
+def completion_step(name: str, m: str, items_fn) -> Step:
+    """Completion pass after the batch passes: every request still without a provider result (a cancelled or
+    expired batch, or a provider error) is sent once more through Flex, for models with Flex support. A
+    regeneration that a completed first answer calls for is part of its chain and is sent too. Each request
+    is sent at most once by this step; Flex unavailable leaves the rest to the smaller batch pass that follows."""
+
+    def run(ctx: Context) -> dict:
+        if not is_flex(m):
+            return {"processing": "batch"}
+        absorb_batch_refusals()
+        cp = dict(ctx.get_checkpoint({}) or {})
+        if cp.get("flex_unavailable"):
+            return {"switched_to_batch": True, "sent": len(cp.get("sent", []))}
+        sent = set(cp.get("sent", []))
+        items = [Item(it.cfg_id, it.key, it.base, "flex") for it in items_fn() if it.processing != "standard"]
+        conc = int(gc()["concurrency"])
+        need = float(gc()["round_seconds"][m])
+        while True:
+            pending, seen = [], set()
+            for it in items:
+                w = walk(ctx.client.cache, it)
+                ck = w[2].cache_key() if w[0] == "missing" else None
+                if ck and ck not in seen and ck not in sent:
+                    seen.add(ck)
+                    pending.append(w[2])
+            if not pending:
+                break
+            for i in range(0, len(pending), 2 * conc):
+                if ctx.time_left() < need:
+                    raise StepPartial()
+                chunk = pending[i:i + 2 * conc]
+                try:
+                    res = ctx.client.call_many(chunk, concurrency=conc)
+                except FlexUnavailable:
+                    ctx.checkpoint({**cp, "sent": sorted(sent), "flex_unavailable": True})
+                    return {"switched_to_batch": True, "sent": len(sent)}
+                except (StopError, BudgetExceeded) as exc:
+                    raise _stop(exc) from exc
+                fatal = None
+                for req, x in zip(chunk, res):
+                    sent.add(req.cache_key())
+                    if isinstance(x, BadRequest) and is_refusal(x):
+                        record_refusal(req.cache_key(), req.template_ref, x)
+                    elif isinstance(x, (ReplayMiss, BadRequest, ModelUnavailable)) and fatal is None:
+                        fatal = x
+                cp = {**cp, "sent": sorted(sent)}
+                ctx.checkpoint(cp)
+                if fatal is not None:
+                    raise fatal
+        return {"items": len(items), "sent": len(sent)}
+
+    return Step(name, kind="sync_llm", run=run, after=None, max_attempts=4)
+
+
 def absorb_batch_refusals() -> None:
     """Record the usage-policy refusals returned by earlier batch passes (their item ids are cache keys)."""
     work = R("work")
@@ -475,11 +561,17 @@ def model_steps(tag: str, m: str, items_fn, after: list[str], with_standard: boo
     s.after = list(prev)
     out.append(s)
     prev = [s.name]
-    for j in range(int(gc()["attempts"])):
+    n = int(gc()["attempts"])
+    for j in range(n):
         b = batch_step(f"{tag}_b{j}_{safe(m)}", m, items_fn, j, prev)
         out.append(b)
         prev = [b.name]
-    return out, prev[0]
+    c = completion_step(f"{tag}_complete_{safe(m)}", m, items_fn)
+    c.after = list(prev)
+    out.append(c)
+    b = batch_step(f"{tag}_b{n}_{safe(m)}", m, items_fn, n - 1, [c.name])
+    out.append(b)
+    return out, b.name
 
 
 # ------------------------------------------------------------------------------------------
@@ -618,6 +710,19 @@ def response_row(run: dict, key: str, b: str, cache) -> dict:
 
 def step_collect(ctx: Context) -> dict:
     b = frozen_base()
+    absorb_batch_refusals()
+    missing = {}
+    for name, run in plan()["runs"].items():
+        m = mkey(run["config"])
+        for key in run["keys"]:
+            st, k, req, _, _ = walk(ctx.client.cache, Item(run["config"], key, b, processing_of(m, key, run["split"])))
+            if st == "missing":
+                missing[req.cache_key()] = {"config": run["config"], "key": key, "attempt": k,
+                                            "reason": "no provider result after the batch passes and the completion pass"}
+    if missing:
+        if ctx.mode != "live":
+            raise RuntimeError(f"{len(missing)} requests have no cached result in {ctx.mode} mode")
+        record_no_results(missing)
     out = {}
     for name, run in plan()["runs"].items():
         recs = [response_row(run, key, b, ctx.client.cache) for key in run["keys"]]
@@ -796,6 +901,8 @@ def step_summary(ctx: Context) -> dict:
             "config": {k: v for k, v in gc().items()}, "phase_spend": phase_spend(), "spend_usd": spend_by_provider(),
             "base_text": gen.base_text(kn(), frozen_base()),
             "refusals": refusal_list(p),
+            "no_result": [{"config": v.get("config"), "key": v.get("key"), "attempt": v.get("attempt")}
+                          for _, v in sorted(no_results().items())],
             "decisions": [d for d in read_jsonl(config.path("results", "logs", "decisions.jsonl")) if d.get("phase") == PHASE]}
     pc = summ["pilot"]["configs"]
     summ["cost_rank"] = sorted(pc, key=lambda c: (pc[c]["total_cost_usd_per_email"], c))
@@ -832,6 +939,8 @@ def outputs() -> list[str]:
     outs += [f"results/phase04/pilot_validation_r{r}.json" for r in range(1, int(gc()["pilot_rounds_max"]) + 1)]
     if refusals_path().exists():
         outs.append("results/phase04/work/refusals.json")
+    if no_result_path().exists():
+        outs.append("results/phase04/work/no_result.json")
     outs += ["report/memoria/built/memoria.md", "report/memoria/built/CAS_project_memoria.docx",
              "report/memoria/built/CAS_project_memoria.pdf", "results/gates/phase04.json"]
     return outs
@@ -871,6 +980,7 @@ def step_gate(ctx: Context) -> dict:
                      + (f" -> {v['next_base']}" if v.get("rerun") else ""))
     lines.append(f"frozen generator prompts: {s['frozen']['base']} + " + ", ".join(sorted(gen.TEMPLATES.values())))
     lines.append(f"system errors: {se['errors']} of {se['pairs']} planned pairs ({se['status']})")
+    lines += [f"{d['id']} (taken by the run, {d['step']}): {d['reason']}" for d in s["decisions"]]
     record_decisions(PHASE, lines)
     write_manifest(ctx, INPUTS + [f"prompts/{v}.md" for v in used_prompts()], outputs())
     if not ok:

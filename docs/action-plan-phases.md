@@ -307,7 +307,7 @@ Each phase lists: **Objective · Entry requirements · Steps · Considerations �
    - `generator_full_v1` (F): base + document + whole layer; adds `items_applied[]`.
    - **Prompt order for caching:** base → document (identical bytes everywhere) → static layer part (global items for A, whole layer for F) → routed sections (A) → email.
 2. **Routing (A):** the sections of the predicted tags and situations selected by the configuration's router, always with the global items; at most 4 tag sections; if no tag passes, the primary tag. The cost of the classification call (when the router uses the LLM) is part of the A configuration's cost.
-3. **Runner:** `sync_llm` steps for Flex models and `batch_llm` steps for the others (§2.9), chunked by account limits; cache and call log; standard processing only for the first 5 pilot emails per configuration, which are also the latency measurements.
+3. **Runner:** `sync_llm` steps for Flex models and `batch_llm` steps for the others (§2.9), chunked by account limits; cache and call log; standard processing only for the first 5 pilot emails per configuration, which are also the latency measurements. After the batch passes of a run, a completion pass sends the requests still without a provider result (a cancelled or expired batch, or a provider error) once more, through Flex where the model supports it and otherwise as a smaller batch.
 4. **Pilot:** 20 dev-A emails × every configuration of §2.5 (11). Records input, cached-input, output and reasoning tokens and cost per configuration, and the cached share per processing mode.
 5. **Technical validation of the prompts** on the pilot (schema, English, no `[...]` token outside `placeholders.json`, non-empty, within output caps). A technical defect in a template is fixed generically (for example a clearer statement of the schema) and the pilot is re-run (at most 2 times); response guidance is never added. The generator prompts are then frozen.
 6. **Dev runs** with layer v1:
@@ -340,9 +340,9 @@ Each phase lists: **Objective · Entry requirements · Steps · Considerations �
 - `test_cost_reconciliation`: response costs (classification included) equal the call log (±0.1%).
 - `test_cache_rerun`: re-running the pilot makes zero new calls.
 - `test_test_lock`.
-- Gate = all pass.
+- Gate = all pass; `degraded` when planned pairs without a valid response (system errors) remain but stay at or below 2% of the pairs (target 0).
 
-**Auto-fix:** invalid responses are regenerated once with a generic technical message (for example "the output was not valid JSON"), never with response guidance. Persistent failures are kept and flagged as system errors.
+**Auto-fix:** invalid responses are regenerated once with a generic technical message (for example "the output was not valid JSON"), never with response guidance. Persistent failures are kept and flagged as system errors. A request refused by the provider's usage-policy filter is not re-sent, and a request still without a provider result after the completion pass is not sent again; both pairs are system errors.
 
 ---
 

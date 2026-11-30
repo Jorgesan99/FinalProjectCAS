@@ -248,8 +248,8 @@ def test_batch_chunking(toy_root, mock_openai):
     assert status_of(status="expired") == "failed"
     assert status_of(status="failed") == "failed"
     assert status_of(status="in_progress") == "pending"
-    # A batch whose last requests have stalled (still in progress 3 h after submission with at least 95%
-    # of its requests finished) is cancelled once; a batch that is still progressing is left running.
+    # A stalled batch (still in progress 3 h after submission with at least 95% of its requests finished,
+    # or none finished) is cancelled once; a recent batch or one that is still progressing is left running.
 
     class Stalled:
         def __init__(self, finished, age):
@@ -265,7 +265,7 @@ def test_batch_chunking(toy_root, mock_openai):
         def batch_cancel(self, bid):
             self.cancelled.append(bid)
 
-    for finished, age, expect in ((98, 3.5, True), (98, 1.0, False), (80, 5.0, False)):
+    for finished, age, expect in ((98, 3.5, True), (98, 1.0, False), (80, 5.0, False), (0, 3.5, True), (0, 1.0, False)):
         ad = Stalled(finished, age)
         cl = make_client(toy_root, {"openai": ad})
         ch = [{"provider": "openai", "batch_id": "b9", "custom_ids": [], "size": 1, "status": "pending"}]

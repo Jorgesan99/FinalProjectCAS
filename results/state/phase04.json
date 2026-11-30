@@ -161,6 +161,16 @@
       "mode": "live",
       "run_id": "p4-20261130T1255-1a4b",
       "started": "2026-11-30T12:55:44Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p4-20261130T1317-b9fc",
+      "started": "2026-11-30T13:17:23Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p4-20261130T1326-e0c9",
+      "started": "2026-11-30T13:26:33Z"
     }
   ],
   "steps": {
@@ -1128,7 +1138,7 @@
           "submitted": "2026-11-30T12:27:58Z"
         }
       ],
-      "last_poll": "2026-11-30T12:56:09Z",
+      "last_poll": "2026-11-30T13:27:45Z",
       "status": "waiting_batch",
       "submitted": "2026-11-30T12:27:58Z"
     },
@@ -1143,6 +1153,57 @@
       },
       "status": "done",
       "submitted": "2026-11-30T08:51:38Z"
+    },
+    "dev_b2_41m": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-30T13:27:11Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-30T13:27:01Z"
+    },
+    "dev_b2_6L": {
+      "attempts": 0,
+      "status": "pending"
+    },
+    "dev_b2_6S": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-30T13:27:18Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-30T13:27:15Z"
+    },
+    "dev_complete_41m": {
+      "attempts": 0,
+      "finished": "2026-11-30T13:26:51Z",
+      "result": {
+        "processing": "batch"
+      },
+      "started": "2026-11-30T13:26:51Z",
+      "status": "done"
+    },
+    "dev_complete_6L": {
+      "attempts": 0,
+      "status": "pending"
+    },
+    "dev_complete_6S": {
+      "attempts": 0,
+      "finished": "2026-11-30T13:27:13Z",
+      "result": {
+        "items": 200,
+        "sent": 0
+      },
+      "started": "2026-11-30T13:27:11Z",
+      "status": "done"
     },
     "dev_flex_41m": {
       "attempts": 0,
@@ -1336,6 +1397,93 @@
       "status": "done",
       "submitted": "2026-11-30T08:41:39Z"
     },
+    "pilot_r1_b2_41m": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-30T13:26:36Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-30T13:26:35Z"
+    },
+    "pilot_r1_b2_54m": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-30T13:26:39Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-30T13:26:38Z"
+    },
+    "pilot_r1_b2_6L": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-30T13:26:43Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-30T13:26:42Z"
+    },
+    "pilot_r1_b2_6S": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-30T13:26:47Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-30T13:26:46Z"
+    },
+    "pilot_r1_complete_41m": {
+      "attempts": 0,
+      "finished": "2026-11-30T13:26:33Z",
+      "result": {
+        "processing": "batch"
+      },
+      "started": "2026-11-30T13:26:33Z",
+      "status": "done"
+    },
+    "pilot_r1_complete_54m": {
+      "attempts": 0,
+      "finished": "2026-11-30T13:26:37Z",
+      "result": {
+        "items": 30,
+        "sent": 0
+      },
+      "started": "2026-11-30T13:26:36Z",
+      "status": "done"
+    },
+    "pilot_r1_complete_6L": {
+      "attempts": 0,
+      "finished": "2026-11-30T13:26:40Z",
+      "result": {
+        "items": 60,
+        "sent": 0
+      },
+      "started": "2026-11-30T13:26:39Z",
+      "status": "done"
+    },
+    "pilot_r1_complete_6S": {
+      "attempts": 0,
+      "finished": "2026-11-30T13:26:45Z",
+      "result": {
+        "items": 45,
+        "sent": 0
+      },
+      "started": "2026-11-30T13:26:43Z",
+      "status": "done"
+    },
     "pilot_r1_flex_41m": {
       "attempts": 0,
       "finished": "2026-11-30T08:39:21Z",
@@ -1521,6 +1669,93 @@
       "status": "done",
       "submitted": "2026-11-30T08:44:00Z"
     },
+    "pilot_r2_b2_41m": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-30T13:26:48Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-30T13:26:47Z"
+    },
+    "pilot_r2_b2_54m": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-30T13:26:48Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-30T13:26:48Z"
+    },
+    "pilot_r2_b2_6L": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-30T13:26:49Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-30T13:26:48Z"
+    },
+    "pilot_r2_b2_6S": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-30T13:26:49Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-30T13:26:49Z"
+    },
+    "pilot_r2_complete_41m": {
+      "attempts": 0,
+      "finished": "2026-11-30T13:26:47Z",
+      "result": {
+        "processing": "batch"
+      },
+      "started": "2026-11-30T13:26:47Z",
+      "status": "done"
+    },
+    "pilot_r2_complete_54m": {
+      "attempts": 0,
+      "finished": "2026-11-30T13:26:48Z",
+      "result": {
+        "items": 0,
+        "sent": 0
+      },
+      "started": "2026-11-30T13:26:48Z",
+      "status": "done"
+    },
+    "pilot_r2_complete_6L": {
+      "attempts": 0,
+      "finished": "2026-11-30T13:26:48Z",
+      "result": {
+        "items": 0,
+        "sent": 0
+      },
+      "started": "2026-11-30T13:26:48Z",
+      "status": "done"
+    },
+    "pilot_r2_complete_6S": {
+      "attempts": 0,
+      "finished": "2026-11-30T13:26:49Z",
+      "result": {
+        "items": 0,
+        "sent": 0
+      },
+      "started": "2026-11-30T13:26:49Z",
+      "status": "done"
+    },
     "pilot_r2_flex_41m": {
       "attempts": 0,
       "finished": "2026-11-30T08:43:59Z",
@@ -1704,6 +1939,93 @@
       },
       "status": "done",
       "submitted": "2026-11-30T08:44:00Z"
+    },
+    "pilot_r3_b2_41m": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-30T13:26:49Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-30T13:26:49Z"
+    },
+    "pilot_r3_b2_54m": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-30T13:26:50Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-30T13:26:50Z"
+    },
+    "pilot_r3_b2_6L": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-30T13:26:51Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-30T13:26:50Z"
+    },
+    "pilot_r3_b2_6S": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-11-30T13:26:51Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-30T13:26:51Z"
+    },
+    "pilot_r3_complete_41m": {
+      "attempts": 0,
+      "finished": "2026-11-30T13:26:49Z",
+      "result": {
+        "processing": "batch"
+      },
+      "started": "2026-11-30T13:26:49Z",
+      "status": "done"
+    },
+    "pilot_r3_complete_54m": {
+      "attempts": 0,
+      "finished": "2026-11-30T13:26:50Z",
+      "result": {
+        "items": 0,
+        "sent": 0
+      },
+      "started": "2026-11-30T13:26:49Z",
+      "status": "done"
+    },
+    "pilot_r3_complete_6L": {
+      "attempts": 0,
+      "finished": "2026-11-30T13:26:50Z",
+      "result": {
+        "items": 0,
+        "sent": 0
+      },
+      "started": "2026-11-30T13:26:50Z",
+      "status": "done"
+    },
+    "pilot_r3_complete_6S": {
+      "attempts": 0,
+      "finished": "2026-11-30T13:26:51Z",
+      "result": {
+        "items": 0,
+        "sent": 0
+      },
+      "started": "2026-11-30T13:26:51Z",
+      "status": "done"
     },
     "pilot_r3_flex_41m": {
       "attempts": 0,

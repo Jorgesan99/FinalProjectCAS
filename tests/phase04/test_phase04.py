@@ -78,7 +78,7 @@ def test_response_validity(frames):
             assert r.valid != r.system_error, (name, r.key)
             if r.system_error:
                 errors += 1
-                assert r.final_problem in ("refused", "truncated") + gen.TEMPLATE_DEFECTS, (name, r.key)
+                assert r.final_problem in ("refused", "no_result", "truncated") + gen.TEMPLATE_DEFECTS, (name, r.key)
                 continue
             assert r.response.strip(), (name, r.key)
             assert gen.english_prob(r.response) >= float(cfg["english_min_prob"]), (name, r.key)
@@ -163,7 +163,7 @@ def test_cost_reconciliation(frames):
         by_key[rec["key"]] = by_key.get(rec["key"], 0.0) + float(rec.get("cost_usd") or 0)
     p3 = config.path("results", "phase03")
     routers = J(p3 / "routers.json")["routers"]
-    refused = set(p4.refusals())
+    refused = set(p4.refusals()) | set(p4.no_results())
     for name, f in frames.items():
         keys = {k for ks in f["chain_keys"] for k in ks} - refused
         missing = [k for k in keys if k not in by_key]
