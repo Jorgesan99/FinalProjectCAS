@@ -708,3 +708,27 @@ This log records, day by day, the work done, progress made and key points. It is
 **Author action:** none.
 
 **Next:** collect the GPT-6 Luna batch and finish Phase 4 (responses tables, pilot report, tests, memoria section 6, gate); then Phase 5 — automated evaluation, endpoint and budget decisions.
+
+### 2026-11-30 (Mon) — scheduled run, 11:09 CET
+
+**Status found at the start**
+- The previous run (09:25 CET) had finished and saved normally, so this run took the lock (`run_id` `20261130T100909Z-e1948a21`).
+- **Environment:** the VM still has too little free space for a new virtual environment (about 0.28 GB free in the home and 0.34 GB in `/tmp`). The environment built by an earlier session in `/tmp` is still present and ready, with the same environment hash (`dafe2271e8d7bd6f`), so this run used it read-only through the `CAS_VENV` override, with the scratch directory and the git database in the VM home (`CAS_SCRATCH`, `CAS_GIT_DIR`).
+- Replay validation of the completed phases: Phase 0 19/19, Phase 1 12/12, Phase 2 14/14 and Phase 3 9/9 tests passed, manifests unchanged; gates 0–2 `pass`, gate 3 `degraded`; no test access recorded. The `docs/` copies of the plan documents match the Project versions.
+
+**Phase 4 — Response generation (in progress; waiting for one batch)**
+- 61 of 69 steps were done. The remaining steps are the GPT-6 Luna dev batch (`dev_b0_6L`), its retry pass for failed or invalid items (`dev_b1_6L`), then `collect`, `pilot_report`, `summary`, `tests`, `memoria` and `gate`.
+- The GPT-6 Luna batch (390 requests, submitted at 10:06 CET) had 381 requests completed and 2 failed at 11:11 CET, and stayed at that count until 11:40 CET (status checked about every 3 minutes). `run 4` exited with code 20 (waiting for batches); the batch is never re-submitted, only polled.
+- The next run collects it, sends the failed items through the retry pass, writes the responses tables, the pilot report and the summary, and runs the tests, memoria section 6 and the gate.
+
+**Saved**
+- The memoria was rebuilt (Word and PDF); its content is unchanged (rendered Markdown `c6006f15…`, the same as after Phase 3).
+- Git: this run's `git-sync` restores the database from `vcs/repo.bundle`, commits this log entry and the rebuilt memoria, pushes to `Jorgesan99/FinalProjectCAS` and writes the bundle back. The git database and the scratch directory in the VM home are then cleared.
+
+**Decisions taken by the run:** none.
+
+**Spend so far:** OpenAI USD 6.74 of the USD 20 cap; Anthropic USD 11.93 this month (cap USD 150). No model calls in this run (batch status checks only).
+
+**Author action:** none.
+
+**Next:** collect the GPT-6 Luna batch and finish Phase 4; then Phase 5 — automated evaluation, endpoint and budget decisions.
