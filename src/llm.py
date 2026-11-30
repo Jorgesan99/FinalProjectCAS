@@ -445,6 +445,10 @@ class OpenAIAdapter:
             raise self._map_error(exc, "batch") from exc
         if b.status in ("completed",):
             return "ended", ""
+        if b.status in ("expired", "cancelled") and (b.output_file_id or getattr(b, "error_file_id", None)):
+            # A batch that ends at its completion window, or is cancelled, keeps the requests it completed:
+            # they are collected, and the requests without a result go to the retry pass.
+            return "ended", b.status
         if b.status in ("failed", "expired", "cancelled"):
             reason = ""
             errs = getattr(b, "errors", None)

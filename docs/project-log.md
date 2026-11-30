@@ -732,3 +732,29 @@ This log records, day by day, the work done, progress made and key points. It is
 **Author action:** none.
 
 **Next:** collect the GPT-6 Luna batch and finish Phase 4; then Phase 5 — automated evaluation, endpoint and budget decisions.
+
+### 2026-11-30 (Mon) — scheduled run, 12:09 CET
+
+**Status found at the start**
+- The previous run (11:09 CET) had finished and saved normally, so this run took the lock (`run_id` `20261130T110948Z-04103505`).
+- **Environment:** the VM still has too little free space for a new virtual environment (about 0.28 GB free in the home and 0.34 GB in `/tmp`). The environment built by an earlier session in `/tmp` is still present and ready, with the same environment hash (`dafe2271e8d7bd6f`), so this run used it read-only through the `CAS_VENV` override, with the scratch directory and the git database in the VM home (`CAS_SCRATCH`, `CAS_GIT_DIR`).
+- Replay validation of the completed phases: Phase 0 19/19, Phase 1 12/12, Phase 2 14/14 and Phase 3 9/9 tests passed, manifests unchanged; gates 0–2 `pass`, gate 3 `degraded`; no test access recorded. The `docs/` copies of the plan documents match the Project versions.
+
+**Phase 4 — Response generation (in progress; waiting for one batch)**
+- 61 of 69 steps are done. The GPT-6 Luna dev batch (`dev_b0_6L`, 390 requests, submitted at 10:06 CET) still had 381 requests completed, 2 failed and 7 in progress at 12:13 CET, the same count as since 11:11 CET. Its 24-hour completion window ends on 2026-12-01 at 10:06 CET. `run 4` exited with code 20 (waiting for batches); the batch is never re-submitted, only polled.
+
+**Repair (code defect found during verification)**
+- An OpenAI batch that ends at its completion window (`expired`) or is cancelled keeps the requests it completed, in its output file, and lists the others in its error file. `batch_status` in `src/llm.py` treated both cases as a failed batch, so `batch_collect` would have skipped the completed requests and the retry pass would have sent them again. Such a batch now counts as ended: its completed requests are collected and cached, and the requests without a result go to the retry pass (`dev_b1_6L` for the current batch) with the same request. A batch that failed without any result is still a failed chunk.
+- `test_batch_chunking` (Phase 0) now also checks the status mapping (expired or cancelled with result files → ended; failed or expired without result files → failed; in progress → pending). Replay validation after the change: Phase 0 19/19, Phases 1–3 12/12, 14/14 and 9/9, manifests unchanged.
+
+**Saved**
+- The memoria was rebuilt (Word and PDF); its content is unchanged (rendered Markdown `c6006f15…`).
+- Git: this run's `git-sync` restores the database from `vcs/repo.bundle`, commits the repair and this log entry, pushes to `Jorgesan99/FinalProjectCAS` and writes the bundle back. The git database and the scratch directory in the VM home are then cleared.
+
+**Decisions taken by the run:** none.
+
+**Spend so far:** OpenAI USD 6.74 of the USD 20 cap; Anthropic USD 11.93 this month (cap USD 150). No model calls in this run (batch status checks only).
+
+**Author action:** none.
+
+**Next:** collect the GPT-6 Luna batch (when it completes, or with its completed requests if it reaches the end of its window) and finish Phase 4; then Phase 5 — automated evaluation, endpoint and budget decisions.

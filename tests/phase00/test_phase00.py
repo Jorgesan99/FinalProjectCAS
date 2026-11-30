@@ -232,6 +232,22 @@ def test_batch_chunking(toy_root, mock_openai):
     assert len(out) == 8 and all(not isinstance(v, Exception) for v in out.values())
     n = mock_openai.batch_submits
     assert client.batch_submit(reqs, chunk_size=8) == [] and mock_openai.batch_submits == n
+    # A batch that expires or is cancelled after completing part of its requests counts as ended, so the
+    # completed requests are collected; a batch that failed without any result counts as failed.
+    from types import SimpleNamespace
+    from src.llm import OpenAIAdapter
+
+    def status_of(**kw):
+        b = SimpleNamespace(**{"output_file_id": None, "error_file_id": None, "errors": None, **kw})
+        ad = OpenAIAdapter.__new__(OpenAIAdapter)
+        ad.__dict__["_client"] = SimpleNamespace(batches=SimpleNamespace(retrieve=lambda _id: b))
+        return ad.batch_status("b")[0]
+
+    assert status_of(status="expired", output_file_id="f1") == "ended"
+    assert status_of(status="cancelled", error_file_id="f2") == "ended"
+    assert status_of(status="expired") == "failed"
+    assert status_of(status="failed") == "failed"
+    assert status_of(status="in_progress") == "pending"
 
 
 def test_secret_scan(monkeypatch):
