@@ -1,0 +1,30 @@
+{
+  "18d0c67b6b3638b6c4a1828d6797a9be39c69b813bc57f4ddd346d376ddfefad": {
+    "error": "{\"code\": \"batch_cancelled\", \"message\": \"This request was not executed because the batch was cancelled.\"}",
+    "ok": false
+  },
+  "1f2c9ff26ece7adc06dc1cc64f6f1c28060c522ed9c88022a6eaa2b7d734df30": {
+    "error": "{\"code\": \"batch_cancelled\", \"message\": \"This request was not executed because the batch was cancelled.\"}",
+    "ok": false
+  },
+  "92e19d75f404ee0f40f377471c71fc49d3ecb85f7f250f67441ee141b7b6f42e": {
+    "error": "{\"code\": \"batch_cancelled\", \"message\": \"This request was not executed because the batch was cancelled.\"}",
+    "ok": false
+  },
+  "cdf1a2bffb62e71ad4a445dcfb6600184fb1966ef241fe4664f91c862612f22f": {
+    "error": "{\"code\": \"batch_cancelled\", \"message\": \"This request was not executed because the batch was cancelled.\"}",
+    "ok": false
+  },
+  "e273946760f465eb874150bd88aa0a7921b28f3ac0ae853aae62e91b777b41f0": {
+    "error": "{\"code\": \"batch_cancelled\", \"message\": \"This request was not executed because the batch was cancelled.\"}",
+    "ok": false
+  },
+  "ef255003013c12b5c6aae70078009380545164b140286438650a188a5af29b78": {
+    "error": "{\"code\": \"batch_cancelled\", \"message\": \"This request was not executed because the batch was cancelled.\"}",
+    "ok": false
+  },
+  "fb615009cc7a703b08f37724042b903b736dbe82ec6bc7e5039a9631b820e68f": {
+    "error": "{\"code\": \"batch_cancelled\", \"message\": \"This request was not executed because the batch was cancelled.\"}",
+    "ok": false
+  }
+}

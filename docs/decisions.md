@@ -31,3 +31,14 @@ Decisions taken by the pipeline's pre-written rules, by phase. Generated from `r
 - selected prompt versions: 4.1m classifier_v2, 5.4m classifier_v3, 6L classifier_v3, 6S classifier_v2
 - routers: A-4.1m union, A-5.4m union, A-6L union, A-6S llm
 - determinism: lowest rate 0.500 (degraded)
+
+## Phase 4
+
+- pilot: 20 natural dev-A emails x 11 configurations (5 per configuration in standard processing)
+- pilot round 1 with generator_base_v1: no template defect
+- frozen generator prompts: generator_base_v1 + generator_arch_v1, generator_doc_v1, generator_full_v1, generator_nodoc_v1
+- system errors: 3 of 2137 planned pairs (degraded)
+- D-004-01 (taken by the run, pilot_r1 (technical validation of the responses)): The language check exists to catch replies written in another language, for which the probability of English is near 0; a threshold of 0.90 rejects valid English replies with many product names. The fix keeps the first, valid answer of the affected pair instead of a regenerated one.
+- D-004-02 (taken by the run, dev_flex_6L): A refused request has no response; counting it as a system error keeps the pair in the plan and charges the failure to the configuration, as a deployed system would experience it. Re-sending the same email until it passes would select results, and dropping the email would make the paired comparisons unequal.
+- D-004-03 (taken by the run, dev_b0_6L (GPT-6 Luna dev batch)): Both options give the same responses for the completed requests and send the unfinished ones with the same request, so the comparison is unaffected; waiting would hold Phases 5-10 for about 21 hours with the deadline at the end of December. The retry of the unfinished requests costs a few cents at most. The rule applies to every later batch of both providers.
+- D-004-04 (taken by the run, dev_b1_6L (GPT-6 Luna dev retry batch)): The retry batch of the GPT-6 Luna dev runs had finished none of its 7 requests 50 minutes after submission, after the same model's batch queue reported 'server is overloaded' for 6 of them. The stall rule only covered a batch with at least 95% of its requests finished, and a request still without a provider result after the last batch pass stopped the responses tables with an error, so the phase could wait up to 24 hours and then stop. The fix sends the same requests (same cache keys) once more through the model's default processing mode, so the comparison is unaffected; recording the pairs as system errors without trying would lose 6 F-6L and 1 D-6L dev pairs for a provider-side reason. The extra requests cost a few cents. The cancellation keeps the 3-hour threshold of D-004-03.

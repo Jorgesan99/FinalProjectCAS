@@ -1,0 +1,87 @@
+{
+  "dev/A-6L": {
+    "n": 439,
+    "system_errors": 0,
+    "valid": 439
+  },
+  "dev/D-6L": {
+    "n": 439,
+    "system_errors": 1,
+    "valid": 438
+  },
+  "dev/F-6L": {
+    "n": 439,
+    "system_errors": 2,
+    "valid": 437
+  },
+  "dev_b/A-4.1m": {
+    "n": 200,
+    "system_errors": 0,
+    "valid": 200
+  },
+  "dev_b/D-4.1m": {
+    "n": 200,
+    "system_errors": 0,
+    "valid": 200
+  },
+  "dev_b/D-6S": {
+    "n": 200,
+    "system_errors": 0,
+    "valid": 200
+  },
+  "pilot/A-4.1m": {
+    "n": 20,
+    "system_errors": 0,
+    "valid": 20
+  },
+  "pilot/A-5.4m": {
+    "n": 20,
+    "system_errors": 0,
+    "valid": 20
+  },
+  "pilot/A-6L": {
+    "n": 20,
+    "system_errors": 0,
+    "valid": 20
+  },
+  "pilot/A-6S": {
+    "n": 20,
+    "system_errors": 0,
+    "valid": 20
+  },
+  "pilot/D-4.1m": {
+    "n": 20,
+    "system_errors": 0,
+    "valid": 20
+  },
+  "pilot/D-5.4m": {
+    "n": 20,
+    "system_errors": 0,
+    "valid": 20
+  },
+  "pilot/D-6L": {
+    "n": 20,
+    "system_errors": 0,
+    "valid": 20
+  },
+  "pilot/D-6S": {
+    "n": 20,
+    "system_errors": 0,
+    "valid": 20
+  },
+  "pilot/D-6S-min": {
+    "n": 20,
+    "system_errors": 0,
+    "valid": 20
+  },
+  "pilot/D0-6L": {
+    "n": 20,
+    "system_errors": 0,
+    "valid": 20
+  },
+  "pilot/F-6L": {
+    "n": 20,
+    "system_errors": 0,
+    "valid": 20
+  }
+}

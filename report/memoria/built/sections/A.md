@@ -23,6 +23,11 @@
 - `classifier_v2.md`
 - `classifier_v3.md`
 - `company_profile_v1.md`
+- `generator_arch_v1.md`
+- `generator_base_v1.md`
+- `generator_doc_v1.md`
+- `generator_full_v1.md`
+- `generator_nodoc_v1.md`
 - `layer_consistency_v1.md`
 - `layer_repair_v1.md`
 - `layer_trace_v1.md`
@@ -52,6 +57,7 @@
 | 1 | pass |
 | 2 | pass |
 | 3 | degraded |
+| 4 | degraded |
 
 ## A.4 Model roles and usage
 
@@ -65,11 +71,11 @@
 | openai | classification | gpt-6-luna | 1098 | 3,610,749 | 132,407 | 0.0568 |
 | openai | classification | gpt-6-sol | 1098 | 3,397,592 | 253,538 | 1.7393 |
 | openai | gen_small_gpt4 | gpt-4.1-mini | 1 | 85 | 10 | 0.0001 |
-| openai | gen_small_gpt4 | gpt-4.1-mini-2025-04-14 | 3 | 6,483 | 44 | 0.0013 |
+| openai | gen_small_gpt4 | gpt-4.1-mini-2025-04-14 | 443 | 7,054,489 | 113,223 | 1.5189 |
 | openai | gen_small_gpt5 | gpt-5.4-mini | 1 | 83 | 16 | 0.0001 |
-| openai | gen_small_gpt5 | gpt-5.4-mini-2026-03-17 | 2 | 166 | 32 | 0.0001 |
-| openai | gen_small_gpt6 | gpt-6-luna | 5 | 6,643 | 94 | 0.0002 |
-| openai | gen_strong | gpt-6-sol | 2 | 166 | 32 | 0.0005 |
+| openai | gen_small_gpt5 | gpt-5.4-mini-2026-03-17 | 42 | 639,758 | 11,561 | 0.1169 |
+| openai | gen_small_gpt6 | gpt-6-luna | 1347 | 23,863,340 | 449,054 | 0.2790 |
+| openai | gen_strong | gpt-6-sol | 263 | 3,957,280 | 107,310 | 1.2775 |
 
 ## A.5 Glossary
 

@@ -1,0 +1,45 @@
+{
+  "status": "degraded",
+  "tests": {
+    "test_cache_rerun": {
+      "file": "tests.phase04.test_phase04",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_completeness": {
+      "file": "tests.phase04.test_phase04",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_cost_reconciliation": {
+      "file": "tests.phase04.test_phase04",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_frozen_prompts": {
+      "file": "tests.phase04.test_phase04",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_prompt_isolation": {
+      "file": "tests.phase04.test_phase04",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_response_validity": {
+      "file": "tests.phase04.test_phase04",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_routing": {
+      "file": "tests.phase04.test_phase04",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_test_lock": {
+      "file": "tests.phase04.test_phase04",
+      "message": "",
+      "outcome": "passed"
+    }
+  }
+}

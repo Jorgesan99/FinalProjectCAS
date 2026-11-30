@@ -23,6 +23,12 @@
       "phase": 3,
       "status": "degraded",
       "tests": 9
+    },
+    {
+      "passed": 8,
+      "phase": 4,
+      "status": "degraded",
+      "tests": 8
     }
   ],
   "prompts": [
@@ -34,6 +40,11 @@
     "classifier_v2.md",
     "classifier_v3.md",
     "company_profile_v1.md",
+    "generator_arch_v1.md",
+    "generator_base_v1.md",
+    "generator_doc_v1.md",
+    "generator_full_v1.md",
+    "generator_nodoc_v1.md",
     "layer_consistency_v1.md",
     "layer_repair_v1.md",
     "layer_trace_v1.md",
@@ -55,10 +66,10 @@
     "td_style_check_v1.md",
     "topic_profile_v1.md"
   ],
-  "rendered_by_phase": 3,
+  "rendered_by_phase": 4,
   "spend": {
     "anthropic": 11.925964849999984,
-    "openai": 3.626308559999998
+    "openai": 6.816454249999998
   },
   "usage": [
     {
@@ -134,13 +145,13 @@
       "tokens_out": 10
     },
     {
-      "calls": 3,
-      "cost_usd": 0.0013318,
+      "calls": 443,
+      "cost_usd": 1.5189068000000003,
       "model": "gpt-4.1-mini-2025-04-14",
       "provider": "openai",
       "role": "gen_small_gpt4",
-      "tokens_in": 6483,
-      "tokens_out": 44
+      "tokens_in": 7054489,
+      "tokens_out": 113223
     },
     {
       "calls": 1,
@@ -152,31 +163,31 @@
       "tokens_out": 16
     },
     {
-      "calls": 2,
-      "cost_usd": 0.00013426,
+      "calls": 42,
+      "cost_usd": 0.11685084999999994,
       "model": "gpt-5.4-mini-2026-03-17",
       "provider": "openai",
       "role": "gen_small_gpt5",
-      "tokens_in": 166,
-      "tokens_out": 32
+      "tokens_in": 639758,
+      "tokens_out": 11561
     },
     {
-      "calls": 5,
-      "cost_usd": 0.00017292000000000002,
+      "calls": 1347,
+      "cost_usd": 0.27899501999999954,
       "model": "gpt-6-luna",
       "provider": "openai",
       "role": "gen_small_gpt6",
-      "tokens_in": 6643,
-      "tokens_out": 94
+      "tokens_in": 23863340,
+      "tokens_out": 449054
     },
     {
-      "calls": 2,
-      "cost_usd": 0.0004890000000000001,
+      "calls": 263,
+      "cost_usd": 1.2775210000000004,
       "model": "gpt-6-sol",
       "provider": "openai",
       "role": "gen_strong",
-      "tokens_in": 166,
-      "tokens_out": 32
+      "tokens_in": 3957280,
+      "tokens_out": 107310
     }
   ]
 }

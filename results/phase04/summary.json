@@ -1,0 +1,1546 @@
+{
+  "base_text": "You are the customer support assistant of Quillmere Digital Solutions. Quillmere Digital Solutions sells SaaS, analytics, marketing, healthcare IT, networking and security products and services to business and consumer customers.\n\nAnswer the customer's email in English. Base your answer on the company documentation and do not state company-specific details that it does not contain.\n\nReturn a single JSON object with these fields:\n- \"response\": the text of your reply to the customer;\n- \"needs_escalation\": true if the case must be handed over to a human colleague or to another department, otherwise false;\n- \"info_requested\": the pieces of information that your reply asks the customer to provide (an empty list if none).",
+  "config": {
+    "attempts": 2,
+    "concurrency": 40,
+    "dev_runs": {
+      "dev": [
+        "D-6L",
+        "A-6L",
+        "F-6L"
+      ],
+      "dev_b": [
+        "D-6S",
+        "D-4.1m",
+        "A-4.1m"
+      ]
+    },
+    "english_min_prob": 0.5,
+    "expected_output_tokens": {
+      "default": 3000,
+      "minimum": 600
+    },
+    "pilot_defect_share": 0.1,
+    "pilot_emails": 20,
+    "pilot_rounds_max": 3,
+    "reasoning_cap": 8000,
+    "round_seconds": {
+      "4.1m": 40,
+      "5.4m": 45,
+      "6L": 40,
+      "6S": 110
+    },
+    "system_errors": {
+      "floor": 0.02,
+      "target": 0.0
+    }
+  },
+  "configs": {
+    "A-4.1m": {
+      "classification": true,
+      "document": true,
+      "effort": "minimum",
+      "effort_label": "no reasoning (temperature 0)",
+      "kind": "arch",
+      "layer": "routed",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "role": "gen_small_gpt4",
+      "template": "generator_arch_v1"
+    },
+    "A-5.4m": {
+      "classification": true,
+      "document": true,
+      "effort": "minimum",
+      "effort_label": "minimum (none)",
+      "kind": "arch",
+      "layer": "routed",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "role": "gen_small_gpt5",
+      "template": "generator_arch_v1"
+    },
+    "A-6L": {
+      "classification": true,
+      "document": true,
+      "effort": "minimum",
+      "effort_label": "minimum (none)",
+      "kind": "arch",
+      "layer": "routed",
+      "model": "gpt-6-luna",
+      "role": "gen_small_gpt6",
+      "template": "generator_arch_v1"
+    },
+    "A-6S": {
+      "classification": true,
+      "document": true,
+      "effort": "default",
+      "effort_label": "default (medium)",
+      "kind": "arch",
+      "layer": "routed",
+      "model": "gpt-6-sol",
+      "role": "gen_strong",
+      "template": "generator_arch_v1"
+    },
+    "D-4.1m": {
+      "classification": false,
+      "document": true,
+      "effort": "minimum",
+      "effort_label": "no reasoning (temperature 0)",
+      "kind": "doc",
+      "layer": "none",
+      "model": "gpt-4.1-mini-2025-04-14",
+      "role": "gen_small_gpt4",
+      "template": "generator_doc_v1"
+    },
+    "D-5.4m": {
+      "classification": false,
+      "document": true,
+      "effort": "minimum",
+      "effort_label": "minimum (none)",
+      "kind": "doc",
+      "layer": "none",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "role": "gen_small_gpt5",
+      "template": "generator_doc_v1"
+    },
+    "D-6L": {
+      "classification": false,
+      "document": true,
+      "effort": "minimum",
+      "effort_label": "minimum (none)",
+      "kind": "doc",
+      "layer": "none",
+      "model": "gpt-6-luna",
+      "role": "gen_small_gpt6",
+      "template": "generator_doc_v1"
+    },
+    "D-6S": {
+      "classification": false,
+      "document": true,
+      "effort": "default",
+      "effort_label": "default (medium)",
+      "kind": "doc",
+      "layer": "none",
+      "model": "gpt-6-sol",
+      "role": "gen_strong",
+      "template": "generator_doc_v1"
+    },
+    "D-6S-min": {
+      "classification": false,
+      "document": true,
+      "effort": "minimum",
+      "effort_label": "minimum (none)",
+      "kind": "doc",
+      "layer": "none",
+      "model": "gpt-6-sol",
+      "role": "gen_strong",
+      "template": "generator_doc_v1"
+    },
+    "D0-6L": {
+      "classification": false,
+      "document": false,
+      "effort": "minimum",
+      "effort_label": "minimum (none)",
+      "kind": "nodoc",
+      "layer": "none",
+      "model": "gpt-6-luna",
+      "role": "gen_small_gpt6",
+      "template": "generator_nodoc_v1"
+    },
+    "F-6L": {
+      "classification": false,
+      "document": true,
+      "effort": "minimum",
+      "effort_label": "minimum (none)",
+      "kind": "full",
+      "layer": "whole",
+      "model": "gpt-6-luna",
+      "role": "gen_small_gpt6",
+      "template": "generator_full_v1"
+    }
+  },
+  "cost_rank": [
+    "D0-6L",
+    "D-6L",
+    "A-6L",
+    "F-6L",
+    "D-5.4m",
+    "D-4.1m",
+    "A-5.4m",
+    "A-4.1m",
+    "D-6S-min",
+    "D-6S",
+    "A-6S"
+  ],
+  "decisions": [
+    {
+      "choice": "(a)",
+      "files_changed": [
+        "configs/experiments.yaml (generation.english_min_prob 0.90 -> 0.50)"
+      ],
+      "id": "D-004-01",
+      "options": [
+        "(a) fix the check: a response is in English when English is its most probable language (probability >= 0.50)",
+        "(c) keep the 0.90 threshold and accept the false positive as a regeneration"
+      ],
+      "phase": 4,
+      "reason": "The language check exists to catch replies written in another language, for which the probability of English is near 0; a threshold of 0.90 rejects valid English replies with many product names. The fix keeps the first, valid answer of the affected pair instead of a regenerated one.",
+      "step": "pilot_r1 (technical validation of the responses)",
+      "steps_reset": [],
+      "trigger": {
+        "check": "response language",
+        "measured": "1 of 191 pilot answers flagged as not English (langdetect probability of English 0.857; the text is English); every other answer >= 0.99994",
+        "threshold": 0.9
+      },
+      "ts": "2026-11-30T08:42:37Z"
+    },
+    {
+      "choice": "(a)",
+      "files_changed": [
+        "src/phases/phase04.py (refusal registry; walk, Flex and batch steps; responses tables)",
+        "tests/phase04/test_phase04.py",
+        "report/memoria/templates/06_generation.md.j2"
+      ],
+      "id": "D-004-02",
+      "options": [
+        "(a) handle the refusal in code: record it by cache key in results/phase04/work/refusals.json and treat the pair as a system error (no response), without re-sending the request",
+        "(b) re-send the request once with a technical note",
+        "(d) drop the email from the D-6L run"
+      ],
+      "phase": 4,
+      "reason": "A refused request has no response; counting it as a system error keeps the pair in the plan and charges the failure to the configuration, as a deployed system would experience it. Re-sending the same email until it passes would select results, and dropping the email would make the paired comparisons unequal.",
+      "step": "dev_flex_6L",
+      "steps_reset": [],
+      "trigger": {
+        "condition": "the provider refused one generation request with HTTP 400 'Invalid prompt: your prompt was flagged as potentially violating our usage policy'",
+        "measured": "1 refusal in 1,560 Phase 4 requests so far; the step failed on it",
+        "pair": "D-6L on dev email T009229"
+      },
+      "ts": "2026-11-30T09:06:38Z"
+    },
+    {
+      "choice": "(a)",
+      "files_changed": [
+        "src/llm.py (batch_progress and batch_cancel for both adapters; stall rule in batch_poll)",
+        "configs/experiments.yaml (llm.batch_stall_hours 3, llm.batch_stall_finished_share 0.95)",
+        "tests/phase00/test_phase00.py (test_batch_chunking checks the stall rule)"
+      ],
+      "id": "D-004-03",
+      "options": [
+        "(a) encode a stall rule for batches: a batch still in progress batch_stall_hours (3) after submission with at least batch_stall_finished_share (0.95) of its requests finished is cancelled; its completed requests are collected and the requests without a result go to the retry pass with the same request",
+        "(c) wait for the end of the 24-hour window (about 21 more hours) and collect then"
+      ],
+      "phase": 4,
+      "reason": "Both options give the same responses for the completed requests and send the unfinished ones with the same request, so the comparison is unaffected; waiting would hold Phases 5-10 for about 21 hours with the deadline at the end of December. The retry of the unfinished requests costs a few cents at most. The rule applies to every later batch of both providers.",
+      "step": "dev_b0_6L (GPT-6 Luna dev batch)",
+      "steps_reset": [],
+      "trigger": {
+        "condition": "the OpenAI batch batch_6b0d3c835f6081908c83f87194c4c9a0 stayed in progress with its last requests unfinished",
+        "measured": "381 completed, 2 failed, 7 in progress of 390 requests (98.2% finished) at 10:11, 11:13 and 12:12 UTC; submitted at 09:06 UTC; its 24-hour window ends on 2026-12-01 at 09:06 UTC"
+      },
+      "ts": "2026-11-30T12:14:32Z"
+    },
+    {
+      "choice": "(a)",
+      "files_changed": [
+        "src/llm.py (stall rule: a batch with no request finished batch_stall_hours after submission is also stalled)",
+        "configs/experiments.yaml (comment of llm.batch_stall_finished_share)",
+        "src/phases/phase04.py (completion pass after the batch passes: Flex completion step and a smaller batch pass; requests still without a result recorded in results/phase04/work/no_result.json and counted as system errors; refusals of the last batch pass absorbed before the responses tables; run decisions listed in docs/decisions.md)",
+        "tests/phase00/test_phase00.py (test_batch_chunking checks a batch with no request finished)",
+        "tests/phase04/test_phase04.py (no_result is a system-error category)",
+        "report/memoria/templates/02_environment.md.j2 and 06_generation.md.j2 (stall rule and completion pass)"
+      ],
+      "id": "D-004-04",
+      "options": [
+        "(a) fix the code gap: a batch with no request finished batch_stall_hours (3) after submission is also stalled and cancelled; after the batch passes of a run, a completion pass sends the requests still without a provider result once more, through Flex where the model supports it and otherwise as a smaller batch; a pair that still has no result is recorded as a system error (no_result)",
+        "(c) record the 7 pairs as system errors without a further request",
+        "(d) wait for the end of the batch's 24-hour window and leave the end-of-passes case to a later stop"
+      ],
+      "phase": 4,
+      "reason": "The retry batch of the GPT-6 Luna dev runs had finished none of its 7 requests 50 minutes after submission, after the same model's batch queue reported 'server is overloaded' for 6 of them. The stall rule only covered a batch with at least 95% of its requests finished, and a request still without a provider result after the last batch pass stopped the responses tables with an error, so the phase could wait up to 24 hours and then stop. The fix sends the same requests (same cache keys) once more through the model's default processing mode, so the comparison is unaffected; recording the pairs as system errors without trying would lose 6 F-6L and 1 D-6L dev pairs for a provider-side reason. The extra requests cost a few cents. The cancellation keeps the 3-hour threshold of D-004-03.",
+      "step": "dev_b1_6L (GPT-6 Luna dev retry batch)",
+      "steps_reset": [],
+      "trigger": {
+        "condition": "the OpenAI retry batch batch_6b0d6bcf990c8190a03b1c54c3723462 made no progress; no later pass existed for requests without a provider result",
+        "measured": "0 completed, 0 failed of 7 requests (6 F-6L first answers, 1 D-6L regeneration) at 13:18 UTC; submitted at 12:27 UTC"
+      },
+      "ts": "2026-11-30T13:26:27Z"
+    }
+  ],
+  "dev_mode_shares": {
+    "": {
+      "cached_share": 0.0,
+      "calls": 3
+    },
+    "batch": {
+      "cached_share": 0.5891,
+      "calls": 841
+    },
+    "flex": {
+      "cached_share": 0.9614,
+      "calls": 1066
+    },
+    "standard": {
+      "cached_share": 0.5025,
+      "calls": 15
+    }
+  },
+  "example_routed": {
+    "item_count": 28,
+    "key": "T021248",
+    "section_tokens": {
+      "forms": 200,
+      "global": 488,
+      "situation:urgent": 202,
+      "tag:hardware_issues": 277,
+      "tag:network_connectivity": 279,
+      "tag:security_incidents": 288,
+      "tag:security_threats": 259
+    },
+    "sections": [
+      "global",
+      "forms",
+      "tag:security_threats",
+      "tag:network_connectivity",
+      "tag:hardware_issues",
+      "tag:security_incidents",
+      "situation:urgent"
+    ],
+    "situations": [
+      "Urgent request (URG)"
+    ],
+    "subject": "Security Incident in Medical Data Handling",
+    "topics": [
+      "Security Threats and Protection (SECTHR)",
+      "Network and Connectivity (NETW)",
+      "Breaches and Security Incidents (SECINC)",
+      "Hardware and Firmware (HW)"
+    ]
+  },
+  "frozen": {
+    "base": "generator_base_v1",
+    "layer_version": "v1",
+    "prompts": {
+      "generator_arch_v1": "c75e80558029d1e2b638b210ab0e6d9d592e3c7cbeaf36b4695be28eb126b667",
+      "generator_base_v1": "26c4768e60701cf92fe31d7a49e7e759702a8cd170308a43df32f2db824799d6",
+      "generator_doc_v1": "fe9487bbaf7518d5fe1de7b3a479ddebf496fb1599eb15bab99ec0c916044301",
+      "generator_full_v1": "a0886e80656f5b9aab3af488e69965e045f0e92540b412e13d38cede29460db5",
+      "generator_nodoc_v1": "97729119c9266580e63d9ce42bb0ba12c1c6783ac842de7d7fb7cad2d1e55e5e"
+    },
+    "rounds": 1,
+    "technical_doc_sha256": "9c3e8c6867c9e016d9e8899ccd05b71d204a1b8b9f38a9482e4a73739e0d9ca4",
+    "templates": {
+      "arch": "generator_arch_v1",
+      "doc": "generator_doc_v1",
+      "full": "generator_full_v1",
+      "nodoc": "generator_nodoc_v1"
+    }
+  },
+  "no_result": [],
+  "phase_spend": {
+    "gpt-4.1-mini-2025-04-14": {
+      "calls": 440,
+      "cost_usd": 1.517575
+    },
+    "gpt-5.4-mini-2026-03-17": {
+      "calls": 40,
+      "cost_usd": 0.11671659
+    },
+    "gpt-6-luna": {
+      "calls": 1342,
+      "cost_usd": 0.2788221
+    },
+    "gpt-6-sol": {
+      "calls": 261,
+      "cost_usd": 1.277032
+    }
+  },
+  "phase_spend_total_usd": 3.1901,
+  "pilot": {
+    "base": "generator_base_v1",
+    "cached_share_by_mode": {
+      "batch": {
+        "cached_share": 0.0,
+        "calls": 30
+      },
+      "flex": {
+        "cached_share": 0.8625,
+        "calls": 135
+      },
+      "standard": {
+        "cached_share": 0.556,
+        "calls": 55
+      }
+    },
+    "configs": {
+      "A-4.1m": {
+        "cached_share": 0.128,
+        "classification_cost_usd_per_email": 0.00077,
+        "cost_usd_per_email": 0.003912,
+        "cost_usd_total": 0.078249,
+        "effort": "minimum",
+        "first_attempt_problems": {},
+        "items_applied_mean": 9.9,
+        "kind": "arch",
+        "latency_calls": 5,
+        "latency_ms_median": 7327.0,
+        "latency_ms_p90": 7514.8,
+        "model": "gpt-4.1-mini-2025-04-14",
+        "n": 20,
+        "needs_escalation_share": 0.5,
+        "processing_modes": {
+          "batch": 15,
+          "standard": 5
+        },
+        "regenerated": 0,
+        "response_words_mean": 149.7,
+        "system_errors": 0,
+        "tokens_cached_mean": 2188.8,
+        "tokens_in_mean": 17105.6,
+        "tokens_out_mean": 291.6,
+        "tokens_reasoning_mean": 0.0,
+        "total_cost_usd_per_email": 0.004682,
+        "valid": 20
+      },
+      "A-5.4m": {
+        "cached_share": 0.7541,
+        "classification_cost_usd_per_email": 0.001116,
+        "cost_usd_per_email": 0.003562,
+        "cost_usd_total": 0.071234,
+        "effort": "minimum",
+        "first_attempt_problems": {},
+        "items_applied_mean": 9.65,
+        "kind": "arch",
+        "latency_calls": 5,
+        "latency_ms_median": 2033.0,
+        "latency_ms_p90": 2647.4,
+        "model": "gpt-5.4-mini-2026-03-17",
+        "n": 20,
+        "needs_escalation_share": 0.5,
+        "processing_modes": {
+          "flex": 15,
+          "standard": 5
+        },
+        "regenerated": 0,
+        "response_words_mean": 146.2,
+        "system_errors": 0,
+        "tokens_cached_mean": 12787.2,
+        "tokens_in_mean": 16956.2,
+        "tokens_out_mean": 315.0,
+        "tokens_reasoning_mean": 0.0,
+        "total_cost_usd_per_email": 0.004677,
+        "valid": 20
+      },
+      "A-6L": {
+        "cached_share": 0.8034,
+        "classification_cost_usd_per_email": 5.6e-05,
+        "cost_usd_per_email": 0.000456,
+        "cost_usd_total": 0.009129,
+        "effort": "minimum",
+        "first_attempt_problems": {},
+        "items_applied_mean": 12.95,
+        "kind": "arch",
+        "latency_calls": 5,
+        "latency_ms_median": 3922.0,
+        "latency_ms_p90": 4035.6,
+        "model": "gpt-6-luna",
+        "n": 20,
+        "needs_escalation_share": 0.4,
+        "processing_modes": {
+          "flex": 15,
+          "standard": 5
+        },
+        "regenerated": 0,
+        "response_words_mean": 168.7,
+        "system_errors": 0,
+        "tokens_cached_mean": 13631.6,
+        "tokens_in_mean": 16967.2,
+        "tokens_out_mean": 371.1,
+        "tokens_reasoning_mean": 0.0,
+        "total_cost_usd_per_email": 0.000512,
+        "valid": 20
+      },
+      "A-6S": {
+        "cached_share": 0.8376,
+        "classification_cost_usd_per_email": 0.001513,
+        "cost_usd_per_email": 0.009144,
+        "cost_usd_total": 0.18288,
+        "effort": "default",
+        "first_attempt_problems": {},
+        "items_applied_mean": 10.9,
+        "kind": "arch",
+        "latency_calls": 5,
+        "latency_ms_median": 5192.0,
+        "latency_ms_p90": 6425.0,
+        "model": "gpt-6-sol",
+        "n": 20,
+        "needs_escalation_share": 0.65,
+        "processing_modes": {
+          "flex": 15,
+          "standard": 5
+        },
+        "regenerated": 0,
+        "response_words_mean": 160.3,
+        "system_errors": 0,
+        "tokens_cached_mean": 14148.0,
+        "tokens_in_mean": 16891.6,
+        "tokens_out_mean": 572.0,
+        "tokens_reasoning_mean": 222.6,
+        "total_cost_usd_per_email": 0.010657,
+        "valid": 20
+      },
+      "D-4.1m": {
+        "cached_share": 0.0417,
+        "classification_cost_usd_per_email": 0.0,
+        "cost_usd_per_email": 0.003794,
+        "cost_usd_total": 0.075877,
+        "effort": "minimum",
+        "first_attempt_problems": {},
+        "items_applied_mean": 0.0,
+        "kind": "doc",
+        "latency_calls": 5,
+        "latency_ms_median": 6870.0,
+        "latency_ms_p90": 7565.2,
+        "model": "gpt-4.1-mini-2025-04-14",
+        "n": 20,
+        "needs_escalation_share": 0.15,
+        "processing_modes": {
+          "batch": 15,
+          "standard": 5
+        },
+        "regenerated": 0,
+        "response_words_mean": 142.6,
+        "system_errors": 0,
+        "tokens_cached_mean": 627.2,
+        "tokens_in_mean": 15025.4,
+        "tokens_out_mean": 219.1,
+        "tokens_reasoning_mean": 0.0,
+        "total_cost_usd_per_email": 0.003794,
+        "valid": 20
+      },
+      "D-5.4m": {
+        "cached_share": 0.8895,
+        "classification_cost_usd_per_email": 0.0,
+        "cost_usd_per_email": 0.002274,
+        "cost_usd_total": 0.045483,
+        "effort": "minimum",
+        "first_attempt_problems": {},
+        "items_applied_mean": 0.0,
+        "kind": "doc",
+        "latency_calls": 5,
+        "latency_ms_median": 2454.0,
+        "latency_ms_p90": 2940.8,
+        "model": "gpt-5.4-mini-2026-03-17",
+        "n": 20,
+        "needs_escalation_share": 0.25,
+        "processing_modes": {
+          "flex": 15,
+          "standard": 5
+        },
+        "regenerated": 0,
+        "response_words_mean": 147.2,
+        "system_errors": 0,
+        "tokens_cached_mean": 13363.2,
+        "tokens_in_mean": 15023.4,
+        "tokens_out_mean": 261.4,
+        "tokens_reasoning_mean": 0.0,
+        "total_cost_usd_per_email": 0.002274,
+        "valid": 20
+      },
+      "D-6L": {
+        "cached_share": 0.8457,
+        "classification_cost_usd_per_email": 0.0,
+        "cost_usd_per_email": 0.00035,
+        "cost_usd_total": 0.006997,
+        "effort": "minimum",
+        "first_attempt_problems": {},
+        "items_applied_mean": 0.0,
+        "kind": "doc",
+        "latency_calls": 5,
+        "latency_ms_median": 3844.0,
+        "latency_ms_p90": 5379.6,
+        "model": "gpt-6-luna",
+        "n": 20,
+        "needs_escalation_share": 0.65,
+        "processing_modes": {
+          "flex": 15,
+          "standard": 5
+        },
+        "regenerated": 0,
+        "response_words_mean": 147.9,
+        "system_errors": 0,
+        "tokens_cached_mean": 12705.4,
+        "tokens_in_mean": 15023.4,
+        "tokens_out_mean": 266.6,
+        "tokens_reasoning_mean": 0.0,
+        "total_cost_usd_per_email": 0.00035,
+        "valid": 20
+      },
+      "D-6S": {
+        "cached_share": 0.7456,
+        "classification_cost_usd_per_email": 0.0,
+        "cost_usd_per_email": 0.009253,
+        "cost_usd_total": 0.185058,
+        "effort": "default",
+        "first_attempt_problems": {},
+        "items_applied_mean": 0.0,
+        "kind": "doc",
+        "latency_calls": 5,
+        "latency_ms_median": 4972.0,
+        "latency_ms_p90": 5549.2,
+        "model": "gpt-6-sol",
+        "n": 20,
+        "needs_escalation_share": 0.8,
+        "processing_modes": {
+          "flex": 15,
+          "standard": 5
+        },
+        "regenerated": 0,
+        "response_words_mean": 119.7,
+        "system_errors": 0,
+        "tokens_cached_mean": 11201.2,
+        "tokens_in_mean": 15023.4,
+        "tokens_out_mean": 407.0,
+        "tokens_reasoning_mean": 169.3,
+        "total_cost_usd_per_email": 0.009253,
+        "valid": 20
+      },
+      "D-6S-min": {
+        "cached_share": 0.7456,
+        "classification_cost_usd_per_email": 0.0,
+        "cost_usd_per_email": 0.008266,
+        "cost_usd_total": 0.165313,
+        "effort": "minimum",
+        "first_attempt_problems": {},
+        "items_applied_mean": 0.0,
+        "kind": "doc",
+        "latency_calls": 5,
+        "latency_ms_median": 3458.0,
+        "latency_ms_p90": 3774.8,
+        "model": "gpt-6-sol",
+        "n": 20,
+        "needs_escalation_share": 0.55,
+        "processing_modes": {
+          "flex": 15,
+          "standard": 5
+        },
+        "regenerated": 0,
+        "response_words_mean": 132.3,
+        "system_errors": 0,
+        "tokens_cached_mean": 11201.2,
+        "tokens_in_mean": 15023.4,
+        "tokens_out_mean": 247.5,
+        "tokens_reasoning_mean": 0.0,
+        "total_cost_usd_per_email": 0.008266,
+        "valid": 20
+      },
+      "D0-6L": {
+        "cached_share": 0.0,
+        "classification_cost_usd_per_email": 0.0,
+        "cost_usd_per_email": 8.3e-05,
+        "cost_usd_total": 0.001662,
+        "effort": "minimum",
+        "first_attempt_problems": {},
+        "items_applied_mean": 0.0,
+        "kind": "nodoc",
+        "latency_calls": 5,
+        "latency_ms_median": 1917.0,
+        "latency_ms_p90": 2101.0,
+        "model": "gpt-6-luna",
+        "n": 20,
+        "needs_escalation_share": 0.65,
+        "processing_modes": {
+          "flex": 15,
+          "standard": 5
+        },
+        "regenerated": 0,
+        "response_words_mean": 82.3,
+        "system_errors": 0,
+        "tokens_cached_mean": 0.0,
+        "tokens_in_mean": 605.4,
+        "tokens_out_mean": 146.7,
+        "tokens_reasoning_mean": 0.0,
+        "total_cost_usd_per_email": 8.3e-05,
+        "valid": 20
+      },
+      "F-6L": {
+        "cached_share": 0.7969,
+        "classification_cost_usd_per_email": 0.0,
+        "cost_usd_per_email": 0.000591,
+        "cost_usd_total": 0.011814,
+        "effort": "minimum",
+        "first_attempt_problems": {},
+        "items_applied_mean": 8.25,
+        "kind": "full",
+        "latency_calls": 5,
+        "latency_ms_median": 3981.0,
+        "latency_ms_p90": 4654.6,
+        "model": "gpt-6-luna",
+        "n": 20,
+        "needs_escalation_share": 0.4,
+        "processing_modes": {
+          "flex": 15,
+          "standard": 5
+        },
+        "regenerated": 0,
+        "response_words_mean": 152.1,
+        "system_errors": 0,
+        "tokens_cached_mean": 17679.5,
+        "tokens_in_mean": 22186.4,
+        "tokens_out_mean": 320.9,
+        "tokens_reasoning_mean": 0.0,
+        "total_cost_usd_per_email": 0.000591,
+        "valid": 20
+      }
+    },
+    "emails": 20,
+    "rounds": 1,
+    "standard_emails": 5
+  },
+  "plan": {
+    "pairs": 2137,
+    "pilot_emails": 20,
+    "projection": {
+      "by_run": {
+        "dev/A-6L": 0.1326,
+        "dev/D-6L": 0.1055,
+        "dev/F-6L": 0.1237,
+        "dev_b/A-4.1m": 0.7735,
+        "dev_b/D-4.1m": 0.6945,
+        "dev_b/D-6S": 3.3599,
+        "pilot/A-4.1m": 0.0777,
+        "pilot/A-5.4m": 0.0498,
+        "pilot/A-6L": 0.0061,
+        "pilot/A-6S": 0.3596,
+        "pilot/D-4.1m": 0.0695,
+        "pilot/D-5.4m": 0.0406,
+        "pilot/D-6L": 0.0048,
+        "pilot/D-6S": 0.3361,
+        "pilot/D-6S-min": 0.0961,
+        "pilot/D0-6L": 0.0031,
+        "pilot/F-6L": 0.0056
+      },
+      "openai_cap_usd": 20.0,
+      "openai_spent_usd": 3.6263,
+      "pilot_reruns_usd": 2.098,
+      "total_usd": 6.2387
+    },
+    "standard_emails": 5
+  },
+  "prompt_sizes": {
+    "A-4.1m": {
+      "system_tokens": 15657,
+      "user_tokens": 1597
+    },
+    "A-5.4m": {
+      "system_tokens": 15657,
+      "user_tokens": 1400
+    },
+    "A-6L": {
+      "system_tokens": 15657,
+      "user_tokens": 1400
+    },
+    "A-6S": {
+      "system_tokens": 15657,
+      "user_tokens": 1400
+    },
+    "D-4.1m": {
+      "system_tokens": 14887,
+      "user_tokens": 36
+    },
+    "D-5.4m": {
+      "system_tokens": 14887,
+      "user_tokens": 36
+    },
+    "D-6L": {
+      "system_tokens": 14887,
+      "user_tokens": 36
+    },
+    "D-6S": {
+      "system_tokens": 14887,
+      "user_tokens": 36
+    },
+    "D-6S-min": {
+      "system_tokens": 14887,
+      "user_tokens": 36
+    },
+    "D0-6L": {
+      "system_tokens": 469,
+      "user_tokens": 36
+    },
+    "F-6L": {
+      "system_tokens": 22035,
+      "user_tokens": 36
+    }
+  },
+  "refusals": [
+    {
+      "attempt": null,
+      "config": "F-6L",
+      "key": "T009067"
+    },
+    {
+      "attempt": 0,
+      "config": "D-6L",
+      "key": "T009229"
+    },
+    {
+      "attempt": null,
+      "config": "F-6L",
+      "key": "T016516"
+    }
+  ],
+  "rounds": [
+    {
+      "active": true,
+      "base": "generator_base_v1",
+      "configs": {
+        "A-4.1m": {
+          "defect": false,
+          "first_attempt_problems": {},
+          "n": 20,
+          "persistent_failures": 0,
+          "template_defect_share": 0.0
+        },
+        "A-5.4m": {
+          "defect": false,
+          "first_attempt_problems": {},
+          "n": 20,
+          "persistent_failures": 0,
+          "template_defect_share": 0.0
+        },
+        "A-6L": {
+          "defect": false,
+          "first_attempt_problems": {},
+          "n": 20,
+          "persistent_failures": 0,
+          "template_defect_share": 0.0
+        },
+        "A-6S": {
+          "defect": false,
+          "first_attempt_problems": {},
+          "n": 20,
+          "persistent_failures": 0,
+          "template_defect_share": 0.0
+        },
+        "D-4.1m": {
+          "defect": false,
+          "first_attempt_problems": {},
+          "n": 20,
+          "persistent_failures": 0,
+          "template_defect_share": 0.0
+        },
+        "D-5.4m": {
+          "defect": false,
+          "first_attempt_problems": {},
+          "n": 20,
+          "persistent_failures": 0,
+          "template_defect_share": 0.0
+        },
+        "D-6L": {
+          "defect": false,
+          "first_attempt_problems": {},
+          "n": 20,
+          "persistent_failures": 0,
+          "template_defect_share": 0.0
+        },
+        "D-6S": {
+          "defect": false,
+          "first_attempt_problems": {},
+          "n": 20,
+          "persistent_failures": 0,
+          "template_defect_share": 0.0
+        },
+        "D-6S-min": {
+          "defect": false,
+          "first_attempt_problems": {},
+          "n": 20,
+          "persistent_failures": 0,
+          "template_defect_share": 0.0
+        },
+        "D0-6L": {
+          "defect": false,
+          "first_attempt_problems": {},
+          "n": 20,
+          "persistent_failures": 0,
+          "template_defect_share": 0.0
+        },
+        "F-6L": {
+          "defect": false,
+          "first_attempt_problems": {},
+          "n": 20,
+          "persistent_failures": 0,
+          "template_defect_share": 0.0
+        }
+      },
+      "defect": false,
+      "defect_categories": [],
+      "next_base": null,
+      "rerun": false,
+      "round": 1,
+      "rule": {
+        "categories": [
+          "schema",
+          "empty",
+          "language",
+          "placeholder"
+        ],
+        "defect_share": 0.1,
+        "rounds_max": 3
+      }
+    }
+  ],
+  "routing": {
+    "A-4.1m": {
+      "classification_cost_usd_per_email": 0.000768,
+      "items_mean": 26.8,
+      "router": "union",
+      "sections_mean": 6.76,
+      "situation_sections_mean": 1.04,
+      "tag_sections_mean": 3.71
+    },
+    "A-5.4m": {
+      "classification_cost_usd_per_email": 0.001073,
+      "items_mean": 25.29,
+      "router": "union",
+      "sections_mean": 6.24,
+      "situation_sections_mean": 0.5,
+      "tag_sections_mean": 3.74
+    },
+    "A-6L": {
+      "classification_cost_usd_per_email": 5.6e-05,
+      "items_mean": 25.56,
+      "router": "union",
+      "sections_mean": 6.31,
+      "situation_sections_mean": 0.58,
+      "tag_sections_mean": 3.73
+    },
+    "A-6S": {
+      "classification_cost_usd_per_email": 0.001633,
+      "items_mean": 24.28,
+      "router": "llm",
+      "sections_mean": 5.92,
+      "situation_sections_mean": 0.54,
+      "tag_sections_mean": 3.38
+    }
+  },
+  "runs": {
+    "dev/A-6L": {
+      "cached_share": 0.9229,
+      "classification_cost_usd_per_email": 5.6e-05,
+      "config": "A-6L",
+      "cost_usd_per_email": 0.000251,
+      "cost_usd_total": 0.110305,
+      "first_attempt_problems": {
+        "schema": 2,
+        "truncated": 1
+      },
+      "items_applied_mean": 13.34,
+      "n": 439,
+      "natural": {
+        "cached_share": 0.9247,
+        "classification_cost_usd_per_email": 5.6e-05,
+        "cost_usd_per_email": 0.000249,
+        "cost_usd_total": 0.099621,
+        "first_attempt_problems": {
+          "schema": 2,
+          "truncated": 1
+        },
+        "items_applied_mean": 13.05,
+        "n": 400,
+        "needs_escalation_share": 0.51,
+        "processing_modes": {
+          "flex": 395,
+          "standard": 5
+        },
+        "regenerated": 3,
+        "response_words_mean": 180.4,
+        "system_errors": 0,
+        "tokens_cached_mean": 15758.1,
+        "tokens_in_mean": 17041.2,
+        "tokens_out_mean": 398.7,
+        "tokens_reasoning_mean": 0.0,
+        "total_cost_usd_per_email": 0.000305,
+        "valid": 400
+      },
+      "needs_escalation_share": 0.5148,
+      "path": "results/phase04/dev/A-6L/v1/responses.parquet",
+      "processing_modes": {
+        "flex": 434,
+        "standard": 5
+      },
+      "regenerated": 3,
+      "response_words_mean": 183.2,
+      "split": "dev",
+      "stress": {
+        "cached_share": 0.9052,
+        "classification_cost_usd_per_email": 6e-05,
+        "cost_usd_per_email": 0.000274,
+        "cost_usd_total": 0.010684,
+        "first_attempt_problems": {},
+        "items_applied_mean": 16.31,
+        "n": 39,
+        "needs_escalation_share": 0.5641,
+        "processing_modes": {
+          "flex": 39
+        },
+        "regenerated": 0,
+        "response_words_mean": 211.2,
+        "system_errors": 0,
+        "tokens_cached_mean": 15720.0,
+        "tokens_in_mean": 17366.3,
+        "tokens_out_mean": 452.2,
+        "tokens_reasoning_mean": 0.0,
+        "total_cost_usd_per_email": 0.000333,
+        "valid": 39
+      },
+      "system_errors": 0,
+      "tokens_cached_mean": 15754.7,
+      "tokens_in_mean": 17070.0,
+      "tokens_out_mean": 403.4,
+      "tokens_reasoning_mean": 0.0,
+      "total_cost_usd_per_email": 0.000308,
+      "valid": 439
+    },
+    "dev/D-6L": {
+      "cached_share": 0.9858,
+      "classification_cost_usd_per_email": 0.0,
+      "config": "D-6L",
+      "cost_usd_per_email": 0.00016,
+      "cost_usd_total": 0.070047,
+      "first_attempt_problems": {
+        "refused": 1,
+        "schema": 5
+      },
+      "items_applied_mean": 0.0,
+      "n": 439,
+      "natural": {
+        "cached_share": 0.9876,
+        "classification_cost_usd_per_email": 0.0,
+        "cost_usd_per_email": 0.000158,
+        "cost_usd_total": 0.063184,
+        "first_attempt_problems": {
+          "refused": 1,
+          "schema": 4
+        },
+        "items_applied_mean": 0.0,
+        "n": 400,
+        "needs_escalation_share": 0.6075,
+        "processing_modes": {
+          "": 1,
+          "flex": 394,
+          "standard": 5
+        },
+        "regenerated": 4,
+        "response_words_mean": 149.1,
+        "system_errors": 1,
+        "tokens_cached_mean": 14942.9,
+        "tokens_in_mean": 15129.9,
+        "tokens_out_mean": 274.8,
+        "tokens_reasoning_mean": 0.0,
+        "total_cost_usd_per_email": 0.000158,
+        "valid": 399
+      },
+      "needs_escalation_share": 0.6105,
+      "path": "results/phase04/dev/D-6L/none/responses.parquet",
+      "processing_modes": {
+        "": 1,
+        "flex": 433,
+        "standard": 5
+      },
+      "regenerated": 5,
+      "response_words_mean": 150.6,
+      "split": "dev",
+      "stress": {
+        "cached_share": 0.9671,
+        "classification_cost_usd_per_email": 0.0,
+        "cost_usd_per_email": 0.000176,
+        "cost_usd_total": 0.006863,
+        "first_attempt_problems": {
+          "schema": 1
+        },
+        "items_applied_mean": 0.0,
+        "n": 39,
+        "needs_escalation_share": 0.641,
+        "processing_modes": {
+          "flex": 39
+        },
+        "regenerated": 1,
+        "response_words_mean": 166.1,
+        "system_errors": 0,
+        "tokens_cached_mean": 14963.7,
+        "tokens_in_mean": 15473.4,
+        "tokens_out_mean": 302.7,
+        "tokens_reasoning_mean": 0.0,
+        "total_cost_usd_per_email": 0.000176,
+        "valid": 39
+      },
+      "system_errors": 1,
+      "tokens_cached_mean": 14944.7,
+      "tokens_in_mean": 15160.4,
+      "tokens_out_mean": 277.3,
+      "tokens_reasoning_mean": 0.0,
+      "total_cost_usd_per_email": 0.00016,
+      "valid": 438
+    },
+    "dev/F-6L": {
+      "cached_share": 0.9826,
+      "classification_cost_usd_per_email": 0.0,
+      "config": "F-6L",
+      "cost_usd_per_email": 0.000221,
+      "cost_usd_total": 0.096808,
+      "first_attempt_problems": {
+        "refused": 2
+      },
+      "items_applied_mean": 8.73,
+      "n": 439,
+      "natural": {
+        "cached_share": 0.9815,
+        "classification_cost_usd_per_email": 0.0,
+        "cost_usd_per_email": 0.000221,
+        "cost_usd_total": 0.088529,
+        "first_attempt_problems": {
+          "refused": 2
+        },
+        "items_applied_mean": 8.57,
+        "n": 400,
+        "needs_escalation_share": 0.495,
+        "processing_modes": {
+          "": 2,
+          "batch": 343,
+          "flex": 50,
+          "standard": 5
+        },
+        "regenerated": 0,
+        "response_words_mean": 157.6,
+        "system_errors": 2,
+        "tokens_cached_mean": 21661.4,
+        "tokens_in_mean": 22069.3,
+        "tokens_out_mean": 331.1,
+        "tokens_reasoning_mean": 0.0,
+        "total_cost_usd_per_email": 0.000221,
+        "valid": 398
+      },
+      "needs_escalation_share": 0.4966,
+      "path": "results/phase04/dev/F-6L/v1/responses.parquet",
+      "processing_modes": {
+        "": 2,
+        "batch": 382,
+        "flex": 50,
+        "standard": 5
+      },
+      "regenerated": 0,
+      "response_words_mean": 159.8,
+      "split": "dev",
+      "stress": {
+        "cached_share": 0.9934,
+        "classification_cost_usd_per_email": 0.0,
+        "cost_usd_per_email": 0.000212,
+        "cost_usd_total": 0.00828,
+        "first_attempt_problems": {},
+        "items_applied_mean": 10.33,
+        "n": 39,
+        "needs_escalation_share": 0.5128,
+        "processing_modes": {
+          "batch": 39
+        },
+        "regenerated": 0,
+        "response_words_mean": 182.1,
+        "system_errors": 0,
+        "tokens_cached_mean": 22101.6,
+        "tokens_in_mean": 22248.7,
+        "tokens_out_mean": 377.7,
+        "tokens_reasoning_mean": 0.0,
+        "total_cost_usd_per_email": 0.000212,
+        "valid": 39
+      },
+      "system_errors": 2,
+      "tokens_cached_mean": 21700.5,
+      "tokens_in_mean": 22085.2,
+      "tokens_out_mean": 335.3,
+      "tokens_reasoning_mean": 0.0,
+      "total_cost_usd_per_email": 0.000221,
+      "valid": 437
+    },
+    "dev_b/A-4.1m": {
+      "cached_share": 0.0,
+      "classification_cost_usd_per_email": 0.000767,
+      "config": "A-4.1m",
+      "cost_usd_per_email": 0.003639,
+      "cost_usd_total": 0.727751,
+      "first_attempt_problems": {},
+      "items_applied_mean": 9.3,
+      "n": 200,
+      "needs_escalation_share": 0.46,
+      "path": "results/phase04/dev_b/A-4.1m/v1/responses.parquet",
+      "processing_modes": {
+        "batch": 200
+      },
+      "regenerated": 0,
+      "response_words_mean": 153.4,
+      "split": "dev_b",
+      "system_errors": 0,
+      "tokens_cached_mean": 0.0,
+      "tokens_in_mean": 17008.6,
+      "tokens_out_mean": 296.3,
+      "tokens_reasoning_mean": 0.0,
+      "total_cost_usd_per_email": 0.004405,
+      "valid": 200
+    },
+    "dev_b/D-4.1m": {
+      "cached_share": 0.0,
+      "classification_cost_usd_per_email": 0.0,
+      "config": "D-4.1m",
+      "cost_usd_per_email": 0.003178,
+      "cost_usd_total": 0.635698,
+      "first_attempt_problems": {},
+      "items_applied_mean": 0.0,
+      "n": 200,
+      "needs_escalation_share": 0.205,
+      "path": "results/phase04/dev_b/D-4.1m/none/responses.parquet",
+      "processing_modes": {
+        "batch": 200
+      },
+      "regenerated": 0,
+      "response_words_mean": 138.8,
+      "split": "dev_b",
+      "system_errors": 0,
+      "tokens_cached_mean": 0.0,
+      "tokens_in_mean": 15018.3,
+      "tokens_out_mean": 218.5,
+      "tokens_reasoning_mean": 0.0,
+      "total_cost_usd_per_email": 0.003178,
+      "valid": 200
+    },
+    "dev_b/D-6S": {
+      "cached_share": 0.9896,
+      "classification_cost_usd_per_email": 0.0,
+      "config": "D-6S",
+      "cost_usd_per_email": 0.003704,
+      "cost_usd_total": 0.740861,
+      "first_attempt_problems": {},
+      "items_applied_mean": 0.0,
+      "n": 200,
+      "needs_escalation_share": 0.84,
+      "path": "results/phase04/dev_b/D-6S/none/responses.parquet",
+      "processing_modes": {
+        "batch": 59,
+        "flex": 141
+      },
+      "regenerated": 0,
+      "response_words_mean": 128.5,
+      "split": "dev_b",
+      "system_errors": 0,
+      "tokens_cached_mean": 14860.3,
+      "tokens_in_mean": 15016.3,
+      "tokens_out_mean": 412.5,
+      "tokens_reasoning_mean": 169.0,
+      "total_cost_usd_per_email": 0.003704,
+      "valid": 200
+    },
+    "pilot/A-4.1m": {
+      "cached_share": 0.128,
+      "classification_cost_usd_per_email": 0.00077,
+      "config": "A-4.1m",
+      "cost_usd_per_email": 0.003912,
+      "cost_usd_total": 0.078249,
+      "first_attempt_problems": {},
+      "items_applied_mean": 9.9,
+      "n": 20,
+      "needs_escalation_share": 0.5,
+      "path": "results/phase04/pilot/A-4.1m/v1/responses.parquet",
+      "processing_modes": {
+        "batch": 15,
+        "standard": 5
+      },
+      "regenerated": 0,
+      "response_words_mean": 149.7,
+      "split": "pilot",
+      "system_errors": 0,
+      "tokens_cached_mean": 2188.8,
+      "tokens_in_mean": 17105.6,
+      "tokens_out_mean": 291.6,
+      "tokens_reasoning_mean": 0.0,
+      "total_cost_usd_per_email": 0.004682,
+      "valid": 20
+    },
+    "pilot/A-5.4m": {
+      "cached_share": 0.7541,
+      "classification_cost_usd_per_email": 0.001116,
+      "config": "A-5.4m",
+      "cost_usd_per_email": 0.003562,
+      "cost_usd_total": 0.071234,
+      "first_attempt_problems": {},
+      "items_applied_mean": 9.65,
+      "n": 20,
+      "needs_escalation_share": 0.5,
+      "path": "results/phase04/pilot/A-5.4m/v1/responses.parquet",
+      "processing_modes": {
+        "flex": 15,
+        "standard": 5
+      },
+      "regenerated": 0,
+      "response_words_mean": 146.2,
+      "split": "pilot",
+      "system_errors": 0,
+      "tokens_cached_mean": 12787.2,
+      "tokens_in_mean": 16956.2,
+      "tokens_out_mean": 315.0,
+      "tokens_reasoning_mean": 0.0,
+      "total_cost_usd_per_email": 0.004677,
+      "valid": 20
+    },
+    "pilot/A-6L": {
+      "cached_share": 0.8034,
+      "classification_cost_usd_per_email": 5.6e-05,
+      "config": "A-6L",
+      "cost_usd_per_email": 0.000456,
+      "cost_usd_total": 0.009129,
+      "first_attempt_problems": {},
+      "items_applied_mean": 12.95,
+      "n": 20,
+      "needs_escalation_share": 0.4,
+      "path": "results/phase04/pilot/A-6L/v1/responses.parquet",
+      "processing_modes": {
+        "flex": 15,
+        "standard": 5
+      },
+      "regenerated": 0,
+      "response_words_mean": 168.7,
+      "split": "pilot",
+      "system_errors": 0,
+      "tokens_cached_mean": 13631.6,
+      "tokens_in_mean": 16967.2,
+      "tokens_out_mean": 371.1,
+      "tokens_reasoning_mean": 0.0,
+      "total_cost_usd_per_email": 0.000512,
+      "valid": 20
+    },
+    "pilot/A-6S": {
+      "cached_share": 0.8376,
+      "classification_cost_usd_per_email": 0.001513,
+      "config": "A-6S",
+      "cost_usd_per_email": 0.009144,
+      "cost_usd_total": 0.18288,
+      "first_attempt_problems": {},
+      "items_applied_mean": 10.9,
+      "n": 20,
+      "needs_escalation_share": 0.65,
+      "path": "results/phase04/pilot/A-6S/v1/responses.parquet",
+      "processing_modes": {
+        "flex": 15,
+        "standard": 5
+      },
+      "regenerated": 0,
+      "response_words_mean": 160.3,
+      "split": "pilot",
+      "system_errors": 0,
+      "tokens_cached_mean": 14148.0,
+      "tokens_in_mean": 16891.6,
+      "tokens_out_mean": 572.0,
+      "tokens_reasoning_mean": 222.6,
+      "total_cost_usd_per_email": 0.010657,
+      "valid": 20
+    },
+    "pilot/D-4.1m": {
+      "cached_share": 0.0417,
+      "classification_cost_usd_per_email": 0.0,
+      "config": "D-4.1m",
+      "cost_usd_per_email": 0.003794,
+      "cost_usd_total": 0.075877,
+      "first_attempt_problems": {},
+      "items_applied_mean": 0.0,
+      "n": 20,
+      "needs_escalation_share": 0.15,
+      "path": "results/phase04/pilot/D-4.1m/none/responses.parquet",
+      "processing_modes": {
+        "batch": 15,
+        "standard": 5
+      },
+      "regenerated": 0,
+      "response_words_mean": 142.6,
+      "split": "pilot",
+      "system_errors": 0,
+      "tokens_cached_mean": 627.2,
+      "tokens_in_mean": 15025.4,
+      "tokens_out_mean": 219.1,
+      "tokens_reasoning_mean": 0.0,
+      "total_cost_usd_per_email": 0.003794,
+      "valid": 20
+    },
+    "pilot/D-5.4m": {
+      "cached_share": 0.8895,
+      "classification_cost_usd_per_email": 0.0,
+      "config": "D-5.4m",
+      "cost_usd_per_email": 0.002274,
+      "cost_usd_total": 0.045483,
+      "first_attempt_problems": {},
+      "items_applied_mean": 0.0,
+      "n": 20,
+      "needs_escalation_share": 0.25,
+      "path": "results/phase04/pilot/D-5.4m/none/responses.parquet",
+      "processing_modes": {
+        "flex": 15,
+        "standard": 5
+      },
+      "regenerated": 0,
+      "response_words_mean": 147.2,
+      "split": "pilot",
+      "system_errors": 0,
+      "tokens_cached_mean": 13363.2,
+      "tokens_in_mean": 15023.4,
+      "tokens_out_mean": 261.4,
+      "tokens_reasoning_mean": 0.0,
+      "total_cost_usd_per_email": 0.002274,
+      "valid": 20
+    },
+    "pilot/D-6L": {
+      "cached_share": 0.8457,
+      "classification_cost_usd_per_email": 0.0,
+      "config": "D-6L",
+      "cost_usd_per_email": 0.00035,
+      "cost_usd_total": 0.006997,
+      "first_attempt_problems": {},
+      "items_applied_mean": 0.0,
+      "n": 20,
+      "needs_escalation_share": 0.65,
+      "path": "results/phase04/pilot/D-6L/none/responses.parquet",
+      "processing_modes": {
+        "flex": 15,
+        "standard": 5
+      },
+      "regenerated": 0,
+      "response_words_mean": 147.9,
+      "split": "pilot",
+      "system_errors": 0,
+      "tokens_cached_mean": 12705.4,
+      "tokens_in_mean": 15023.4,
+      "tokens_out_mean": 266.6,
+      "tokens_reasoning_mean": 0.0,
+      "total_cost_usd_per_email": 0.00035,
+      "valid": 20
+    },
+    "pilot/D-6S": {
+      "cached_share": 0.7456,
+      "classification_cost_usd_per_email": 0.0,
+      "config": "D-6S",
+      "cost_usd_per_email": 0.009253,
+      "cost_usd_total": 0.185058,
+      "first_attempt_problems": {},
+      "items_applied_mean": 0.0,
+      "n": 20,
+      "needs_escalation_share": 0.8,
+      "path": "results/phase04/pilot/D-6S/none/responses.parquet",
+      "processing_modes": {
+        "flex": 15,
+        "standard": 5
+      },
+      "regenerated": 0,
+      "response_words_mean": 119.7,
+      "split": "pilot",
+      "system_errors": 0,
+      "tokens_cached_mean": 11201.2,
+      "tokens_in_mean": 15023.4,
+      "tokens_out_mean": 407.0,
+      "tokens_reasoning_mean": 169.3,
+      "total_cost_usd_per_email": 0.009253,
+      "valid": 20
+    },
+    "pilot/D-6S-min": {
+      "cached_share": 0.7456,
+      "classification_cost_usd_per_email": 0.0,
+      "config": "D-6S-min",
+      "cost_usd_per_email": 0.008266,
+      "cost_usd_total": 0.165313,
+      "first_attempt_problems": {},
+      "items_applied_mean": 0.0,
+      "n": 20,
+      "needs_escalation_share": 0.55,
+      "path": "results/phase04/pilot/D-6S-min/none/responses.parquet",
+      "processing_modes": {
+        "flex": 15,
+        "standard": 5
+      },
+      "regenerated": 0,
+      "response_words_mean": 132.3,
+      "split": "pilot",
+      "system_errors": 0,
+      "tokens_cached_mean": 11201.2,
+      "tokens_in_mean": 15023.4,
+      "tokens_out_mean": 247.5,
+      "tokens_reasoning_mean": 0.0,
+      "total_cost_usd_per_email": 0.008266,
+      "valid": 20
+    },
+    "pilot/D0-6L": {
+      "cached_share": 0.0,
+      "classification_cost_usd_per_email": 0.0,
+      "config": "D0-6L",
+      "cost_usd_per_email": 8.3e-05,
+      "cost_usd_total": 0.001662,
+      "first_attempt_problems": {},
+      "items_applied_mean": 0.0,
+      "n": 20,
+      "needs_escalation_share": 0.65,
+      "path": "results/phase04/pilot/D0-6L/none/responses.parquet",
+      "processing_modes": {
+        "flex": 15,
+        "standard": 5
+      },
+      "regenerated": 0,
+      "response_words_mean": 82.3,
+      "split": "pilot",
+      "system_errors": 0,
+      "tokens_cached_mean": 0.0,
+      "tokens_in_mean": 605.4,
+      "tokens_out_mean": 146.7,
+      "tokens_reasoning_mean": 0.0,
+      "total_cost_usd_per_email": 8.3e-05,
+      "valid": 20
+    },
+    "pilot/F-6L": {
+      "cached_share": 0.7969,
+      "classification_cost_usd_per_email": 0.0,
+      "config": "F-6L",
+      "cost_usd_per_email": 0.000591,
+      "cost_usd_total": 0.011814,
+      "first_attempt_problems": {},
+      "items_applied_mean": 8.25,
+      "n": 20,
+      "needs_escalation_share": 0.4,
+      "path": "results/phase04/pilot/F-6L/v1/responses.parquet",
+      "processing_modes": {
+        "flex": 15,
+        "standard": 5
+      },
+      "regenerated": 0,
+      "response_words_mean": 152.1,
+      "split": "pilot",
+      "system_errors": 0,
+      "tokens_cached_mean": 17679.5,
+      "tokens_in_mean": 22186.4,
+      "tokens_out_mean": 320.9,
+      "tokens_reasoning_mean": 0.0,
+      "total_cost_usd_per_email": 0.000591,
+      "valid": 20
+    }
+  },
+  "spend_usd": {
+    "anthropic": 11.925964849999984,
+    "openai": 6.816454249999998
+  },
+  "strong_cost_ratio": {
+    "A-4.1m": 2.0,
+    "A-5.4m": 2.0,
+    "A-6L": 18.1
+  },
+  "system_errors": {
+    "errors": 3,
+    "pairs": 2137,
+    "rule": {
+      "floor": 0.02,
+      "target": 0.0
+    },
+    "share": 0.001404,
+    "status": "degraded"
+  }
+}

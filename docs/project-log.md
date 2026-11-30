@@ -820,3 +820,38 @@ This log records, day by day, the work done, progress made and key points. It is
 **Author action:** none.
 
 **Next:** cancel the retry batch at its stall limit (or collect it if it finishes), send its requests through the completion pass, and finish Phase 4 (responses tables, pilot report, summary, tests, memoria section 6, gate); then Phase 5 — automated evaluation, endpoint and budget decisions.
+
+### 2026-11-30 (Mon) — scheduled run, 15:11 CET
+
+**Status found at the start**
+- The previous run (14:12 CET) had finished and saved normally, so this run took the lock (`run_id` `20261130T141128Z-b5b38483`).
+- **Environment:** the VM still has too little free space for a new virtual environment (about 0.28 GB free in the home and 0.34 GB in `/tmp`). The environment built by an earlier session in `/tmp` is still present and ready, with the same environment hash (`dafe2271e8d7bd6f`), so this run used it read-only through the `CAS_VENV` override, with the scratch directory and the git database in the VM home (`CAS_SCRATCH`, `CAS_GIT_DIR`).
+- Replay validation of the completed phases: Phase 0 19/19, Phase 1 12/12, Phase 2 14/14 and Phase 3 9/9 tests passed, manifests unchanged; gates 0–2 `pass`, gate 3 `degraded`; no test access recorded. The `docs/` copies of the plan documents match the Project versions.
+
+**Phase 4 — Response generation (completed, gate `degraded`)**
+- **Retry batch:** the GPT-6 Luna retry batch (`dev_b1_6L`, 7 requests, submitted at 13:27 CET) had finished none of its requests at 15:13 CET. The run kept its lock (heartbeat refreshed at least every 10 minutes) and polled the batch about every 8 minutes; the scheduled run due at 16:08 CET found the lock active and exited. At 16:29 CET, 3.0 hours after submission, the stall rule cancelled the batch ("stalled: 0/7 requests finished 3.0 h after submission"); it ended at 16:44 CET without any result.
+- **Completion pass** (`dev_complete_6L`): the 7 requests (6 F-6L first answers and 1 D-6L regeneration, the same requests) were sent once through Flex at 16:45 CET and all 7 returned in 17–23 s (USD 0.0030). The smaller batch pass `dev_b2_6L` had nothing left to send. No pair is without a provider result, so `no_result.json` was not written.
+- **Shell-call limit:** one shell call of this run was cut at its 180-second limit about 23 seconds after the completion pass had started its Flex calls (the call began with a pause before `run`). No reply had been received, cached or logged, and the step's checkpoint had not been written, so the next call sent the same 7 requests again; any reply to the interrupted sends was never received and is not used.
+- **Code defect fixed:** `step_collect` in `src/phases/phase04.py` called `write_parquet` with its arguments in the wrong order (path, table), and the `collect` step failed twice with an `AttributeError`. The call now passes (table, path); the step was reset to pending (event `repair` in `results/logs/runner.jsonl`) and then wrote every responses table.
+- **Gate `degraded`:** 2,137 planned pairs, 2,134 valid responses; 3 system errors, all usage-policy refusals (D-6L on T009229, F-6L on T009067 and T016516), share 0.14%, between the target of 0 and the floor of 2%. 9/9 tests passed (completeness, response validity, prompt isolation, routing, cost reconciliation, cache re-run, frozen prompts, test lock, memoria). Replay validation of Phase 4 after the gate: 9/9, no manifest mismatch.
+- **Dev runs with GPT-6 Luna** (439 dev and dev stress emails each): D-6L 438 valid, USD 0.00016 per email, cached share 98.6%, 5 regenerations after a schema problem; A-6L 439 valid, USD 0.00025 per email, cached share 92.3%, 3 regenerations (2 schema, 1 truncated); F-6L 437 valid, USD 0.00022 per email, cached share 98.3%. Mean input tokens per email: D-6L 15,160, A-6L 17,070, F-6L 22,085.
+- **Dev-B calibration runs** (200 natural dev-B emails each, all valid): D-6S USD 0.0037 per email (cached share 99.0%), D-4.1m USD 0.0032 and A-4.1m USD 0.0036 (Batch API, no cached input).
+- **Pilot** (unchanged from the 09:25 CET entry): 220/220 valid; cached share by processing mode Flex 86%, standard 56%, Batch 0%; median latency of the standard calls 1.9–7.3 s.
+- **Memoria:** sections 1 (configuration table with the pilot cost per email), 2 (with the stall rule), 6 (response generation, with the refusals and decisions D-004-01 to D-004-04) and the appendices rendered; Word and PDF built.
+- Phase 4 spend: OpenAI USD 3.19; no Anthropic calls.
+
+**Decisions taken by rule**
+- Phase 4 gate `degraded`: system errors 0.14% of the planned pairs, between the target of 0 and the floor of 2%.
+- Stall rule of §2.9 applied to the retry batch (no request finished 3 hours after submission), followed by the completion pass in Flex.
+
+**Decisions taken by the run:** none in this run (D-004-01 to D-004-04 were taken by earlier runs and are listed in `docs/decisions.md` and memoria section 6).
+
+**Saved**
+- The memoria was built by the Phase 4 memoria step (Word and PDF).
+- Git: this run's `git-sync` restores the database from `vcs/repo.bundle`, commits the completed Phase 4, the code fix and this log entry, pushes to `Jorgesan99/FinalProjectCAS` and writes the bundle back. The git database and the scratch directory in the VM home are then cleared.
+
+**Spend so far:** OpenAI USD 6.82 of the USD 20 cap; Anthropic USD 11.93 this month (cap USD 150).
+
+**Author action:** none. The author was notified that Phase 4 is complete.
+
+**Next:** Phase 5 — automated evaluation (reviewer program, rubric, deterministic checks, reviewer selection and reliability study, dev reviews), the primary-endpoint decision and the budget and power decision, implemented and run by the next run.

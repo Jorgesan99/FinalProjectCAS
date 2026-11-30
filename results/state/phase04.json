@@ -1,4 +1,5 @@
 {
+  "completed": "2026-11-30T15:53:48Z",
   "mode": "live",
   "phase": 4,
   "runs": [
@@ -171,12 +172,103 @@
       "mode": "live",
       "run_id": "p4-20261130T1326-e0c9",
       "started": "2026-11-30T13:26:33Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p4-20261130T1413-d7f8",
+      "started": "2026-11-30T14:13:03Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p4-20261130T1422-c72c",
+      "started": "2026-11-30T14:22:02Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p4-20261130T1430-7860",
+      "started": "2026-11-30T14:30:22Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p4-20261130T1438-2bd7",
+      "started": "2026-11-30T14:38:51Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p4-20261130T1447-dcab",
+      "started": "2026-11-30T14:47:11Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p4-20261130T1455-0ef6",
+      "started": "2026-11-30T14:55:30Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p4-20261130T1503-e5f7",
+      "started": "2026-11-30T15:03:51Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p4-20261130T1523-d68b",
+      "started": "2026-11-30T15:23:46Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p4-20261130T1528-c8f7",
+      "started": "2026-11-30T15:28:32Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p4-20261130T1533-8fc5",
+      "started": "2026-11-30T15:33:01Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p4-20261130T1538-a49f",
+      "started": "2026-11-30T15:38:07Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p4-20261130T1543-e821",
+      "started": "2026-11-30T15:43:16Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p4-20261130T1544-724e",
+      "started": "2026-11-30T15:44:57Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p4-20261130T1547-ab21",
+      "started": "2026-11-30T15:47:18Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p4-20261130T1550-6499",
+      "started": "2026-11-30T15:50:10Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p4-20261130T1552-5c20",
+      "started": "2026-11-30T15:52:06Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p4-20261130T1553-6897",
+      "started": "2026-11-30T15:53:40Z"
     }
   ],
   "steps": {
     "collect": {
       "attempts": 0,
-      "status": "pending"
+      "finished": "2026-11-30T15:51:56Z",
+      "result": {
+        "pairs": 2137,
+        "runs": 17
+      },
+      "started": "2026-11-30T15:50:10Z",
+      "status": "done"
     },
     "dev_b0_41m": {
       "attempts": 1,
@@ -1121,6 +1213,8 @@
       "chunks": [
         {
           "batch_id": "batch_6b0d6bcf990c8190a03b1c54c3723462",
+          "cancel_reason": "stalled: 0/7 requests finished 3.0 h after submission",
+          "cancel_requested": "2026-11-30T15:29:01Z",
           "custom_ids": [
             "18d0c67b6b3638b6c4a1828d6797a9be39c69b81",
             "1f2c9ff26ece7adc06dc1cc64f6f1c28060c522e",
@@ -1134,12 +1228,18 @@
           "part": 0,
           "provider": "openai",
           "size": 7,
-          "status": "pending",
+          "status": "collected",
           "submitted": "2026-11-30T12:27:58Z"
         }
       ],
-      "last_poll": "2026-11-30T13:27:45Z",
-      "status": "waiting_batch",
+      "finished": "2026-11-30T15:44:12Z",
+      "last_poll": "2026-11-30T15:38:35Z",
+      "result": {
+        "failed": 7,
+        "items": 7,
+        "ok": 0
+      },
+      "status": "done",
       "submitted": "2026-11-30T12:27:58Z"
     },
     "dev_b1_6S": {
@@ -1168,7 +1268,15 @@
     },
     "dev_b2_6L": {
       "attempts": 0,
-      "status": "pending"
+      "chunks": [],
+      "finished": "2026-11-30T15:47:09Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-11-30T15:46:43Z"
     },
     "dev_b2_6S": {
       "attempts": 0,
@@ -1193,7 +1301,24 @@
     },
     "dev_complete_6L": {
       "attempts": 0,
-      "status": "pending"
+      "checkpoint": {
+        "sent": [
+          "18d0c67b6b3638b6c4a1828d6797a9be39c69b813bc57f4ddd346d376ddfefad",
+          "1f2c9ff26ece7adc06dc1cc64f6f1c28060c522ed9c88022a6eaa2b7d734df30",
+          "92e19d75f404ee0f40f377471c71fc49d3ecb85f7f250f67441ee141b7b6f42e",
+          "cdf1a2bffb62e71ad4a445dcfb6600184fb1966ef241fe4664f91c862612f22f",
+          "e273946760f465eb874150bd88aa0a7921b28f3ac0ae853aae62e91b777b41f0",
+          "ef255003013c12b5c6aae70078009380545164b140286438650a188a5af29b78",
+          "fb615009cc7a703b08f37724042b903b736dbe82ec6bc7e5039a9631b820e68f"
+        ]
+      },
+      "finished": "2026-11-30T15:46:16Z",
+      "result": {
+        "items": 1317,
+        "sent": 7
+      },
+      "started": "2026-11-30T15:44:12Z",
+      "status": "done"
     },
     "dev_complete_6S": {
       "attempts": 0,
@@ -1252,11 +1377,28 @@
     },
     "gate": {
       "attempts": 0,
-      "status": "pending"
+      "finished": "2026-11-30T15:53:48Z",
+      "result": {
+        "status": "degraded",
+        "tests": 9
+      },
+      "started": "2026-11-30T15:53:45Z",
+      "status": "done"
     },
     "memoria": {
       "attempts": 0,
-      "status": "pending"
+      "finished": "2026-11-30T15:53:45Z",
+      "result": {
+        "pdf": true,
+        "sections": [
+          "1",
+          "2",
+          "6",
+          "A"
+        ]
+      },
+      "started": "2026-11-30T15:53:40Z",
+      "status": "done"
     },
     "pilot_r1_b0_41m": {
       "attempts": 0,
@@ -2117,7 +2259,12 @@
     },
     "pilot_report": {
       "attempts": 0,
-      "status": "pending"
+      "finished": "2026-11-30T15:51:56Z",
+      "result": {
+        "configs": 11
+      },
+      "started": "2026-11-30T15:51:56Z",
+      "status": "done"
     },
     "plan": {
       "attempts": 0,
@@ -2143,11 +2290,23 @@
     },
     "summary": {
       "attempts": 0,
-      "status": "pending"
+      "finished": "2026-11-30T15:51:59Z",
+      "result": {
+        "pairs": 2137,
+        "system_errors": 3
+      },
+      "started": "2026-11-30T15:51:56Z",
+      "status": "done"
     },
     "tests": {
       "attempts": 0,
-      "status": "pending"
+      "finished": "2026-11-30T15:53:31Z",
+      "result": {
+        "status": "degraded",
+        "tests": 8
+      },
+      "started": "2026-11-30T15:52:06Z",
+      "status": "done"
     }
   }
 }

@@ -1,0 +1,142 @@
+{
+  "measured": {
+    "base_prompt": "generator_base_v1",
+    "cached_share_by_mode": {
+      "batch": {
+        "cached_share": 0.0,
+        "calls": 30
+      },
+      "flex": {
+        "cached_share": 0.8625,
+        "calls": 135
+      },
+      "standard": {
+        "cached_share": 0.556,
+        "calls": 55
+      }
+    },
+    "dev_runs": {
+      "dev/A-6L": {
+        "cost_usd_per_email": 0.000251,
+        "n": 439
+      },
+      "dev/D-6L": {
+        "cost_usd_per_email": 0.00016,
+        "n": 439
+      },
+      "dev/F-6L": {
+        "cost_usd_per_email": 0.000221,
+        "n": 439
+      },
+      "dev_b/A-4.1m": {
+        "cost_usd_per_email": 0.003639,
+        "n": 200
+      },
+      "dev_b/D-4.1m": {
+        "cost_usd_per_email": 0.003178,
+        "n": 200
+      },
+      "dev_b/D-6S": {
+        "cost_usd_per_email": 0.003704,
+        "n": 200
+      }
+    },
+    "pairs": 2137,
+    "phase_spend_usd": 3.1901,
+    "pilot_cost_usd_per_email": {
+      "A-4.1m": 0.004682,
+      "A-5.4m": 0.004677,
+      "A-6L": 0.000512,
+      "A-6S": 0.010657,
+      "D-4.1m": 0.003794,
+      "D-5.4m": 0.002274,
+      "D-6L": 0.00035,
+      "D-6S": 0.009253,
+      "D-6S-min": 0.008266,
+      "D0-6L": 8.3e-05,
+      "F-6L": 0.000591
+    },
+    "pilot_latency_ms_median": {
+      "A-4.1m": 7327.0,
+      "A-5.4m": 2033.0,
+      "A-6L": 3922.0,
+      "A-6S": 5192.0,
+      "D-4.1m": 6870.0,
+      "D-5.4m": 2454.0,
+      "D-6L": 3844.0,
+      "D-6S": 4972.0,
+      "D-6S-min": 3458.0,
+      "D0-6L": 1917.0,
+      "F-6L": 3981.0
+    },
+    "pilot_rounds": 1,
+    "spend_usd": {
+      "anthropic": 11.925964849999984,
+      "openai": 6.816454249999998
+    },
+    "system_error_share": 0.001404,
+    "system_errors": 3
+  },
+  "notes": [
+    "3 of 2137 planned pairs have no valid response after regeneration (share 0.0014); they are kept and flagged as system errors"
+  ],
+  "phase": 4,
+  "run_id": "p4-20261130T1553-6897",
+  "status": "degraded",
+  "tests": {
+    "test_cache_rerun": {
+      "file": "tests.phase04.test_phase04",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_completeness": {
+      "file": "tests.phase04.test_phase04",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_cost_reconciliation": {
+      "file": "tests.phase04.test_phase04",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_frozen_prompts": {
+      "file": "tests.phase04.test_phase04",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_memoria": {
+      "file": "tests.phase04.test_phase04",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_prompt_isolation": {
+      "file": "tests.phase04.test_phase04",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_response_validity": {
+      "file": "tests.phase04.test_phase04",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_routing": {
+      "file": "tests.phase04.test_phase04",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_test_lock": {
+      "file": "tests.phase04.test_phase04",
+      "message": "",
+      "outcome": "passed"
+    }
+  },
+  "thresholds": {
+    "attempts": 2,
+    "pilot_defect_share": 0.1,
+    "system_errors": {
+      "floor": 0.02,
+      "target": 0.0
+    }
+  },
+  "written": "2026-11-30T15:53:47Z"
+}

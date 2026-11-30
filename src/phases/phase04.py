@@ -727,7 +727,7 @@ def step_collect(ctx: Context) -> dict:
     for name, run in plan()["runs"].items():
         recs = [response_row(run, key, b, ctx.client.cache) for key in run["keys"]]
         df = pd.DataFrame(recs)
-        write_parquet(config.path(run["path"]), df)
+        write_parquet(df, config.path(run["path"]))
         out[name] = {"n": len(df), "valid": int(df["valid"].sum()), "system_errors": int(df["system_error"].sum())}
     write_json(R("collect.json"), out)
     return {"runs": len(out), "pairs": sum(v["n"] for v in out.values())}

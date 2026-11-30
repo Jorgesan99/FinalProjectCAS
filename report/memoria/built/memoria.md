@@ -21,19 +21,21 @@ The simulated company is **Quillmere Digital Solutions**: Quillmere Digital Solu
 
 ## Configurations
 
-| Configuration | Role | Reasoning effort | Technical document | Classification | Structured layer |
-|---|---|---|---|---|---|
-| D0-6L | gen_small_gpt6 (gpt-6-luna) | minimum | no | no | none |
-| D-4.1m | gen_small_gpt4 (gpt-4.1-mini-2025-04-14) | minimum | yes | no | none |
-| D-5.4m | gen_small_gpt5 (gpt-5.4-mini-2026-03-17) | minimum | yes | no | none |
-| D-6L | gen_small_gpt6 (gpt-6-luna) | minimum | yes | no | none |
-| D-6S | gen_strong (gpt-6-sol) | default | yes | no | none |
-| D-6S-min | gen_strong (gpt-6-sol) | minimum | yes | no | none |
-| A-4.1m | gen_small_gpt4 (gpt-4.1-mini-2025-04-14) | minimum | yes | yes | routed |
-| A-5.4m | gen_small_gpt5 (gpt-5.4-mini-2026-03-17) | minimum | yes | yes | routed |
-| A-6L | gen_small_gpt6 (gpt-6-luna) | minimum | yes | yes | routed |
-| F-6L | gen_small_gpt6 (gpt-6-luna) | minimum | yes | no | whole |
-| A-6S | gen_strong (gpt-6-sol) | default | yes | yes | routed |
+| Configuration | Role | Reasoning effort | Technical document | Classification | Structured layer | Pilot cost per email (USD) |
+|---|---|---|---|---|---|---|
+| D0-6L | gen_small_gpt6 (gpt-6-luna) | minimum | no | no | none | 0.00008 |
+| D-4.1m | gen_small_gpt4 (gpt-4.1-mini-2025-04-14) | minimum | yes | no | none | 0.00379 |
+| D-5.4m | gen_small_gpt5 (gpt-5.4-mini-2026-03-17) | minimum | yes | no | none | 0.00227 |
+| D-6L | gen_small_gpt6 (gpt-6-luna) | minimum | yes | no | none | 0.00035 |
+| D-6S | gen_strong (gpt-6-sol) | default | yes | no | none | 0.00925 |
+| D-6S-min | gen_strong (gpt-6-sol) | minimum | yes | no | none | 0.00827 |
+| A-4.1m | gen_small_gpt4 (gpt-4.1-mini-2025-04-14) | minimum | yes | yes | routed | 0.00468 |
+| A-5.4m | gen_small_gpt5 (gpt-5.4-mini-2026-03-17) | minimum | yes | yes | routed | 0.00468 |
+| A-6L | gen_small_gpt6 (gpt-6-luna) | minimum | yes | yes | routed | 0.00051 |
+| F-6L | gen_small_gpt6 (gpt-6-luna) | minimum | yes | no | whole | 0.00059 |
+| A-6S | gen_strong (gpt-6-sol) | default | yes | yes | routed | 0.01066 |
+
+The pilot cost per email is the measured generation cost plus, for the architecture configurations, the classification cost, at the processing mode used (section 6).
 
 The small models are GPT-4.1 mini, GPT-5.4 mini and GPT-6 Luna, and the strong model is GPT-6 Sol; the role column shows the snapshot resolved in Phase 0. The generators are all OpenAI GPT models and every evaluation and utility task uses Anthropic Claude models, so no generator is judged by its own model family.
 
@@ -67,7 +69,7 @@ Each shell call lasts at most 180 seconds and a process started in the backgroun
 
 ## Execution model
 
-Each phase is an ordered list of named steps with declared inputs, outputs and dependencies. A step is `local` (pure code), `sync_llm` (Flex or standard calls, concurrent with a limit of 4, checkpointed) or `batch_llm` (OpenAI Batch API or Anthropic Message Batches, as submit, poll and collect). The state of every step is stored in `results/state/phaseNN.json`; a completed step is skipped, a partial step resumes from its checkpoint, and a submitted batch is never re-submitted, only polled and collected. A batch rejected for queue size is halved and re-submitted (at most 4 times); after 5 consecutive "resource unavailable" responses in Flex, a step switches to the Batch API.
+Each phase is an ordered list of named steps with declared inputs, outputs and dependencies. A step is `local` (pure code), `sync_llm` (Flex or standard calls, concurrent with a limit of 4, checkpointed) or `batch_llm` (OpenAI Batch API or Anthropic Message Batches, as submit, poll and collect). The state of every step is stored in `results/state/phaseNN.json`; a completed step is skipped, a partial step resumes from its checkpoint, and a submitted batch is never re-submitted, only polled and collected. A batch rejected for queue size is halved and re-submitted (at most 4 times); after 5 consecutive "resource unavailable" responses in Flex, a step switches to the Batch API. A stalled batch (still in progress 3 hours after submission, with at least 95% of its requests finished or none finished) is cancelled: its completed requests are collected, and the requests without a result go to the step's next pass with the same request.
 
 ## File handling
 
@@ -134,7 +136,7 @@ Costs are computed from the documented prices in `configs/prices.yaml` (USD per 
 | claude-sonnet-5-5 | 2.000 | 0.100 | 10.00 | 0.5 | 2026-11-28 |
 | claude-opus-5-5 | 4.000 | 0.200 | 20.00 | 0.5 | 2026-11-28 |
 
-A budget guard refuses any call whose projected cost would push spend over its cap: USD 20 for OpenAI (generation and classification) and USD 150 per month for Anthropic (reviews and utility tasks). Spend so far: OpenAI USD 3.6263, Anthropic USD 11.9260.
+A budget guard refuses any call whose projected cost would push spend over its cap: USD 20 for OpenAI (generation and classification) and USD 150 per month for Anthropic (reviews and utility tasks). Spend so far: OpenAI USD 6.8165, Anthropic USD 11.9260.
 
 ## Run modes and response cache
 
@@ -676,7 +678,145 @@ The frozen artifacts are the classifier prompt versions, the few-shot examples, 
 
 # 6. Response generation
 
-*Planned (Phase 4).* Prompt structure per configuration; routing; processing modes and cached share; pilot; dev token and cost tables.
+## Objective
+
+The generation pipeline produces one draft reply per email and configuration, with full token and cost accounting. This phase runs a pilot of every configuration of section 1, validates the generator prompts technically and freezes them, and runs the development-set generations used by the automated evaluation (section 7), the layer revision loop (section 8) and the power estimate behind the test size.
+
+## Method
+
+**Shared base prompt.** Every configuration starts with the same base prompt (`generator_base_v1`), rendered with identical bytes for all of them:
+
+> You are the customer support assistant of Quillmere Digital Solutions. Quillmere Digital Solutions sells SaaS, analytics, marketing, healthcare IT, networking and security products and services to business and consumer customers.
+> 
+> Answer the customer's email in English. Base your answer on the company documentation and do not state company-specific details that it does not contain.
+> 
+> Return a single JSON object with these fields:
+> - "response": the text of your reply to the customer;
+> - "needs_escalation": true if the case must be handed over to a human colleague or to another department, otherwise false;
+> - "info_requested": the pieces of information that your reply asks the customer to provide (an empty list if none).
+
+It names the company and its one-line profile, asks for a reply in English, adds one grounding sentence and lists the output fields. It says nothing about tone, structure or wording: in the architecture configurations these come from the structured layer. The reference configuration D0-6L receives the company profile in place of the documentation.
+
+**Prompt structure.** The static part of every prompt comes first, so that the provider caches it across emails: base prompt, then the whole technical document (the same bytes in every configuration that has it), then the static part of the layer (A: the global guidelines and the forms and language; F: the whole layer), then the part that changes per email (A: the predicted topics and situations and the routed layer sections) and finally the email. The architecture and whole-layer prompts also ask for `items_applied`, the identifiers of the layer items the model says it applied; this field is kept for analysis only and is never shown to the reviewer.
+
+| Configuration | Model snapshot | Reasoning effort | Template | Layer | System tokens | Per-email tokens |
+|---|---|---|---|---|---|---|
+| A-4.1m | gpt-4.1-mini-2025-04-14 | no reasoning (temperature 0) | `generator_arch_v1` | routed | 15,657 | 1,597 |
+| A-5.4m | gpt-5.4-mini-2026-03-17 | minimum (none) | `generator_arch_v1` | routed | 15,657 | 1,400 |
+| A-6L | gpt-6-luna | minimum (none) | `generator_arch_v1` | routed | 15,657 | 1,400 |
+| A-6S | gpt-6-sol | default (medium) | `generator_arch_v1` | routed | 15,657 | 1,400 |
+| D-4.1m | gpt-4.1-mini-2025-04-14 | no reasoning (temperature 0) | `generator_doc_v1` | none | 14,887 | 36 |
+| D-5.4m | gpt-5.4-mini-2026-03-17 | minimum (none) | `generator_doc_v1` | none | 14,887 | 36 |
+| D-6L | gpt-6-luna | minimum (none) | `generator_doc_v1` | none | 14,887 | 36 |
+| D-6S | gpt-6-sol | default (medium) | `generator_doc_v1` | none | 14,887 | 36 |
+| D-6S-min | gpt-6-sol | minimum (none) | `generator_doc_v1` | none | 14,887 | 36 |
+| D0-6L | gpt-6-luna | minimum (none) | `generator_nodoc_v1` | none | 469 | 36 |
+| F-6L | gpt-6-luna | minimum (none) | `generator_full_v1` | whole | 22,035 | 36 |
+
+Token counts are estimates (o200k tokenizer) for the first pilot email; the system part is the same for every email of a configuration.
+
+**Routing (A configurations).** Each architecture configuration receives the layer sections chosen by its router (section 5): the global guidelines and the forms always, the sections of at most 4 predicted tags (the primary tag when no tag passes its threshold) and the sections of the predicted situations. For the development emails the classifications are the Phase 3 predictions, and the cost of the classification call is added to the configuration's cost whenever the router uses the LLM classifier.
+
+| Configuration | Router | Mean sections | Mean tag sections | Mean situation sections | Mean items | Classification cost per email (USD) |
+|---|---|---|---|---|---|---|
+| A-4.1m | union | 6.76 | 3.71 | 1.04 | 26.8 | 0.000768 |
+| A-5.4m | union | 6.24 | 3.74 | 0.5 | 25.29 | 0.001073 |
+| A-6L | union | 6.31 | 3.73 | 0.58 | 25.56 | 0.000056 |
+| A-6S | llm | 5.92 | 3.38 | 0.54 | 24.28 | 0.001633 |
+
+Example (A-6L, first pilot email, subject "Security Incident in Medical Data Handling"): predicted topics Security Threats and Protection (SECTHR), Network and Connectivity (NETW), Breaches and Security Incidents (SECINC), Hardware and Firmware (HW); situations Urgent request (URG). The prompt receives the sections global, forms, tag:security_threats, tag:network_connectivity, tag:hardware_issues, tag:security_incidents, situation:urgent, with 28 layer items in total.
+
+**Processing modes.** Models that support Flex processing run in Flex; GPT-4.1 mini runs through the Batch API. The first 5 pilot emails of every configuration use standard processing, and they are the latency measurements. After 5 consecutive "resource unavailable" responses in Flex, a step moves its remaining requests to the Batch API. Batches are submitted once, then polled and collected; a batch still in progress 3 hours after submission, with at least 95% of its requests finished or none finished, is cancelled and its completed requests are collected. After the batch passes of a run, a completion pass sends the requests still without a provider result (a cancelled or expired batch, or a provider error) once more, through Flex where the model supports it and otherwise as a smaller batch; a pair that still has no result is a system error. Every response is cached, so a replay reproduces every table without any call.
+
+**Technical validation and regeneration.** A response is technically valid when it matches the output schema, is not cut at the output limit, has a non-empty reply written in English (English is the most probable language of the reply), and contains no bracketed token other than the dataset's canonical placeholders or tokens already present in the customer's email. An invalid response is regenerated once, with a short technical message and a doubled output cap; the message never contains response guidance. A response still invalid after the regeneration is kept and flagged as a system error. On the pilot, a template defect is a configuration with more than 10% of its first answers showing a schema, empty, language or placeholder problem; a defect is fixed generically in the shared base prompt and the pilot re-run, at most 2 times.
+
+| Pilot round | Base prompt | Template defect | Configurations with first-answer problems | Re-run |
+|---|---|---|---|---|
+| 1 | `generator_base_v1` | no | none | no |
+
+The generator prompts frozen for the rest of the project are `generator_base_v1` with generator_arch_v1, generator_doc_v1, generator_full_v1, generator_nodoc_v1.
+
+**Runs.** The pilot uses 20 natural dev-A emails for each of the 11 configurations. The development runs use layer v1: D-6L, A-6L, F-6L on every dev email and the dev stress set, and the dev-B calibration runs D-6S, D-4.1m, A-4.1m on the natural dev-B emails, which give the discordance estimates of the power decision (section 7) and an early view of the model-power gap. In total 2,137 (email, configuration) pairs were planned.
+
+## Results
+
+### Pilot
+
+| Configuration | Valid | Regenerated | System errors | Input tokens | Cached share | Output tokens | Reasoning tokens | Generation (USD/email) | Classification (USD/email) | Total (USD/email) | Median latency (ms) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| A-4.1m | 20/20 | 0 | 0 | 17,105 | 12.8% | 291 | 0 | 0.00391 | 0.00077 | 0.00468 | 7327 |
+| A-5.4m | 20/20 | 0 | 0 | 16,956 | 75.4% | 315 | 0 | 0.00356 | 0.00112 | 0.00468 | 2033 |
+| A-6L | 20/20 | 0 | 0 | 16,967 | 80.3% | 371 | 0 | 0.00046 | 0.00006 | 0.00051 | 3922 |
+| A-6S | 20/20 | 0 | 0 | 16,891 | 83.8% | 572 | 222 | 0.00914 | 0.00151 | 0.01066 | 5192 |
+| D-4.1m | 20/20 | 0 | 0 | 15,025 | 4.2% | 219 | 0 | 0.00379 | 0.00000 | 0.00379 | 6870 |
+| D-5.4m | 20/20 | 0 | 0 | 15,023 | 88.9% | 261 | 0 | 0.00227 | 0.00000 | 0.00227 | 2454 |
+| D-6L | 20/20 | 0 | 0 | 15,023 | 84.6% | 266 | 0 | 0.00035 | 0.00000 | 0.00035 | 3844 |
+| D-6S | 20/20 | 0 | 0 | 15,023 | 74.6% | 407 | 169 | 0.00925 | 0.00000 | 0.00925 | 4972 |
+| D-6S-min | 20/20 | 0 | 0 | 15,023 | 74.6% | 247 | 0 | 0.00827 | 0.00000 | 0.00827 | 3458 |
+| D0-6L | 20/20 | 0 | 0 | 605 | 0.0% | 146 | 0 | 0.00008 | 0.00000 | 0.00008 | 1917 |
+| F-6L | 20/20 | 0 | 0 | 22,186 | 79.7% | 320 | 0 | 0.00059 | 0.00000 | 0.00059 | 3981 |
+
+Latency is the median over the 5 standard-processing calls of each configuration. Costs are actual spend at the processing mode used (Flex and Batch are billed at half the standard price); section 10 compares configurations on a common price basis.
+
+The cheapest configuration per email in the pilot is D0-6L (0.00008 USD) and the most expensive is A-6S (0.01066 USD). Per email, D-6S costs 2.0 times as much as A-4.1m, 2.0 times as much as A-5.4m and 18.1 times as much as A-6L.
+
+| Processing mode | Calls | Cached share of input tokens |
+|---|---|---|
+| batch | 30 | 0.0% |
+| flex | 135 | 86.2% |
+| standard | 55 | 55.6% |
+
+### Development runs
+
+| Run | Emails | Valid | Regenerated | System errors | Input tokens | Cached share | Output tokens | Generation (USD/email) | Total (USD/email) | Total (USD) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| dev/A-6L | 439 | 439 | 3 | 0 | 17,070 | 92.3% | 403 | 0.00025 | 0.00031 | 0.1103 |
+| dev/D-6L | 439 | 438 | 5 | 1 | 15,160 | 98.6% | 277 | 0.00016 | 0.00016 | 0.0700 |
+| dev/F-6L | 439 | 437 | 0 | 2 | 22,085 | 98.3% | 335 | 0.00022 | 0.00022 | 0.0968 |
+| dev_b/A-4.1m | 200 | 200 | 0 | 0 | 17,008 | 0.0% | 296 | 0.00364 | 0.00441 | 0.7278 |
+| dev_b/D-4.1m | 200 | 200 | 0 | 0 | 15,018 | 0.0% | 218 | 0.00318 | 0.00318 | 0.6357 |
+| dev_b/D-6S | 200 | 200 | 0 | 0 | 15,016 | 99.0% | 412 | 0.00370 | 0.00370 | 0.7409 |
+
+Processing modes of the development runs:  3 calls (cached share 0.0%); batch 841 calls (cached share 58.9%); flex 1066 calls (cached share 96.1%); standard 15 calls (cached share 50.2%).
+
+Across all runs, 3 of 2,137 planned pairs have no valid response after the regeneration (status `degraded`; target 0.0%, floor 2.0%).
+
+### Cost
+
+The plan step projected 6.24 USD for every planned call (measured cached shares, expected output tokens), with 3.63 USD already spent against the OpenAI cap of 20.0 USD. The generation calls of this phase cost 3.1901 USD:
+
+| Model | Calls | Cost (USD) |
+|---|---|---|
+| gpt-4.1-mini-2025-04-14 | 440 | 1.5176 |
+| gpt-5.4-mini-2026-03-17 | 40 | 0.1167 |
+| gpt-6-luna | 1342 | 0.2788 |
+| gpt-6-sol | 261 | 1.2770 |
+
+## Validation
+
+| Test | Outcome |
+|---|---|
+| `test_cache_rerun` | passed |
+| `test_completeness` | passed |
+| `test_cost_reconciliation` | passed |
+| `test_frozen_prompts` | passed |
+| `test_prompt_isolation` | passed |
+| `test_response_validity` | passed |
+| `test_routing` | passed |
+| `test_test_lock` | passed |
+
+The tests rebuild every prompt from the templates and inputs and follow every attempt chain through the response cache: each D, A and F prompt contains the same document bytes, D0 prompts contain no document, D prompts no layer text, A prompts exactly the global items and the routed sections, and F prompts the whole layer; the routed sections equal the router's output; response costs equal the call log; and re-running the pilot makes no new call.
+
+## Limitations and decisions
+
+- `items_applied` is reported by the generating model itself and is not verified; it is used only to analyse the use of the layer.
+- The GPT-4.1 mini runs cannot be repeated live after the model's shutdown on 14 January 2027; their responses stay replayable from the cache.
+- 3 requests were refused by the provider's usage-policy filter (F-6L on T009067, D-6L on T009229, F-6L on T016516); a refused request has no response, so its pair is a system error and counts as a failure of that configuration in the evaluation.
+- Flex capacity varies: a Flex step that meets repeated "resource unavailable" responses finishes through the Batch API, so latency is measured only on the standard-processing pilot calls.
+- Decision D-004-01 (pilot_r1 (technical validation of the responses)): The language check exists to catch replies written in another language, for which the probability of English is near 0; a threshold of 0.90 rejects valid English replies with many product names. The fix keeps the first, valid answer of the affected pair instead of a regenerated one.
+- Decision D-004-02 (dev_flex_6L): A refused request has no response; counting it as a system error keeps the pair in the plan and charges the failure to the configuration, as a deployed system would experience it. Re-sending the same email until it passes would select results, and dropping the email would make the paired comparisons unequal.
+- Decision D-004-03 (dev_b0_6L (GPT-6 Luna dev batch)): Both options give the same responses for the completed requests and send the unfinished ones with the same request, so the comparison is unaffected; waiting would hold Phases 5-10 for about 21 hours with the deadline at the end of December. The retry of the unfinished requests costs a few cents at most. The rule applies to every later batch of both providers.
+- Decision D-004-04 (dev_b1_6L (GPT-6 Luna dev retry batch)): The retry batch of the GPT-6 Luna dev runs had finished none of its 7 requests 50 minutes after submission, after the same model's batch queue reported 'server is overloaded' for 6 of them. The stall rule only covered a batch with at least 95% of its requests finished, and a request still without a provider result after the last batch pass stopped the responses tables with an error, so the phase could wait up to 24 hours and then stop. The fix sends the same requests (same cache keys) once more through the model's default processing mode, so the comparison is unaffected; recording the pairs as system errors without trying would lose 6 F-6L and 1 D-6L dev pairs for a provider-side reason. The extra requests cost a few cents. The cancellation keeps the 3-hour threshold of D-004-03.
 
 
 # 7. Automated evaluation
@@ -734,6 +874,11 @@ The frozen artifacts are the classifier prompt versions, the few-shot examples, 
 - `classifier_v2.md`
 - `classifier_v3.md`
 - `company_profile_v1.md`
+- `generator_arch_v1.md`
+- `generator_base_v1.md`
+- `generator_doc_v1.md`
+- `generator_full_v1.md`
+- `generator_nodoc_v1.md`
 - `layer_consistency_v1.md`
 - `layer_repair_v1.md`
 - `layer_trace_v1.md`
@@ -763,6 +908,7 @@ The frozen artifacts are the classifier prompt versions, the few-shot examples, 
 | 1 | pass |
 | 2 | pass |
 | 3 | degraded |
+| 4 | degraded |
 
 ## A.4 Model roles and usage
 
@@ -776,11 +922,11 @@ The frozen artifacts are the classifier prompt versions, the few-shot examples, 
 | openai | classification | gpt-6-luna | 1098 | 3,610,749 | 132,407 | 0.0568 |
 | openai | classification | gpt-6-sol | 1098 | 3,397,592 | 253,538 | 1.7393 |
 | openai | gen_small_gpt4 | gpt-4.1-mini | 1 | 85 | 10 | 0.0001 |
-| openai | gen_small_gpt4 | gpt-4.1-mini-2025-04-14 | 3 | 6,483 | 44 | 0.0013 |
+| openai | gen_small_gpt4 | gpt-4.1-mini-2025-04-14 | 443 | 7,054,489 | 113,223 | 1.5189 |
 | openai | gen_small_gpt5 | gpt-5.4-mini | 1 | 83 | 16 | 0.0001 |
-| openai | gen_small_gpt5 | gpt-5.4-mini-2026-03-17 | 2 | 166 | 32 | 0.0001 |
-| openai | gen_small_gpt6 | gpt-6-luna | 5 | 6,643 | 94 | 0.0002 |
-| openai | gen_strong | gpt-6-sol | 2 | 166 | 32 | 0.0005 |
+| openai | gen_small_gpt5 | gpt-5.4-mini-2026-03-17 | 42 | 639,758 | 11,561 | 0.1169 |
+| openai | gen_small_gpt6 | gpt-6-luna | 1347 | 23,863,340 | 449,054 | 0.2790 |
+| openai | gen_strong | gpt-6-sol | 263 | 3,957,280 | 107,310 | 1.2775 |
 
 ## A.5 Glossary
 

@@ -646,3 +646,16 @@
 {"event": "step_done", "phase": 4, "run_id": "p4-20261130T1326-e0c9", "step": "dev_complete_6S", "ts": "2026-11-30T13:27:13Z"}
 {"batches": [], "event": "batch_submitted", "phase": 4, "step": "dev_b2_6S", "ts": "2026-11-30T13:27:15Z"}
 {"event": "step_done", "phase": 4, "run_id": "p4-20261130T1326-e0c9", "step": "dev_b2_6S", "ts": "2026-11-30T13:27:18Z"}
+{"event": "step_done", "phase": 4, "run_id": "p4-20261130T1543-e821", "step": "dev_b1_6L", "ts": "2026-11-30T15:44:12Z"}
+{"event": "step_done", "phase": 4, "run_id": "p4-20261130T1544-724e", "step": "dev_complete_6L", "ts": "2026-11-30T15:46:16Z"}
+{"batches": [], "event": "batch_submitted", "phase": 4, "step": "dev_b2_6L", "ts": "2026-11-30T15:46:43Z"}
+{"event": "step_done", "phase": 4, "run_id": "p4-20261130T1544-724e", "step": "dev_b2_6L", "ts": "2026-11-30T15:47:09Z"}
+{"error": "AttributeError: 'PosixPath' object has no attribute 'to_parquet'", "event": "step_failed", "phase": 4, "step": "collect", "trace": "Traceback (most recent call last):\n  File \"/sessions/rcw-01ghjfzhno2jnnnvtzaywj5t/mnt/CAS Final Project/src/runner.py\", line 175, in run_phase\n    result = step.run(ctx) if step.run else None\n  File \"/sessions/rcw-01ghjfzhno2jnnnvtzaywj5t/mnt/CAS Final Project/src/phases/phase04.py\", line 730, in step_collect\n    write_parquet(config.path(run[\"path\"]), df)\n  File \"/sessions/rcw-01ghjfzhno2jnnnvtzaywj5t/mnt/CAS Final Project/src/phases/phase04.py\", line 94, in write_parquet\n    df.to_parquet(buf, index=False)\nAttributeError: 'PosixPath' object has no attribute 'to_parquet'\n", "ts": "2026-11-30T15:48:31Z"}
+{"error": "AttributeError: 'PosixPath' object has no attribute 'to_parquet'", "event": "step_failed", "phase": 4, "step": "collect", "trace": "Traceback (most recent call last):\n  File \"/sessions/rcw-01ghjfzhno2jnnnvtzaywj5t/mnt/CAS Final Project/src/runner.py\", line 175, in run_phase\n    result = step.run(ctx) if step.run else None\n  File \"/sessions/rcw-01ghjfzhno2jnnnvtzaywj5t/mnt/CAS Final Project/src/phases/phase04.py\", line 730, in step_collect\n    write_parquet(config.path(run[\"path\"]), df)\n  File \"/sessions/rcw-01ghjfzhno2jnnnvtzaywj5t/mnt/CAS Final Project/src/phases/phase04.py\", line 94, in write_parquet\n    df.to_parquet(buf, index=False)\nAttributeError: 'PosixPath' object has no attribute 'to_parquet'\n", "ts": "2026-11-30T15:49:43Z"}
+{"ts": "2026-11-30T15:50:05Z", "phase": 4, "event": "repair", "reason": "step_collect passed the arguments of write_parquet in the wrong order (path, table); fixed to (table, path) in src/phases/phase04.py", "reset_steps": ["collect"]}
+{"event": "step_done", "phase": 4, "run_id": "p4-20261130T1550-6499", "step": "collect", "ts": "2026-11-30T15:51:56Z"}
+{"event": "step_done", "phase": 4, "run_id": "p4-20261130T1550-6499", "step": "pilot_report", "ts": "2026-11-30T15:51:56Z"}
+{"event": "step_done", "phase": 4, "run_id": "p4-20261130T1550-6499", "step": "summary", "ts": "2026-11-30T15:51:59Z"}
+{"event": "step_done", "phase": 4, "run_id": "p4-20261130T1552-5c20", "step": "tests", "ts": "2026-11-30T15:53:31Z"}
+{"event": "step_done", "phase": 4, "run_id": "p4-20261130T1553-6897", "step": "memoria", "ts": "2026-11-30T15:53:45Z"}
+{"event": "step_done", "phase": 4, "run_id": "p4-20261130T1553-6897", "step": "gate", "ts": "2026-11-30T15:53:48Z"}
