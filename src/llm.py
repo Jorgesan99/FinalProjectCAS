@@ -896,7 +896,9 @@ class LLMClient:
         """Cancel a stalled batch: still in progress `batch_stall_hours` after submission with either at
         least `batch_stall_finished_share` of its requests finished (its last requests have stalled) or none
         finished (it has not started). The cancelled batch keeps its completed requests, which are
-        collected; the requests without a result go to the step's next pass with the same request.
+        collected; the requests without a result go to the step's next pass with the same request
+        (`finished_at_cancel` records how many had finished, so that a step can tell a queue that never
+        started from one whose last requests stalled).
         Requests are never re-sent while the batch is running."""
         if ch.get("cancel_requested") or not hasattr(adapter, "batch_progress"):
             return False
@@ -910,6 +912,7 @@ class LLMClient:
             return False
         adapter.batch_cancel(ch["batch_id"])
         ch["cancel_requested"] = _now()
+        ch["finished_at_cancel"] = int(prog["finished"])
         ch["cancel_reason"] = (f"stalled: {prog['finished']}/{prog['total']} requests finished "
                                f"{prog['age_hours']:.1f} h after submission")
         return True

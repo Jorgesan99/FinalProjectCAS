@@ -937,3 +937,34 @@ This log records, day by day, the work done, progress made and key points. It is
 **Author action:** none.
 
 **Next:** collect the A-6L v2 batch (or cancel it at its stall limit and complete it through Flex), review the v2 replies, apply the stopping rule, and continue the loop (at most 3 iterations); then the routing check, the final version, the analysis plan, the memoria section 8 and the gate.
+
+### 2026-11-30 (Mon) — scheduled run, 22:09 CET
+
+**Status found at the start**
+- The previous run (20:09 CET) had finished and saved normally, so this run took the lock (`run_id` `20261130T210957Z-221bd3bf`); its heartbeat was refreshed at least every 10 minutes.
+- **Environment:** the VM had been restarted, so `/tmp` was empty and the environment of the earlier sessions was gone. With about 0.27 GB free in the VM home and 3.3 GB in `/tmp`, `bootstrap` rebuilt the virtual environment in the per-user directory under `/tmp` from the wheelhouse, as §2.9 describes (88 packages, 40 s; environment hash `dafe2271e8d7bd6f`, unchanged). The scratch directory and the git database follow the same rule.
+- Replay validation of the completed phases: Phase 0 19/19, Phase 1 12/12, Phase 2 14/14, Phase 3 9/9, Phase 4 9/9 and Phase 5 11/11 tests passed, manifests unchanged; gates 0–2 and 5 `pass`, gates 3 and 4 `degraded`; no test access recorded. The `docs/` copies of the plan documents matched the Project versions. After the code changes below, Phases 0 and 5 were validated again (19/19 and 11/11, manifests unchanged).
+
+**Phase 6 — Structured layer revision loop (in progress; waiting for one OpenAI batch)**
+- 25 of 122 steps are done. The A-6L generation batch with layer v2 (`it1_gen_b0`, 405 requests, submitted at 20:47 CET) had finished none of its requests at 22:18 CET, 1.5 hours after submission. `run 6` exited with code 20 (waiting for batches); the batch is never re-submitted, only polled.
+- Under the stall rule, the batch is cancelled once it has been in progress for 3 hours without any finished request (from 23:47 CET). Under decision D-006-01 (below), its 405 requests then go straight to the completion pass in Flex. The run at about 00:09 CET is the first that can do this, unless the batch finishes earlier; it then writes the v2 responses and submits the reviews.
+
+**Code changes (D-006-01)**
+- `_cancel_if_stalled` in `src/llm.py` records in the batch chunk how many requests had finished when the batch was cancelled (`finished_at_cancel`); `test_batch_chunking` (Phase 0) checks it.
+- `src/phases/phase06.py`: the generation batch pass `it{k}_gen_b1` submits nothing when every chunk of `it{k}_gen_b0` was cancelled before any request finished and the model supports Flex. Those requests go to the completion pass `it{k}_gen_complete` in Flex (each request at most once), and the last batch pass `it{k}_gen_b2` takes whatever is still missing.
+- The Phase 6 summary, the gate and `docs/decisions.md` list the decisions taken by the run; memoria section 8 lists them under the limitations.
+- Memoria section 2: a sentence on the completion pass after a batch that never started, rendered from the Phase 6 memoria step on (`rendered_by_phase` ≥ 6), so the stored Phase 5 rendering stays valid.
+- Plan document `action-plan.md` (§2.9, account limits) updated in the Project and in `docs/`.
+
+**Decisions taken by the run**
+- **D-006-01 (batch queue not processing):** the OpenAI batch queue for GPT-6 Luna has processed no request since the afternoon: the Phase 4 retry batch finished none of its 7 requests in 3 hours (cancelled at 16:29 CET), and `it1_gen_b0` had finished none of its 405 requests after 1.5 hours. Under the stall rule as written, the requests of a cancelled batch go to the next batch pass (`it1_gen_b1`), which would be expected to stall in the same way. Options: (a) when a generation batch is cancelled before any request finished, skip the next batch pass for a model with Flex support and send the same requests through the completion pass in Flex, with the last batch pass as the fallback; (c) keep the rule and submit a second batch of 405 requests, waiting up to 3 more hours before the completion pass. Chosen (a): the same requests (same cache keys, model and parameters) reach the model through Flex at the same price, so the comparison between layer versions is unaffected, while (c) would add about 3 hours to every revision iteration while the batch queue is not processing. The 3-hour stall limit is unchanged. Recorded in `results/logs/decisions.jsonl`.
+
+**Saved**
+- The memoria was rebuilt (Word and PDF); its content is unchanged (rendered Markdown `ba1f2472…`; section 8 is still shown as planned until the Phase 6 memoria step).
+- Git: this run's `git-sync` restores the database from `vcs/repo.bundle`, commits the code changes, the decision, the plan document and this log entry, pushes to `Jorgesan99/FinalProjectCAS` and writes the bundle back.
+
+**Spend so far:** OpenAI USD 6.83 of the USD 20 cap; Anthropic USD 36.57 this month (cap USD 150). Phase 6 so far: OpenAI USD 0.01, Anthropic USD 1.54. No model calls in this run (batch status checks only).
+
+**Author action:** none.
+
+**Next:** cancel the A-6L v2 batch at its stall limit (or collect it if it finishes), send its requests through the completion pass in Flex, review the v2 replies, apply the stopping rule and continue the loop (at most 3 iterations); then the routing check, the final version, the analysis plan, memoria section 8 and the gate.

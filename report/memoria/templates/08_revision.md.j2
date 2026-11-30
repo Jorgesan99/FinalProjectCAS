@@ -132,3 +132,6 @@ The gate also includes `test_memoria`. Phase 6 spend: OpenAI USD {{ summary.spen
 - With 200 dev-B emails the confidence interval of a paired difference is about ±6 percentage points, so the stopping rule tolerates small losses and cannot detect small gains; this is why it uses a one-sided bootstrap bound.
 - The attribution of errors to causes is a rule on model-made applicability labels and on the reviewer's evidence; a documentation gap is recognised only when the reviewer says so.
 - The loop revises the layer for GPT-6 Luna only; whether the revisions transfer to the other small models is measured on the test set.
+{% for d in summary.decisions | default([]) %}
+- Decision {{ d.id }} ({{ d.step }}): {{ d.reason }}
+{% endfor %}

@@ -272,6 +272,7 @@ def test_batch_chunking(toy_root, mock_openai):
         assert cl.batch_poll(ch) == "pending"
         assert bool(ad.cancelled) == expect and bool(ch[0].get("cancel_requested")) == expect
         if expect:
+            assert ch[0]["finished_at_cancel"] == finished
             assert cl.batch_poll(ch) == "ended" and ad.cancelled == ["b9"]
 
 

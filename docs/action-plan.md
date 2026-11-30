@@ -291,7 +291,7 @@ Each verdict carries its robustness label.
 - Phase 0 reads the rate-limit headers of the ping responses (requests and tokens per minute) and stores them in `models.yaml`.
 - Batches are submitted in chunks sized from those limits. If the provider rejects a batch for queue size, the chunk is halved and re-submitted (at most 4 halvings).
 - After 5 consecutive "resource unavailable" responses in Flex, the step switches to the Batch API.
-- A batch still in progress 3 hours after submission, with at least 95% of its requests finished or none finished, is cancelled; its completed requests are collected, and the requests without a result go to the step's next pass with the same request.
+- A batch still in progress 3 hours after submission, with at least 95% of its requests finished or none finished, is cancelled; its completed requests are collected, and the requests without a result go to the step's next pass with the same request. When none had finished, the model's batch queue is not processing, so for a model with Flex support the next pass is the completion pass in Flex, and a smaller batch takes whatever is still missing.
 - If a model requires organisation verification, the plan stops and notifies the author (§6).
 
 **Dashboard delivery:** a static HTML file that opens with a double click; no Python needed on Windows.

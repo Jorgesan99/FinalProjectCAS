@@ -888,9 +888,22 @@ def absorb_batch_refusals(k: int) -> None:
                 record_refusal(iid, {}, v.get("error", ""))
 
 
-def gen_batch(k: int, name: str, j: int) -> Step:
+def unstarted_cancel(step_state: dict | None) -> bool:
+    """True when every chunk of a batch pass was cancelled by the stall rule before any of its requests had
+    finished: the model's batch queue is not processing."""
+    chunks = (step_state or {}).get("chunks") or []
+    return bool(chunks) and all(c.get("cancel_requested") and c.get("finished_at_cancel") == 0 for c in chunks)
+
+
+def gen_batch(k: int, name: str, j: int, flex_after_unstarted: str | None = None) -> Step:
+    """A batch pass over the missing attempts. With `flex_after_unstarted`, the pass submits nothing when that
+    earlier batch pass was cancelled before any request finished and the model supports Flex: its requests
+    go to the completion pass in Flex, and the last batch pass takes whatever is still missing."""
     def build(ctx: Context, _attempt: int):
         if not has_version(k):
+            return []
+        if (flex_after_unstarted and p4.is_flex(model_key())
+                and unstarted_cancel(ctx.state["steps"].get(flex_after_unstarted))):
             return []
         absorb_batch_refusals(k)
         out, seen = [], set()
@@ -1444,7 +1457,8 @@ def step_summary(ctx: Context) -> dict:
                              "test_emails": plan["test_set"]["emails"]},
            "rule": RV()["accept"], "revision_config": {k2: RV()[k2] for k2 in ("cluster_min_emails", "top_clusters",
                                                                               "changes_max", "min_applicable_dev_a")},
-           "refusals": len(refusals()), "no_result": len(no_results()), "spend_usd": phase_spend()}
+           "refusals": len(refusals()), "no_result": len(no_results()), "spend_usd": phase_spend(),
+           "decisions": [d for d in read_jsonl(config.path("results", "logs", "decisions.jsonl")) if d.get("phase") == PHASE]}
     write_json(R("summary.json"), out)
     return {"final_version": out["final_version"], "iterations_run": out["iterations_run"]}
 
@@ -1515,6 +1529,7 @@ def step_gate(ctx: Context) -> dict:
     lines.append(f"routing adjustment: not needed (classification-caused share of dev-A errors "
                  f"{s['routing_check']['classification_share']:.3f} <= {s['routing_check']['threshold']})")
     lines.append(f"analysis plan: {s['analysis_plan']['tests']} confirmatory tests, test block {s['analysis_plan']['test_block']}")
+    lines += [f"{d['id']} (taken by the run, {d['step']}): {d['reason']}" for d in s.get("decisions", [])]
     record_decisions(PHASE, lines)
     used = [k for k in range(1, iterations() + 1) if active(k)]
     write_manifest(ctx, INPUTS + [f"prompts/{p}.md" for p in PROMPTS] + [f"prompts/{appl_prompt()}.md"]
@@ -1538,7 +1553,7 @@ def iteration_steps(k: int) -> list[Step]:
     out.append(Step(f"it{k}_version", run=step_version(k), min_seconds=30))
     out.append(gen_sync(k, f"it{k}_gen_flex", once=False))
     out.append(gen_batch(k, f"it{k}_gen_b0", 0))
-    out.append(gen_batch(k, f"it{k}_gen_b1", 1))
+    out.append(gen_batch(k, f"it{k}_gen_b1", 1, flex_after_unstarted=f"it{k}_gen_b0"))
     out.append(gen_sync(k, f"it{k}_gen_complete", once=True))
     out.append(gen_batch(k, f"it{k}_gen_b2", 1))
     out.append(Step(f"it{k}_responses", run=step_responses(k), min_seconds=60))
