@@ -133,12 +133,12 @@ def write_manifest(ctx: Context, inputs: list[str], outputs: list[str]) -> Path:
     return p
 
 
-SHARED_OUTPUTS = ("report/memoria/built/",)
+SHARED_OUTPUTS = ("report/memoria/built/", "knowledge/CHANGELOG.md")
 
 
 def _rewritten_later(phase: int, rel: str) -> bool:
-    """A shared output (the memoria) is rebuilt by every later phase and verified against the manifest
-    of the latest phase that wrote it."""
+    """A shared output (the memoria, and the layer changelog that the revision loop extends) is rewritten by a
+    later phase and verified against the manifest of the latest phase that wrote it."""
     if not rel.startswith(SHARED_OUTPUTS):
         return False
     for later in range(phase + 1, 11):

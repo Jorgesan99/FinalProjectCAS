@@ -1,0 +1,72 @@
+{
+  "layer": {
+    "ok": true,
+    "parsed": {
+      "issues": [
+        {
+          "confidence": "medium",
+          "description": "GL-06 says Support itself reports a suspected security incident and never asks the customer to report it. GL-URG-02 tells the customer to report any critical outage or security incident through the web portal.",
+          "item_ids": [
+            "GL-06",
+            "GL-URG-02"
+          ],
+          "type": "contradiction"
+        },
+        {
+          "confidence": "low",
+          "description": "GL-07 forbids telling the customer to send their details to another team themselves. GL-DEPT-03 says to give the contact and tell the customer what they may send.",
+          "item_ids": [
+            "GL-07",
+            "GL-DEPT-03"
+          ],
+          "type": "contradiction"
+        },
+        {
+          "confidence": "medium",
+          "description": "Both entries cover an unrecognised charge. Both say to escalate it to the security team, tell the customer it is under review, and not reverse it.",
+          "item_ids": [
+            "QA-BILL-02",
+            "QA-SECINC-01"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "medium",
+          "description": "Both cover a security problem that persists after the customer's patches, resets and firewall updates. Both say to report to the security team and not repeat those steps.",
+          "item_ids": [
+            "QA-SECTHR-02",
+            "QA-PRIV-04"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "medium",
+          "description": "Both give the same answer on third-party integration. Point to the guides at docs.quillmere.example, promise no compatibility otherwise, and log a feature request.",
+          "item_ids": [
+            "QA-PROD-01",
+            "QA-INTEG-01"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "medium",
+          "description": "Both cover an underperforming campaign. Both say to give no strategy advice, rule out a technical cause, and refer to Sales and Pre-Sales.",
+          "item_ids": [
+            "QA-MKTG-01",
+            "QA-SUPP-04"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "low",
+          "description": "Both treat campaign platform or dashboard failures after an update as a fault. Both say to check the status page and then diagnose or escalate.",
+          "item_ids": [
+            "QA-FDBK-02",
+            "QA-MKTG-02"
+          ],
+          "type": "duplicate"
+        }
+      ]
+    }
+  }
+}

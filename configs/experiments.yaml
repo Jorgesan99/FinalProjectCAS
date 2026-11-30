@@ -178,3 +178,24 @@ review:
   budget_assumptions:
     reviser_per_iteration_usd: 1.0    # reviser and traceability calls per layer iteration (Phase 6)
     drafting_usd: 5.0                 # findings, report and presentation drafts (Phases 8-10)
+
+revision:
+  config: A-6L                        # the loop revises the layer for GPT-6 Luna with the architecture
+  reference_config: F-6L              # the whole layer at v1, analysed with A-6L in the first iteration
+  cluster_min_emails: 3               # a cluster needs at least this many dev-A emails
+  top_clusters: 10                    # clusters given to the reviser, each with up to 3 examples
+  examples_per_cluster: 3
+  example_chars: {email: 1200, response: 1500, corrected: 1500}
+  changes_max: 15
+  min_applicable_dev_a: 3             # a new or changed item applies to at least this many dev-A emails
+  reviser_cap: 12000                  # output cap of the reviser call
+  reviser_attempts: 2                 # the change list + one regeneration with the rejection reasons
+  review_chunk: 500
+  accept:                             # stopping rule on the primary endpoint (natural dev emails)
+    primary_gain_pp: 0.03             # dev-A gain of the primary endpoint, or
+    overall_gain: 0.10                # dev-A gain of mean overall
+    devb_primary_lb: -0.03            # one-sided bootstrap lower bound of the dev-B change, primary endpoint
+    devb_overall_lb: -0.05            # same for mean overall
+    one_sided_level: 0.90
+    bootstrap: 10000
+  routing_adjustment_share: 0.40      # classification-caused share of dev-A errors that triggers re-tuning

@@ -5,7 +5,7 @@ import importlib
 
 IMPLEMENTED = {0: "src.phases.phase00", 1: "src.phases.phase01", 2: "src.phases.phase02", 3: "src.phases.phase03",
                4: "src.phases.phase04",
-               5: "src.phases.phase05"}
+               5: "src.phases.phase05", 6: "src.phases.phase06"}
 
 
 def get_steps(phase: int):

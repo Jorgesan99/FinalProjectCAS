@@ -126,6 +126,20 @@ The applicability labeller (`src/knowledge/applicability.py`, prompt `{{ summary
 The first labelling prompt missed a reliability target, so the utility model wrote general decision rules from the disagreeing cases (`applicability_refine_v1`), which form `applicability_v2`; the version with the better reliability is used.
 {% endif %}
 
+{% if rendered_by_phase >= 6 and revision %}
+## Layer versions
+
+The revision loop of Phase 6 (section 8) changes only the structured layer; the technical document, its fact catalogue and the company profile stay frozen. Item identifiers are stable: a changed item keeps its identifier, a new item gets the next number of its section, and a removed item is marked `deprecated`. Every version passes the layer tests of this section (schema, counts, token budget, values of the catalogue, traceability, consistency).
+
+| Version | Active items | Question-and-answer entries | Guidelines | Forms | Tokens (budget {{ revision.budget.total | num }}) | Status |
+|---|---|---|---|---|---|---|
+{% for v in revision.versions %}
+| {{ v.version }} | {{ v["items"].values() | sum }} | {{ v["items"].qa | default(0) }} | {{ v["items"].guideline | default(0) }} | {{ v["items"].form | default(0) }} | {{ v.tokens | num }} ({{ (v.tokens / revision.budget.total) | pct }}) | {% if v.version == "v1" %}Phase 2{% elif v.version == revision.final_version %}final{% else %}{% for it in revision.iterations if it.version == v.version %}{{ "accepted" if it.decision.accepted else "rejected" }}{% endfor %}{% endif %} |
+{% endfor %}
+
+The final layer version is {{ revision.final_version }} (`knowledge/final.json`); `knowledge/CHANGELOG.md` lists every change with the error clusters it addresses.
+
+{% endif %}
 ## Validation
 
 {% if tests %}

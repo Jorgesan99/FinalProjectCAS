@@ -16,29 +16,30 @@ Each phase lists: **Objective · Entry requirements · Steps · Considerations �
 
 **Steps (iteration k = 1…K, with K from the budget decision, at most 3)**
 1. **Error analysis on dev-A** (A-6L at v_k; F-6L at v1 in the first iteration):
-   - cluster errors first by error category × situation, then by tag and query type; a cluster needs at least 3 dev-A examples;
-   - attribute each error to a cause, using the applicability labels:
-     - **classification:** an applicable item (by gold tag or situation) was not routed (A only);
-     - **layer:** no applicable item, or an ambiguous one;
-     - **generation:** an applicable item was in the prompt but not followed;
-     - **document:** the needed fact is not in the technical document. It is recorded as a document gap; the layer may only tell the model to escalate or to say that the team will confirm.
-2. **Reviser agent** (utility model):
-   - **input:** layer v_k, the technical document, the remaining token budget per section, and the top error clusters, each with ≤ 3 dev-A examples (email, response, review, corrected response);
-   - **output:** a structured change list (add / modify / deprecate an item), each change linked to an error cluster, with a justification;
-   - **constraints:** ≤ 15 changes per iteration; within the token budget (Phase 2, step 5); every new or changed item applies to ≥ 3 dev-A emails according to the applicability labeller; no item specific to one email; no new facts (every fact comes from the technical document).
-3. **Apply** changes programmatically (atomic per change) → `response_layer_v{k+1}.json/.md`; append them to `CHANGELOG.md`; run every Phase 2 layer test, including traceability and budget.
-4. **Applicability labels** for the new and changed items on all dev emails (unchanged items keep their labels).
-5. **Generation and review** of A-6L on all dev emails with v{k+1} (Phase 4 pipeline, Phase 5 reviewer and checks).
-6. **Stopping rule** (on the primary endpoint of `endpoint_decision.json`):
+   - every error that the reviewer logged for a dev-A reply (natural and stress) is one error unit, with its category, severity, evidence and the email's situations, gold tags and query types;
+   - cluster the units first by error category × situation (the email's first situation in the order aggressive tone, other department, urgent, or `none`), then by tag; a cluster needs at least 3 distinct dev-A emails; a tag sub-cluster that qualifies is kept, and a category × situation cluster is kept on its own when none of its tag sub-clusters qualifies; clusters are ranked by the summed severity weight of their emails (critical 3, major 2, minor 1) and the top 10 go to the reviser;
+   - attribute each unit to one cause, using the applicability labels of the layer version the configuration received (global guidelines and forms are in every prompt and do not decide the attribution), in this order:
+     - **document:** the reviewer's evidence states that the documentation lacks the needed information. It is recorded as a document gap; the layer may only tell the model to escalate or to say that the team will confirm;
+     - **classification:** an applicable topic or situation item was not routed (A only);
+     - **generation:** every applicable topic or situation item was in the prompt but the reply still has the error;
+     - **layer:** no topic or situation item applies.
+2. **Reviser agent** (utility model, prompt `reviser_v1`, Message Batches):
+   - **input:** layer v_k, the technical document, the tokens used and left per section, and the top error clusters, each with ≤ 3 dev-A examples (email, response, review findings, corrected response);
+   - **output:** a structured change list (add / modify / deprecate an item), each change linked to error clusters, with a justification, and the clusters it considers document gaps;
+   - **constraints:** ≤ 15 changes per iteration; within the token budget (Phase 2, step 5; revisions may use the whole budget); every new or changed item applies to ≥ 3 dev-A emails according to the applicability labeller; no item specific to one email; no new facts (every fact comes from the technical document).
+3. **Apply** changes programmatically, one at a time and atomically: a change is rejected with its reason when it breaks a rule (known action, section and item; one change per item; section count limits; section and total token budget; every typed value written as in the fact catalogue; sources that exist; no 8-word sequence shared with a dev email or with the reviewer's rubric). The new and changed items then pass the traceability check (`layer_trace_v1`) and the whole candidate layer the consistency review (`layer_consistency_v1`); a change with an unsupported claim or in a high-confidence contradiction or duplicate is dropped. A dropped change that leaves its section outside a count or token limit drops the last accepted change of that section too. The surviving version is written as `response_layer_v{k+1}.json/.md` and `layer_index_v{k+1}.json`; every change is listed in `CHANGELOG.md` with its clusters.
+4. **Applicability labels** for the new and changed items on every dev email whose sections hold them (the Phase 2 labelling prompt with these items as candidates); a new or changed item that applies to fewer than 3 dev-A emails is dropped. Unchanged items keep their labels; `has_applicable_qa` of the new version is true when an applicable question-and-answer entry exists.
+5. **Generation and review** of A-6L on all dev emails with v{k+1} (Phase 4 pipeline with the same base prompt, document, routing and schema; a request whose prompt equals that of an earlier version is served from the cache), then the Phase 5 reviewer, corrected responses and deterministic checks.
+6. **Stopping rule** (on the primary endpoint of `endpoint_decision.json`, natural dev emails; a system error counts as not acceptable; mean `overall` is compared on the emails with a valid reply in both versions):
    - **accept** v{k+1} if:
      - on dev-A, the primary endpoint improves by ≥ 3 pp **or** mean `overall` improves by ≥ 0.10; **and**
-     - on dev-B, the one-sided 90% bootstrap lower bound of the change is above −3 pp for the primary endpoint and above −0.05 for mean `overall`; **and**
-     - the dev-B unsupported-claim rate does not increase;
+     - on dev-B, the one-sided 90% bootstrap lower bound of the change (10,000 resamples paired by email) is above −3 pp for the primary endpoint and above −0.05 for mean `overall`; **and**
+     - the dev-B unsupported-claim rate (share of valid replies with at least one unsupported claim) does not increase;
    - **stop** at the first rejected version or after K iterations;
    - **final version** = the accepted version with the best dev-B primary endpoint (ties → the shorter layer);
    - if no version is accepted, the final version is v1, H3 is reported as not testable (no revision met the stopping rule), and Phase 7 runs each A configuration once with v1.
-7. **Routing adjustment** (its own version step): if classification-caused errors exceed 40% of the errors after the last accepted version, the thresholds are re-tuned on dev-A and the result is evaluated as version `v{k}r` with the same stopping rule and the layer unchanged. At most once.
-8. **Evolution data:** the reviewer never sees the layer and always judges against the same document, so the scores of all versions are directly comparable. `evolution_dev.parquet` collects them per version, with the deterministic checks and JIS.
+7. **Routing adjustment** (its own version step): if classification-caused errors exceed 40% of the dev-A errors of A-6L at the final version (attribution of step 1), the thresholds are re-tuned on dev-A and the result is evaluated as version `v{k}r` with the same stopping rule and the layer unchanged. At most once.
+8. **Evolution data:** the reviewer never sees the layer and always judges against the same document, so the scores of all versions are directly comparable. `evolution_dev.parquet` collects them per version, with the deterministic checks and JIS; `report/figures/phase06_evolution.png` plots the primary endpoint and the acceptable rate per version.
 9. **Final files:** `knowledge/final.json` (final layer version and hash, routing version, reference to `frozen.json`).
 10. **Pre-registration:** `configs/analysis_plan.yaml`, written before any test access, contains:
     - the configurations and layer versions to run on test, the test block and expansion items (from `budget_decision.json`), and the expected precision;
@@ -46,14 +47,14 @@ Each phase lists: **Objective · Entry requirements · Steps · Considerations �
     - the confirmatory family of §2.5 (10 tests, or 9 without H3), with tests, α = 0.05 and Holm correction;
     - the H1 verdict rule, the gap-closure ratio, the overall verdict rule and the robustness label;
     - the GEE specification for H5 and H7;
-    - the definitions of query types, situations and covered emails;
+    - the definitions of query types (an email's query type: procedure_policy if any gold tag is procedure_policy, else technical if any is technical, else general_info), situations and covered emails;
     - the value-class rules, the cost-model parameters and the automatic-sending rule of Phase 8;
     - the reviewer model and its status (pass or degraded).
 11. **Memoria:** section 8 (error attribution and the reviser agent; each iteration's changes, summarised from the changelog; document gaps; dev-A and dev-B metrics per version with the evolution chart; the stopping decision; the pre-registered analysis). Update section 4 (layer versions, final item counts, budget use).
 
 **Considerations**
 - Revisions use dev-A only; dev-B is an internal hold-out that detects overfitting before the test. With 200 dev-B emails the CI of a difference is about ±6 pp, which is why the rule uses a bootstrap bound.
-- The reviser learns from the reviewer's feedback, while the rubric stays general and independent of the layer, and the deterministic checks give a judge-independent signal on every version.
+- The reviser learns from the reviewer's feedback, while the rubric stays general and independent of the layer (no layer item shares an 8-word sequence with it), and the deterministic checks give a judge-independent signal on every version.
 - The loop runs on GPT-6 Luna only. The other small models receive v1 and the final version on the test set, which also tests whether the revisions transfer to other models.
 
 **Success criteria:** at least one evaluated revision; a frozen final version (possibly v1); a changelog linking every change to its errors; the analysis plan written.
@@ -62,26 +63,30 @@ Each phase lists: **Objective · Entry requirements · Steps · Considerations �
 
 | Output | Used by |
 |---|---|
-| `knowledge/response_layer_vN.json/.md` (all versions), `knowledge/final.json`, `knowledge/applicability_dev_vN.parquet` | Phase 7 |
+| `knowledge/response_layer_vN.json/.md`, `knowledge/layer_index_vN.json` (all versions), `knowledge/final.json`, `knowledge/applicability_dev_vN.parquet` | Phase 7 |
 | `knowledge/CHANGELOG.md` | Phase 10 |
-| `results/phase06/iteration_k/` (error analysis, attribution, document gaps, change list, dev metrics) | Phases 8, 10 |
-| `results/phase06/evolution_dev.parquet` | Phase 7 (loaded into the database) |
+| `results/phase06/iteration_k/` (errors, attribution, clusters and document gaps; change lists; decision; dev metrics) | Phases 8, 10 |
+| `results/phase06/dev/A-6L/vN/` (responses, reviews, rule checks, JIS of every evaluated version) | Phases 7, 8 |
+| `results/phase06/evolution_dev.parquet`, `report/figures/phase06_evolution.png` | Phase 7 (loaded into the database), Phase 9 |
 | Updated thresholds (if changed) | Phase 7 |
 | `configs/analysis_plan.yaml` | Phase 7 |
 | `results/gates/phase06.json` = pass | Phase 7 |
 
 **Validation tests and exit gate**
-- `test_layer_versions_valid`: every version passes the Phase 2 layer tests, including the token budget.
-- `test_no_new_facts`: 0 unsupported facts in every version.
+- `test_layer_versions_valid`: every version passes the Phase 2 layer tests, including the token budget; identifiers are stable; the index, the rendered Markdown and the applicability labels agree with the version.
+- `test_no_new_facts`: 0 unsupported facts in every version; every new or changed item has a stored traceability result.
 - `test_document_frozen`: document and catalogue hashes equal `frozen.json`.
 - `test_changelog_matches_diff`.
-- `test_change_traceability`: every change links to a dev-A error cluster.
-- `test_generality`: each new or changed item applies to ≥ 3 dev-A emails; no item shares an 8-word sequence with any dev email.
-- `test_stopping_rule`: the final version follows the rule recomputed from the stored metrics.
-- `test_preregistration`: `analysis_plan.yaml` exists, contains every element of step 10, and precedes any test access (the access log is empty).
+- `test_change_traceability`: the error units and clusters recompute from the stored reviews; every change links to a dev-A error cluster.
+- `test_generality`: each new or changed item applies to ≥ 3 dev-A emails; no item shares an 8-word sequence with any dev email or with the reviewer's rubric.
+- `test_version_runs`: the responses and reviews of every evaluated version follow from the response cache and the frozen pipeline.
+- `test_stopping_rule`: every decision and the final version follow the rule recomputed from the stored reviews.
+- `test_routing_check`: the classification-caused share recomputes from the stored reviews and stays at or below the trigger.
+- `test_preregistration`: `analysis_plan.yaml` exists, contains every element of step 10, equals the plan recomputed from its inputs, and precedes any test access (the access log is empty).
+- `test_test_lock`, `test_memoria`.
 - Gate = all pass.
 
-**Auto-fix:** rejected changes are dropped individually; a version that fails the layer tests is regenerated once with the failing test's message, otherwise the iteration counts as rejected.
+**Auto-fix:** rejected changes are dropped individually; when no change of a list survives, the reviser is asked once more with the rejection reasons, otherwise the iteration counts as rejected.
 
 ---
 

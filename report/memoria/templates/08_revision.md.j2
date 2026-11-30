@@ -1,0 +1,134 @@
+# 8. Layer revision loop
+
+## Objective
+
+The structured response layer is the only artifact that the revision loop changes. Starting from layer v1, each iteration learns from the errors that the automated reviewer found in the replies of GPT-6 Luna with the architecture (A-6L) on dev-A, writes a new layer version, measures it on every development email, and keeps it only if a pre-written stopping rule accepts it. The technical document never changes, the reviewer never sees the layer, and the test set is never read. The phase ends with the pre-registered analysis plan of the final evaluation.
+
+## Method
+
+### Error analysis and attribution
+
+Every error that the reviewer logged for a dev-A reply is one error unit, with its category, severity and evidence, and the email's situations, gold tags and query types. In the first iteration the units come from A-6L and F-6L (whole layer) at v1; later iterations use A-6L at the current version. Each unit is attributed to one cause with the applicability labels of the layer version the configuration received:
+
+- **document:** the reviewer's evidence states that the documentation lacks the information (a document gap; the layer may only tell the assistant to escalate or say that the team will confirm);
+- **classification:** an applicable topic or situation item was not routed to the prompt (A only);
+- **generation:** every applicable topic or situation item was in the prompt, and the reply still has the error;
+- **layer:** no topic or situation item applies to the email.
+
+The global guidelines and the forms are in every prompt and do not decide the attribution. Errors are clustered first by error category × situation (the email's first situation in the order aggressive tone, other department, urgent, or none), then by tag; a cluster needs at least {{ summary.revision_config.cluster_min_emails }} distinct dev-A emails, and a category × situation cluster is kept on its own only when none of its tag sub-clusters qualifies. Clusters are ranked by the summed severity weight of their emails (critical 3, major 2, minor 1); the top {{ summary.revision_config.top_clusters }} go to the reviser.
+
+### Reviser agent
+
+The reviser (`reviser_v1`, the utility model {{ models.resolved.utility.model }} in Message Batches) receives the technical document, the current layer with its item identifiers, the tokens used and left in each section, and the top clusters, each with up to three dev-A examples: the email, the reply, the reviewer's findings and the reviewer's corrected reply. It returns at most {{ summary.revision_config.changes_max }} changes (add, modify or deprecate an item), each linked to the clusters it addresses and justified, and the clusters it considers document gaps.
+
+### Validation of the changes
+
+The changes are applied one at a time, and each one is atomic: a change that breaks a rule is rejected with its reason and the layer stays as it was. The rules are:
+
+- a known action, section and item, consistent with the section (question-and-answer entries only in topic sections), one change per item;
+- the count limits of the sections ({{ experiments.knowledge.layer.qa_per_tag[0] }}–{{ experiments.knowledge.layer.qa_per_tag[1] }} question-and-answer entries per topic, at least {{ experiments.knowledge.layer.situation_guidelines_min }} guidelines per situation, {{ experiments.knowledge.layer.global_guidelines[0] }} global guidelines and {{ experiments.knowledge.layer.forms[0] }} forms) and the token budget (each section within its limit, the whole layer within {{ summary.budget.total | num }} tokens; v1 used at most {{ summary.budget.v1_share | pct(0) }}, which left room for the revisions);
+- every typed value written exactly as in the fact catalogue, and every source a section of the document;
+- no 8-word sequence shared with a development email (no item specific to one email) or with the reviewer's rubric (the rubric stays independent of the layer);
+- the traceability check of Phase 2 (`layer_trace_v1`) on every new or changed item: no unsupported factual claim;
+- the consistency review (`layer_consistency_v1`) of the whole candidate layer: no high-confidence contradiction or duplicate involving a changed item;
+- generality: the applicability labeller (the Phase 2 prompt, on every development email whose sections hold the item) finds each new or changed item applicable to at least {{ summary.revision_config.min_applicable_dev_a }} dev-A emails.
+
+When no change survives, the reviser is asked once more with the rejection reasons; if again no change survives, the iteration counts as rejected. Unchanged items keep their applicability labels; new and changed items get the labels of this iteration.
+
+### Evaluation of a version and stopping rule
+
+A-6L answers every development email (natural and stress) with the new version through the Phase 4 pipeline: the same base prompt, document, routing (the Phase 3 router) and output schema; a request whose prompt is identical to the previous version's is served from the response cache. The Phase 5 reviewer, rubric and deterministic checks score every reply, and every non-acceptable reply gets a corrected response. The reviewer judges every version against the same frozen document without seeing the layer, so the scores of all versions are directly comparable.
+
+The **stopping rule** works on the primary endpoint (`{{ summary.primary }}`) of the natural development emails; a system error counts as not acceptable. Version v_k+1 is **accepted** when:
+
+- on dev-A, the primary endpoint improves by at least {{ (summary.rule.primary_gain_pp * 100) | round(1) }} percentage points, or mean `overall` by at least {{ summary.rule.overall_gain }} (on the emails with a valid reply in both versions); and
+- on dev-B, the one-sided {{ summary.rule.one_sided_level | pct(0) }} lower bound of the paired bootstrap ({{ summary.rule.bootstrap | num }} resamples by email) of the change is above {{ (summary.rule.devb_primary_lb * 100) | round(1) }} percentage points for the primary endpoint and above {{ summary.rule.devb_overall_lb }} for mean `overall`; and
+- the dev-B share of replies with an unsupported claim does not increase.
+
+The loop stops at the first rejected version or after {{ summary.iterations_max }} iterations (the budget decision). The **final version** is the accepted version with the best dev-B primary endpoint (ties: the shorter layer); if no version is accepted, the final version is v1, H3 is not testable, and the final evaluation runs each architecture configuration once with v1.
+
+## Iterations
+
+{{ summary.iterations_run }} of at most {{ summary.iterations_max }} iterations ran. Stop: {{ summary.stop_reason }}.
+
+{% for it in summary.iterations if it.active %}
+### Iteration {{ it.iteration }} ({{ it.base }}{% if it.version %} → {{ it.version }}{% endif %})
+
+**Errors.** {{ it.units | num }} error units on dev-A ({% for c, n in it.categories.items() %}{{ c }} {{ n }}{% if not loop.last %}, {% endif %}{% endfor %}), {{ it.clusters }} clusters. Attribution: {% for c, s in it.attribution.shares.items() %}{{ c }} {{ s | pct }}{% if not loop.last %}, {% endif %}{% endfor %}; {{ it.document_gap_errors }} errors point to a document gap.
+
+| Cluster | Error category, situation and topic | Emails | Errors | Weight | Causes |
+|---|---|---|---|---|---|
+{% for c in it.top %}
+| {{ c.cluster_id }} | {{ c.title }} | {{ c.n_emails }} | {{ c.n_errors }} | {{ c.weight }} | {% for x, n in c.causes.items() %}{{ x }} {{ n }}{% if not loop.last %}, {% endif %}{% endfor %} |
+{% endfor %}
+
+**Change lists.** {% for a in it.attempts %}Reviser attempt {{ a.attempt + 1 }}: {{ a.proposed }} changes proposed, {{ a.accepted }} kept and {{ a.rejected }} rejected{% if a.rejection_reasons %} ({% for r, n in a.rejection_reasons.items() %}{{ r }}: {{ n }}{% if not loop.last %}; {% endif %}{% endfor %}){% endif %}; {{ a.document_gaps }} clusters reported as document gaps.{% if not loop.last %} {% endif %}{% endfor %}
+
+
+{% if it.version %}
+| Change | Item | Section | Clusters | dev-A emails where it applies | Justification |
+|---|---|---|---|---|---|
+{% for c in it.changes %}
+| {{ c.action }} | `{{ c.item_id }}` | {{ c.section }} | {{ c.clusters | join(", ") }} | {{ c.applicable_dev_a if c.applicable_dev_a is not none else "—" }} | {{ c.justification | replace("|", "/") }} |
+{% endfor %}
+
+{{ it.version }} has {{ it.tokens | num }} tokens ({{ it.diff.added | length }} items added, {{ it.diff.modified | length }} modified, {{ it.diff.deprecated | length }} deprecated).
+
+**Stopping rule.** dev-A {{ summary.primary }}: {{ it.decision.dev_a.primary_cur | pct }} → {{ it.decision.dev_a.primary_new | pct }} (gain {{ (it.decision.dev_a.primary_gain * 100) | round(1) }} pp); mean overall gain {{ "%+.2f" | format(it.decision.dev_a.overall_gain) }}. dev-B {{ summary.primary }}: {{ it.decision.dev_b.primary_cur | pct }} → {{ it.decision.dev_b.primary_new | pct }}, lower bound of the change {{ (it.decision.dev_b.primary_lb * 100) | round(1) }} pp; mean overall change {{ "%+.2f" | format(it.decision.dev_b.overall_change) }}, lower bound {{ "%+.2f" | format(it.decision.dev_b.overall_lb) }}. Unsupported-claim rate on dev-B: {{ it.decision.unsupported.cur | pct }} → {{ it.decision.unsupported.new | pct }}. **{{ it.version }} is {{ "accepted" if it.decision.accepted else "rejected" }}.**
+{% else %}
+No change survived the validation, so the iteration counts as rejected.
+{% endif %}
+
+{% endfor %}
+## Evolution of the development metrics
+
+![Primary endpoint and acceptable rate of A-6L per layer version on dev-A and dev-B](report/figures/phase06_evolution.png)
+
+| Version | Tokens | dev-A {{ summary.primary }} | dev-A acceptable | dev-A overall | dev-B {{ summary.primary }} | dev-B acceptable | dev-B overall | dev-B JIS | Stress acceptable |
+|---|---|---|---|---|---|---|---|---|---|
+{% for v in summary.versions %}
+| {{ v.version }}{% if v.version == summary.final_version %} (final){% endif %} | {{ v.tokens | num }} | {{ v.metrics.dev_a[summary.primary] | pct }} | {{ v.metrics.dev_a.acceptable | pct }} | {{ "%.2f" | format(v.metrics.dev_a.overall) }} | {{ v.metrics.dev_b[summary.primary] | pct }} | {{ v.metrics.dev_b.acceptable | pct }} | {{ "%.2f" | format(v.metrics.dev_b.overall) }} | {{ v.metrics.dev_b.jis | pct }} | {{ v.metrics.stress.acceptable | pct }} |
+{% endfor %}
+
+The stress emails (aggressive rewrites) are reported separately and play no part in the stopping rule.
+
+## Routing adjustment
+
+Routing is re-tuned only when classification-caused errors exceed {{ summary.routing_check.threshold | pct(0) }} of the dev-A errors of the final version. They are {{ summary.routing_check.classification_share | pct }} ({{ summary.routing_check.attribution.total.classification }} of {{ summary.routing_check.attribution.n }} errors), so the Phase 3 routers are kept.
+
+## Final version and pre-registration
+
+The final layer version is **{{ summary.final_version }}**{% if summary.h3_testable %}; H3 compares it with v1 on the test set{% else %}; H3 is not testable{% endif %}. `knowledge/final.json` records its hash, the routing and the frozen technical document, and `knowledge/CHANGELOG.md` lists every change with its clusters.
+
+The analysis plan (`configs/analysis_plan.yaml`) was written before any access to the test set. It fixes:
+
+- the test block {{ plan.test_set.block }} ({{ plan.test_set.emails }} emails and {{ plan.test_set.stress_emails }} stress emails) and the configurations with their layer versions: {% for c in plan.configurations %}{{ c.config }} ({{ c.layer_versions | join(", ") }}){% if not loop.last %}, {% endif %}{% endfor %};
+- the primary endpoint `{{ plan.endpoints.primary }}` with a non-inferiority margin of {{ (plan.endpoints.margin * 100) | round(0) | int }} percentage points, and the secondary endpoints {{ plan.endpoints.secondary | join(", ") }};
+- the confirmatory family of {{ plan.confirmatory_family.n_tests }} tests (α = {{ plan.confirmatory_family.alpha }}, {{ plan.confirmatory_family.correction }} correction):
+
+| Test | Contrast | Method |
+|---|---|---|
+{% for t in plan.confirmatory_family.tests %}
+| {{ t.id }} | {{ t.contrast }} | {{ t.test }}; {{ t.method }}, {{ t.sided }} |
+{% endfor %}
+
+- the H1 verdict rule with the model-power-gap condition, the gap-closure ratio, the overall verdict rule and the robustness label; the GEE specifications for H5 and H7; the definitions of query types, situations and covered emails; the value classes, the cost model and the automatic-sending rule of the analysis; the reviewer ({{ plan.reviewer.model }}, `{{ plan.reviewer.rubric }}`, status {{ plan.reviewer.status }}).
+
+## Validation
+
+{% if tests %}
+| Test | Outcome |
+|---|---|
+{% for name, t in tests.tests.items() %}
+| `{{ name }}` | {{ t.outcome }} |
+{% endfor %}
+{% endif %}
+
+The gate also includes `test_memoria`. Phase 6 spend: OpenAI USD {{ summary.spend_usd.openai | usd(2) }}, Anthropic USD {{ summary.spend_usd.anthropic | usd(2) }}.
+
+## Limitations
+
+- The reviser learns from the same reviewer that scores the versions. The rubric is general and independent of the layer, the deterministic checks give a judge-independent signal for every version, and dev-B, never used by the reviser, guards against overfitting to dev-A.
+- With 200 dev-B emails the confidence interval of a paired difference is about ±6 percentage points, so the stopping rule tolerates small losses and cannot detect small gains; this is why it uses a one-sided bootstrap bound.
+- The attribution of errors to causes is a rule on model-made applicability labels and on the reviewer's evidence; a documentation gap is recognised only when the reviewer says so.
+- The loop revises the layer for GPT-6 Luna only; whether the revisions transfer to the other small models is measured on the test set.

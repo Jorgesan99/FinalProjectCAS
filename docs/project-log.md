@@ -904,3 +904,36 @@ This log records, day by day, the work done, progress made and key points. It is
 **Author action:** none. The author was notified that Phase 5 is complete.
 
 **Next:** Phase 6 — layer revision loop on dev-A with GPT-6 Luna (error attribution, reviser agent, at most 3 iterations, stopping rule on `defect_free`) and the pre-registered analysis plan, implemented and run by the next run.
+
+### 2026-11-30 (Mon) — scheduled run, 20:09 CET
+
+**Status found at the start**
+- The previous run (17:10 CET) had finished and saved normally, so this run took the lock (`run_id` `20261130T190928Z-3eb71912`); its heartbeat was refreshed at least every 10 minutes.
+- **Environment:** the VM still has too little free space for a new virtual environment (about 0.28 GB free in the home and 0.33 GB in `/tmp`). The environment built by an earlier session in `/tmp` is still present and ready, with the same environment hash (`dafe2271e8d7bd6f`), so this run used it read-only through the `CAS_VENV` override, with the scratch directory and the git database in the VM home (`CAS_SCRATCH`, `CAS_GIT_DIR`).
+- Replay validation of the completed phases: Phase 0 19/19, Phase 1 12/12, Phase 2 14/14, Phase 3 9/9, Phase 4 9/9 and Phase 5 11/11 tests passed, manifests unchanged; gates 0–2 and 5 `pass`, gates 3 and 4 `degraded`; no test access recorded. The `docs/` copies of the plan documents matched the Project versions. After the code changes below, Phases 0, 2 and 5 were validated again (19/19, 14/14, 11/11, manifests unchanged).
+
+**Phase 6 — Structured layer revision loop (started; waiting for one OpenAI batch)**
+- **Code:** `src/knowledge/revision.py` (error units, attribution, clusters, change application and validation, version diff, stopping rule with the paired bootstrap, final-version rule), `src/phases/phase06.py` (122 resumable steps: per iteration the error analysis, the reviser with one regeneration attempt, the change checks, generation, reviews and the stopping rule; then the routing check, the evolution data, `knowledge/final.json`, the changelog, `configs/analysis_plan.yaml`, the summary, tests, memoria and gate), the prompt `reviser_v1`, 12 validation tests in `tests/phase06/`, the memoria template of section 8 (`08_revision.md.j2`), a "Layer versions" part of section 4 (rendered from the Phase 6 memoria step on), and a `revision` block in `configs/experiments.yaml`. The phase is registered in `src/phases/__init__.py`.
+- **Shared change:** `knowledge/CHANGELOG.md` joins the memoria as a shared output in `src/phases/common.py` (a file that a later phase rewrites is verified against the manifest of the latest phase that wrote it), because the revision loop extends the changelog that Phase 2 started. It is written in the `final` step, just before the Phase 6 gate.
+- **Performance fix:** `RV()` and `LC()` in `phase06.py` read `experiments.yaml` once per process, and the A-6L routing is read once; building the 439 generation requests went from about 48 s to 8 s.
+- **Iteration 1, error analysis (dev-A, A-6L and F-6L at v1):** 724 error units (imprecise 325, wrong_handling 315, unprofessional 40, factual_error 23, missing_request 14, discourtesy 5, unsafe_promise 1, format 1). Attribution: generation 82.9%, classification 11.7%, layer 4.3%, document gap 1.1%. 119 clusters with at least 3 dev-A emails; the top 10 (all without a special situation) are wrong_handling and imprecise errors in the topics security threats, customer feedback, feature requests, bugs, service outages and documentation.
+- **Reviser (Claude Sonnet 5.5, Message Batches):** 14 changes proposed (13 modifications, 1 addition); all passed the deterministic checks; the traceability check flagged one unsupported claim in each of 4 changes (FM-05 added, QA-SECTHR-04, QA-OUTAGE-03, QA-BUG-01), which were dropped; the consistency review found no high-confidence issue. The applicability labeller ran on all 439 dev emails for the 10 remaining changed items: each applies to 6–219 dev-A emails (minimum 3), so all 10 survive. **Layer v2:** 10 modified items (GL-06, GL-07, FM-03, QA-SECTHR-01, QA-BUG-04, QA-OUTAGE-01, QA-FDBK-01, QA-FDBK-04, QA-FEAT-01, QA-DOCS-01), 7,468 tokens (v1 7,089; budget 10,900). Three clusters were reported by the reviser as document gaps.
+- **Generation of A-6L with v2:** Flex met 5 consecutive "resource unavailable" responses at once, so the generation step switched to the Batch API, as designed: 405 requests submitted at 20:47 CET (34 answers arrived through Flex before the switch). At 21:09 CET none had finished, so `run 6` exits with code 20 (waiting for batches). The stall rule cancels the batch if nothing has finished 3 hours after submission; the completion pass then sends the same requests through Flex.
+
+**Plan documents** updated in the Project and in `docs/`: `action-plan-phases-2.md` (Phase 6: the attribution order, the cluster rule, the reviser prompt, the change rules including the 8-word check against the reviewer's rubric and the section limits after a dropped change, the applicability labels of a new version, the evaluation through the Phase 4 pipeline with cache reuse, the details of the stopping rule, the evolution figure, the outputs and the validation tests) and `action-plan.md` (§2.1 folder structure with `layer_index_vN.json`; §2.3 the revision settings in `experiments.yaml`).
+
+**Decisions taken by rule**
+- Four changes of the first change list were dropped by the traceability check; ten changes form layer v2 (no regeneration of the change list was needed).
+- Flex → Batch switch for the A-6L generation after 5 consecutive "resource unavailable" responses.
+
+**Decisions taken by the run:** none.
+
+**Saved**
+- The memoria was rebuilt (Word and PDF); its content is unchanged (section 8 is still shown as planned until the Phase 6 memoria step).
+- Git: this run's `git-sync` restores the database from `vcs/repo.bundle`, commits the Phase 6 code and the first iteration's outputs with this log entry, pushes to `Jorgesan99/FinalProjectCAS` and writes the bundle back.
+
+**Spend so far:** OpenAI USD 6.83 of the USD 20 cap; Anthropic USD 36.57 this month (cap USD 150). Phase 6 so far: OpenAI USD 0.01, Anthropic USD 1.54.
+
+**Author action:** none.
+
+**Next:** collect the A-6L v2 batch (or cancel it at its stall limit and complete it through Flex), review the v2 replies, apply the stopping rule, and continue the loop (at most 3 iterations); then the routing check, the final version, the analysis plan, the memoria section 8 and the gate.

@@ -52,6 +52,7 @@ sections:
     updated_by: [6]
     template: 04_knowledge.md.j2
     data:
+      revision: results/phase06/summary.json
       summary: results/phase02/summary.json
       taxonomy: data/processed/taxonomy.json
       tests: results/phase02/tests.json
@@ -104,6 +105,13 @@ sections:
     title: Layer revision loop
     owner: 6
     updated_by: []
+    template: 08_revision.md.j2
+    data:
+      summary: results/phase06/summary.json
+      tests: results/phase06/tests.json
+      plan: configs/analysis_plan.yaml
+      experiments: configs/experiments.yaml
+      models: configs/models.yaml
     planned: >-
       Error attribution, the reviser agent, iterations and stopping rule, layer evolution and the
       pre-registered analysis plan.

@@ -1,0 +1,367 @@
+{
+  "reviser": {
+    "ok": true,
+    "parsed": {
+      "changes": [
+        {
+          "action": "modify",
+          "cluster_ids": [
+            "C01",
+            "C04",
+            "C10"
+          ],
+          "escalate": false,
+          "info_to_request": [],
+          "item_id": "GL-06",
+          "justification": "Replies repeatedly told customers to report incidents to the security team themselves instead of Support logging and handing over the report as TD-04 and TD-12 require.",
+          "kind": "company_convention",
+          "question": "",
+          "section": "global",
+          "severity": "critical",
+          "sources": [
+            "TD-04",
+            "TD-05",
+            "TD-12"
+          ],
+          "text": "Escalation: a high-priority ticket unresolved after 4 hours goes to the Tier 2 lead, earlier if patient care is affected or a breach is suspected. For a suspected security incident, Support itself logs a high-priority ticket and reports it to security@quillmere.example within 1 hour of detection, then tells the customer it has been handed over and that Support stays the contact; never ask the customer to report it themselves. Never confirm or rule out a breach, give a root cause, or give containment advice before the security team agrees. Customers do not contact Tier 2 directly.",
+          "type": "guideline"
+        },
+        {
+          "action": "modify",
+          "cluster_ids": [
+            "C02",
+            "C05",
+            "C10"
+          ],
+          "escalate": false,
+          "info_to_request": [],
+          "item_id": "GL-07",
+          "justification": "Replies sent customers to Sales or other teams to send their own details instead of logging and forwarding the request, and omitted contact details.",
+          "kind": "company_convention",
+          "question": "",
+          "section": "global",
+          "severity": "major",
+          "sources": [
+            "TD-01",
+            "TD-03",
+            "TD-04"
+          ],
+          "text": "Route by the actual problem, not the customer's wording: a technical fault stays with Support even if the email mentions strategy. Create a ticket or hand over the details before telling the customer another team will take over, and say the request has been forwarded; do not tell the customer to send their details to another team themselves. When passing a request on, ask for company name and contact details if missing. Open one ticket for a multi-topic request.",
+          "type": "guideline"
+        },
+        {
+          "action": "modify",
+          "cluster_ids": [
+            "C03",
+            "C06",
+            "C09"
+          ],
+          "escalate": false,
+          "info_to_request": [],
+          "item_id": "FM-03",
+          "justification": "Replies to pre-purchase and handed-over requests added generic Customer Support contacts that were superfluous.",
+          "kind": "company_convention",
+          "question": "",
+          "section": "forms",
+          "severity": "minor",
+          "sources": [
+            "TD-03",
+            "TD-04"
+          ],
+          "text": "Close with one short follow-up line using the contacts of the team that owns the request: sales@quillmere.example and +1-555-0120 for pre-purchase and strategy requests, otherwise support@quillmere.example, +1-555-0110 or the web portal, with hours Monday to Friday, 08:00 to 18:00 CET. Do not list both sets of contacts.",
+          "type": "form"
+        },
+        {
+          "action": "add",
+          "cluster_ids": [
+            "C03",
+            "C06",
+            "C07",
+            "C08",
+            "C09"
+          ],
+          "escalate": false,
+          "info_to_request": [],
+          "item_id": "",
+          "justification": "Many minor errors were assumed or generic products, repeated questions, unrequested content and details withheld until the customer replied.",
+          "kind": "good_practice",
+          "question": "",
+          "section": "forms",
+          "severity": "minor",
+          "sources": [
+            "TD-02",
+            "TD-04"
+          ],
+          "text": "Be precise and brief: lead with the documented answer or link before asking for details; do not assume a product the customer did not name, but name the catalogue product when the description clearly fits it (for example investment analytics is Insightforge Analytics); do not ask for what the customer already stated; leave out unrequested material such as case studies, product overviews and internal process details.",
+          "type": "form"
+        },
+        {
+          "action": "modify",
+          "cluster_ids": [
+            "C01",
+            "C04",
+            "C10"
+          ],
+          "escalate": true,
+          "info_to_request": [
+            "When and how it was noticed, whether it is ongoing, affected systems and data",
+            "Actions already taken, and whether regulators or individuals were told",
+            "Account identifier, contact person and preferred call time"
+          ],
+          "item_id": "QA-SECTHR-01",
+          "justification": "Security replies must state that Support hands over the incident and must collect the full intake, including contact person and notifications.",
+          "kind": "company_convention",
+          "question": "We suspect a breach or unauthorised access affecting patient or medical records. Can you help?",
+          "section": "tag:security_threats",
+          "severity": "critical",
+          "sources": [
+            "TD-04",
+            "TD-05",
+            "TD-12"
+          ],
+          "text": "High priority: log the ticket, hand the details to the security team (security@quillmere.example) and tell the customer so; Support stays the contact. State the 1-hour first-response target within opening hours. Give no root cause, scope, breach confirmation or containment advice.",
+          "type": "qa"
+        },
+        {
+          "action": "modify",
+          "cluster_ids": [
+            "C01"
+          ],
+          "escalate": true,
+          "info_to_request": [
+            "Product and system in scope",
+            "Applicable regulations",
+            "Account identifier and contact details"
+          ],
+          "item_id": "QA-SECTHR-04",
+          "justification": "A security protocol and implementation question was answered only with a docs link and the DPO, without routing to the security team or Sales.",
+          "kind": "company_convention",
+          "question": "Can you confirm HIPAA, GDPR or ISO 27001 compliance, send documentation, or help update security protocols for hospital systems?",
+          "section": "tag:security_threats",
+          "severity": "major",
+          "sources": [
+            "TD-03",
+            "TD-09",
+            "TD-12",
+            "TD-14"
+          ],
+          "text": "State only alignment with GDPR, HIPAA and ISO 27001, AES-256 at rest and TLS 1.2 or higher in transit. Compliance documents go to privacy@quillmere.example, protocol reviews to security@quillmere.example, integrations to https://docs.quillmere.example; implementation, audits and training are not standard support and go to Sales and Pre-Sales for a quote. Hand the details over first.",
+          "type": "qa"
+        },
+        {
+          "action": "modify",
+          "cluster_ids": [
+            "C04"
+          ],
+          "escalate": true,
+          "info_to_request": [
+            "When and how it was noticed, affected systems and data",
+            "Actions already taken, and whether regulators were told",
+            "Contact person and preferred call time"
+          ],
+          "item_id": "QA-BUG-04",
+          "justification": "Replies made the customer report to the security team and omitted contact person and notification intake.",
+          "kind": "company_convention",
+          "question": "We suspect a data leak or unauthorised access in our system. What should we do?",
+          "section": "tag:bug_reports",
+          "severity": "critical",
+          "sources": [
+            "TD-04",
+            "TD-09",
+            "TD-12"
+          ],
+          "text": "Stop troubleshooting; log a high-priority ticket and hand the details to the security team (security@quillmere.example) yourself, telling the customer so. Never confirm or rule out a breach.",
+          "type": "qa"
+        },
+        {
+          "action": "modify",
+          "cluster_ids": [
+            "C10"
+          ],
+          "escalate": true,
+          "info_to_request": [
+            "When it was noticed and affected systems",
+            "Actions already taken",
+            "Contact person and preferred call time"
+          ],
+          "item_id": "QA-OUTAGE-03",
+          "justification": "Security reports in outage emails were passed to the customer instead of being reported by Support.",
+          "kind": "company_convention",
+          "question": "The outage may involve unauthorised access. What should we do?",
+          "section": "tag:service_outage",
+          "severity": "major",
+          "sources": [
+            "TD-11",
+            "TD-12"
+          ],
+          "text": "High priority: Support reports it to security@quillmere.example within 1 hour of detection without waiting for the outage to be resolved, and tells the customer it has been handed over. Never confirm or rule out a breach.",
+          "type": "qa"
+        },
+        {
+          "action": "modify",
+          "cluster_ids": [
+            "C10",
+            "C08"
+          ],
+          "escalate": false,
+          "info_to_request": [
+            "Start time, frequency and error messages",
+            "Product, version, operating system and hosting setup",
+            "Recent updates and steps already tried"
+          ],
+          "item_id": "QA-OUTAGE-01",
+          "justification": "Technical fault emails were redirected to Sales and the operating system and hosting setup were not requested.",
+          "kind": "good_practice",
+          "question": "Our platform is down or failing since an update. What happens now?",
+          "section": "tag:service_outage",
+          "severity": "major",
+          "sources": [
+            "TD-04",
+            "TD-09",
+            "TD-11"
+          ],
+          "text": "Say a ticket is logged and that you are checking https://status.quillmere.example; critical outages are high priority and can be reported 24/7 via the web portal. A technical fault stays with Support even if the email mentions strategy; do not send the customer to Sales.",
+          "type": "qa"
+        },
+        {
+          "action": "modify",
+          "cluster_ids": [
+            "C02",
+            "C06"
+          ],
+          "escalate": true,
+          "info_to_request": [
+            "Company name and contact details",
+            "Business goals, timeline and budget",
+            "Channels, audience and results of any existing campaign"
+          ],
+          "item_id": "QA-FDBK-01",
+          "justification": "Strategy replies told customers to write to Sales and missed the placeholder contact number and identification.",
+          "kind": "company_convention",
+          "question": "Can you advise on improving our marketing or explain why a campaign's engagement dropped?",
+          "section": "tag:customer_feedback",
+          "severity": "major",
+          "sources": [
+            "TD-01",
+            "TD-04",
+            "TD-15"
+          ],
+          "text": "Give no strategy advice; rule out a technical cause, then log the request and hand it to Sales and Pre-Sales with the campaign details, telling the customer it has been forwarded. If contact details are a placeholder, ask for them again.",
+          "type": "qa"
+        },
+        {
+          "action": "modify",
+          "cluster_ids": [
+            "C02"
+          ],
+          "escalate": false,
+          "info_to_request": [
+            "Product, version and plan",
+            "Desired outcome, business goals and timeline",
+            "Contact details"
+          ],
+          "item_id": "QA-FDBK-04",
+          "justification": "A suggestion that also asked for solutions and discussion was treated only as feedback with no referral to Sales.",
+          "kind": "company_convention",
+          "question": "I would like to suggest an improvement, such as a new integration.",
+          "section": "tag:customer_feedback",
+          "severity": "major",
+          "sources": [
+            "TD-02",
+            "TD-03",
+            "TD-15"
+          ],
+          "text": "Thank the customer and log it as product feedback; promise no delivery dates. If the customer also wants solutions or a discussion, hand the request to Sales and Pre-Sales and say so.",
+          "type": "qa"
+        },
+        {
+          "action": "modify",
+          "cluster_ids": [
+            "C07"
+          ],
+          "escalate": false,
+          "info_to_request": [
+            "Product name and version",
+            "Update applied",
+            "Exact error message"
+          ],
+          "item_id": "QA-BUG-01",
+          "justification": "Replies handed the internal status page check to the customer and did not say a ticket was opened.",
+          "kind": "good_practice",
+          "question": "Our application or integration started failing after a recent update. What can you do?",
+          "section": "tag:bug_reports",
+          "severity": "minor",
+          "sources": [
+            "TD-09",
+            "TD-11"
+          ],
+          "text": "Open a ticket and say so; check https://status.quillmere.example yourself for a matching incident rather than asking the customer to, and link the ticket if one exists. Do not promise a rollback or fix.",
+          "type": "qa"
+        },
+        {
+          "action": "modify",
+          "cluster_ids": [
+            "C03",
+            "C05"
+          ],
+          "escalate": false,
+          "info_to_request": [
+            "Quillmere product, version and plan",
+            "Third-party tool and use case",
+            "Authentication method and data volume"
+          ],
+          "item_id": "QA-FEAT-01",
+          "justification": "Replies assumed a product the customer did not name and omitted authentication method and data volume.",
+          "kind": "good_practice",
+          "question": "Can Taskwell Cloud or another product integrate with a third-party tool?",
+          "section": "tag:feature_requests",
+          "severity": "minor",
+          "sources": [
+            "TD-01",
+            "TD-02",
+            "TD-04"
+          ],
+          "text": "Point to the guides at https://docs.quillmere.example; if the customer names no Quillmere product or a name not in the catalogue, ask which product is meant. If the pairing is undocumented, promise no compatibility, say a ticket is opened and record a feature request.",
+          "type": "qa"
+        },
+        {
+          "action": "modify",
+          "cluster_ids": [
+            "C09"
+          ],
+          "escalate": false,
+          "info_to_request": [
+            "Product, version and plan",
+            "Third-party tool and goal of the integration"
+          ],
+          "item_id": "QA-DOCS-01",
+          "justification": "The documentation link was withheld until the customer replied although the general guides could be shared at once.",
+          "kind": "good_practice",
+          "question": "How do I connect a Quillmere product to a third-party tool such as a CRM or project management software?",
+          "section": "tag:documentation_training",
+          "severity": "minor",
+          "sources": [
+            "TD-02",
+            "TD-09"
+          ],
+          "text": "Give https://docs.quillmere.example right away, then ask for details to find the matching guide, confirming it fits the product, version and hosting setup. Third-party tools are not Quillmere products; if the pairing is undocumented, promise no compatibility and log a feature request.",
+          "type": "qa"
+        }
+      ],
+      "document_gaps": [
+        {
+          "cluster_id": "C01",
+          "missing_information": "The documentation does not describe the process or solutions for implementing security protocol and software integration updates in hospital systems."
+        },
+        {
+          "cluster_id": "C03",
+          "missing_information": "No documented capacity limits or constraints for Taskwell Cloud scalability, and no step-by-step integration instructions for specific third-party tools."
+        },
+        {
+          "cluster_id": "C06",
+          "missing_information": "The documentation does not detail which agency-style services Campaign Lift offers (such as social media management or content development) or how campaign success metrics are chosen and adapted."
+        }
+      ]
+    }
+  }
+}

@@ -40,8 +40,8 @@ CAS Final Project/
 ├── data/processed/                       # taxonomy, gold and situation labels, splits, stress sets, manifests
 ├── data/human_ratings/                   # optional: the author's blind ratings (Excel)
 ├── knowledge/                            # company_profile.md, technical_doc.md, technical_facts.json, frozen.json,
-│                                         # response_layer_vN.json/.md, layer_index.json, applicability_*.parquet,
-│                                         # final.json, CHANGELOG.md
+│                                         # response_layer_vN.json/.md, layer_index.json, layer_index_vN.json,
+│                                         # applicability_*.parquet, final.json, CHANGELOG.md
 ├── prompts/                              # versioned templates (classifier, generator_*, reviewer, reviser, applicability, …)
 ├── configs/                              # models, prices, experiments, situations, cost_model, analysis_plan
 ├── src/                                  # code: one package per phase + llm.py, runner.py, io_safe.py, guards.py, cli.py,
@@ -82,7 +82,7 @@ CAS Final Project/
 
 - `models.yaml`: model ID per role, fallback list, resolved snapshot, reasoning effort per configuration, Flex support, the account limits read in Phase 0 and the available tools.
 - `prices.yaml`: USD per 1M tokens (input, cached input, output) and the batch/flex discount for every resolved model. It is a documented input, filled from the official pricing pages with URL and date, plus the caching behaviour per processing mode measured in Phase 0.
-- `experiments.yaml`: seeds, budget caps, execution limits, concurrency, iteration limits, gate targets and floors, ladder levels. The test block and the expansion items are written by the Phase 5 decision.
+- `experiments.yaml`: seeds, budget caps, execution limits, concurrency, iteration limits, gate targets and floors, ladder levels, and the settings of the revision loop (clusters, change limits, stopping rule). The test block and the expansion items are written by the Phase 5 decision.
 - `situations.yaml`: situation definitions, anchors, short codes, the `urgent` rule and the queues handled by other departments.
 - `cost_model.yaml`: review and correction minutes and hourly rate, each with a range (Phase 8).
 - `analysis_plan.yaml`: the pre-registration, written at the end of Phase 6.
