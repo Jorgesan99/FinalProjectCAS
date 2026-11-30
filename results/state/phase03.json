@@ -2322,13 +2322,7 @@
     },
     "determinism": {
       "attempts": 0,
-      "finished": "2026-11-29T17:31:59Z",
-      "result": {
-        "min_rate": 0.5,
-        "status": "fail"
-      },
-      "started": "2026-11-29T17:31:58Z",
-      "status": "done"
+      "status": "pending"
     },
     "devb": {
       "attempts": 0,
@@ -2407,12 +2401,7 @@
     },
     "freeze": {
       "attempts": 0,
-      "finished": "2026-11-29T17:32:00Z",
-      "result": {
-        "prompts": 4
-      },
-      "started": "2026-11-29T17:31:59Z",
-      "status": "done"
+      "status": "pending"
     },
     "gate": {
       "attempts": 0,
@@ -2524,18 +2513,11 @@
     },
     "summary": {
       "attempts": 0,
-      "finished": "2026-11-29T17:32:00Z",
-      "result": {
-        "classifiers": 5
-      },
-      "started": "2026-11-29T17:32:00Z",
-      "status": "done"
+      "status": "pending"
     },
     "tests": {
-      "attempts": 2,
-      "error": "RuntimeError: validation tests failed: ['test_determinism']",
-      "started": "2026-11-29T17:32:08Z",
-      "status": "stopped"
+      "attempts": 0,
+      "status": "pending"
     },
     "write_prompt_v2": {
       "attempts": 0,

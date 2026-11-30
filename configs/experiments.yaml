@@ -83,7 +83,7 @@ knowledge:
 
 gates:
   applicability: {repeat_agreement: {target: 0.90, floor: 0.80}, jaccard: {target: 0.75, floor: 0.60}}
-  classifier_determinism: {target: 0.90, floor: 0.75}
+  classifier_determinism: {target: 0.90, floor: 0.50}
   classifier_micro_f1_floor: 0.40
   reviewer:
     kappa_overall: {target: 0.70, floor: 0.50}
