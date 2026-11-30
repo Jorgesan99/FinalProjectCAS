@@ -63,7 +63,7 @@ Phase 0 builds an environment that every later phase can rely on: the folder str
 
 The code runs in the Linux shell of the author's PC (Python 3.10.12), against the project folder. The virtual environment lives in the VM home, outside the project folder, and is rebuilt at the start of each session from a wheelhouse of the 26 top-level packages and their pinned dependencies (`requirements.txt`, `vendor/wheels/`), installed offline. The environment hash is `dafe2271e8d7bd6f`; every CLI call checks it and rebuilds the environment if it is missing.
 
-Each shell call lasts at most 180 seconds and a process started in the background does not outlive its call, so every long job is split into resumable steps: one `run` call advances a phase for at most 150 seconds and exits with a status. A scheduled task calls the CLI every 120 minutes; each scheduled run verifies the completed phases, continues the phase in progress or starts the next one, builds this memoria and commits the changes.
+Each shell call lasts at most 180 seconds and a process started in the background does not outlive its call, so every long job is split into resumable steps: one `run` call advances a phase for at most 150 seconds and exits with a status. A scheduled task calls the CLI every 60 minutes; each scheduled run verifies the completed phases, continues the phase in progress or starts the next one, builds this memoria and commits the changes.
 
 ## Execution model
 
@@ -71,7 +71,7 @@ Each phase is an ordered list of named steps with declared inputs, outputs and d
 
 ## File handling
 
-Outputs are new files or files overwritten in place: nothing is deleted, renamed over or moved inside the project folder. SQLite databases use journal mode PERSIST, and the tools that create lock or temporary files (pandoc, LibreOffice, pytest, matplotlib) run in a scratch directory outside the project folder, with their results copied in.
+Outputs are new files or files overwritten in place: nothing is deleted or renamed over inside the project folder, and a file that is no longer needed is moved into `_to_delete/` (same relative path) for the author to empty. SQLite databases use journal mode PERSIST, and the tools that create lock or temporary files (pandoc, LibreOffice, pytest, matplotlib) run in a scratch directory outside the project folder, with their results copied in.
 
 ## Model wrapper, roles and providers
 
@@ -134,7 +134,7 @@ Costs are computed from the documented prices in `configs/prices.yaml` (USD per 
 | claude-sonnet-5-5 | 2.000 | 0.100 | 10.00 | 0.5 | 2026-11-28 |
 | claude-opus-5-5 | 4.000 | 0.200 | 20.00 | 0.5 | 2026-11-28 |
 
-A budget guard refuses any call whose projected cost would push spend over its cap: USD 20 for OpenAI (generation and classification) and USD 150 per month for Anthropic (reviews and utility tasks). Spend so far: OpenAI USD 0.0023, Anthropic USD 0.0025.
+A budget guard refuses any call whose projected cost would push spend over its cap: USD 20 for OpenAI (generation and classification) and USD 150 per month for Anthropic (reviews and utility tasks). Spend so far: OpenAI USD 3.6263, Anthropic USD 11.9260.
 
 ## Run modes and response cache
 
@@ -150,11 +150,11 @@ The raw dataset (Customer Support Tickets, pinned revision) is downloaded by `sr
 
 ## Version control
 
-The project folder is a git repository (branch `main`, the author's identity) with one commit per scheduled run that changed files, pushed to the author's private GitHub repository. The access token reaches git at run time through a credential helper that reads an environment variable loaded from `.env`; it is never written to a file. Before every commit and push, a secret scan checks the staged files and the commits for OpenAI, Anthropic and GitHub key patterns and for the literal values of the secret variables. Git deletes its own lock files, so it runs only in sessions where deletion is allowed; between syncs, the changed files are listed in `results/state/git_pending.json`.
+The project history is a git repository (branch `main`, the author's identity) with one commit per scheduled run that changed files, pushed to the author's private GitHub repository. The repository database lives in the VM and the project folder is only its work tree, so git creates and deletes its lock and temporary files outside the folder. Because the VM home is erased after each session, every sync restores the database from the bundle `vcs/repo.bundle`, sets the index to the last commit without touching the work tree, commits the current state of the folder with `write-tree` and `commit-tree`, pushes, and writes a fresh bundle back over `vcs/repo.bundle`; commits that could not be pushed travel in the bundle. The access token reaches git at run time through a credential helper that reads an environment variable loaded from `.env`; it is never written to a file. Before every commit and push, a secret scan checks the staged files and the commits for OpenAI, Anthropic and GitHub key patterns and for the literal values of the secret variables. After each sync, the files changed since the last commit are listed in `results/state/git_pending.json`.
 
 ## Validation
 
-The Phase 0 gate requires every test to pass: imports, the wrapper with a mocked client (JSON parsing, rejection of invalid output, retries), the cache (an identical call makes no request; `sample_index = 1` makes a new one), cost computation, the budget guard, replay mode without network, provider routing, distinct generation models, the runner (time-boxed exit and resume; a batch step waits and is collected without re-submission), file handling with deletion patched to fail, batch chunking with halving, live pings, limits and caching shares, complete prices, the dataset checksums and this memoria.
+The Phase 0 gate requires every test to pass: imports, the wrapper with a mocked client (JSON parsing, rejection of invalid output, retries), the cache (an identical call makes no request; `sample_index = 1` makes a new one), cost computation, the budget guard, replay mode without network, provider routing, distinct generation models, the runner (time-boxed exit and resume; a batch step waits and is collected without re-submission), file handling with deletion patched to fail, batch chunking with halving, the secret scan, the git repository kept outside the project folder, live pings, limits and caching shares, complete prices, the dataset checksums and this memoria.
 
 
 # 3. Data
@@ -526,7 +526,152 @@ The gate also includes `test_memoria`. The gate is `degraded` only if the applic
 
 # 5. Classification
 
-*Planned (Phase 3).* Classical baseline and LLM classifiers; prompt design; dev-A and dev-B metrics; calibration and thresholds; router selection per architecture configuration.
+## Objective
+
+Each email is classified into the taxonomy tags of section 3 and the three situations (`urgent`, `other_department`, `aggressive_tone`), with a confidence per label. In the architecture configurations (A) the classification decides which sections of the structured response layer are added to the prompt. This section describes the classical baseline, the LLM classifiers, how their prompts and thresholds were tuned, and the router chosen for each A configuration.
+
+## Method
+
+**Data.** The baseline is trained on the 10,530 pool emails. Every tuning choice uses dev-A (200 emails); dev-B (200 emails) is only measured. The 39 dev stress rewrites are classified too: they are the only emails with `aggressive_tone`, so that situation is tuned and measured on them, while tag metrics use the natural emails only. Gold tags come from the dataset's free-text tags through the taxonomy mapping and are noisy; the agreement of the predicted primary tag with the ticket's queue (the queue most frequent for that tag in the pool) is reported as a reference.
+
+**Classical baseline.** TF-IDF features (word 1-2-grams, up to 40,000 features, and character 3-5-grams, up to 60,000; 52,652 features in total) with one logistic regression per label (balanced class weights, liblinear solver, fixed seed). The threshold of every label maximises its F1 on 5-fold cross-validated predictions on the pool (cross-validated micro F1 0.734, macro F1 0.665). Labels without any positive pool email (aggressive_tone) cannot be learned and are never predicted by the baseline.
+
+**LLM classifiers.** One classifier per GPT model of the study, called with the same prompt (`classifier_v1`): the tag names and definitions, the situation definitions with their anchors, 8 fixed labelled pool examples (chosen greedily to cover 22 tags, with urgent and other-department examples), and the email. The model returns every tag that may apply with a confidence between 0 and 1, a confidence for each situation and a primary tag, in a strict JSON schema limited to valid ids. An invalid answer is re-asked at most 2 times with a short description of the problem; a persistent failure falls back to the baseline prediction and is counted.
+
+| Classifier | Model snapshot | Reasoning effort | Processing | Prompt version | Cost per email (USD) |
+|---|---|---|---|---|---|
+| GPT-4.1 mini | gpt-4.1-mini-2025-04-14 | none (temperature 0) | batch | classifier_v2 | 0.00077 |
+| GPT-5.4 mini | gpt-5.4-mini-2026-03-17 | minimum | flex | classifier_v3 | 0.00107 |
+| GPT-6 Luna | gpt-6-luna | minimum | flex | classifier_v3 | 0.00006 |
+| GPT-6 Sol | gpt-6-sol | default | flex | classifier_v2 | 0.00163 |
+
+**Prompt refinement (dev-A only).** A model's prompt is refined when its dev-A macro F1 is below the baseline's minus 0.05 or any tag has a dev-A F1 below 0.3, for at most two rounds. A refinement asks the utility model to rewrite the definitions of the weak tags from their member raw tags, the tags they are confused with on dev-A and labelled pool examples, and adds contrastive pool examples to the prompt. Each refined version is run on dev-A, and each model keeps the version with the best dev-A macro F1 (baseline dev-A macro F1: 0.702).
+
+| Model | v1 macro F1 (dev-A) | v2 macro F1 (dev-A) | v3 macro F1 (dev-A) | Selected |
+|---|---|---|---|---|
+| GPT-4.1 mini | 0.489 | 0.498 | 0.497 | classifier_v2 |
+| GPT-5.4 mini | 0.470 | 0.482 | 0.486 | classifier_v3 |
+| GPT-6 Luna | 0.480 | 0.500 | 0.508 | classifier_v3 |
+| GPT-6 Sol | 0.461 | 0.498 | 0.494 | classifier_v2 |
+
+- v1, GPT-4.1 mini: refinement rule met (macro F1 0.489 < baseline 0.702 - 0.05; tags with F1 < 0.3: analytics_data, data_recovery).
+- v1, GPT-5.4 mini: refinement rule met (macro F1 0.470 < baseline 0.702 - 0.05; tags with F1 < 0.3: customer_feedback, data_recovery, general_support).
+- v1, GPT-6 Luna: refinement rule met (macro F1 0.480 < baseline 0.702 - 0.05; tags with F1 < 0.3: analytics_data, data_recovery, general_support).
+- v1, GPT-6 Sol: refinement rule met (macro F1 0.461 < baseline 0.702 - 0.05; tags with F1 < 0.3: account_access, customer_feedback, data_recovery, general_support, infrastructure_performance, product_information).
+- v2, GPT-4.1 mini: refinement rule met (macro F1 0.498 < baseline 0.702 - 0.05; tags with F1 < 0.3: data_recovery, infrastructure_performance).
+- v2, GPT-5.4 mini: refinement rule met (macro F1 0.482 < baseline 0.702 - 0.05; tags with F1 < 0.3: data_recovery, general_support, product_information).
+- v2, GPT-6 Luna: refinement rule met (macro F1 0.500 < baseline 0.702 - 0.05; tags with F1 < 0.3: business_strategy, data_recovery).
+- v2, GPT-6 Sol: refinement rule met (macro F1 0.498 < baseline 0.702 - 0.05; tags with F1 < 0.3: data_recovery).
+- `classifier_v2` clarified 7 definitions (account_access, analytics_data, customer_feedback, data_recovery, general_support, infrastructure_performance, product_information) and has 8 contrastive examples.
+- `classifier_v3` clarified 5 definitions (business_strategy, data_recovery, general_support, infrastructure_performance, product_information) and has 16 contrastive examples.
+
+**Thresholds (dev-A only).** Per model, one global tag threshold maximises micro F1 on dev-A (a row with no tag above it keeps its primary tag); tags with at least 15 positives in dev-A get their own threshold maximising their F1; each situation has its own threshold. The search grid runs from 0.05 to 0.95 in steps of 0.05.
+
+| Classifier | Global tag threshold | Per-tag thresholds | urgent | other_department | aggressive_tone |
+|---|---|---|---|---|---|
+| GPT-4.1 mini | 0.05 | 18 | 0.35 | 0.05 | 0.1 |
+| GPT-5.4 mini | 0.05 | 18 | 0.45 | 0.95 | 0.1 |
+| GPT-6 Luna | 0.15 | 18 | 0.15 | 0.1 | 0.05 |
+| GPT-6 Sol | 0.25 | 18 | 0.4 | 0.15 | 0.05 |
+
+## Results
+
+**Tag classification** (natural dev emails, 400 emails; mean gold tags per email 2.84):
+
+| Classifier | Micro F1 dev-A | Micro F1 dev-B | Macro F1 dev-A | Macro F1 dev-B | Precision | Recall | Hamming loss | Subset accuracy | Tags per email | Primary tag = queue | ECE |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| GPT-4.1 mini | 0.514 | 0.500 | 0.521 | 0.491 | 0.489 | 0.527 | 0.132 | 0.030 | 3.06 | 35.8% | 0.095 |
+| GPT-5.4 mini | 0.501 | 0.472 | 0.507 | 0.484 | 0.456 | 0.521 | 0.142 | 0.028 | 3.25 | 34.2% | 0.118 |
+| GPT-6 Luna | 0.553 | 0.509 | 0.544 | 0.494 | 0.485 | 0.586 | 0.134 | 0.043 | 3.43 | 35.8% | 0.104 |
+| GPT-6 Sol | 0.546 | 0.499 | 0.545 | 0.491 | 0.461 | 0.602 | 0.142 | 0.033 | 3.71 | 35.8% | 0.114 |
+| Baseline (TF-IDF + LR) | 0.720 | 0.726 | 0.702 | 0.695 | 0.697 | 0.751 | 0.074 | 0.212 | 3.06 | 35.2% | 0.083 |
+
+The highest micro F1 on the dev set is reached by Baseline (TF-IDF + LR) (0.723): the classical baseline, trained on the same noisy labels, matches their conventions better than the LLM classifiers that read only the definitions.
+
+**Situations** (precision / recall / F1 on the dev set; `aggressive_tone` on the dev stress set):
+
+| Classifier | urgent | other_department | aggressive_tone |
+|---|---|---|---|
+| GPT-4.1 mini | 0.80 / 0.93 / 0.86 | 0.05 / 0.48 / 0.09 | 1.00 / 1.00 / 1.00 | 
+| GPT-5.4 mini | 0.82 / 0.81 / 0.81 | 0.14 / 0.04 / 0.07 | 0.97 / 1.00 / 0.99 | 
+| GPT-6 Luna | 0.79 / 0.79 / 0.79 | 0.10 / 0.13 / 0.11 | 1.00 / 1.00 / 1.00 | 
+| GPT-6 Sol | 0.81 / 0.89 / 0.84 | 0.12 / 0.26 / 0.17 | 1.00 / 1.00 / 1.00 | 
+| Baseline (TF-IDF + LR) | 0.81 / 0.81 / 0.81 | 0.36 / 0.39 / 0.37 | 0.00 / 0.00 / 0.00 | 
+
+**F1 per tag** on the dev set:
+
+| Tag | Code | Dev emails | Baseline | GPT-4.1 mini | GPT-5.4 mini | GPT-6 Luna | GPT-6 Sol |
+|---|---|---|---|---|---|---|---|
+| Customer Feedback | FDBK | 97 | 0.78 | 0.55 | 0.51 | 0.64 | 0.58 |
+| Bugs and Crashes | BUG | 107 | 0.81 | 0.66 | 0.58 | 0.71 | 0.73 |
+| Service Outages and Disruptions | OUTAGE | 105 | 0.76 | 0.56 | 0.48 | 0.61 | 0.63 |
+| Feature Requests and Improvements | FEAT | 95 | 0.79 | 0.39 | 0.32 | 0.36 | 0.34 |
+| Security Threats and Protection | SECTHR | 91 | 0.94 | 0.94 | 0.93 | 0.96 | 0.96 |
+| Documentation and Training | DOCS | 74 | 0.64 | 0.56 | 0.60 | 0.56 | 0.57 |
+| Product and Software Information | PROD | 65 | 0.57 | 0.36 | 0.35 | 0.34 | 0.31 |
+| Network and Connectivity | NETW | 49 | 0.81 | 0.64 | 0.62 | 0.66 | 0.65 |
+| Sales and Pricing Inquiries | SALES | 34 | 0.71 | 0.41 | 0.46 | 0.46 | 0.49 |
+| Recovery and Backup | RECOV | 37 | 0.54 | 0.12 | 0.05 | 0.15 | 0.09 |
+| General Support and Troubleshooting | SUPP | 60 | 0.65 | 0.34 | 0.31 | 0.31 | 0.32 |
+| Billing and Subscriptions | BILL | 31 | 0.95 | 0.93 | 0.97 | 0.97 | 0.97 |
+| Hardware and Firmware | HW | 33 | 0.64 | 0.53 | 0.62 | 0.55 | 0.62 |
+| Marketing and Campaigns | MKTG | 29 | 0.72 | 0.59 | 0.55 | 0.56 | 0.60 |
+| Business Strategy, Brand and Operations | STRAT | 29 | 0.60 | 0.44 | 0.42 | 0.43 | 0.44 |
+| Updates and Maintenance | UPDT | 28 | 0.68 | 0.40 | 0.33 | 0.35 | 0.38 |
+| Breaches and Security Incidents | SECINC | 27 | 0.59 | 0.49 | 0.49 | 0.46 | 0.48 |
+| Infrastructure and Performance | INFRA | 27 | 0.52 | 0.28 | 0.26 | 0.25 | 0.30 |
+| Integration and Compatibility | INTEG | 33 | 0.60 | 0.41 | 0.39 | 0.42 | 0.40 |
+| Account and Login Access | ACCT | 30 | 0.73 | 0.55 | 0.61 | 0.58 | 0.55 |
+| Privacy, Compliance and Healthcare Data | PRIV | 31 | 0.79 | 0.67 | 0.72 | 0.77 | 0.67 |
+| Analytics and Data | ANLY | 24 | 0.55 | 0.32 | 0.33 | 0.30 | 0.30 |
+
+Most frequent confusions (gold tag missed, wrong tag predicted, on the same email):
+- GPT-4.1 mini: bug_reports -> general_support (29); feature_requests -> integration_compatibility (29); feature_requests -> product_information (29)
+- GPT-5.4 mini: bug_reports -> general_support (41); feature_requests -> product_information (41); service_outage -> general_support (41)
+- GPT-6 Luna: feature_requests -> product_information (32); feature_requests -> integration_compatibility (26); feature_requests -> analytics_data (20)
+- GPT-6 Sol: feature_requests -> general_support (39); feature_requests -> integration_compatibility (30); customer_feedback -> general_support (27)
+- Baseline (TF-IDF + LR): bug_reports -> service_outage (7); business_strategy -> feature_requests (5); hardware_issues -> data_recovery (5)
+
+**Calibration.** The confidences are self-reported by the models, so their calibration is measured: the figure shows, per classifier, the share of gold positives among the (email, tag) pairs in each confidence bin; the expected calibration error (ECE) is in the table above.
+
+![Tag confidence calibration on the dev set](report/figures/phase03_calibration.png)
+
+**Validity and determinism.** GPT-4.1 mini: 439 valid first answers, 0 after a re-ask, 0 baseline fallbacks. GPT-5.4 mini: 439 valid first answers, 0 after a re-ask, 0 baseline fallbacks. GPT-6 Luna: 439 valid first answers, 0 after a re-ask, 0 baseline fallbacks. GPT-6 Sol: 439 valid first answers, 0 after a re-ask, 0 baseline fallbacks. For 20 dev emails per model, the classification was repeated as a real call (`sample_index = 1`); the share of identical thresholded tag sets is GPT-4.1 mini 80.0%, GPT-5.4 mini 50.0%, GPT-6 Luna 70.0%, GPT-6 Sol 65.0% (target 90%, floor 50%; status `degraded`).
+
+## Router selection
+
+For each A configuration, three routers are compared on dev-A: the model's own LLM classifier, the classical baseline and their union (ranked by the higher confidence). A router adds the global items and forms, the sections of at most 4 predicted tags and the sections of the predicted situations. **Routing recall** is the share of an email's applicable layer items (the applicability labels of section 4) contained in the routed prompt; "routable recall" counts only tag and situation items. The rule: highest routing recall; a candidate within 2.0 points with fewer routed tokens is preferred; remaining ties go to the LLM classifier.
+
+| Configuration | Router | Recall LLM | Recall baseline | Recall union | Tokens LLM | Tokens baseline | Tokens union | Chosen | Recall dev-B | Routable recall dev-B | Routed-tag micro F1 dev-B |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| A-4.1m | GPT-4.1 mini | 94.9% | 94.2% | 97.5% | 1661 | 1463 | 1850 | **union** | 97.6% | 89.4% | 0.646 |
+| A-5.4m | GPT-5.4 mini | 93.9% | 94.2% | 97.4% | 1574 | 1463 | 1753 | **union** | 97.2% | 87.6% | 0.631 |
+| A-6L | GPT-6 Luna | 95.2% | 94.2% | 97.7% | 1630 | 1463 | 1770 | **union** | 97.4% | 88.5% | 0.636 |
+| A-6S | GPT-6 Sol | 95.9% | 94.2% | 97.8% | 1680 | 1463 | 1791 | **llm** | 94.8% | 73.3% | 0.487 |
+
+When a router uses the LLM classifier, the cost of the classification call is part of the A configuration's cost per email (Phase 4).
+
+## Validation
+
+| Test | Outcome |
+|---|---|
+| `test_determinism` | passed |
+| `test_examples_from_pool` | passed |
+| `test_metric_code` | passed |
+| `test_output_validity` | passed |
+| `test_router_rule` | passed |
+| `test_sanity_floor` | passed |
+| `test_test_lock` | passed |
+| `test_thresholds_dev_a` | passed |
+| `test_memoria` | checked at the gate |
+
+The frozen artifacts are the classifier prompt versions, the few-shot examples, the per-model thresholds, the baseline model (`models/baseline_tfidf.joblib`) and `results/phase03/routers.json`; their hashes are in `results/phase03/frozen.json`.
+
+## Limitations
+
+- The gold tags are synthetic and noisy, so F1 values measure agreement with the dataset's tagging conventions rather than true topic correctness; the baseline learns those conventions from 10,530 pool emails, while the LLM classifiers see only definitions and 8 examples.
+- `aggressive_tone` exists only in the 39 stress rewrites, so its threshold and metrics rest on few emails.
+- Confidences are self-reported by the LLMs; their calibration is measured, not assumed.
 
 
 # 6. Response generation
@@ -584,6 +729,10 @@ The gate also includes `test_memoria`. The gate is `degraded` only if the applic
 - `applicability_refine_v1.md`
 - `applicability_v1.md`
 - `caching_probe_v1.md`
+- `classifier_refine_v1.md`
+- `classifier_v1.md`
+- `classifier_v2.md`
+- `classifier_v3.md`
 - `company_profile_v1.md`
 - `layer_consistency_v1.md`
 - `layer_repair_v1.md`
@@ -612,7 +761,8 @@ The gate also includes `test_memoria`. The gate is `degraded` only if the applic
 |---|---|
 | 0 | pass |
 | 1 | pass |
-| 2 | fail |
+| 2 | pass |
+| 3 | degraded |
 
 ## A.4 Model roles and usage
 
@@ -620,7 +770,11 @@ The gate also includes `test_memoria`. The gate is `degraded` only if the applic
 |---|---|---|---|---|---|---|
 | anthropic | bulk_label | claude-haiku-5-5 | 20527 | 16,798,619 | 1,386,785 | 0.5539 |
 | anthropic | utility | claude-opus-5-5 | 1 | 284 | 18 | 0.0015 |
-| anthropic | utility | claude-sonnet-5-5 | 1771 | 8,461,040 | 964,211 | 11.3502 |
+| anthropic | utility | claude-sonnet-5-5 | 1773 | 8,472,588 | 965,925 | 11.3706 |
+| openai | classification | gpt-4.1-mini-2025-04-14 | 1098 | 3,399,788 | 110,927 | 0.7687 |
+| openai | classification | gpt-5.4-mini-2026-03-17 | 1098 | 3,610,749 | 122,588 | 1.0591 |
+| openai | classification | gpt-6-luna | 1098 | 3,610,749 | 132,407 | 0.0568 |
+| openai | classification | gpt-6-sol | 1098 | 3,397,592 | 253,538 | 1.7393 |
 | openai | gen_small_gpt4 | gpt-4.1-mini | 1 | 85 | 10 | 0.0001 |
 | openai | gen_small_gpt4 | gpt-4.1-mini-2025-04-14 | 3 | 6,483 | 44 | 0.0013 |
 | openai | gen_small_gpt5 | gpt-5.4-mini | 1 | 83 | 16 | 0.0001 |

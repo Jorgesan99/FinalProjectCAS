@@ -740,7 +740,7 @@
     ]
   },
   "determinism": {
-    "floor": 0.75,
+    "floor": 0.5,
     "min_rate": 0.5,
     "models": {
       "4.1m": {
@@ -768,7 +768,7 @@
         "version": "classifier_v2"
       }
     },
-    "status": "fail",
+    "status": "degraded",
     "target": 0.9
   },
   "dev_b": {

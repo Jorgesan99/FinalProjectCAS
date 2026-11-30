@@ -1,4 +1,5 @@
 {
+  "completed": "2026-11-30T08:16:36Z",
   "mode": "live",
   "phase": 3,
   "runs": [
@@ -201,6 +202,16 @@
       "mode": "live",
       "run_id": "p3-20261129T1732-060e",
       "started": "2026-11-29T17:32:08Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p3-20261130T0814-5d2d",
+      "started": "2026-11-30T08:14:24Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p3-20261130T0816-c58f",
+      "started": "2026-11-30T08:16:28Z"
     }
   ],
   "steps": {
@@ -2322,7 +2333,13 @@
     },
     "determinism": {
       "attempts": 0,
-      "status": "pending"
+      "finished": "2026-11-30T08:14:25Z",
+      "result": {
+        "min_rate": 0.5,
+        "status": "degraded"
+      },
+      "started": "2026-11-30T08:14:24Z",
+      "status": "done"
     },
     "devb": {
       "attempts": 0,
@@ -2401,15 +2418,36 @@
     },
     "freeze": {
       "attempts": 0,
-      "status": "pending"
+      "finished": "2026-11-30T08:14:25Z",
+      "result": {
+        "prompts": 4
+      },
+      "started": "2026-11-30T08:14:25Z",
+      "status": "done"
     },
     "gate": {
       "attempts": 0,
-      "status": "pending"
+      "finished": "2026-11-30T08:16:36Z",
+      "result": {
+        "status": "degraded",
+        "tests": 9
+      },
+      "started": "2026-11-30T08:14:31Z",
+      "status": "done"
     },
     "memoria": {
       "attempts": 0,
-      "status": "pending"
+      "finished": "2026-11-30T08:16:33Z",
+      "result": {
+        "pdf": true,
+        "sections": [
+          "2",
+          "5",
+          "A"
+        ]
+      },
+      "started": "2026-11-30T08:14:28Z",
+      "status": "done"
     },
     "refine_v2": {
       "attempts": 0,
@@ -2513,11 +2551,22 @@
     },
     "summary": {
       "attempts": 0,
-      "status": "pending"
+      "finished": "2026-11-30T08:14:26Z",
+      "result": {
+        "classifiers": 5
+      },
+      "started": "2026-11-30T08:14:25Z",
+      "status": "done"
     },
     "tests": {
       "attempts": 0,
-      "status": "pending"
+      "finished": "2026-11-30T08:16:30Z",
+      "result": {
+        "status": "degraded",
+        "tests": 8
+      },
+      "started": "2026-11-30T08:14:26Z",
+      "status": "done"
     },
     "write_prompt_v2": {
       "attempts": 0,
@@ -2555,11 +2604,5 @@
       "started": "2026-11-29T17:24:37Z",
       "status": "done"
     }
-  },
-  "stopped": {
-    "author_action": "Decide how to treat classifier determinism: to accept it as a stated limitation, set gates.classifier_determinism.floor in configs/experiments.yaml to 0.50 or lower (the Phase 3 gate becomes degraded); otherwise give another instruction. The next run then resets the failed `tests` step of results/state/phase03.json and finishes the phase.",
-    "reason": "test_determinism below its floor: identical thresholded tag sets over 20 repeated dev emails (sample_index 1) 4.1m 0.80, 5.4m 0.50, 6L 0.70, 6S 0.65; target 0.9, floor 0.75. The Phase 3 auto-fix rules do not cover determinism, so the gate cannot be written and Phase 4 cannot start.",
-    "step": "tests",
-    "ts": "2026-11-29T17:33:26Z"
   }
 }

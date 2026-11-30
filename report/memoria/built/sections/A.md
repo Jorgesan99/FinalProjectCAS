@@ -18,6 +18,10 @@
 - `applicability_refine_v1.md`
 - `applicability_v1.md`
 - `caching_probe_v1.md`
+- `classifier_refine_v1.md`
+- `classifier_v1.md`
+- `classifier_v2.md`
+- `classifier_v3.md`
 - `company_profile_v1.md`
 - `layer_consistency_v1.md`
 - `layer_repair_v1.md`
@@ -46,7 +50,8 @@
 |---|---|
 | 0 | pass |
 | 1 | pass |
-| 2 | fail |
+| 2 | pass |
+| 3 | degraded |
 
 ## A.4 Model roles and usage
 
@@ -54,7 +59,11 @@
 |---|---|---|---|---|---|---|
 | anthropic | bulk_label | claude-haiku-5-5 | 20527 | 16,798,619 | 1,386,785 | 0.5539 |
 | anthropic | utility | claude-opus-5-5 | 1 | 284 | 18 | 0.0015 |
-| anthropic | utility | claude-sonnet-5-5 | 1771 | 8,461,040 | 964,211 | 11.3502 |
+| anthropic | utility | claude-sonnet-5-5 | 1773 | 8,472,588 | 965,925 | 11.3706 |
+| openai | classification | gpt-4.1-mini-2025-04-14 | 1098 | 3,399,788 | 110,927 | 0.7687 |
+| openai | classification | gpt-5.4-mini-2026-03-17 | 1098 | 3,610,749 | 122,588 | 1.0591 |
+| openai | classification | gpt-6-luna | 1098 | 3,610,749 | 132,407 | 0.0568 |
+| openai | classification | gpt-6-sol | 1098 | 3,397,592 | 253,538 | 1.7393 |
 | openai | gen_small_gpt4 | gpt-4.1-mini | 1 | 85 | 10 | 0.0001 |
 | openai | gen_small_gpt4 | gpt-4.1-mini-2025-04-14 | 3 | 6,483 | 44 | 0.0013 |
 | openai | gen_small_gpt5 | gpt-5.4-mini | 1 | 83 | 16 | 0.0001 |

@@ -1,0 +1,62 @@
+{
+  "config_snapshot": {
+    "cost_model.yaml": "ef18086efc074e9604ceb43f8be85dd67da16a7ec8fb04bef3d49d33fb6d73f0",
+    "experiments.yaml": "b8444bddc754f32b9dad22829c887ef9ba7083f06fa4756776142f07de8e3171",
+    "models.yaml": "1fb2d46c74023a203bd86f1cb45d7752376b4e450340ef43e5309ced179bb416",
+    "prices.yaml": "b8c4df77d4d383d11f72e611d8531168ba33ea0b1319283e95a221c73c85ef12",
+    "situations.yaml": "8636933459275d3ba6d75fbd9f9eab21155b829fed68f43462fad6516cae2a6a"
+  },
+  "environment": {
+    "env_hash": "dafe2271e8d7bd6f",
+    "platform": "Linux",
+    "python": "3.10.12",
+    "venv": "/tmp/cas-rcw-01ghjfzgbwenvzmwf8cwqdoq/venv"
+  },
+  "inputs": {
+    "configs/experiments.yaml": "b8444bddc754f32b9dad22829c887ef9ba7083f06fa4756776142f07de8e3171",
+    "configs/models.yaml": "1fb2d46c74023a203bd86f1cb45d7752376b4e450340ef43e5309ced179bb416",
+    "configs/situations.yaml": "8636933459275d3ba6d75fbd9f9eab21155b829fed68f43462fad6516cae2a6a",
+    "data/processed/dev.parquet": "table:31876b54eb93e3f145e6148aa546820070612644dd12a196ba1ffdd04fba996f",
+    "data/processed/dev_stress.parquet": "table:7df74108fbdc0504b98f671ad599f4f46ea068d60bae867531e39566bb491869",
+    "data/processed/pool.parquet": "table:e24be929c95548aee88831750494cb2aa0972d03971dc1894981f4c64c90f676",
+    "data/processed/taxonomy.json": "652480543946806d3d932ec88827d09b2e192f5d58d52ceac955374f90f0b106",
+    "knowledge/applicability_dev_v1.parquet": "table:410d4499f0bd9a923fafad55dd8472d46d51ceed340143fd2f54febb4ac98b38",
+    "knowledge/layer_index.json": "238d64e9d0a7802123106f7eaaf8248dbd7a2773d97860b71956df8cbd488b0c",
+    "knowledge/response_layer_v1.json": "08741b73a367db82b64a8540e1a9d820f101257bb364a49d0b006083d5aa53a8",
+    "prompts/classifier_refine_v1.md": "ea0485bb3421fbbe6f401151302fbe13ae4505afc3be3641ad3e2b1adfe3814a",
+    "prompts/classifier_v1.md": "63bb7424aa3008efdf3154309f14e0ba49f30d6b58cfb6b249774dea648f0931",
+    "prompts/classifier_v2.md": "c7dfce5d968e89092ffe2a1d502f705ef850de6ccb7f3475ff4ec7920c6f8fda",
+    "prompts/classifier_v3.md": "f47ba19b176c78a44b280645b3987081c4d21a84b75d7113b0495060431dd5ae"
+  },
+  "manifest": "p3-20261130T0816-c58f.json",
+  "mode": "live",
+  "outputs": {
+    "models/baseline_tfidf.joblib": "57d979174855fc940deb8de5b547abceec824bca31547ef8530d354a5dfbfabf",
+    "report/figures/phase03_calibration.png": "10d1c4c89152d0bdf7e3f220323e05848edc356a500df8f3b78fca514eddb2b2",
+    "report/memoria/built/CAS_project_memoria.docx": "docx:d74889165bb18c57f2503765366a688386f6a169e85f309575ebfe0497dcc9d5",
+    "report/memoria/built/CAS_project_memoria.pdf": "pdf:built",
+    "report/memoria/built/memoria.md": "c6006f15a0d759965940c3ac1f8c64dea9f917cd400b8d3b65aa5a56a781f62d",
+    "results/gates/phase03.json": "c1d6d28eb1e4d8456aa56effa3562350eea0157f60daec92702d22a3018289f8",
+    "results/phase03/baseline_cv.json": "9fc90ca233bbc3a9aac6df5abb5b6d4870fa25685e8974cafa65039f1547b956",
+    "results/phase03/determinism.json": "222aca5438a20f87b0b8f37d00141dbfcd6e0b0cb5584cf60260ea6c6c8dbcb2",
+    "results/phase03/dev_pred_41m.parquet": "table:d9b993b28d536fb470987a02d5426c27de3618113ccb10515592cf44ca1175df",
+    "results/phase03/dev_pred_54m.parquet": "table:0afa0114e2cfdccedd12f2d3bd3fce86dd9bf62b1a214108cacd8100341f2f67",
+    "results/phase03/dev_pred_6L.parquet": "table:b69091e44989883dfbf45d1c677312154e143df484721700050965b3c22e95a8",
+    "results/phase03/dev_pred_6S.parquet": "table:bc919fc05181ff1161e9ef8f3beda6f3a08fc108f7400b832942f94cf65a3ed5",
+    "results/phase03/dev_pred_baseline.parquet": "table:854b9a828f571a788027bd3c735ff5cdeb9627bfd61cc4c5fd7c47159c96e9b6",
+    "results/phase03/devb_measurement.json": "592289e9ed49677dfc75ee5c6952c11982cef66a50ca16cecd260f33373a6b1f",
+    "results/phase03/fewshot.json": "81f917436079a91865d4092a3872e7674bad36cfbce3da5c3220997e343eb881",
+    "results/phase03/frozen.json": "f4dad655f2759be7966fc8826bf4556a4a943b59e0c4428846559de0f6c1e341",
+    "results/phase03/metrics_dev.json": "f32de97d6792a1eaa1172087fd1cd7fe8c75cbaf65ae5296830d4d818e2600c0",
+    "results/phase03/prompt_selection.json": "a18c66a825160e47c1173d8155e6a7280b28a0e3e870d647ed60ef12f1126df8",
+    "results/phase03/router_selection.json": "6a6c95188f544d596a6d5c1ae59afaa870f06104bbd733fb6c4cc5d3a86c0cbb",
+    "results/phase03/routers.json": "c5187af1e93581e4d77d123752227e79dd14b5e2a911d1a830e1b3ca8b789091",
+    "results/phase03/summary.json": "bb02e3d595faeb4ceef672759275a0f4e5021b4b0c667c64c8f299118ccdaa09",
+    "results/phase03/thresholds_41m.json": "9b2a42fdfcab86501f13e747b9b047c78dce225f6a2c14346c7ad514661659b7",
+    "results/phase03/thresholds_54m.json": "fe037bc86ddff2c2370721c7cab2abf8cdfb96249376289d3be219815d2a8084",
+    "results/phase03/thresholds_6L.json": "04b44b47e1c026719469cc095b483e03b27afde1b993fdeb05662850bf09f13b",
+    "results/phase03/thresholds_6S.json": "e667943b0410164a522cd35ab3bd496d7338577267cfae142fa21f54bc917407"
+  },
+  "phase": 3,
+  "run_id": "p3-20261130T0816-c58f"
+}

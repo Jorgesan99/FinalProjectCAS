@@ -628,17 +628,28 @@ This log records, day by day, the work done, progress made and key points. It is
 
 **Status found at the start**
 - The previous run (08:09 CET) had finished and saved normally, so this run took the lock (`run_id` `20261130T080954Z-16a4a256`).
-- **Environment:** the VM still has too little free space for a new virtual environment (about 0.28 GB free in the home and 0.36 GB in `/tmp`), the same as in the nine previous runs. The environment built by an earlier session in `/tmp` is still present and ready, with the same environment hash (`dafe2271e8d7bd6f`), so this run used it read-only through the `CAS_VENV` override, with the scratch directory and the git database in the VM home (`CAS_SCRATCH`, `CAS_GIT_DIR`). No code or configuration was changed.
+- **Environment:** the VM still has too little free space for a new virtual environment (about 0.28 GB free in the home and 0.36 GB in `/tmp`). The environment built by an earlier session in `/tmp` is still present and ready, with the same environment hash (`dafe2271e8d7bd6f`), so this run used it read-only through the `CAS_VENV` override, with the scratch directory and the git database in the VM home (`CAS_SCRATCH`, `CAS_GIT_DIR`).
 - Replay validation of the completed phases: Phase 0 19/19, Phase 1 12/12 and Phase 2 14/14 tests passed, manifests unchanged; gates 0–2 `pass`; no test access recorded. The `docs/` copies of the plan documents match the Project versions.
-- Phase 3 is still stopped at `test_determinism` (100 of 103 steps done): `floor` under `gates: classifier_determinism` in `configs/experiments.yaml` is still 0.75, so the cause of the stop is not gone and the phase was not continued. The last notification for this pending action was sent on 2026-11-29 at 18:35 CET, so none was sent in this run; the next reminder is due from 2026-11-30 at 18:35 CET if the cause remains.
+- At the status check (09:10 CET), `floor` under `gates: classifier_determinism` in `configs/experiments.yaml` was still 0.75, so Phase 3 stayed stopped and the run went on to its save step (memoria rebuilt with unchanged content; first `git-sync` of the run, commit `bb7a0d5`).
+
+**Classifier determinism decision**
+- At 09:12 CET, during the save step, the decision on classifier determinism was recorded in the project folder: `floor` under `gates: classifier_determinism` set from 0.75 to 0.50 in `configs/experiments.yaml`, an `author_decision` event in `results/logs/runner.jsonl` ("classifier determinism accepted as a stated limitation"), and the Phase 3 steps `determinism`, `freeze`, `summary` and `tests` reset to pending. Commit `bb7a0d5` already contains this change.
+- The cause of the stop was gone, so this run re-opened its lock (same `run_id`, heartbeat refreshed) and continued Phase 3.
+
+**Phase 3 — Multi-label classification and router selection (completed, gate `degraded`)**
+- The remaining steps ran locally from the cached calls (no API call): determinism, freeze, summary, validation tests, memoria and gate.
+- **Gate `degraded`:** 9/9 tests passed. Classifier determinism (identical thresholded tag sets over 20 repeated dev emails, real calls with `sample_index = 1`): GPT-4.1 mini 0.80, GPT-5.4 mini 0.50, GPT-6 Luna 0.70, GPT-6 Sol 0.65, below the target of 0.90 and at or above the floor of 0.50. It is a stated limitation of the classification step, recorded in the gate, in `docs/decisions.md` and in memoria section 5.
+- **Dev metrics (whole dev set, natural emails, final thresholds):** micro F1 — baseline 0.723, GPT-4.1 mini 0.507, GPT-5.4 mini 0.486, GPT-6 Luna 0.531, GPT-6 Sol 0.522; macro F1 — baseline 0.699, GPT-4.1 mini 0.506, GPT-5.4 mini 0.495, GPT-6 Luna 0.518, GPT-6 Sol 0.517.
+- **Frozen prompts and routers:** GPT-4.1 mini `classifier_v2`, GPT-5.4 mini `classifier_v3`, GPT-6 Luna `classifier_v3`, GPT-6 Sol `classifier_v2`; A-4.1m, A-5.4m and A-6L route with the union of the LLM classifier and the baseline, A-6S with its own LLM classifier. Routing recall dev-A / dev-B: A-4.1m 0.975 / 0.976, A-5.4m 0.974 / 0.972, A-6L 0.977 / 0.974, A-6S 0.959 / 0.948.
+- **Memoria:** sections 2 (environment and reproducibility, now with the version-control design of §2.8), 5 (classification) and the appendices rendered; Word and PDF built.
+- **Gate table of the memoria:** the appendix gate table first showed Phase 3 as `pass`, because the validation-test step recorded only pass or fail. `tests_step` in `src/phases/common.py` now takes an optional `gate_status` function, and `tests.json` records the status the gate will take when every test passes (`degraded` for a quality target missed above its floor); Phase 3 passes its determinism status. The `tests`, `memoria` and `gate` steps of Phase 3 were run again (event `repair` in `results/logs/runner.jsonl`): the table now shows Phase 3 as `degraded`, and the gate and manifest were rewritten (`p3-20261130T0816-c58f`).
+- Replay validation after the phase: Phase 0 19/19, Phase 1 12/12, Phase 2 14/14 and Phase 3 9/9 tests passed, no manifest mismatch.
 
 **Saved**
-- The memoria was rebuilt (Word and PDF); its content is unchanged (the rendered Markdown matches the hash in the Phase 2 manifest).
-- Git: this run's `git-sync` restores the database from `vcs/repo.bundle`, commits the rebuilt memoria and this log entry, pushes to `Jorgesan99/FinalProjectCAS` and writes the bundle back. The git database and the scratch directory in the VM home are then cleared, to leave room on the VM disk for later runs.
+- Git: the second `git-sync` of this run commits the completed Phase 3, the code change and this log entry, pushes to `Jorgesan99/FinalProjectCAS` and writes the bundle back. The git database and the scratch directory in the VM home are then cleared.
 
 **Spend so far:** OpenAI USD 3.63 of the USD 20 cap; Anthropic USD 11.93 this month (cap USD 150). No API calls in this run.
 
-**Author action (pending, notified on 2026-11-29 at 18:35 CET)**
-- Decide how to treat classifier determinism. To accept it as a stated limitation, set `floor` under `gates: classifier_determinism` in `configs/experiments.yaml` to 0.50 or lower: the Phase 3 gate then becomes `degraded` and the next run resets the stopped `tests` step and finishes the phase. Otherwise, give another instruction.
+**Author action:** none pending. The author was notified that Phase 3 is complete.
 
-**Next:** Phase 3 memoria and gate once the determinism decision is taken; then Phase 4 — response generation.
+**Next:** Phase 4 — response generation (generator prompts, pilot of the 11 configurations, dev runs and the dev-B calibration runs), implemented and run by the next run.

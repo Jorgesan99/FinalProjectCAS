@@ -51,12 +51,20 @@ def run_pytest(phase: int, select: str | None, mode: str, timeout: int = 160) ->
     return out
 
 
-def tests_step(phase: int, exclude: str = "memoria"):
+def tests_step(phase: int, exclude: str = "memoria", gate_status=None):
+    """Run the phase's validation tests (all but the memoria test) and record them in `tests.json`.
+
+    When every test passes, `tests.json` carries the status the gate will take: `gate_status()` returns
+    `degraded` for a quality target missed above its floor, otherwise `pass`. The memoria's gate table reads
+    this status before the gate itself is written.
+    """
     def _run(ctx: Context) -> dict:
         tests = run_pytest(phase, f"not {exclude}", ctx.mode)
         status = "pass" if tests and all(t["outcome"] == "passed" for t in tests.values()) else "fail"
+        if status == "pass" and gate_status is not None:
+            status = "degraded" if gate_status() == "degraded" else "pass"
         write_json(results_dir(phase) / "tests.json", {"status": status, "tests": tests})
-        if status != "pass":
+        if status == "fail":
             failed = [k for k, v in tests.items() if v["outcome"] != "passed"]
             raise RuntimeError(f"validation tests failed: {failed}")
         return {"tests": len(tests), "status": status}

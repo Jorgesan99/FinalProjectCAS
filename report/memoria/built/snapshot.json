@@ -13,16 +13,26 @@
       "tests": 12
     },
     {
-      "passed": 13,
+      "passed": 14,
       "phase": 2,
-      "status": "fail",
+      "status": "pass",
       "tests": 14
+    },
+    {
+      "passed": 9,
+      "phase": 3,
+      "status": "degraded",
+      "tests": 9
     }
   ],
   "prompts": [
     "applicability_refine_v1.md",
     "applicability_v1.md",
     "caching_probe_v1.md",
+    "classifier_refine_v1.md",
+    "classifier_v1.md",
+    "classifier_v2.md",
+    "classifier_v3.md",
     "company_profile_v1.md",
     "layer_consistency_v1.md",
     "layer_repair_v1.md",
@@ -45,10 +55,10 @@
     "td_style_check_v1.md",
     "topic_profile_v1.md"
   ],
-  "rendered_by_phase": 2,
+  "rendered_by_phase": 3,
   "spend": {
-    "anthropic": 11.905561099999984,
-    "openai": 0.00231223
+    "anthropic": 11.925964849999984,
+    "openai": 3.626308559999998
   },
   "usage": [
     {
@@ -70,13 +80,49 @@
       "tokens_out": 18
     },
     {
-      "calls": 1771,
-      "cost_usd": 11.350204899999985,
+      "calls": 1773,
+      "cost_usd": 11.370608649999985,
       "model": "claude-sonnet-5-5",
       "provider": "anthropic",
       "role": "utility",
-      "tokens_in": 8461040,
-      "tokens_out": 964211
+      "tokens_in": 8472588,
+      "tokens_out": 965925
+    },
+    {
+      "calls": 1098,
+      "cost_usd": 0.7686991999999989,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "provider": "openai",
+      "role": "classification",
+      "tokens_in": 3399788,
+      "tokens_out": 110927
+    },
+    {
+      "calls": 1098,
+      "cost_usd": 1.0591377399999997,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "provider": "openai",
+      "role": "classification",
+      "tokens_in": 3610749,
+      "tokens_out": 122588
+    },
+    {
+      "calls": 1098,
+      "cost_usd": 0.056846690000000054,
+      "model": "gpt-6-luna",
+      "provider": "openai",
+      "role": "classification",
+      "tokens_in": 3610749,
+      "tokens_out": 132407
+    },
+    {
+      "calls": 1098,
+      "cost_usd": 1.7393126999999997,
+      "model": "gpt-6-sol",
+      "provider": "openai",
+      "role": "classification",
+      "tokens_in": 3397592,
+      "tokens_out": 253538
     },
     {
       "calls": 1,

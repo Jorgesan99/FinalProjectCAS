@@ -1,10 +1,10 @@
 {
-  "status": "fail",
+  "status": "degraded",
   "tests": {
     "test_determinism": {
       "file": "tests.phase03.test_phase03",
-      "message": "AssertionError: determinism 0.500 below the floor 0.75\nassert 'fail' != 'fail'",
-      "outcome": "failed"
+      "message": "",
+      "outcome": "passed"
     },
     "test_examples_from_pool": {
       "file": "tests.phase03.test_phase03",

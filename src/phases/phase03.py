@@ -1105,6 +1105,11 @@ INPUTS = ["data/processed/taxonomy.json", "data/processed/pool.parquet", "data/p
           "configs/models.yaml", "prompts/classifier_v1.md", "prompts/classifier_refine_v1.md"]
 
 
+def _determinism_status() -> str:
+    """The gate status implied by classifier determinism (`pass`, or `degraded` between floor and target)."""
+    return read_json(R("summary.json"))["determinism"]["status"]
+
+
 def step_gate(ctx: Context) -> dict:
     from src.guards import write_gate
 
@@ -1193,7 +1198,7 @@ def steps() -> list[Step]:
     out.append(Step("devb", run=step_devb, after=["routers"]))
     out.append(Step("freeze", run=step_freeze, after=["devb", "determinism"]))
     out.append(Step("summary", run=step_summary, after=["freeze"]))
-    out.append(Step("tests", run=tests_step(PHASE), after=["summary"], min_seconds=120))
+    out.append(Step("tests", run=tests_step(PHASE, gate_status=_determinism_status), after=["summary"], min_seconds=120))
     out.append(Step("memoria", run=memoria_step(PHASE), after=["tests"], min_seconds=90))
     out.append(Step("gate", run=step_gate, after=["memoria"], min_seconds=90))
     return out

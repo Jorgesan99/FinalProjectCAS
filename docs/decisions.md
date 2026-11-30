@@ -22,3 +22,12 @@ Decisions taken by the pipeline's pre-written rules, by phase. Generated from `r
 - layer v1: 91 items, 7089 tokens (v1 limit 8175)
 - items removed after the fix loops: 10
 - applicability prompt selected: applicability_v1 (pass)
+
+## Phase 3
+
+- few-shot examples: 8 pool emails covering 22 tags
+- prompt refinement round 1: models 4.1m, 5.4m, 6L, 6S -> classifier_v2
+- prompt refinement round 2: models 4.1m, 5.4m, 6L, 6S -> classifier_v3
+- selected prompt versions: 4.1m classifier_v2, 5.4m classifier_v3, 6L classifier_v3, 6S classifier_v2
+- routers: A-4.1m union, A-5.4m union, A-6L union, A-6S llm
+- determinism: lowest rate 0.500 (degraded)

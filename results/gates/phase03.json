@@ -1,0 +1,126 @@
+{
+  "measured": {
+    "determinism": {
+      "4.1m": 0.8,
+      "5.4m": 0.5,
+      "6L": 0.7,
+      "6S": 0.65
+    },
+    "macro_f1_dev": {
+      "4.1m": 0.5062225430470706,
+      "5.4m": 0.49541307376767424,
+      "6L": 0.5178682793433557,
+      "6S": 0.5171916178351826,
+      "baseline": 0.6992625618982743
+    },
+    "micro_f1_dev": {
+      "4.1m": 0.5071972904318375,
+      "5.4m": 0.48624229979466116,
+      "6L": 0.5311004784688995,
+      "6S": 0.5221374045801527,
+      "baseline": 0.7231877914370497
+    },
+    "prompt_versions": {
+      "4.1m": "classifier_v2",
+      "5.4m": "classifier_v3",
+      "6L": "classifier_v3",
+      "6S": "classifier_v2"
+    },
+    "routers": {
+      "A-4.1m": "union",
+      "A-5.4m": "union",
+      "A-6L": "union",
+      "A-6S": "llm"
+    },
+    "routing_recall_dev_a": {
+      "A-4.1m": 0.9749242630434581,
+      "A-5.4m": 0.9740196471710744,
+      "A-6L": 0.9766495298976532,
+      "A-6S": 0.9591002077451884
+    },
+    "routing_recall_dev_b": {
+      "A-4.1m": 0.9761782851963685,
+      "A-5.4m": 0.9721572646245459,
+      "A-6L": 0.9742459561617667,
+      "A-6S": 0.9478806087937456
+    },
+    "spend_usd": {
+      "anthropic": 11.925964849999984,
+      "openai": 3.626308559999998
+    }
+  },
+  "notes": [
+    "classifier determinism below its target: lowest identical-tag-set rate 0.500"
+  ],
+  "phase": 3,
+  "run_id": "p3-20261130T0816-c58f",
+  "status": "degraded",
+  "tests": {
+    "test_determinism": {
+      "file": "tests.phase03.test_phase03",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_examples_from_pool": {
+      "file": "tests.phase03.test_phase03",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_memoria": {
+      "file": "tests.phase03.test_phase03",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_metric_code": {
+      "file": "tests.phase03.test_phase03",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_output_validity": {
+      "file": "tests.phase03.test_phase03",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_router_rule": {
+      "file": "tests.phase03.test_phase03",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_sanity_floor": {
+      "file": "tests.phase03.test_phase03",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_test_lock": {
+      "file": "tests.phase03.test_phase03",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_thresholds_dev_a": {
+      "file": "tests.phase03.test_phase03",
+      "message": "",
+      "outcome": "passed"
+    }
+  },
+  "thresholds": {
+    "classifier_determinism": {
+      "floor": 0.5,
+      "target": 0.9
+    },
+    "classifier_micro_f1_floor": 0.4,
+    "refine": {
+      "contrastive_examples": 8,
+      "example_chars": 500,
+      "macro_margin": 0.05,
+      "macro_tags": 4,
+      "max_tags": 8,
+      "output_cap": 3000,
+      "tag_f1_min": 0.3
+    },
+    "router": {
+      "max_tag_sections": 4,
+      "recall_margin": 0.02
+    }
+  },
+  "written": "2026-11-30T08:16:35Z"
+}

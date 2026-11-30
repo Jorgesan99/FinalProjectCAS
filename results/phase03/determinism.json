@@ -1,5 +1,5 @@
 {
-  "floor": 0.75,
+  "floor": 0.5,
   "keys": [
     "T000188",
     "T000774",
@@ -1111,6 +1111,6 @@
       "version": "classifier_v2"
     }
   },
-  "status": "fail",
+  "status": "degraded",
   "target": 0.9
 }
