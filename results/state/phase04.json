@@ -136,6 +136,31 @@
       "mode": "live",
       "run_id": "p4-20261130T1113-9eac",
       "started": "2026-11-30T11:13:52Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p4-20261130T1211-9fb6",
+      "started": "2026-11-30T12:11:54Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p4-20261130T1214-2b42",
+      "started": "2026-11-30T12:14:33Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p4-20261130T1226-cc08",
+      "started": "2026-11-30T12:26:40Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p4-20261130T1229-92aa",
+      "started": "2026-11-30T12:29:14Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p4-20261130T1255-1a4b",
+      "started": "2026-11-30T12:55:44Z"
     }
   ],
   "steps": {
@@ -573,6 +598,8 @@
       "chunks": [
         {
           "batch_id": "batch_6b0d3c835f6081908c83f87194c4c9a0",
+          "cancel_reason": "stalled: 383/390 requests finished 3.1 h after submission",
+          "cancel_requested": "2026-11-30T12:14:58Z",
           "custom_ids": [
             "011edd646385ae0dd372c7d7b175029395191a20",
             "01395214a7fad83e834ae2886983332adddbe652",
@@ -969,12 +996,18 @@
           "part": 0,
           "provider": "openai",
           "size": 390,
-          "status": "pending",
+          "status": "collected",
           "submitted": "2026-11-30T09:06:10Z"
         }
       ],
-      "last_poll": "2026-11-30T11:14:16Z",
-      "status": "waiting_batch",
+      "finished": "2026-11-30T12:27:33Z",
+      "last_poll": "2026-11-30T12:14:58Z",
+      "result": {
+        "failed": 8,
+        "items": 390,
+        "ok": 382
+      },
+      "status": "done",
       "submitted": "2026-11-30T09:06:11Z"
     },
     "dev_b0_6S": {
@@ -1075,7 +1108,29 @@
     },
     "dev_b1_6L": {
       "attempts": 0,
-      "status": "pending"
+      "chunks": [
+        {
+          "batch_id": "batch_6b0d6bcf990c8190a03b1c54c3723462",
+          "custom_ids": [
+            "18d0c67b6b3638b6c4a1828d6797a9be39c69b81",
+            "1f2c9ff26ece7adc06dc1cc64f6f1c28060c522e",
+            "92e19d75f404ee0f40f377471c71fc49d3ecb85f",
+            "cdf1a2bffb62e71ad4a445dcfb6600184fb1966e",
+            "e273946760f465eb874150bd88aa0a7921b28f3a",
+            "ef255003013c12b5c6aae70078009380545164b1",
+            "fb615009cc7a703b08f37724042b903b736dbe82"
+          ],
+          "halvings": 0,
+          "part": 0,
+          "provider": "openai",
+          "size": 7,
+          "status": "pending",
+          "submitted": "2026-11-30T12:27:58Z"
+        }
+      ],
+      "last_poll": "2026-11-30T12:56:09Z",
+      "status": "waiting_batch",
+      "submitted": "2026-11-30T12:27:58Z"
     },
     "dev_b1_6S": {
       "attempts": 0,

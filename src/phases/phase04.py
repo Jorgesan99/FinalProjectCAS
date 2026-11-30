@@ -742,6 +742,22 @@ def system_error_status(share: float) -> str:
     return "degraded" if share <= float(se["floor"]) + 1e-12 else "fail"
 
 
+def refusal_list(p: dict) -> list[dict]:
+    """The refused requests with their configuration and email, resolved from the attempt chains of
+    the responses tables (a refusal returned inside a batch is recorded by cache key only)."""
+    where: dict[str, tuple[str, str]] = {}
+    for name in p["runs"]:
+        df = load_run(name)
+        for cfg_id, key, chain in zip(df["config_id"], df["key"], df["chain_keys"]):
+            for ck in chain:
+                where[str(ck)] = (str(cfg_id), str(key))
+    out = []
+    for ck, v in sorted(refusals().items()):
+        cfg_id, key = where.get(ck, (v.get("config"), v.get("key")))
+        out.append({"config": cfg_id, "key": key, "attempt": v.get("attempt")})
+    return out
+
+
 def step_summary(ctx: Context) -> dict:
     from src.report.memoria import spend_by_provider
 
@@ -779,8 +795,7 @@ def step_summary(ctx: Context) -> dict:
                               "status": system_error_status(share), "rule": gc()["system_errors"]},
             "config": {k: v for k, v in gc().items()}, "phase_spend": phase_spend(), "spend_usd": spend_by_provider(),
             "base_text": gen.base_text(kn(), frozen_base()),
-            "refusals": [{"config": v.get("config"), "key": v.get("key"), "attempt": v.get("attempt")}
-                         for v in refusals().values()],
+            "refusals": refusal_list(p),
             "decisions": [d for d in read_jsonl(config.path("results", "logs", "decisions.jsonl")) if d.get("phase") == PHASE]}
     pc = summ["pilot"]["configs"]
     summ["cost_rank"] = sorted(pc, key=lambda c: (pc[c]["total_cost_usd_per_email"], c))

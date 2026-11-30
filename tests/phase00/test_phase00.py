@@ -248,6 +248,31 @@ def test_batch_chunking(toy_root, mock_openai):
     assert status_of(status="expired") == "failed"
     assert status_of(status="failed") == "failed"
     assert status_of(status="in_progress") == "pending"
+    # A batch whose last requests have stalled (still in progress 3 h after submission with at least 95%
+    # of its requests finished) is cancelled once; a batch that is still progressing is left running.
+
+    class Stalled:
+        def __init__(self, finished, age):
+            self.prog = {"finished": finished, "total": 100, "age_hours": age}
+            self.cancelled = []
+
+        def batch_status(self, bid):
+            return ("ended", "cancelled") if self.cancelled else ("pending", "in_progress")
+
+        def batch_progress(self, bid):
+            return self.prog
+
+        def batch_cancel(self, bid):
+            self.cancelled.append(bid)
+
+    for finished, age, expect in ((98, 3.5, True), (98, 1.0, False), (80, 5.0, False)):
+        ad = Stalled(finished, age)
+        cl = make_client(toy_root, {"openai": ad})
+        ch = [{"provider": "openai", "batch_id": "b9", "custom_ids": [], "size": 1, "status": "pending"}]
+        assert cl.batch_poll(ch) == "pending"
+        assert bool(ad.cancelled) == expect and bool(ch[0].get("cancel_requested")) == expect
+        if expect:
+            assert cl.batch_poll(ch) == "ended" and ad.cancelled == ["b9"]
 
 
 def test_secret_scan(monkeypatch):

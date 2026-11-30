@@ -459,6 +459,25 @@ class OpenAIAdapter:
             return "failed", reason or b.status
         return "pending", b.status
 
+    def batch_progress(self, batch_id: str) -> dict | None:
+        """Requests finished and total, and hours since submission, of a batch in progress."""
+        try:
+            b = self.client.batches.retrieve(batch_id)
+        except Exception as exc:  # noqa: BLE001
+            raise self._map_error(exc, "batch") from exc
+        rc = getattr(b, "request_counts", None)
+        if b.status != "in_progress" or rc is None or not getattr(b, "created_at", None):
+            return None
+        age = (time.time() - float(b.created_at)) / 3600.0
+        return {"finished": int(rc.completed or 0) + int(rc.failed or 0), "total": int(rc.total or 0),
+                "age_hours": age}
+
+    def batch_cancel(self, batch_id: str) -> None:
+        try:
+            self.client.batches.cancel(batch_id)
+        except Exception as exc:  # noqa: BLE001
+            raise self._map_error(exc, "batch") from exc
+
     def batch_results(self, batch_id: str) -> dict[str, ProviderReply | Exception]:
         b = self.client.batches.retrieve(batch_id)
         out: dict[str, ProviderReply | Exception] = {}
@@ -585,6 +604,29 @@ class AnthropicAdapter:
             return "ended", ""
         return "pending", b.processing_status
 
+    def batch_progress(self, batch_id: str) -> dict | None:
+        """Requests finished and total, and hours since submission, of a batch in progress."""
+        try:
+            b = self.client.messages.batches.retrieve(batch_id)
+        except Exception as exc:  # noqa: BLE001
+            raise self._map_error(exc) from exc
+        rc = getattr(b, "request_counts", None)
+        if b.processing_status != "in_progress" or rc is None or getattr(b, "created_at", None) is None:
+            return None
+        counts = {k: int(getattr(rc, k, 0) or 0) for k in ("processing", "succeeded", "errored", "canceled", "expired")}
+        total = sum(counts.values())
+        created = b.created_at
+        if isinstance(created, str):
+            created = _dt.datetime.fromisoformat(created.replace("Z", "+00:00"))
+        age = (_dt.datetime.now(_dt.timezone.utc) - created).total_seconds() / 3600.0
+        return {"finished": total - counts["processing"], "total": total, "age_hours": age}
+
+    def batch_cancel(self, batch_id: str) -> None:
+        try:
+            self.client.messages.batches.cancel(batch_id)
+        except Exception as exc:  # noqa: BLE001
+            raise self._map_error(exc) from exc
+
     def batch_results(self, batch_id: str) -> dict[str, ProviderReply | Exception]:
         out: dict[str, ProviderReply | Exception] = {}
         for entry in self.client.messages.batches.results(batch_id):
@@ -627,6 +669,8 @@ class LLMClient:
                 exp = {}
         llm_cfg = exp.get("llm") or {}
         self.completion_window = llm_cfg.get("batch_completion_window", "24h")
+        self.batch_stall_hours = float(llm_cfg.get("batch_stall_hours", 3))
+        self.batch_stall_finished_share = float(llm_cfg.get("batch_stall_finished_share", 0.95))
         self.cache = ResponseCache(cache_path or config.path("results", "cache", "cache.sqlite"))
         self.call_log = call_log or config.path("results", "logs", "calls.jsonl")
         self._adapters = dict(adapters or {})
@@ -843,9 +887,29 @@ class LLMClient:
             elif status == "ended":
                 ch["status"] = "ended"
             else:
+                self._cancel_if_stalled(adapter, ch)
                 all_done = False
         chunks.extend(new_chunks)
         return "ended" if all_done else "pending"
+
+    def _cancel_if_stalled(self, adapter, ch: dict) -> bool:
+        """Cancel a batch whose last requests have stalled: still in progress `batch_stall_hours` after
+        submission with at least `batch_stall_finished_share` of its requests finished. The cancelled
+        batch keeps its completed requests, which are collected; the requests without a result go to the
+        retry pass with the same request. Requests are never re-sent while the batch is running."""
+        if ch.get("cancel_requested") or not hasattr(adapter, "batch_progress"):
+            return False
+        prog = adapter.batch_progress(ch["batch_id"])
+        if not prog or prog["total"] <= 0:
+            return False
+        share = prog["finished"] / prog["total"]
+        if prog["age_hours"] < self.batch_stall_hours or share < self.batch_stall_finished_share:
+            return False
+        adapter.batch_cancel(ch["batch_id"])
+        ch["cancel_requested"] = _now()
+        ch["cancel_reason"] = (f"stalled: {prog['finished']}/{prog['total']} requests finished "
+                               f"{prog['age_hours']:.1f} h after submission")
+        return True
 
     def batch_collect(self, chunks: list[dict], reqs: list[LLMRequest]) -> dict[str, LLMResult | Exception]:
         """Store the results of ended chunks in the cache and return results by custom_id. Requests

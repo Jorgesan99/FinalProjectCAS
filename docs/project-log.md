@@ -758,3 +758,33 @@ This log records, day by day, the work done, progress made and key points. It is
 **Author action:** none.
 
 **Next:** collect the GPT-6 Luna batch (when it completes, or with its completed requests if it reaches the end of its window) and finish Phase 4; then Phase 5 — automated evaluation, endpoint and budget decisions.
+
+### 2026-11-30 (Mon) — scheduled run, 13:10 CET
+
+**Status found at the start**
+- The previous run (12:09 CET) had finished and saved normally, so this run took the lock (`run_id` `20261130T121022Z-a83f4e5b`).
+- **Environment:** the VM still has too little free space for a new virtual environment (about 0.27 GB free in the home and 0.34 GB in `/tmp`). The environment built by an earlier session in `/tmp` is still present and ready, with the same environment hash (`dafe2271e8d7bd6f`), so this run used it read-only through the `CAS_VENV` override, with the scratch directory and the git database in the VM home (`CAS_SCRATCH`, `CAS_GIT_DIR`).
+- Replay validation of the completed phases: Phase 0 19/19, Phase 1 12/12, Phase 2 14/14 and Phase 3 9/9 tests passed, manifests unchanged; gates 0–2 `pass`, gate 3 `degraded`; no test access recorded. The `docs/` copies of the plan documents match the Project versions.
+
+**Phase 4 — Response generation (in progress; waiting for the retry batch)**
+- The GPT-6 Luna dev batch (`dev_b0_6L`, 390 requests, submitted at 10:06 CET) still had 381 requests completed, 2 failed and 7 in progress at 13:12 CET, the same count since 11:11 CET, 3.1 hours after submission. Under decision D-004-03 (below), a batch whose last requests stall is cancelled: the cancellation was requested at 13:15 CET and the batch ended at 13:25 CET with 382 requests completed, 2 failed and 6 cancelled.
+- **Collect:** the 382 completed responses were cached and logged (USD 0.08). The 2 failed entries are usage-policy refusals of OpenAI (F-6L on dev emails T009067 and T016516), recorded and counted as system errors under decision D-004-02; Phase 4 now has 3 refused requests, all with GPT-6 Luna. The 6 cancelled entries (F-6L, reported by the provider as "server is overloaded") have no result.
+- **Retry pass** (`dev_b1_6L`): 7 requests, the 6 F-6L requests without a result (the same requests) and 1 D-6L regeneration of an invalid first answer, submitted as a new batch at 13:28 CET. At 13:56 CET none had finished, so `run 4` exited with code 20 (waiting for batches). The remaining steps are `collect`, `pilot_report`, `summary`, `tests`, `memoria` and `gate`.
+
+**Code changes**
+- **Stall rule for batches** (D-004-03): `batch_progress` and `batch_cancel` for both providers in `src/llm.py`, and a rule in `batch_poll`: a batch still in progress `llm.batch_stall_hours` (3) hours after submission with at least `llm.batch_stall_finished_share` (0.95) of its requests finished is cancelled once; its completed requests are collected and the requests without a result go to the step's retry pass with the same request. Requests are never re-sent while a batch is running. `test_batch_chunking` (Phase 0) also checks the rule (a stalled batch is cancelled once; a recent or a still-progressing batch is left running). Phase 0 replay validation after the change: 19/19, manifest unchanged; Phase 3 again 9/9.
+- **Refusals in the Phase 4 summary:** a refusal returned inside a batch is recorded by cache key only, so the summary now resolves its configuration and email from the attempt chains of the responses tables; memoria section 6 lists every refusal with its configuration and email.
+- **Memoria section 2:** the stall rule enters the section 2 template (`02_environment.md.j2`, after the sentence on the switch from Flex to the Batch API) right before the Phase 4 memoria step, because section 2 is re-rendered by every phase and changing the template earlier makes the Phase 3 memoria check fail. Sentence: "A batch whose last requests stall (still in progress {{ experiments.llm.batch_stall_hours }} hours after submission with at least {{ (experiments.llm.batch_stall_finished_share * 100) | round | int }}% of its requests finished) is cancelled: its completed requests are collected, and the requests without a result go to the step's retry pass with the same request."
+
+**Decisions taken by the run**
+- **D-004-03 (stalled batch):** the GPT-6 Luna dev batch kept 7 of 390 requests in progress for more than 2 hours after every other request had finished, with its 24-hour window ending on 2026-12-01 at 10:06 CET. Options: (a) encode a stall rule (cancel at 3 hours with at least 95% finished, collect the completed requests, send the rest through the retry pass with the same request); (c) wait for the end of the window. Chosen (a): both give the same responses for the completed requests and the same requests for the rest, so the comparison is unaffected, while waiting would hold Phases 5–10 for about 21 hours; the retry costs a few cents. Recorded in `results/logs/decisions.jsonl`.
+
+**Saved**
+- The memoria was rebuilt (Word and PDF); its content is unchanged (rendered Markdown `c6006f15…`). Decision D-004-03 enters memoria section 6 with the Phase 4 memoria step.
+- Git: this run's `git-sync` restores the database from `vcs/repo.bundle`, commits the code changes, the decision and this log entry, pushes to `Jorgesan99/FinalProjectCAS` and writes the bundle back. The git database and the scratch directory in the VM home are then cleared.
+
+**Spend so far:** OpenAI USD 6.81 of the USD 20 cap (Phase 4 so far USD 3.18); Anthropic USD 11.93 this month (cap USD 150). Model calls in this run: the collected results of the cancelled batch and the 7 requests of the retry batch (billed when collected).
+
+**Author action:** none.
+
+**Next:** collect the retry batch and finish Phase 4 (responses tables, pilot report, summary, tests, memoria section 6 with the section 2 sentence above, gate); then Phase 5 — automated evaluation, endpoint and budget decisions.

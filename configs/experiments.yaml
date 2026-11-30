@@ -21,6 +21,8 @@ llm:
   retry_wait_seconds: [2, 60]
   flex_to_batch_after: 5              # consecutive "resource unavailable" responses in Flex
   batch_completion_window: "24h"
+  batch_stall_hours: 3                # a batch still in progress this long after submission, with at least
+  batch_stall_finished_share: 0.95    # this share of its requests finished, is cancelled; the rest go to the retry pass
   batch_max_halvings: 4
   batch_max_requests: 2000
   batch_tpm_multiple: 20              # chunk token budget = account tokens-per-minute x this factor
