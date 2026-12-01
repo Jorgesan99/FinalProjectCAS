@@ -285,6 +285,8 @@ def test_secret_scan(monkeypatch):
     assert gitsync.scan_bytes(b"key=sk-ant-api03-" + b"B" * 40)
     assert gitsync.scan_bytes(b"token ghp_" + b"C" * 36)
     assert not gitsync.scan_bytes(b"an ordinary line of text with sk- and ghp_ but no secret")
+    assert not gitsync.scan_bytes(b"guidelines: ask-for-missing-information-before-escalating, task-scheduler-configuration")
+    assert gitsync.scan_bytes(b'"api_key": "sk-' + b"D" * 40 + b'"')
     assert "tok-" not in gitsync._sanitize("remote said tok-" + "x" * 30)
     helper = " ".join(gitsync._helper_args())
     assert "${GITHUB_TOKEN}" in helper and "x" * 30 not in helper

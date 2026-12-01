@@ -1013,7 +1013,8 @@ This log records, day by day, the work done, progress made and key points. It is
 
 **Saved**
 - The memoria was built by the Phase 6 memoria step (Word and PDF).
-- Git: this run's `git-sync` restores the database from `vcs/repo.bundle`, commits the completed Phase 6, the code changes, the decisions, the plan document and this log entry, pushes to `Jorgesan99/FinalProjectCAS` and writes the bundle back.
+- Git: the first `git-sync` of this run restored the database from `vcs/repo.bundle` and committed the completed Phase 6, the code changes, the decisions, the plan document and this log entry (commit `698de84`, pushed to `Jorgesan99/FinalProjectCAS`). Its secret scan flagged three files and left them out of the commit: `results/cache/cache.sqlite`, `results/phase06/work/it2_a0_appl.json` and `results/phase06/work/it2_a0_final.json`. The match was a false positive: the OpenAI key pattern `sk-…` matched inside the ordinary phrase "ask-for-missing-information" in a reviser output; no value of a secret environment variable was found in any of the three files.
+- **Repair (code defect):** the key and token patterns in `src/config.py` now require a token boundary before the prefix, so hyphenated words such as "ask-…" or "task-…" no longer match, while keys in assignments, in quotes or after a space still do; `test_secret_scan` (Phase 0) checks both cases (Phase 0 replay validation 19/19, manifest unchanged). The three entries were removed from `.gitignore`, and a second `git-sync` committed and pushed the three files with the fix and this note, then wrote the bundle back.
 
 **Spend so far:** OpenAI USD 7.04 of the USD 20 cap; Anthropic USD 46.01 in total since the start of the project (cap USD 150 per month). This run: OpenAI USD 0.21 (864 Flex calls), Anthropic USD 9.44 (1,328 batch requests).
 
