@@ -1,0 +1,9 @@
+rule,endpoint,query_type,threshold,dev_emails,dev_sent,dev_rate_sent,dev_wilson_lb,test_emails,test_sent,test_coverage,test_rate_sent_primary,test_rate_sent_acceptable,test_rate_all_primary
+pre-registered,defect_free,procedure_policy,,72,0,,,73,0,0.0,,,0.0684931506849315
+pre-registered,defect_free,technical,,240,0,,,147,0,0.0,,,0.027210884353741496
+pre-registered,defect_free,general_info,,88,0,,,41,0,0.0,,,0.12195121951219512
+pre-registered,defect_free,all,,400,0,,,261,0,0.0,,,0.05363984674329502
+exploratory,acceptable,procedure_policy,,72,0,,,73,0,0.0,,,0.0684931506849315
+exploratory,acceptable,technical,0.8,240,131,0.9541984732824428,0.9036745643503938,147,81,0.5510204081632653,0.0,0.9876543209876543,0.027210884353741496
+exploratory,acceptable,general_info,,88,0,,,41,0,0.0,,,0.12195121951219512
+exploratory,acceptable,all,,400,131,0.9541984732824428,0.9036745643503938,261,81,0.3103448275862069,0.0,0.9876543209876543,0.05363984674329502

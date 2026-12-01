@@ -168,35 +168,38 @@ Each phase lists: **Objective · Entry requirements · Steps · Considerations �
 
 **Entry requirements**
 - Gate 7 = pass.
-- `results.sqlite` (with the analysis plan, cost model, thresholds and dev results).
+- `results.sqlite` and the Phase 7 results it holds (metrics, statistics, consistency, reliability), with the analysis plan, the cost model, the thresholds, the routers and the dev results.
 
 **Steps**
-1. **Hypothesis verdicts** (rules of §2.5, as written in the analysis plan):
-   - H1 per small model: supported / not informative (no model-power gap) / not supported; the gap-closure ratio with its CI; F-6L vs D-6S as a secondary comparison;
-   - H2–H7 from their pre-registered tests;
+1. **Automatic sending** (scope: A-6L, the configuration with dev data for every layer version):
+   - signal: routing confidence (the highest classifier confidence among the routed topics) ≥ threshold **and** `needs_escalation = false` **and** every deterministic check counted in JIS and every format check passed;
+   - one threshold per query type, chosen on the natural dev emails of A-6L with the final layer as the lowest of 0.00, 0.05, …, 1.00 at which the Wilson lower bound (95%) of the primary-endpoint rate among the emails that would be sent is ≥ 90% (if none reaches it, that query type is never sent automatically);
+   - on test: coverage, the observed primary-endpoint and acceptable rates on the automatically sent emails, and the automatic-sending share used by the cost model;
+   - the same rule on `acceptable` is reported as an exploratory variant.
+2. **Cost model** (`cost_model.yaml`, assumptions pre-registered in the analysis plan):
+   - cost per email = API cost + (1 − automatic-sending share) × review minutes × hourly rate + (1 − acceptable rate) × correction minutes × hourly rate;
+   - API cost at the common price basis of Phase 7 (classification included), converted to CHF with the exchange rate written in `experiments.yaml` (`analysis.exchange_rate`, with its date and source; `cost_model.yaml` keeps the pre-registered assumptions unchanged);
+   - every reply that is not acceptable is corrected by a person, so each email ends with one acceptable reply and the **cost per acceptable response** under the cost model is the cost per email (the API cost per acceptable reply is reported next to it);
+   - defaults, each stated as an assumption with its range: review 1 minute (0.5–3), correction 4 minutes (2–10), hourly rate CHF 50 (30–90);
+   - sensitivity analysis: each assumption at both ends of its range, then all low and all high; the cheapest configuration and the rank range per configuration;
+   - fixed costs: the one-off API spend of the project by category (document, layer, classification, revisions, evaluation; categories by phase and prompt in `experiments.yaml`), amortised per 1,000 emails for each configuration family (D0: evaluation; D: document and evaluation; A: every category; F: every category but classification);
+   - the **break-even layer size** at which routing (A) becomes cheaper than sending the whole layer (F), from the measured tokens of D-6L, A-6L and F-6L with the final layer (the layer tokens F delivers, the share A routes), the model's prices, the classification cost of A and the output difference: once at the common cached share, and once with the cached shares measured for the layer part of each configuration.
+3. **Hypothesis verdicts** (rules of §2.5, as written in the analysis plan):
+   - H1 per small model: supported / not informative (no model-power gap) / not supported, with the gap-closure ratio and its CI; a test that passes with a model-power gap but without a lower cost per acceptable response is not supported; F-6L vs D-6S as a secondary comparison;
+   - H2–H6 from their pre-registered tests: supported (significant after Holm in the hypothesised direction), opposite (significant in the other direction), not supported; H7 as a secondary result;
    - the overall verdict (supported / partly supported / not supported);
-   - the robustness label (robust / judge-dependent) for every confirmatory result.
-2. **Three levels of company knowledge:** D0-6L against D-6L and A-6L shows the step from no company knowledge to the document, and from the document to the architecture (descriptive).
-3. **Where the architecture adds value,** by query type and situation (primary) and by tag (exploratory). Each group gets exactly one class, checked in this order:
+   - the robustness label (robust / judge-dependent) for every confirmatory result; the overall verdict is judge-dependent when any test it rests on (H1, H2, H5, H6) is.
+4. **Three levels of company knowledge:** D0-6L against D-6L and A-6L with the final layer shows the step from no company knowledge to the document, and from the document to the architecture, on every endpoint and JIS (descriptive, from the Phase 7 secondary contrasts).
+5. **Where the architecture adds value,** by query type and situation (primary) and by tag (exploratory), per small model and pooled. Each group gets exactly one class, checked in this order:
    1. **harmful:** the upper CI bound of the effect is below 0;
    2. **benefits:** effect ≥ 10 pp and lower CI bound above 0;
-   3. **not worth its cost:** effect < 5 pp and a higher cost per acceptable response;
+   3. **not worth its cost:** effect < 5 pp and a higher cost per acceptable response under the base cost model (pooled: the mean over the three small models);
    4. **limited:** every other case.
-4. **Persistent errors:** error categories and unsupported claims that remain across layer versions and configurations, with their likely causes (Phase 6 attribution) and the document gaps.
-5. **Cost model** (`cost_model.yaml`):
-   - cost per email = API cost + (1 − automatic-sending share) × review minutes × hourly rate + (1 − acceptable rate) × correction minutes × hourly rate;
-   - defaults, each stated as an assumption with its range: review 1 minute (0.5–3), correction 4 minutes (2–10), hourly rate CHF 50 (30–90);
-   - sensitivity analysis over the ranges;
-   - fixed costs (building the document and the layer, revisions, evaluation), amortised per 1,000 emails;
-   - the **break-even layer size** at which routing (A) becomes cheaper than sending the whole layer (F), from measured prices, cached shares and classification cost.
-6. **Automatic sending** (scope: A-6L, the configuration with dev data for every layer version):
-   - signal: routing confidence ≥ threshold **and** `needs_escalation = false` **and** every deterministic check passed;
-   - one threshold per query type, chosen on dev as the lowest at which the Wilson lower bound of the primary-endpoint rate is ≥ 90% (if none reaches it, that query type is never sent automatically);
-   - on test: coverage, the observed rate on automatically sent emails, and the review time saved in the cost model.
-7. **Theoretical sections:** an orchestrator with several knowledge sources (customer and booking databases, the documents, external APIs) and information control based on the sender, each with an architecture diagram (Graphviz when available, matplotlib otherwise; the diagram source is kept).
-8. **Findings text:** the utility model drafts the findings from the result tables only; a numeric checker verifies that every number in the text exists in the tables.
-9. **Load** every output of this phase into `results.sqlite`.
-10. **Memoria:** section 10 (verdicts with robustness labels; gap closure; the three levels of company knowledge; value classes; persistent errors and document gaps; cost model and sensitivity; automatic sending; orchestrator and information-control designs with diagrams).
+6. **Persistent errors:** an error category is persistent when its rate is at least 5% in every test run with company knowledge and in every dev version of A-6L; its likely cause is the most frequent cause in the Phase 6 attribution. Typed values that fail the fact checks are counted across runs (persistent when found in at least 3 runs). The document gaps are the error units attributed to the document and the gaps named by the reviser agent.
+7. **Theoretical sections:** an orchestrator with several knowledge sources (customer and booking databases, the documents, external APIs) and information control based on the sender, each with an architecture diagram (Graphviz when available, matplotlib otherwise; the diagram source is kept), plus a diagram of the architecture tested in the project. The design text is written from rules on the verdicts (for example the choice between routing and the whole layer follows H4 and the break-even size).
+8. **Findings text:** the utility model (prompt `findings_v1`, Message Batches) drafts seven sections (hypothesis and verdicts; three levels of company knowledge; where the architecture adds value; persistent errors and document gaps; consistency; reliability and cost trade-offs; automatic sending) from the result tables only (`report/analysis/findings_input.json`). A numeric checker (`src/report/numcheck.py`) verifies that every number in the text matches a table value after rounding (a proportion may be written as a percentage, a difference as percentage points; identifiers such as model names, configuration ids and hypothesis ids are not numbers). The two design sections complete `findings.md`.
+9. **Load** every output of this phase into `results.sqlite` (tables `p8_*`).
+10. **Memoria:** section 10 (verdicts with robustness labels; gap closure; the three levels of company knowledge; value classes; persistent errors and document gaps; cost model, sensitivity, fixed costs and break-even size; automatic sending; orchestrator and information-control designs with diagrams; the checked findings).
 
 **Considerations**
 - Findings follow the statistics: "no significant difference" is never written as an improvement, and non-inferiority never as superiority. A "not informative" H1 is reported as a finding about the task (model power does not matter there), not as support for the hypothesis.
@@ -209,19 +212,23 @@ Each phase lists: **Objective · Entry requirements · Steps · Considerations �
 
 | Output | Used by |
 |---|---|
-| `report/analysis/findings.md` | Phase 10 |
-| `report/analysis/verdicts.json`, `value_classes.csv`, `persistent_errors.csv`, `cost_model_results.csv`, `auto_send.csv` (also in `results.sqlite`) | Phases 9, 10 |
+| `report/analysis/findings.md`, `findings.json`, `findings_input.json` | Phase 10 |
+| `report/analysis/verdicts.json`, `value_classes.csv`, `persistent_errors.csv`, `cost_model_results.csv`, `auto_send.csv`, `knowledge_levels.csv`, `designs.json` (also in `results.sqlite`) | Phases 9, 10 |
+| `results/phase08/` (automatic-sending flags and dev curves, cost-model summary with break-even and fixed costs, knowledge levels, document gaps, summary) | Phases 9, 10 |
 | `report/figures/architecture_*` (source + PNG) | Phase 10 |
 | `results/gates/phase08.json` = pass | Phase 9 |
 
 **Validation tests and exit gate**
-- `test_numbers_traceable`: 100% of numbers in the findings match a table value (after rounding).
-- `test_questions_answered`: hypothesis, value by query type, persistent errors, consistency, reliability–cost trade-offs, automatic sending, orchestrator and information control each have a section.
-- `test_verdict_rules`: every verdict equals its rule recomputed from `stats.json`.
+- `test_numbers_traceable`: 100% of numbers in the findings match a table value (after rounding); the findings input equals the tables recomputed from the stored results.
+- `test_questions_answered`: hypothesis, three levels of knowledge, value by query type, persistent errors, consistency, reliability–cost trade-offs, automatic sending, orchestrator and information control each have a section; the hypothesis section states the overall verdict.
+- `test_verdict_rules`: every verdict equals its rule recomputed from `stats.json` and the cost model.
 - `test_value_classes_exclusive`: one class per group, equal to the rule.
 - `test_cost_model`: results recomputed from stored inputs match exactly.
-- `test_auto_send_no_leak`: thresholds come from dev data only.
-- `test_diagrams`: every diagram exists and is non-empty.
+- `test_auto_send_no_leak`: thresholds come from natural dev emails only and recompute exactly.
+- `test_persistent_errors`: the table recomputes from the stored reviews, checks and attribution.
+- `test_diagrams`: every diagram exists, is non-empty and matches its source.
+- `test_findings_cached`: the findings request is in the response cache (replayable).
+- `test_sqlite_phase08`, `test_test_lock`, `test_memoria`.
 - Gate = all pass.
 
 **Auto-fix:** sections with untraceable numbers are regenerated with the checker's list (at most 2 attempts); persistent mismatches are replaced by table references; a diagram that fails with Graphviz is drawn with matplotlib.

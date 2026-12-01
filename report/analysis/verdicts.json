@@ -1,0 +1,216 @@
+{
+  "alpha": 0.05,
+  "h1": {
+    "4.1m": {
+      "cheaper": false,
+      "ci": [
+        -0.2413793103448276,
+        -0.13793103448275862
+      ],
+      "cost_a_chf": 1.6147439966409705,
+      "cost_strong_chf": 1.235738855553921,
+      "estimate": -0.18773946360153257,
+      "gap": -0.20689655172413793,
+      "gap_ci": [
+        -0.2567049808429119,
+        -0.15708812260536398
+      ],
+      "gap_closure": 0.0925925925925926,
+      "gap_closure_ci": [
+        -0.01695645821157217,
+        0.21153846153846154
+      ],
+      "gap_exists": true,
+      "p_holm": 1.0,
+      "reason": "the non-inferiority test fails after the Holm correction",
+      "robustness": "robust",
+      "test_passed": false,
+      "verdict": "not_supported"
+    },
+    "5.4m": {
+      "cheaper": false,
+      "ci": [
+        -0.24904214559386972,
+        -0.14559386973180077
+      ],
+      "cost_a_chf": 1.743288627672968,
+      "cost_strong_chf": 1.235738855553921,
+      "estimate": -0.19923371647509577,
+      "gap": -0.210727969348659,
+      "gap_ci": [
+        -0.26436781609195403,
+        -0.16091954022988506
+      ],
+      "gap_closure": 0.05454545454545454,
+      "gap_closure_ci": [
+        -0.02,
+        0.14754098360655737
+      ],
+      "gap_exists": true,
+      "p_holm": 1.0,
+      "reason": "the non-inferiority test fails after the Holm correction",
+      "robustness": "robust",
+      "test_passed": false,
+      "verdict": "not_supported"
+    },
+    "6L": {
+      "cheaper": true,
+      "ci": [
+        -0.21455938697318008,
+        -0.1111111111111111
+      ],
+      "cost_a_chf": 1.076424276091783,
+      "cost_strong_chf": 1.235738855553921,
+      "estimate": -0.16091954022988506,
+      "gap": -0.1685823754789272,
+      "gap_ci": [
+        -0.2260536398467433,
+        -0.1111111111111111
+      ],
+      "gap_closure": 0.04545454545454546,
+      "gap_closure_ci": [
+        -0.2352941176470588,
+        0.25
+      ],
+      "gap_exists": true,
+      "p_holm": 1.0,
+      "reason": "the non-inferiority test fails after the Holm correction",
+      "robustness": "robust",
+      "test_passed": false,
+      "verdict": "not_supported"
+    }
+  },
+  "margin": -0.05,
+  "overall": {
+    "h1_supported_any": false,
+    "h2_supported_any": false,
+    "h5_supported": false,
+    "h6_supported": false,
+    "robustness": "robust",
+    "verdict": "not_supported"
+  },
+  "primary": "defect_free",
+  "secondary": {
+    "H1_F6L": {
+      "ci": [
+        -0.11877394636015326,
+        0.011494252873563218
+      ],
+      "estimate": -0.05363984674329502,
+      "noninferior": false,
+      "p_noninferiority": 0.5218478152184781
+    },
+    "H7": {
+      "estimable": true,
+      "p": 0.9811020118829411,
+      "significant": false
+    }
+  },
+  "tests": {
+    "H2-4.1m": {
+      "ci": [
+        -0.0038314176245210726,
+        0.0421455938697318
+      ],
+      "contrast": "A-4.1m (v2) vs D-4.1m",
+      "estimate": 0.019157088122605363,
+      "hypothesis": "H2",
+      "p": 0.1796875,
+      "p_holm": 1.0,
+      "result": "no significant difference",
+      "robustness": "robust",
+      "significant": false,
+      "verdict": "not_supported"
+    },
+    "H2-5.4m": {
+      "ci": [
+        -0.0038314176245210726,
+        0.03065134099616858
+      ],
+      "contrast": "A-5.4m (v2) vs D-5.4m",
+      "estimate": 0.011494252873563218,
+      "hypothesis": "H2",
+      "p": 0.375,
+      "p_holm": 1.0,
+      "result": "no significant difference",
+      "robustness": "robust",
+      "significant": false,
+      "verdict": "not_supported"
+    },
+    "H2-6L": {
+      "ci": [
+        -0.03065134099616858,
+        0.04597701149425287
+      ],
+      "contrast": "A-6L (v2) vs D-6L",
+      "estimate": 0.007662835249042145,
+      "hypothesis": "H2",
+      "p": 0.8450189828872681,
+      "p_holm": 1.0,
+      "result": "no significant difference",
+      "robustness": "robust",
+      "significant": false,
+      "verdict": "not_supported"
+    },
+    "H3": {
+      "ci": [
+        0.0,
+        0.06130268199233716
+      ],
+      "contrast": "A-6L v2 vs A-6L v1",
+      "estimate": 0.03065134099616858,
+      "hypothesis": "H3",
+      "p": 0.09625244140625,
+      "p_holm": 0.86627197265625,
+      "result": "no significant difference",
+      "robustness": "robust",
+      "significant": false,
+      "verdict": "not_supported"
+    },
+    "H4": {
+      "ci": [
+        -0.1532567049808429,
+        -0.06130268199233716
+      ],
+      "contrast": "A-6L (v2) vs F-6L (v2)",
+      "estimate": -0.10727969348659004,
+      "hypothesis": "H4",
+      "p": 1.5097200957825409e-05,
+      "p_holm": 0.0001509720095782541,
+      "result": "a worse",
+      "robustness": "judge-dependent",
+      "significant": true,
+      "verdict": "opposite"
+    },
+    "H5": {
+      "ci": [
+        -0.034482758620689655,
+        0.042145593869731796
+      ],
+      "contrast": "model x configuration interaction (D-m and A-m, m in the three small models)",
+      "estimate": 0.0038314176245210704,
+      "hypothesis": "H5",
+      "p": 0.2869362565880233,
+      "p_holm": 1.0,
+      "result": "no significant interaction",
+      "robustness": "robust",
+      "significant": false,
+      "verdict": "not_supported"
+    },
+    "H6": {
+      "ci": [
+        -0.031547005383792515,
+        0.17320508075688779
+      ],
+      "contrast": "A-6L (v2) vs D-6L",
+      "estimate": 0.07237604307034014,
+      "hypothesis": "H6",
+      "p": 0.2008251226951454,
+      "p_holm": 1.0,
+      "result": "no significant difference",
+      "robustness": "robust",
+      "significant": false,
+      "verdict": "not_supported"
+    }
+  }
+}

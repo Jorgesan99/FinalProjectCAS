@@ -1,0 +1,60 @@
+{
+  "status": "pass",
+  "tests": {
+    "test_auto_send_no_leak": {
+      "file": "tests.phase08.test_phase08",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_cost_model": {
+      "file": "tests.phase08.test_phase08",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_diagrams": {
+      "file": "tests.phase08.test_phase08",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_findings_cached": {
+      "file": "tests.phase08.test_phase08",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_numbers_traceable": {
+      "file": "tests.phase08.test_phase08",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_persistent_errors": {
+      "file": "tests.phase08.test_phase08",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_questions_answered": {
+      "file": "tests.phase08.test_phase08",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_sqlite_phase08": {
+      "file": "tests.phase08.test_phase08",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_test_lock": {
+      "file": "tests.phase08.test_phase08",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_value_classes_exclusive": {
+      "file": "tests.phase08.test_phase08",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_verdict_rules": {
+      "file": "tests.phase08.test_phase08",
+      "message": "",
+      "outcome": "passed"
+    }
+  }
+}

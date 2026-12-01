@@ -1,0 +1,27 @@
+{
+  "information_control": {
+    "diagram": "report/figures/architecture_information_control.png",
+    "paragraphs": [
+      "Customer emails can ask for information that only some senders may receive: account details, invoices, security incidents or another customer's data. Information control decides, for every email, which data may enter the prompt and the reply, based on who the sender is.",
+      "The sender is identified and verified first: the address is matched with the customer database, and a request about an account requires a verification step before account data is used. The result is a clearance level: public, verified customer, account administrator or internal. Every knowledge item and every database field carries a data classification label, and a policy engine admits into the context only the data whose label the clearance level allows. The generator therefore cannot reveal what it never received.",
+      "The reply is checked again before it leaves: no data above the sender's level, no request for passwords, full card numbers or security codes (the privacy check of the project), and no promise outside policy. A reply that fails is redacted or replaced by a request for verification, and a sensitive request (a security incident, a data-protection request) is escalated to a person. The policy decisions and the checks are logged for audit.",
+      "The architecture of the project already separates the knowledge the generator receives by section and checks every reply deterministically; information control adds the sender's clearance as a second key for that selection, so it fits the same pipeline without changing the generator."
+    ],
+    "title": "Information control based on the sender (design)"
+  },
+  "orchestrator": {
+    "diagram": "report/figures/architecture_orchestrator.png",
+    "paragraphs": [
+      "The prototype gives the generator one knowledge source: the company's technical document, with the structured response layer on top. A production system needs live, customer-specific information as well: the customer record, the customer's bookings and orders, and the state of external services. An orchestrator coordinates these sources for every email before the generator writes the reply.",
+      "The orchestrator receives the email together with the result of the classification (topics, situations and intent) and the sender's identification. It plans the lookups the request needs: the customer database and the booking or order database through read-only APIs, the technical document and the structured layer, and external APIs such as a service status page, a shipping tracker or the payment provider. Each lookup returns structured data with its source, so that the reply can be checked against it in the same way the deterministic checks of the project compare typed values with the fact catalogue.",
+      "A context builder assembles the prompt from the results, after the information-control policy has removed everything the sender may not see. The generator drafts the reply; the deterministic checks and the reviewer check it; a decision step sends it automatically, passes it to a person for review, or hands the case over to another department. Every step is written to an audit log, and the errors found by the reviewer feed the revision loop of the structured layer.",
+      "In this project the whole structured layer without classification (F-6L) gave better replies than routing (H4), and the break-even analysis of the cost model shows when routing would become cheaper. The orchestrator therefore sends the whole knowledge layer while it is below that size, and routes by classification only beyond it or when the sources are too large for one prompt."
+    ],
+    "title": "Orchestrator with several knowledge sources (design)"
+  },
+  "tools": {
+    "information_control": "graphviz",
+    "orchestrator": "graphviz",
+    "system": "graphviz"
+  }
+}

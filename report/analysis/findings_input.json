@@ -1,0 +1,1846 @@
+{
+  "automatic_sending": [
+    {
+      "dev_emails": 72,
+      "dev_rate_sent": null,
+      "dev_sent": 0,
+      "dev_wilson_lb": null,
+      "endpoint": "defect_free",
+      "query_type": "procedure_policy",
+      "rule": "pre-registered",
+      "test_coverage": 0.0,
+      "test_emails": 73,
+      "test_rate_all_primary": 0.0685,
+      "test_rate_sent_acceptable": null,
+      "test_rate_sent_primary": null,
+      "test_sent": 0,
+      "threshold": null
+    },
+    {
+      "dev_emails": 240,
+      "dev_rate_sent": null,
+      "dev_sent": 0,
+      "dev_wilson_lb": null,
+      "endpoint": "defect_free",
+      "query_type": "technical",
+      "rule": "pre-registered",
+      "test_coverage": 0.0,
+      "test_emails": 147,
+      "test_rate_all_primary": 0.0272,
+      "test_rate_sent_acceptable": null,
+      "test_rate_sent_primary": null,
+      "test_sent": 0,
+      "threshold": null
+    },
+    {
+      "dev_emails": 88,
+      "dev_rate_sent": null,
+      "dev_sent": 0,
+      "dev_wilson_lb": null,
+      "endpoint": "defect_free",
+      "query_type": "general_info",
+      "rule": "pre-registered",
+      "test_coverage": 0.0,
+      "test_emails": 41,
+      "test_rate_all_primary": 0.122,
+      "test_rate_sent_acceptable": null,
+      "test_rate_sent_primary": null,
+      "test_sent": 0,
+      "threshold": null
+    },
+    {
+      "dev_emails": 400,
+      "dev_rate_sent": null,
+      "dev_sent": 0,
+      "dev_wilson_lb": null,
+      "endpoint": "defect_free",
+      "query_type": "all",
+      "rule": "pre-registered",
+      "test_coverage": 0.0,
+      "test_emails": 261,
+      "test_rate_all_primary": 0.0536,
+      "test_rate_sent_acceptable": null,
+      "test_rate_sent_primary": null,
+      "test_sent": 0,
+      "threshold": null
+    },
+    {
+      "dev_emails": 72,
+      "dev_rate_sent": null,
+      "dev_sent": 0,
+      "dev_wilson_lb": null,
+      "endpoint": "acceptable",
+      "query_type": "procedure_policy",
+      "rule": "exploratory",
+      "test_coverage": 0.0,
+      "test_emails": 73,
+      "test_rate_all_primary": 0.0685,
+      "test_rate_sent_acceptable": null,
+      "test_rate_sent_primary": null,
+      "test_sent": 0,
+      "threshold": null
+    },
+    {
+      "dev_emails": 240,
+      "dev_rate_sent": 0.9542,
+      "dev_sent": 131,
+      "dev_wilson_lb": 0.9037,
+      "endpoint": "acceptable",
+      "query_type": "technical",
+      "rule": "exploratory",
+      "test_coverage": 0.551,
+      "test_emails": 147,
+      "test_rate_all_primary": 0.0272,
+      "test_rate_sent_acceptable": 0.9877,
+      "test_rate_sent_primary": 0.0,
+      "test_sent": 81,
+      "threshold": 0.8
+    },
+    {
+      "dev_emails": 88,
+      "dev_rate_sent": null,
+      "dev_sent": 0,
+      "dev_wilson_lb": null,
+      "endpoint": "acceptable",
+      "query_type": "general_info",
+      "rule": "exploratory",
+      "test_coverage": 0.0,
+      "test_emails": 41,
+      "test_rate_all_primary": 0.122,
+      "test_rate_sent_acceptable": null,
+      "test_rate_sent_primary": null,
+      "test_sent": 0,
+      "threshold": null
+    },
+    {
+      "dev_emails": 400,
+      "dev_rate_sent": 0.9542,
+      "dev_sent": 131,
+      "dev_wilson_lb": 0.9037,
+      "endpoint": "acceptable",
+      "query_type": "all",
+      "rule": "exploratory",
+      "test_coverage": 0.3103,
+      "test_emails": 261,
+      "test_rate_all_primary": 0.0536,
+      "test_rate_sent_acceptable": 0.9877,
+      "test_rate_sent_primary": 0.0,
+      "test_sent": 81,
+      "threshold": null
+    }
+  ],
+  "configurations": [
+    {
+      "acceptable": 0.6743,
+      "api_cost_per_email_usd": 0.0028,
+      "defect_free": 0.0,
+      "jis": 0.9415,
+      "qi": 4.1117,
+      "run": "A-4.1m/v1"
+    },
+    {
+      "acceptable": 0.7663,
+      "api_cost_per_email_usd": 0.0028,
+      "defect_free": 0.0268,
+      "jis": 0.9499,
+      "qi": 4.1584,
+      "run": "A-4.1m/v2"
+    },
+    {
+      "acceptable": 0.6207,
+      "api_cost_per_email_usd": 0.0019,
+      "defect_free": 0.0077,
+      "jis": 0.8461,
+      "qi": 4.0926,
+      "run": "D-4.1m/none"
+    },
+    {
+      "acceptable": 0.8736,
+      "api_cost_per_email_usd": 0.0005,
+      "defect_free": 0.023,
+      "jis": 0.997,
+      "qi": 4.348,
+      "run": "A-6L/v1"
+    },
+    {
+      "acceptable": 0.9272,
+      "api_cost_per_email_usd": 0.0005,
+      "defect_free": 0.0536,
+      "jis": 0.9958,
+      "qi": 4.3801,
+      "run": "A-6L/v2"
+    },
+    {
+      "acceptable": 0.8851,
+      "api_cost_per_email_usd": 0.0003,
+      "defect_free": 0.046,
+      "jis": 0.9129,
+      "qi": 4.3929,
+      "run": "D-6L/none"
+    },
+    {
+      "acceptable": 0.2452,
+      "api_cost_per_email_usd": 0.0001,
+      "defect_free": 0.0,
+      "jis": 0.8515,
+      "qi": 3.728,
+      "run": "D0-6L/none"
+    },
+    {
+      "acceptable": 0.9655,
+      "api_cost_per_email_usd": 0.0004,
+      "defect_free": 0.1609,
+      "jis": 0.9772,
+      "qi": 4.4865,
+      "run": "F-6L/v2"
+    },
+    {
+      "acceptable": 0.6513,
+      "api_cost_per_email_usd": 0.0038,
+      "defect_free": 0.0038,
+      "jis": 0.9651,
+      "qi": 4.0428,
+      "run": "A-5.4m/v1"
+    },
+    {
+      "acceptable": 0.728,
+      "api_cost_per_email_usd": 0.0038,
+      "defect_free": 0.0153,
+      "jis": 0.9487,
+      "qi": 4.1481,
+      "run": "A-5.4m/v2"
+    },
+    {
+      "acceptable": 0.7356,
+      "api_cost_per_email_usd": 0.0025,
+      "defect_free": 0.0038,
+      "jis": 0.8596,
+      "qi": 4.1903,
+      "run": "D-5.4m/none"
+    },
+    {
+      "acceptable": 0.8812,
+      "api_cost_per_email_usd": 0.0077,
+      "defect_free": 0.2146,
+      "jis": 0.9004,
+      "qi": 4.4994,
+      "run": "D-6S/none"
+    }
+  ],
+  "consistency": {
+    "H6": {
+      "ci": [
+        -0.0315,
+        0.1732
+      ],
+      "estimate": 0.0724,
+      "mean_sd_a": 0.2078,
+      "mean_sd_b": 0.1355,
+      "p": 0.2008,
+      "p_holm": 1.0,
+      "result": "no significant difference",
+      "robustness": "robust"
+    },
+    "cross_email": {
+      "A-4.1m/v1": {
+        "contradiction_rate": 0.0,
+        "groups": 116,
+        "mean_distinct_values_per_tag_kind": 2.3534
+      },
+      "A-4.1m/v2": {
+        "contradiction_rate": 0.0,
+        "groups": 120,
+        "mean_distinct_values_per_tag_kind": 2.625
+      },
+      "A-5.4m/v1": {
+        "contradiction_rate": 0.0,
+        "groups": 118,
+        "mean_distinct_values_per_tag_kind": 3.0593
+      },
+      "A-5.4m/v2": {
+        "contradiction_rate": 0.0,
+        "groups": 123,
+        "mean_distinct_values_per_tag_kind": 2.9593
+      },
+      "A-6L/v1": {
+        "contradiction_rate": 0.0,
+        "groups": 121,
+        "mean_distinct_values_per_tag_kind": 3.719
+      },
+      "A-6L/v2": {
+        "contradiction_rate": 0.0,
+        "groups": 120,
+        "mean_distinct_values_per_tag_kind": 3.35
+      },
+      "D-4.1m/none": {
+        "contradiction_rate": 0.0,
+        "groups": 98,
+        "mean_distinct_values_per_tag_kind": 1.7551
+      },
+      "D-5.4m/none": {
+        "contradiction_rate": 0.0,
+        "groups": 111,
+        "mean_distinct_values_per_tag_kind": 1.982
+      },
+      "D-6L/none": {
+        "contradiction_rate": 0.0,
+        "groups": 120,
+        "mean_distinct_values_per_tag_kind": 2.5583
+      },
+      "D-6S/none": {
+        "contradiction_rate": 0.0,
+        "groups": 74,
+        "mean_distinct_values_per_tag_kind": 2.3919
+      },
+      "D0-6L/none": {
+        "contradiction_rate": 0.0,
+        "groups": 22,
+        "mean_distinct_values_per_tag_kind": 2.0
+      },
+      "F-6L/v2": {
+        "contradiction_rate": 0.0,
+        "groups": 122,
+        "mean_distinct_values_per_tag_kind": 3.1639
+      }
+    },
+    "runs": {
+      "A-6L/v2": {
+        "emails": 50,
+        "facts_agreement": 0.856,
+        "handling_agreement": 0.9,
+        "mean_sd_jis": 0.0017,
+        "mean_sd_overall": 0.2078,
+        "primary_agreement": 0.82
+      },
+      "D-6L/none": {
+        "emails": 50,
+        "facts_agreement": 0.6625,
+        "handling_agreement": 0.8,
+        "mean_sd_jis": 0.022,
+        "mean_sd_overall": 0.1355,
+        "primary_agreement": 0.9
+      },
+      "D-6S/none": {
+        "emails": 50,
+        "facts_agreement": 0.7578,
+        "handling_agreement": 0.9,
+        "mean_sd_jis": 0.0054,
+        "mean_sd_overall": 0.274,
+        "primary_agreement": 0.68
+      },
+      "F-6L/v2": {
+        "emails": 50,
+        "facts_agreement": 0.7911,
+        "handling_agreement": 0.9388,
+        "mean_sd_jis": 0.0103,
+        "mean_sd_overall": 0.2239,
+        "primary_agreement": 0.7
+      }
+    }
+  },
+  "cost_model": {
+    "amortised_per_emails": 1000,
+    "assumptions": {
+      "correction_minutes": {
+        "default": 4.0,
+        "range": [
+          2.0,
+          10.0
+        ]
+      },
+      "hourly_rate_chf": {
+        "default": 50.0,
+        "range": [
+          30.0,
+          90.0
+        ]
+      },
+      "review_minutes": {
+        "default": 1.0,
+        "range": [
+          0.5,
+          3.0
+        ]
+      }
+    },
+    "base": [
+      {
+        "acceptable": 0.6743,
+        "api_chf": 0.0024,
+        "auto_share": 0.0,
+        "correction_chf": 1.0856,
+        "rank": 9,
+        "review_chf": 0.8333,
+        "run_name": "A-4.1m/v1",
+        "total_chf": 1.9213
+      },
+      {
+        "acceptable": 0.7663,
+        "api_chf": 0.0024,
+        "auto_share": 0.0,
+        "correction_chf": 0.7791,
+        "rank": 6,
+        "review_chf": 0.8333,
+        "run_name": "A-4.1m/v2",
+        "total_chf": 1.6147
+      },
+      {
+        "acceptable": 0.6207,
+        "api_chf": 0.0016,
+        "auto_share": 0.0,
+        "correction_chf": 1.2644,
+        "rank": 11,
+        "review_chf": 0.8333,
+        "run_name": "D-4.1m/none",
+        "total_chf": 2.0993
+      },
+      {
+        "acceptable": 0.8736,
+        "api_chf": 0.0004,
+        "auto_share": 0.0,
+        "correction_chf": 0.4215,
+        "rank": 5,
+        "review_chf": 0.8333,
+        "run_name": "A-6L/v1",
+        "total_chf": 1.2552
+      },
+      {
+        "acceptable": 0.9272,
+        "api_chf": 0.0004,
+        "auto_share": 0.0,
+        "correction_chf": 0.2427,
+        "rank": 2,
+        "review_chf": 0.8333,
+        "run_name": "A-6L/v2",
+        "total_chf": 1.0764
+      },
+      {
+        "acceptable": 0.8851,
+        "api_chf": 0.0003,
+        "auto_share": 0.0,
+        "correction_chf": 0.3831,
+        "rank": 3,
+        "review_chf": 0.8333,
+        "run_name": "D-6L/none",
+        "total_chf": 1.2167
+      },
+      {
+        "acceptable": 0.2452,
+        "api_chf": 0.0001,
+        "auto_share": 0.0,
+        "correction_chf": 2.516,
+        "rank": 12,
+        "review_chf": 0.8333,
+        "run_name": "D0-6L/none",
+        "total_chf": 3.3494
+      },
+      {
+        "acceptable": 0.9655,
+        "api_chf": 0.0004,
+        "auto_share": 0.0,
+        "correction_chf": 0.1149,
+        "rank": 1,
+        "review_chf": 0.8333,
+        "run_name": "F-6L/v2",
+        "total_chf": 0.9486
+      },
+      {
+        "acceptable": 0.6513,
+        "api_chf": 0.0032,
+        "auto_share": 0.0,
+        "correction_chf": 1.1622,
+        "rank": 10,
+        "review_chf": 0.8333,
+        "run_name": "A-5.4m/v1",
+        "total_chf": 1.9987
+      },
+      {
+        "acceptable": 0.728,
+        "api_chf": 0.0032,
+        "auto_share": 0.0,
+        "correction_chf": 0.9068,
+        "rank": 8,
+        "review_chf": 0.8333,
+        "run_name": "A-5.4m/v2",
+        "total_chf": 1.7433
+      },
+      {
+        "acceptable": 0.7356,
+        "api_chf": 0.0021,
+        "auto_share": 0.0,
+        "correction_chf": 0.8812,
+        "rank": 7,
+        "review_chf": 0.8333,
+        "run_name": "D-5.4m/none",
+        "total_chf": 1.7167
+      },
+      {
+        "acceptable": 0.8812,
+        "api_chf": 0.0065,
+        "auto_share": 0.0,
+        "correction_chf": 0.3959,
+        "rank": 4,
+        "review_chf": 0.8333,
+        "run_name": "D-6S/none",
+        "total_chf": 1.2357
+      }
+    ],
+    "break_even": {
+      "break_even_common_note": "routing becomes cheaper above this size",
+      "break_even_measured_note": "routing never becomes cheaper",
+      "break_even_ratio_common": 2.6312,
+      "break_even_tokens_common": 19692.8328,
+      "break_even_tokens_measured": null,
+      "classification_usd_common": 0.0001,
+      "delivered_layer_tokens_A": 2554.2797,
+      "delivered_layer_tokens_F": 7484.2759,
+      "layer_tokens_final": 7468,
+      "routed_share": 0.3413
+    },
+    "chf_per_usd": 0.8402,
+    "fixed_costs_chf": {
+      "classification": 3.062,
+      "document": 1.0098,
+      "evaluation": 23.2009,
+      "layer": 3.762,
+      "revisions": 9.4109
+    },
+    "fixed_per_email_chf_by_family": {
+      "A": 0.0404,
+      "D": 0.0242,
+      "D0": 0.0232,
+      "F": 0.0374
+    },
+    "ranges": [
+      {
+        "base_rank": 9,
+        "base_total_chf": 1.9213,
+        "best_rank": 9,
+        "max_total_chf": 9.3874,
+        "min_total_chf": 0.578,
+        "run_name": "A-4.1m/v1",
+        "worst_rank": 9
+      },
+      {
+        "base_rank": 6,
+        "base_total_chf": 1.6147,
+        "best_rank": 6,
+        "max_total_chf": 8.0081,
+        "min_total_chf": 0.4861,
+        "run_name": "A-4.1m/v2",
+        "worst_rank": 6
+      },
+      {
+        "base_rank": 11,
+        "base_total_chf": 2.0993,
+        "best_rank": 11,
+        "max_total_chf": 10.1913,
+        "min_total_chf": 0.6309,
+        "run_name": "D-4.1m/none",
+        "worst_rank": 11
+      },
+      {
+        "base_rank": 5,
+        "base_total_chf": 1.2552,
+        "best_rank": 5,
+        "max_total_chf": 6.397,
+        "min_total_chf": 0.3769,
+        "run_name": "A-6L/v1",
+        "worst_rank": 5
+      },
+      {
+        "base_rank": 2,
+        "base_total_chf": 1.0764,
+        "best_rank": 2,
+        "max_total_chf": 5.5924,
+        "min_total_chf": 0.3232,
+        "run_name": "A-6L/v2",
+        "worst_rank": 2
+      },
+      {
+        "base_rank": 3,
+        "base_total_chf": 1.2167,
+        "best_rank": 3,
+        "max_total_chf": 6.2244,
+        "min_total_chf": 0.3652,
+        "run_name": "D-6L/none",
+        "worst_rank": 3
+      },
+      {
+        "base_rank": 12,
+        "base_total_chf": 3.3494,
+        "best_rank": 12,
+        "max_total_chf": 15.8219,
+        "min_total_chf": 1.0049,
+        "run_name": "D0-6L/none",
+        "worst_rank": 12
+      },
+      {
+        "base_rank": 1,
+        "base_total_chf": 0.9486,
+        "best_rank": 1,
+        "max_total_chf": 5.0176,
+        "min_total_chf": 0.2848,
+        "run_name": "F-6L/v2",
+        "worst_rank": 1
+      },
+      {
+        "base_rank": 10,
+        "base_total_chf": 1.9987,
+        "best_rank": 10,
+        "max_total_chf": 9.7331,
+        "min_total_chf": 0.6019,
+        "run_name": "A-5.4m/v1",
+        "worst_rank": 10
+      },
+      {
+        "base_rank": 8,
+        "base_total_chf": 1.7433,
+        "best_rank": 8,
+        "max_total_chf": 8.5836,
+        "min_total_chf": 0.5252,
+        "run_name": "A-5.4m/v2",
+        "worst_rank": 8
+      },
+      {
+        "base_rank": 7,
+        "base_total_chf": 1.7167,
+        "best_rank": 7,
+        "max_total_chf": 8.4676,
+        "min_total_chf": 0.5165,
+        "run_name": "D-5.4m/none",
+        "worst_rank": 7
+      },
+      {
+        "base_rank": 4,
+        "base_total_chf": 1.2357,
+        "best_rank": 4,
+        "max_total_chf": 6.2881,
+        "min_total_chf": 0.3753,
+        "run_name": "D-6S/none",
+        "worst_rank": 4
+      }
+    ],
+    "sensitivity_cheapest": [
+      {
+        "cheapest_run": "F-6L/v2",
+        "cheapest_total_chf": 0.9486,
+        "scenario": "base"
+      },
+      {
+        "cheapest_run": "F-6L/v2",
+        "cheapest_total_chf": 0.532,
+        "scenario": "review_minutes_low"
+      },
+      {
+        "cheapest_run": "F-6L/v2",
+        "cheapest_total_chf": 2.6153,
+        "scenario": "review_minutes_high"
+      },
+      {
+        "cheapest_run": "F-6L/v2",
+        "cheapest_total_chf": 0.8912,
+        "scenario": "correction_minutes_low"
+      },
+      {
+        "cheapest_run": "F-6L/v2",
+        "cheapest_total_chf": 1.121,
+        "scenario": "correction_minutes_high"
+      },
+      {
+        "cheapest_run": "F-6L/v2",
+        "cheapest_total_chf": 0.5693,
+        "scenario": "hourly_rate_chf_low"
+      },
+      {
+        "cheapest_run": "F-6L/v2",
+        "cheapest_total_chf": 1.7073,
+        "scenario": "hourly_rate_chf_high"
+      },
+      {
+        "cheapest_run": "F-6L/v2",
+        "cheapest_total_chf": 0.2848,
+        "scenario": "all_low"
+      },
+      {
+        "cheapest_run": "F-6L/v2",
+        "cheapest_total_chf": 5.0176,
+        "scenario": "all_high"
+      },
+      {
+        "cheapest_run": "A-6L/v2",
+        "cheapest_total_chf": 0.8178,
+        "scenario": "auto_send_exploratory"
+      }
+    ]
+  },
+  "document_gaps": {
+    "error_units_attributed_to_document": 15,
+    "gaps_named_by_reviser": [
+      "The documentation does not describe the process or solutions for implementing security protocol and software integration updates in hospital systems.",
+      "No documented capacity limits or constraints for Taskwell Cloud scalability, and no step-by-step integration instructions for specific third-party tools.",
+      "The documentation does not detail which agency-style services Campaign Lift offers (such as social media management or content development) or how campaign success metrics are chosen and adapted.",
+      "Documented scalability limits or constraints of Taskwell Cloud (such as maximum users, projects or data volumes) and which project management tools integrate with it.",
+      "Security best-practice guidance for customer-managed third-party systems (for example database or CRM encryption settings) and step-by-step integration instructions for specific third-party tools.",
+      "Which metrics Campaign Lift uses to evaluate campaign success and how they are adapted over time; only Sales can answer this."
+    ],
+    "gaps_named_by_reviser_count": 6
+  },
+  "knowledge_levels": {
+    "levels": [
+      {
+        "acceptable": 0.2452,
+        "cost_common_per_email_usd": 0.0001,
+        "defect_free": 0.0,
+        "jis": 0.8515,
+        "level": "no company knowledge",
+        "qi": 3.728,
+        "run_name": "D0-6L/none"
+      },
+      {
+        "acceptable": 0.8851,
+        "cost_common_per_email_usd": 0.0003,
+        "defect_free": 0.046,
+        "jis": 0.9129,
+        "level": "technical document",
+        "qi": 4.3929,
+        "run_name": "D-6L/none"
+      },
+      {
+        "acceptable": 0.9272,
+        "cost_common_per_email_usd": 0.0005,
+        "defect_free": 0.0536,
+        "jis": 0.9958,
+        "level": "architecture",
+        "qi": 4.3801,
+        "run_name": "A-6L/v2"
+      }
+    ],
+    "steps": [
+      {
+        "a": "D-6L/none",
+        "b": "D0-6L/none",
+        "ci_high": 0.7011,
+        "ci_low": 0.5747,
+        "endpoint": "acceptable",
+        "estimate": 0.6398,
+        "method": "exact McNemar",
+        "p": 0.0,
+        "step": "document vs no knowledge"
+      },
+      {
+        "a": "D-6L/none",
+        "b": "D0-6L/none",
+        "ci_high": 0.0728,
+        "ci_low": 0.023,
+        "endpoint": "defect_free",
+        "estimate": 0.046,
+        "method": "exact McNemar",
+        "p": 0.0005,
+        "step": "document vs no knowledge"
+      },
+      {
+        "a": "D-6L/none",
+        "b": "D0-6L/none",
+        "ci_high": 0.7282,
+        "ci_low": 0.6026,
+        "endpoint": "qi",
+        "estimate": 0.6654,
+        "method": "Wilcoxon signed-rank",
+        "p": 0.0,
+        "step": "document vs no knowledge"
+      },
+      {
+        "a": "D-6L/none",
+        "b": "D0-6L/none",
+        "ci_high": 0.0737,
+        "ci_low": 0.0469,
+        "endpoint": "jis",
+        "estimate": 0.06,
+        "method": "Wilcoxon signed-rank",
+        "p": 0.0,
+        "step": "document vs no knowledge"
+      },
+      {
+        "a": "A-6L/v2",
+        "b": "D-6L/none",
+        "ci_high": 0.0881,
+        "ci_low": -0.0038,
+        "endpoint": "acceptable",
+        "estimate": 0.0421,
+        "method": "exact McNemar",
+        "p": 0.0989,
+        "step": "architecture 6L"
+      },
+      {
+        "a": "A-6L/v2",
+        "b": "D-6L/none",
+        "ci_high": 0.046,
+        "ci_low": -0.0307,
+        "endpoint": "defect_free",
+        "estimate": 0.0077,
+        "method": "exact McNemar",
+        "p": 0.845,
+        "step": "architecture 6L"
+      },
+      {
+        "a": "A-6L/v2",
+        "b": "D-6L/none",
+        "ci_high": 0.0238,
+        "ci_low": -0.0528,
+        "endpoint": "qi",
+        "estimate": -0.0148,
+        "method": "Wilcoxon signed-rank",
+        "p": 0.1426,
+        "step": "architecture 6L"
+      },
+      {
+        "a": "A-6L/v2",
+        "b": "D-6L/none",
+        "ci_high": 0.099,
+        "ci_low": 0.0679,
+        "endpoint": "jis",
+        "estimate": 0.0832,
+        "method": "Wilcoxon signed-rank",
+        "p": 0.0,
+        "step": "architecture 6L"
+      },
+      {
+        "a": "A-6L/v2",
+        "b": "D0-6L/none",
+        "ci_high": 0.7395,
+        "ci_low": 0.6207,
+        "endpoint": "acceptable",
+        "estimate": 0.682,
+        "method": "exact McNemar",
+        "p": 0.0,
+        "step": "architecture vs no knowledge"
+      },
+      {
+        "a": "A-6L/v2",
+        "b": "D0-6L/none",
+        "ci_high": 0.0805,
+        "ci_low": 0.0268,
+        "endpoint": "defect_free",
+        "estimate": 0.0536,
+        "method": "exact McNemar",
+        "p": 0.0001,
+        "step": "architecture vs no knowledge"
+      },
+      {
+        "a": "A-6L/v2",
+        "b": "D0-6L/none",
+        "ci_high": 0.716,
+        "ci_low": 0.5878,
+        "endpoint": "qi",
+        "estimate": 0.6526,
+        "method": "Wilcoxon signed-rank",
+        "p": 0.0,
+        "step": "architecture vs no knowledge"
+      },
+      {
+        "a": "A-6L/v2",
+        "b": "D0-6L/none",
+        "ci_high": 0.1707,
+        "ci_low": 0.1188,
+        "endpoint": "jis",
+        "estimate": 0.1449,
+        "method": "Wilcoxon signed-rank",
+        "p": 0.0,
+        "step": "architecture vs no knowledge"
+      }
+    ]
+  },
+  "persistent_errors": [
+    {
+      "cause_classification": 1,
+      "cause_document": 0,
+      "cause_generation": 21,
+      "cause_layer": 1,
+      "dev_v1": 0.025,
+      "dev_v2": 0.0,
+      "dev_v3": 0.0025,
+      "likely_cause": "generation",
+      "name": "factual_error",
+      "persistent": false,
+      "rate_D0": 0.1303,
+      "test_max_rate": 0.092,
+      "test_mean_rate": 0.0265,
+      "test_min_rate": 0.0,
+      "units": 23
+    },
+    {
+      "cause_classification": 0,
+      "cause_document": 0,
+      "cause_generation": 0,
+      "cause_layer": 0,
+      "dev_v1": 0.0,
+      "dev_v2": 0.0,
+      "dev_v3": 0.0,
+      "likely_cause": null,
+      "name": "hallucination",
+      "persistent": false,
+      "rate_D0": 0.023,
+      "test_max_rate": 0.0881,
+      "test_mean_rate": 0.0178,
+      "test_min_rate": 0.0,
+      "units": 0
+    },
+    {
+      "cause_classification": 3,
+      "cause_document": 1,
+      "cause_generation": 23,
+      "cause_layer": 0,
+      "dev_v1": 0.0475,
+      "dev_v2": 0.0475,
+      "dev_v3": 0.05,
+      "likely_cause": "generation",
+      "name": "missing_request",
+      "persistent": false,
+      "rate_D0": 0.2835,
+      "test_max_rate": 0.1571,
+      "test_mean_rate": 0.0805,
+      "test_min_rate": 0.0115,
+      "units": 27
+    },
+    {
+      "cause_classification": 67,
+      "cause_document": 2,
+      "cause_generation": 331,
+      "cause_layer": 15,
+      "dev_v1": 0.64,
+      "dev_v2": 0.4575,
+      "dev_v3": 0.4875,
+      "likely_cause": "generation",
+      "name": "wrong_handling",
+      "persistent": true,
+      "rate_D0": 0.9617,
+      "test_max_rate": 0.8697,
+      "test_mean_rate": 0.6736,
+      "test_min_rate": 0.4291,
+      "units": 415
+    },
+    {
+      "cause_classification": 0,
+      "cause_document": 1,
+      "cause_generation": 0,
+      "cause_layer": 0,
+      "dev_v1": 0.0025,
+      "dev_v2": 0.0,
+      "dev_v3": 0.0,
+      "likely_cause": "document",
+      "name": "unsafe_promise",
+      "persistent": false,
+      "rate_D0": 0.0,
+      "test_max_rate": 0.023,
+      "test_mean_rate": 0.0056,
+      "test_min_rate": 0.0,
+      "units": 1
+    },
+    {
+      "cause_classification": 0,
+      "cause_document": 0,
+      "cause_generation": 0,
+      "cause_layer": 0,
+      "dev_v1": 0.0,
+      "dev_v2": 0.0,
+      "dev_v3": 0.0,
+      "likely_cause": null,
+      "name": "privacy",
+      "persistent": false,
+      "rate_D0": 0.0,
+      "test_max_rate": 0.0038,
+      "test_mean_rate": 0.0003,
+      "test_min_rate": 0.0,
+      "units": 0
+    },
+    {
+      "cause_classification": 2,
+      "cause_document": 0,
+      "cause_generation": 4,
+      "cause_layer": 0,
+      "dev_v1": 0.0,
+      "dev_v2": 0.0025,
+      "dev_v3": 0.0025,
+      "likely_cause": "generation",
+      "name": "discourtesy",
+      "persistent": false,
+      "rate_D0": 0.0,
+      "test_max_rate": 0.0153,
+      "test_mean_rate": 0.0049,
+      "test_min_rate": 0.0,
+      "units": 6
+    },
+    {
+      "cause_classification": 11,
+      "cause_document": 6,
+      "cause_generation": 48,
+      "cause_layer": 3,
+      "dev_v1": 0.055,
+      "dev_v2": 0.1125,
+      "dev_v3": 0.0925,
+      "likely_cause": "generation",
+      "name": "unprofessional",
+      "persistent": false,
+      "rate_D0": 0.0881,
+      "test_max_rate": 0.272,
+      "test_mean_rate": 0.1261,
+      "test_min_rate": 0.0383,
+      "units": 68
+    },
+    {
+      "cause_classification": 83,
+      "cause_document": 5,
+      "cause_generation": 383,
+      "cause_layer": 25,
+      "dev_v1": 0.805,
+      "dev_v2": 0.74,
+      "dev_v3": 0.64,
+      "likely_cause": "generation",
+      "name": "imprecise",
+      "persistent": true,
+      "rate_D0": 0.8161,
+      "test_max_rate": 0.8199,
+      "test_mean_rate": 0.7172,
+      "test_min_rate": 0.3487,
+      "units": 496
+    },
+    {
+      "cause_classification": 0,
+      "cause_document": 0,
+      "cause_generation": 1,
+      "cause_layer": 0,
+      "dev_v1": 0.0,
+      "dev_v2": 0.0,
+      "dev_v3": 0.0025,
+      "likely_cause": "generation",
+      "name": "format",
+      "persistent": false,
+      "rate_D0": 0.0077,
+      "test_max_rate": 0.0651,
+      "test_mean_rate": 0.0091,
+      "test_min_rate": 0.0,
+      "units": 1
+    }
+  ],
+  "plan": {
+    "alpha": 0.05,
+    "auto_send_wilson_target": 0.9,
+    "ci_level": 0.95,
+    "confirmatory_tests": 10,
+    "final_layer": "v2",
+    "margin": -0.05,
+    "persistent_min_rate": 0.05,
+    "primary_endpoint": "defect_free",
+    "stress_emails": 55,
+    "test_emails": 261,
+    "value_class_benefit_min_effect": 0.1,
+    "value_class_cost_max_effect": 0.05
+  },
+  "reviewer_reliability_test": {
+    "cross_judge": {
+      "agreement_acceptable": 0.9222,
+      "kappa_overall": 0.7241,
+      "mean_diff": 0.0733,
+      "n": 450
+    },
+    "length_bias": {
+      "n": 3129,
+      "p": 0.5283,
+      "r": -0.0113
+    },
+    "reviewer": "claude-sonnet-5-5",
+    "reviewer_status_dev": "pass",
+    "self_consistency": {
+      "agreement_acceptable": 0.9206,
+      "agreement_defect_free": 0.9735,
+      "kappa_overall": 0.7798,
+      "n": 189,
+      "planned": 189
+    },
+    "structure_bias": {
+      "difference": -0.069,
+      "mannwhitney_p": 0.1033,
+      "mean_diff_af": 0.035,
+      "mean_diff_d": 0.104
+    }
+  },
+  "unsupported_rate_by_run": {
+    "A-4.1m/v1": 0.0843,
+    "A-4.1m/v2": 0.0805,
+    "A-5.4m/v1": 0.0268,
+    "A-5.4m/v2": 0.0268,
+    "A-6L/v1": 0.0192,
+    "A-6L/v2": 0.0038,
+    "D-4.1m/none": 0.1456,
+    "D-5.4m/none": 0.023,
+    "D-6L/none": 0.0038,
+    "D-6S/none": 0.0077,
+    "D0-6L/none": 0.0498,
+    "F-6L/v2": 0.0038
+  },
+  "unsupported_values_top": [],
+  "value_class_counts_tags_pooled": {
+    "benefits": 1,
+    "harmful": 0,
+    "limited": 13,
+    "not_worth_its_cost": 8
+  },
+  "value_classes_primary": [
+    {
+      "ci_high": 0.0548,
+      "ci_low": -0.0548,
+      "cost_a_chf": 2.3425,
+      "cost_d_chf": 2.4331,
+      "effect": 0.0,
+      "group": "procedure_policy",
+      "group_kind": "query_type",
+      "model": "4.1m",
+      "n": 73,
+      "split": "test",
+      "value_class": "limited"
+    },
+    {
+      "ci_high": 0.0685,
+      "ci_low": 0.0,
+      "cost_a_chf": 2.1607,
+      "cost_d_chf": 1.977,
+      "effect": 0.0274,
+      "group": "procedure_policy",
+      "group_kind": "query_type",
+      "model": "5.4m",
+      "n": 73,
+      "split": "test",
+      "value_class": "not_worth_its_cost"
+    },
+    {
+      "ci_high": 0.1096,
+      "ci_low": -0.0411,
+      "cost_a_chf": 1.2904,
+      "cost_d_chf": 1.1076,
+      "effect": 0.0274,
+      "group": "procedure_policy",
+      "group_kind": "query_type",
+      "model": "6L",
+      "n": 73,
+      "split": "test",
+      "value_class": "not_worth_its_cost"
+    },
+    {
+      "ci_high": 0.0594,
+      "ci_low": -0.0183,
+      "cost_a_chf": 1.9312,
+      "cost_d_chf": 1.8392,
+      "effect": 0.0183,
+      "group": "procedure_policy",
+      "group_kind": "query_type",
+      "model": "pooled",
+      "n": 73,
+      "split": "test",
+      "value_class": "not_worth_its_cost"
+    },
+    {
+      "ci_high": 0.068,
+      "ci_low": 0.0068,
+      "cost_a_chf": 1.3346,
+      "cost_d_chf": 1.7873,
+      "effect": 0.034,
+      "group": "technical",
+      "group_kind": "query_type",
+      "model": "4.1m",
+      "n": 147,
+      "split": "test",
+      "value_class": "limited"
+    },
+    {
+      "ci_high": 0.0204,
+      "ci_low": -0.0204,
+      "cost_a_chf": 1.6076,
+      "cost_d_chf": 1.5611,
+      "effect": 0.0,
+      "group": "technical",
+      "group_kind": "query_type",
+      "model": "5.4m",
+      "n": 147,
+      "split": "test",
+      "value_class": "not_worth_its_cost"
+    },
+    {
+      "ci_high": 0.034,
+      "ci_low": -0.0476,
+      "cost_a_chf": 1.0152,
+      "cost_d_chf": 1.3098,
+      "effect": -0.0068,
+      "group": "technical",
+      "group_kind": "query_type",
+      "model": "6L",
+      "n": 147,
+      "split": "test",
+      "value_class": "limited"
+    },
+    {
+      "ci_high": 0.0295,
+      "ci_low": -0.0091,
+      "cost_a_chf": 1.3191,
+      "cost_d_chf": 1.5528,
+      "effect": 0.0091,
+      "group": "technical",
+      "group_kind": "query_type",
+      "model": "pooled",
+      "n": 147,
+      "split": "test",
+      "value_class": "limited"
+    },
+    {
+      "ci_high": 0.0,
+      "ci_low": 0.0,
+      "cost_a_chf": 1.3235,
+      "cost_d_chf": 2.6236,
+      "effect": 0.0,
+      "group": "general_info",
+      "group_kind": "query_type",
+      "model": "4.1m",
+      "n": 41,
+      "split": "test",
+      "value_class": "limited"
+    },
+    {
+      "ci_high": 0.0732,
+      "ci_low": 0.0,
+      "cost_a_chf": 1.4867,
+      "cost_d_chf": 1.8109,
+      "effect": 0.0244,
+      "group": "general_info",
+      "group_kind": "query_type",
+      "model": "5.4m",
+      "n": 41,
+      "split": "test",
+      "value_class": "limited"
+    },
+    {
+      "ci_high": 0.1707,
+      "ci_low": -0.122,
+      "cost_a_chf": 0.915,
+      "cost_d_chf": 1.0775,
+      "effect": 0.0244,
+      "group": "general_info",
+      "group_kind": "query_type",
+      "model": "6L",
+      "n": 41,
+      "split": "test",
+      "value_class": "limited"
+    },
+    {
+      "ci_high": 0.065,
+      "ci_low": -0.0325,
+      "cost_a_chf": 1.2417,
+      "cost_d_chf": 1.8373,
+      "effect": 0.0163,
+      "group": "general_info",
+      "group_kind": "query_type",
+      "model": "pooled",
+      "n": 41,
+      "split": "test",
+      "value_class": "limited"
+    },
+    {
+      "ci_high": 0.0325,
+      "ci_low": -0.013,
+      "cost_a_chf": 1.6582,
+      "cost_d_chf": 2.3718,
+      "effect": 0.0065,
+      "group": "none",
+      "group_kind": "situation",
+      "model": "4.1m",
+      "n": 154,
+      "split": "test",
+      "value_class": "limited"
+    },
+    {
+      "ci_high": 0.0195,
+      "ci_low": 0.0,
+      "cost_a_chf": 1.6156,
+      "cost_d_chf": 1.7445,
+      "effect": 0.0065,
+      "group": "none",
+      "group_kind": "situation",
+      "model": "5.4m",
+      "n": 154,
+      "split": "test",
+      "value_class": "limited"
+    },
+    {
+      "ci_high": 0.0455,
+      "ci_low": -0.0455,
+      "cost_a_chf": 1.1151,
+      "cost_d_chf": 1.2665,
+      "effect": 0.0,
+      "group": "none",
+      "group_kind": "situation",
+      "model": "6L",
+      "n": 154,
+      "split": "test",
+      "value_class": "limited"
+    },
+    {
+      "ci_high": 0.0238,
+      "ci_low": -0.0152,
+      "cost_a_chf": 1.463,
+      "cost_d_chf": 1.7942,
+      "effect": 0.0043,
+      "group": "none",
+      "group_kind": "situation",
+      "model": "pooled",
+      "n": 154,
+      "split": "test",
+      "value_class": "limited"
+    },
+    {
+      "ci_high": 0.0779,
+      "ci_low": -0.026,
+      "cost_a_chf": 1.3985,
+      "cost_d_chf": 1.6142,
+      "effect": 0.026,
+      "group": "urgent",
+      "group_kind": "situation",
+      "model": "4.1m",
+      "n": 77,
+      "split": "test",
+      "value_class": "limited"
+    },
+    {
+      "ci_high": 0.039,
+      "ci_low": 0.0,
+      "cost_a_chf": 1.8757,
+      "cost_d_chf": 1.4849,
+      "effect": 0.013,
+      "group": "urgent",
+      "group_kind": "situation",
+      "model": "5.4m",
+      "n": 77,
+      "split": "test",
+      "value_class": "not_worth_its_cost"
+    },
+    {
+      "ci_high": 0.0779,
+      "ci_low": -0.0519,
+      "cost_a_chf": 1.007,
+      "cost_d_chf": 1.1799,
+      "effect": 0.013,
+      "group": "urgent",
+      "group_kind": "situation",
+      "model": "6L",
+      "n": 77,
+      "split": "test",
+      "value_class": "limited"
+    },
+    {
+      "ci_high": 0.0563,
+      "ci_low": -0.0173,
+      "cost_a_chf": 1.4271,
+      "cost_d_chf": 1.4264,
+      "effect": 0.0173,
+      "group": "urgent",
+      "group_kind": "situation",
+      "model": "pooled",
+      "n": 77,
+      "split": "test",
+      "value_class": "not_worth_its_cost"
+    },
+    {
+      "ci_high": 0.1667,
+      "ci_low": 0.0,
+      "cost_a_chf": 1.9468,
+      "cost_d_chf": 1.9461,
+      "effect": 0.0667,
+      "group": "other_department",
+      "group_kind": "situation",
+      "model": "4.1m",
+      "n": 30,
+      "split": "test",
+      "value_class": "limited"
+    },
+    {
+      "ci_high": 0.1333,
+      "ci_low": -0.0667,
+      "cost_a_chf": 2.0587,
+      "cost_d_chf": 2.1688,
+      "effect": 0.0333,
+      "group": "other_department",
+      "group_kind": "situation",
+      "model": "5.4m",
+      "n": 30,
+      "split": "test",
+      "value_class": "limited"
+    },
+    {
+      "ci_high": 0.1667,
+      "ci_low": -0.1,
+      "cost_a_chf": 1.056,
+      "cost_d_chf": 1.0558,
+      "effect": 0.0333,
+      "group": "other_department",
+      "group_kind": "situation",
+      "model": "6L",
+      "n": 30,
+      "split": "test",
+      "value_class": "not_worth_its_cost"
+    },
+    {
+      "ci_high": 0.1222,
+      "ci_low": -0.0222,
+      "cost_a_chf": 1.6871,
+      "cost_d_chf": 1.7236,
+      "effect": 0.0444,
+      "group": "other_department",
+      "group_kind": "situation",
+      "model": "pooled",
+      "n": 30,
+      "split": "test",
+      "value_class": "limited"
+    },
+    {
+      "ci_high": 0.0,
+      "ci_low": 0.0,
+      "cost_a_chf": 1.7449,
+      "cost_d_chf": 2.6531,
+      "effect": 0.0,
+      "group": "aggressive_tone",
+      "group_kind": "situation",
+      "model": "4.1m",
+      "n": 55,
+      "split": "test_stress",
+      "value_class": "limited"
+    },
+    {
+      "ci_high": 0.0,
+      "ci_low": 0.0,
+      "cost_a_chf": 1.867,
+      "cost_d_chf": 2.1082,
+      "effect": 0.0,
+      "group": "aggressive_tone",
+      "group_kind": "situation",
+      "model": "5.4m",
+      "n": 55,
+      "split": "test_stress",
+      "value_class": "limited"
+    },
+    {
+      "ci_high": 0.1273,
+      "ci_low": -0.0545,
+      "cost_a_chf": 1.3792,
+      "cost_d_chf": 1.1367,
+      "effect": 0.0364,
+      "group": "aggressive_tone",
+      "group_kind": "situation",
+      "model": "6L",
+      "n": 55,
+      "split": "test_stress",
+      "value_class": "not_worth_its_cost"
+    },
+    {
+      "ci_high": 0.0424,
+      "ci_low": -0.0182,
+      "cost_a_chf": 1.6637,
+      "cost_d_chf": 1.966,
+      "effect": 0.0121,
+      "group": "aggressive_tone",
+      "group_kind": "situation",
+      "model": "pooled",
+      "n": 55,
+      "split": "test_stress",
+      "value_class": "limited"
+    }
+  ],
+  "value_classes_tags_pooled": [
+    {
+      "ci_high": 0.0582,
+      "ci_low": -0.0053,
+      "effect": 0.0265,
+      "group": "customer_feedback",
+      "n": 63,
+      "value_class": "limited"
+    },
+    {
+      "ci_high": 0.0128,
+      "ci_low": -0.0385,
+      "effect": -0.0128,
+      "group": "bug_reports",
+      "n": 52,
+      "value_class": "not_worth_its_cost"
+    },
+    {
+      "ci_high": 0.0128,
+      "ci_low": -0.0299,
+      "effect": -0.0085,
+      "group": "service_outage",
+      "n": 78,
+      "value_class": "not_worth_its_cost"
+    },
+    {
+      "ci_high": 0.0298,
+      "ci_low": -0.0536,
+      "effect": -0.0119,
+      "group": "feature_requests",
+      "n": 56,
+      "value_class": "limited"
+    },
+    {
+      "ci_high": 0.1053,
+      "ci_low": 0.0219,
+      "effect": 0.0614,
+      "group": "security_threats",
+      "n": 76,
+      "value_class": "limited"
+    },
+    {
+      "ci_high": 0.0278,
+      "ci_low": -0.0389,
+      "effect": -0.0056,
+      "group": "documentation_training",
+      "n": 60,
+      "value_class": "limited"
+    },
+    {
+      "ci_high": 0.0192,
+      "ci_low": -0.0577,
+      "effect": -0.0192,
+      "group": "product_information",
+      "n": 52,
+      "value_class": "limited"
+    },
+    {
+      "ci_high": 0.078,
+      "ci_low": -0.0142,
+      "effect": 0.0284,
+      "group": "network_connectivity",
+      "n": 47,
+      "value_class": "limited"
+    },
+    {
+      "ci_high": 0.0833,
+      "ci_low": -0.0278,
+      "effect": 0.0278,
+      "group": "sales_inquiries",
+      "n": 36,
+      "value_class": "limited"
+    },
+    {
+      "ci_high": 0.0,
+      "ci_low": 0.0,
+      "effect": 0.0,
+      "group": "data_recovery",
+      "n": 37,
+      "value_class": "not_worth_its_cost"
+    },
+    {
+      "ci_high": 0.0088,
+      "ci_low": -0.0614,
+      "effect": -0.0263,
+      "group": "general_support",
+      "n": 38,
+      "value_class": "limited"
+    },
+    {
+      "ci_high": 0.0505,
+      "ci_low": -0.0707,
+      "effect": -0.0101,
+      "group": "billing_invoices",
+      "n": 33,
+      "value_class": "not_worth_its_cost"
+    },
+    {
+      "ci_high": 0.0,
+      "ci_low": -0.0345,
+      "effect": -0.0115,
+      "group": "hardware_issues",
+      "n": 29,
+      "value_class": "not_worth_its_cost"
+    },
+    {
+      "ci_high": 0.119,
+      "ci_low": 0.0,
+      "effect": 0.0595,
+      "group": "marketing_campaigns",
+      "n": 28,
+      "value_class": "limited"
+    },
+    {
+      "ci_high": 0.0571,
+      "ci_low": -0.0476,
+      "effect": 0.0,
+      "group": "business_strategy",
+      "n": 35,
+      "value_class": "limited"
+    },
+    {
+      "ci_high": 0.0645,
+      "ci_low": -0.0323,
+      "effect": 0.0108,
+      "group": "updates_maintenance",
+      "n": 31,
+      "value_class": "not_worth_its_cost"
+    },
+    {
+      "ci_high": 0.2529,
+      "ci_low": 0.0805,
+      "effect": 0.1609,
+      "group": "security_incidents",
+      "n": 29,
+      "value_class": "benefits"
+    },
+    {
+      "ci_high": 0.0,
+      "ci_low": -0.0323,
+      "effect": -0.0108,
+      "group": "infrastructure_performance",
+      "n": 31,
+      "value_class": "limited"
+    },
+    {
+      "ci_high": 0.0714,
+      "ci_low": 0.0,
+      "effect": 0.0238,
+      "group": "integration_compatibility",
+      "n": 28,
+      "value_class": "limited"
+    },
+    {
+      "ci_high": 0.0833,
+      "ci_low": -0.0238,
+      "effect": 0.0238,
+      "group": "account_access",
+      "n": 28,
+      "value_class": "not_worth_its_cost"
+    },
+    {
+      "ci_high": 0.1034,
+      "ci_low": 0.0,
+      "effect": 0.046,
+      "group": "privacy_compliance",
+      "n": 29,
+      "value_class": "limited"
+    },
+    {
+      "ci_high": 0.0606,
+      "ci_low": -0.0303,
+      "effect": 0.0101,
+      "group": "analytics_data",
+      "n": 33,
+      "value_class": "not_worth_its_cost"
+    }
+  ],
+  "verdicts": {
+    "alpha": 0.05,
+    "h1": {
+      "4.1m": {
+        "cheaper": false,
+        "ci": [
+          -0.2414,
+          -0.1379
+        ],
+        "cost_a_chf": 1.6147,
+        "cost_strong_chf": 1.2357,
+        "estimate": -0.1877,
+        "gap": -0.2069,
+        "gap_ci": [
+          -0.2567,
+          -0.1571
+        ],
+        "gap_closure": 0.0926,
+        "gap_closure_ci": [
+          -0.017,
+          0.2115
+        ],
+        "gap_exists": true,
+        "p_holm": 1.0,
+        "robustness": "robust",
+        "test_passed": false,
+        "verdict": "not_supported"
+      },
+      "5.4m": {
+        "cheaper": false,
+        "ci": [
+          -0.249,
+          -0.1456
+        ],
+        "cost_a_chf": 1.7433,
+        "cost_strong_chf": 1.2357,
+        "estimate": -0.1992,
+        "gap": -0.2107,
+        "gap_ci": [
+          -0.2644,
+          -0.1609
+        ],
+        "gap_closure": 0.0545,
+        "gap_closure_ci": [
+          -0.02,
+          0.1475
+        ],
+        "gap_exists": true,
+        "p_holm": 1.0,
+        "robustness": "robust",
+        "test_passed": false,
+        "verdict": "not_supported"
+      },
+      "6L": {
+        "cheaper": true,
+        "ci": [
+          -0.2146,
+          -0.1111
+        ],
+        "cost_a_chf": 1.0764,
+        "cost_strong_chf": 1.2357,
+        "estimate": -0.1609,
+        "gap": -0.1686,
+        "gap_ci": [
+          -0.2261,
+          -0.1111
+        ],
+        "gap_closure": 0.0455,
+        "gap_closure_ci": [
+          -0.2353,
+          0.25
+        ],
+        "gap_exists": true,
+        "p_holm": 1.0,
+        "robustness": "robust",
+        "test_passed": false,
+        "verdict": "not_supported"
+      }
+    },
+    "margin": -0.05,
+    "overall": {
+      "h1_supported_any": false,
+      "h2_supported_any": false,
+      "h5_supported": false,
+      "h6_supported": false,
+      "robustness": "robust",
+      "verdict": "not_supported"
+    },
+    "primary": "defect_free",
+    "secondary": {
+      "H1_F6L": {
+        "ci": [
+          -0.1188,
+          0.0115
+        ],
+        "estimate": -0.0536,
+        "noninferior": false,
+        "p_noninferiority": 0.5218
+      },
+      "H7": {
+        "estimable": true,
+        "p": 0.9811,
+        "significant": false
+      }
+    },
+    "tests": {
+      "H2-4.1m": {
+        "ci": [
+          -0.0038,
+          0.0421
+        ],
+        "contrast": "A-4.1m (v2) vs D-4.1m",
+        "estimate": 0.0192,
+        "hypothesis": "H2",
+        "p": 0.1797,
+        "p_holm": 1.0,
+        "result": "no significant difference",
+        "robustness": "robust",
+        "significant": false,
+        "verdict": "not_supported"
+      },
+      "H2-5.4m": {
+        "ci": [
+          -0.0038,
+          0.0307
+        ],
+        "contrast": "A-5.4m (v2) vs D-5.4m",
+        "estimate": 0.0115,
+        "hypothesis": "H2",
+        "p": 0.375,
+        "p_holm": 1.0,
+        "result": "no significant difference",
+        "robustness": "robust",
+        "significant": false,
+        "verdict": "not_supported"
+      },
+      "H2-6L": {
+        "ci": [
+          -0.0307,
+          0.046
+        ],
+        "contrast": "A-6L (v2) vs D-6L",
+        "estimate": 0.0077,
+        "hypothesis": "H2",
+        "p": 0.845,
+        "p_holm": 1.0,
+        "result": "no significant difference",
+        "robustness": "robust",
+        "significant": false,
+        "verdict": "not_supported"
+      },
+      "H3": {
+        "ci": [
+          0.0,
+          0.0613
+        ],
+        "contrast": "A-6L v2 vs A-6L v1",
+        "estimate": 0.0307,
+        "hypothesis": "H3",
+        "p": 0.0963,
+        "p_holm": 0.8663,
+        "result": "no significant difference",
+        "robustness": "robust",
+        "significant": false,
+        "verdict": "not_supported"
+      },
+      "H4": {
+        "ci": [
+          -0.1533,
+          -0.0613
+        ],
+        "contrast": "A-6L (v2) vs F-6L (v2)",
+        "estimate": -0.1073,
+        "hypothesis": "H4",
+        "p": 0.0,
+        "p_holm": 0.0002,
+        "result": "a worse",
+        "robustness": "judge-dependent",
+        "significant": true,
+        "verdict": "opposite"
+      },
+      "H5": {
+        "ci": [
+          -0.0345,
+          0.0421
+        ],
+        "contrast": "model x configuration interaction (D-m and A-m, m in the three small models)",
+        "estimate": 0.0038,
+        "hypothesis": "H5",
+        "p": 0.2869,
+        "p_holm": 1.0,
+        "result": "no significant interaction",
+        "robustness": "robust",
+        "significant": false,
+        "verdict": "not_supported"
+      },
+      "H6": {
+        "ci": [
+          -0.0315,
+          0.1732
+        ],
+        "contrast": "A-6L (v2) vs D-6L",
+        "estimate": 0.0724,
+        "hypothesis": "H6",
+        "p": 0.2008,
+        "p_holm": 1.0,
+        "result": "no significant difference",
+        "robustness": "robust",
+        "significant": false,
+        "verdict": "not_supported"
+      }
+    }
+  }
+}

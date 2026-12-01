@@ -5,5 +5,5 @@
 review_minutes: {default: 1.0, range: [0.5, 3.0]}
 correction_minutes: {default: 4.0, range: [2.0, 10.0]}
 hourly_rate_chf: {default: 50.0, range: [30.0, 90.0]}
-usd_per_chf: null                     # filled with the exchange rate and its date in Phase 8
+usd_per_chf: null                     # the exchange rate of Phase 8 is in experiments.yaml (analysis.exchange_rate)
 fixed_costs_amortised_per: 1000       # emails

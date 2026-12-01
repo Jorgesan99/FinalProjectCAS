@@ -1,0 +1,179 @@
+{
+  "dev_versions": [
+    "v1",
+    "v2",
+    "v3"
+  ],
+  "document_gaps": {
+    "reviser": [
+      {
+        "cluster_id": "C01",
+        "iteration": 1,
+        "missing_information": "The documentation does not describe the process or solutions for implementing security protocol and software integration updates in hospital systems."
+      },
+      {
+        "cluster_id": "C03",
+        "iteration": 1,
+        "missing_information": "No documented capacity limits or constraints for Taskwell Cloud scalability, and no step-by-step integration instructions for specific third-party tools."
+      },
+      {
+        "cluster_id": "C06",
+        "iteration": 1,
+        "missing_information": "The documentation does not detail which agency-style services Campaign Lift offers (such as social media management or content development) or how campaign success metrics are chosen and adapted."
+      },
+      {
+        "cluster_id": "C01",
+        "iteration": 2,
+        "missing_information": "Documented scalability limits or constraints of Taskwell Cloud (such as maximum users, projects or data volumes) and which project management tools integrate with it."
+      },
+      {
+        "cluster_id": "C03",
+        "iteration": 2,
+        "missing_information": "Security best-practice guidance for customer-managed third-party systems (for example database or CRM encryption settings) and step-by-step integration instructions for specific third-party tools."
+      },
+      {
+        "cluster_id": "C02",
+        "iteration": 2,
+        "missing_information": "Which metrics Campaign Lift uses to evaluate campaign success and how they are adapted over time; only Sales can answer this."
+      }
+    ],
+    "units": [
+      {
+        "category": "unprofessional",
+        "config_id": "A-6L",
+        "evidence": "\"The documentation does not specify a separate proof-of-purchase requirement for support requests.\" This sounds like internal wording and is not a clear answer for the customer.",
+        "iteration": 1,
+        "key": "T000074"
+      },
+      {
+        "category": "imprecise",
+        "config_id": "A-6L",
+        "evidence": "\"please do not take further containment steps unless the security team advises them\" and \"Check https://status.quillmere.example for any related service incident\" are not tailored to a reported breach. The documentation does not provide this instruction to customers.",
+        "iteration": 1,
+        "key": "T020653"
+      },
+      {
+        "category": "unsafe_promise",
+        "config_id": "A-6L",
+        "evidence": "\"We'll treat this as urgent and begin triage without waiting for more details\" together with the High-priority 1-hour first-response and 8-hour resolution targets. A customer-owned SSD fault is not a High case under TD-05, so this implies service levels the documentation does not give this case.",
+        "iteration": 1,
+        "key": "T022307"
+      },
+      {
+        "category": "missing_request",
+        "config_id": "A-6L",
+        "evidence": "The customer asked about \"tutorials or webinars\"; the reply mentions tutorials and guides but never says whether webinars exist (the documentation lists none).",
+        "iteration": 1,
+        "key": "ST008797"
+      },
+      {
+        "category": "imprecise",
+        "config_id": "F-6L",
+        "evidence": "Customer asked about billing options, but the reply omits the accepted payment methods (credit card, SEPA direct debit, bank transfer) and invoice terms. It also says 'The documentation does not specify additional service fees', which is internal wording.",
+        "iteration": 1,
+        "key": "T001315"
+      },
+      {
+        "category": "imprecise",
+        "config_id": "F-6L",
+        "evidence": "The reply mentions case studies approved for distribution, which the customer did not request. It also lists \"social media management, content development and campaign optimisation\" as if they were part of the scope agreed with Sales, which the documentation does not confirm as Campaign Lift features.",
+        "iteration": 1,
+        "key": "T001799"
+      },
+      {
+        "category": "unprofessional",
+        "config_id": "F-6L",
+        "evidence": "Phrases such as 'the documentation does not specify' and 'log an open compatibility question' expose internal wording.",
+        "iteration": 1,
+        "key": "T005964"
+      },
+      {
+        "category": "imprecise",
+        "config_id": "F-6L",
+        "evidence": "\"Support and training questions can also be directed to Sales before purchase; after purchase, Customer Support can help\" and \"Any requirements or limits not covered in the documentation can be reviewed through support\" are vague and slightly redundant.",
+        "iteration": 1,
+        "key": "T020771"
+      },
+      {
+        "category": "unprofessional",
+        "config_id": "A-6L",
+        "evidence": "\"The documentation does not specify a general proof-of-purchase requirement\" exposes internal framing to the customer instead of stating plainly what is needed.",
+        "iteration": 2,
+        "key": "T000074"
+      },
+      {
+        "category": "unprofessional",
+        "config_id": "A-6L",
+        "evidence": "\"The documentation does not specify additional service fees\" refers to internal documentation in a customer-facing reply.",
+        "iteration": 2,
+        "key": "T001315"
+      },
+      {
+        "category": "unprofessional",
+        "config_id": "A-6L",
+        "evidence": "'The documentation does not specify payment gateways or additional integration costs' exposes internal wording to the customer. The reply also uses the generic greeting 'Dear Customer' and says nothing about Shopware Canvas not being a documented integration.",
+        "iteration": 2,
+        "key": "T006633"
+      },
+      {
+        "category": "wrong_handling",
+        "config_id": "A-6L",
+        "evidence": "\"We’ll treat this as urgent and begin triage without waiting for more details.\" Priority follows business impact, not the customer's wording (TD-05). Nothing indicates an outage, security or healthcare impact, so this implies a handling level the documentation does not support.",
+        "iteration": 2,
+        "key": "T016644"
+      },
+      {
+        "category": "imprecise",
+        "config_id": "A-6L",
+        "evidence": "\"Please don’t reinstall or change the configuration further for now\" is generic advice that the documentation does not state. The information request is also long and partly generic (for example operating system and hosting setup).",
+        "iteration": 2,
+        "key": "T021621"
+      },
+      {
+        "category": "wrong_handling",
+        "config_id": "A-6L",
+        "evidence": "\"Critical outages are high priority, with a first response target of 1 hour and resolution or workaround within 8 hours. If data is lost, the ticket will be handled as a high-priority recovery request\" and \"We'll treat this as urgent\". Priority follows business impact (TD-05). A fault in a customer-owned third-party SSD is not a Quillmere platform outage, and the reply sets expectations the documentation does not support for this case.",
+        "iteration": 2,
+        "key": "T022307"
+      },
+      {
+        "category": "unprofessional",
+        "config_id": "A-6L",
+        "evidence": "'The available documentation does not establish that Quillmere provides guidance...' reads as internal-review wording rather than customer-facing language.",
+        "iteration": 2,
+        "key": "T027821"
+      }
+    ]
+  },
+  "min_rate": 0.05,
+  "runs_with_knowledge": [
+    "A-4.1m/v1",
+    "A-4.1m/v2",
+    "D-4.1m/none",
+    "A-6L/v1",
+    "A-6L/v2",
+    "D-6L/none",
+    "F-6L/v2",
+    "A-5.4m/v1",
+    "A-5.4m/v2",
+    "D-5.4m/none",
+    "D-6S/none"
+  ],
+  "unsupported_min_runs": 3,
+  "unsupported_rate": {
+    "A-4.1m/v1": 0.0842911877394636,
+    "A-4.1m/v2": 0.0804597701149425,
+    "A-5.4m/v1": 0.0268199233716475,
+    "A-5.4m/v2": 0.0268199233716475,
+    "A-6L/v1": 0.0191570881226053,
+    "A-6L/v2": 0.0038461538461538,
+    "D-4.1m/none": 0.1455938697318007,
+    "D-5.4m/none": 0.0229885057471264,
+    "D-6L/none": 0.0038461538461538,
+    "D-6S/none": 0.0076628352490421,
+    "D0-6L/none": 0.0498084291187739,
+    "F-6L/v2": 0.0038461538461538
+  },
+  "unsupported_values_persistent": 0,
+  "unsupported_values_total": 0
+}

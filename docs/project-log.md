@@ -1061,6 +1061,7 @@ This log records, day by day, the work done, progress made and key points. It is
 
 **Technical notes**
 - Code defects fixed during the run: `outputs()` of Phase 7 referenced an undefined constant (the gate step was run again); the first upload of two batch files failed with a connection error and was retried by the step.
+- **Git:** the first `git-sync` of the run built a commit containing `results/cache/cache.sqlite` at 110 MB: the file had been committed before it passed 90 MB, so its `.gitignore` entry did not drop it, and GitHub refused the push (100 MB limit). The unpushed commit was discarded in the VM's git database (the work tree was not touched), `commit()` in `src/gitsync.py` now removes from the index every file larger than 90 MB, and the second `git-sync` committed and pushed `7d66552`. The response cache now travels in the shareable zip, as the plan foresees for files over 90 MB. Phase 0 replay validation after the change: 20/20.
 - Plan documents updated in the Project and in `docs/`: `action-plan.md` (§2.7 access log; date 2026-12-01) and `action-plan-phases-2.md` (Phase 7: consistency stratification, corrected-response rule, secondary-reviewer sample, common price basis, coverage of configurations without a layer, the GEE fallback for an empty cell, the JIS analogues for H5 and H6).
 
 **Key points**
@@ -1069,10 +1070,56 @@ This log records, day by day, the work done, progress made and key points. It is
 
 **Saved**
 - The memoria was built by the Phase 7 memoria step (Word and PDF; sections 1, 2, 5, 6, 7, 9 and the appendices rendered).
-- Git: this run's `git-sync` restores the database from `vcs/repo.bundle`, commits the completed Phase 7 and this log entry, pushes to `Jorgesan99/FinalProjectCAS` and writes the bundle back.
+- Git: commit `7d66552` ("Phase 7: final evaluation on the test set (gate pass)") pushed to `Jorgesan99/FinalProjectCAS`; `vcs/repo.bundle` written back. The final lines of this entry reach the repository with the next run's commit.
 
 **Spend so far:** OpenAI USD 14.72 of the USD 20 cap; Anthropic USD 101.50 in total since the start of the project, of which USD 55.49 in December (cap USD 150 per month).
 
 **Author action:** none. The author was notified that Phase 7 is complete.
 
 **Next:** Phase 8 — analysis and business implications (verdicts with robustness labels, gap closure, value classes, persistent errors, cost model, automatic sending, orchestrator and information-control designs, findings), implemented and run by the next run.
+
+### 2026-12-01 (Tue) — scheduled run, 05:08 CET
+
+**Status found at the start**
+- The previous run (02:09 CET) had finished and saved normally, so this run took the lock (`run_id` `20261201T040840Z-d2824ac9`); its heartbeat was refreshed at least every 10 minutes.
+- **Environment:** the VM had about 0.27 GB free in the home and 0.49 GB in `/tmp`. The environment built by an earlier session under `/tmp` was present and ready (environment hash `dafe2271e8d7bd6f`), so this run used it read-only through `CAS_VENV`, with the scratch directory and the git database in this session's directory under `/tmp`.
+- Replay validation of the completed phases: Phase 0 20/20, Phase 1 12/12, Phase 2 14/14, Phase 3 9/9, Phase 4 9/9, Phase 5 11/11, Phase 6 12/12 and Phase 7 14/14 tests passed, manifests unchanged. The `docs/` copies of the plan documents matched the Project versions.
+
+**Phase 8 — Analysis and business implications (completed, gate `pass`)**
+- **Code:** `src/phases/phase08.py` (23 resumable steps: automatic sending, cost model, verdicts, knowledge levels, value classes, persistent errors, diagrams, findings input, three findings attempts with their numeric checks, findings, results.sqlite, summary, tests, memoria, gate), `src/report/numcheck.py` (numeric traceability checker, reusable in Phase 10), the prompt `findings_v1`, 12 validation tests in `tests/phase08/`, the memoria template of section 10 (`10_analysis.md.j2`) and an `analysis` block in `configs/experiments.yaml` (exchange rate, automatic-sending grid, persistent-error rule, fixed-cost categories, findings drafting). The phase is registered in `src/phases/__init__.py`.
+- **Verdicts (rules of the analysis plan):** H1 not supported for GPT-4.1 mini, GPT-5.4 mini and GPT-6 Luna (non-inferiority fails after Holm; a model-power gap exists for all three, D-m − D-6S between −16.9 and −21.1 pp; gap closure 0.09, 0.05 and 0.05 with CIs including 0; only A-6L is cheaper than D-6S per acceptable response). H2-4.1m, H2-5.4m, H2-6L, H3, H5 and H6 not supported (no significant difference, robust); H4 *opposite* (the whole layer F-6L beats routing A-6L by 10.7 pp on `defect_free`, judge-dependent). **Overall verdict: not supported (robust).** Secondary: F-6L non-inferiority to D-6S not shown (−5.4 pp, p 0.52); H7 not significant (p 0.98).
+- **Three levels of company knowledge (GPT-6 Luna, descriptive):** acceptable 24.5% without knowledge (D0-6L) → 88.5% with the document (D-6L) → 92.7% with the architecture (A-6L v2); `defect_free` 0.0% → 4.6% → 5.4%; JIS 85.2% → 91.3% → 99.6%. Document vs no knowledge +64.0 pp acceptable; architecture vs document +4.2 pp (not significant), JIS +8.3 pp.
+- **Value classes** (effect on `defect_free`, pooled over the small models): query types — procedure/policy *not worth its cost* (+1.8 pp), technical and general information *limited*; situations — urgent *not worth its cost*, none, other department and aggressive tone (stress set) *limited*; tags (exploratory) — security incidents *benefits* (+16.1 pp [+8.0, +25.3]), 13 limited, 8 not worth their cost, none harmful.
+- **Persistent errors:** `wrong_handling` (42.9–87.0% of the replies across the test runs with company knowledge) and `imprecise` (34.9–82.0%) persist across every configuration and every dev version of A-6L; their likely cause in the Phase 6 attribution is generation (331 of 415 and 383 of 496 units). No typed value failed the fact checks on test; 15 error units were attributed to the document and the reviser named 6 document gaps.
+- **Cost model** (review 1 min, correction 4 min, CHF 50/h; 0.8402 CHF per USD, 30 Nov 2026): API cost is at most CHF 0.0065 per email (D-6S) against CHF 0.833 of review time, so the ranking follows the acceptable rate. Base cost per email: F-6L CHF 0.949, A-6L v2 1.076, D-6L 1.217, D-6S 1.236, … D0-6L 3.349; the ranking is the same in every sensitivity scenario. Fixed one-off API spend amortised over 1,000 emails: CHF 0.024 (D) to 0.040 (A) per email. **Break-even layer size:** at the common cached share, routing becomes cheaper than the whole layer above about 19,700 delivered layer tokens (2.6 times the final layer); with the measured cached shares (the whole layer 99.6% cached, the routed sections 46%), routing never becomes cheaper.
+- **Automatic sending (A-6L):** under the pre-registered rule on `defect_free` no query type reaches the Wilson bound of 90% on dev, so nothing is sent (coverage 0%). Exploratory rule on `acceptable`: technical emails at a routing confidence ≥ 0.80 (dev Wilson bound 90.4%) — on test 55.1% of the technical emails (31.0% of all) would be sent, 98.8% of them acceptable; A-6L's cost per email would fall to CHF 0.818.
+- **Designs:** orchestrator with several knowledge sources and information control based on the sender, with Graphviz diagrams (`report/figures/architecture_{system,orchestrator,information_control}.dot/.png`).
+- **Findings:** Claude Sonnet 5.5 drafted seven sections from `report/analysis/findings_input.json`; the first answer of each attempt was cut at the 9,000-token output cap and the batch retry (four times the cap) returned a valid draft; every number passed the numeric check at the first draft, so no regeneration or replacement was needed. One repair before the final draft: the findings tables now name the document-gap counts explicitly (error units attributed to the document vs gaps named by the reviser), because the first draft had confused the two; the findings steps were reset and drafted again.
+- **Outputs:** `report/analysis/` (`verdicts.json`, `value_classes.csv`, `persistent_errors.csv`, `cost_model_results.csv`, `auto_send.csv`, `knowledge_levels.csv`, `designs.json`, `findings_input.json`, `findings.md`, `findings.json`), `results/phase08/` and nine `p8_*` tables in `results/results.sqlite`.
+- **Validation:** 12/12 tests (numbers traceable, questions answered, verdict rules, value classes exclusive, cost model, automatic sending without leak, persistent errors, diagrams, findings cached, SQLite, test lock, memoria); gate `pass`. Replay validation afterwards: Phases 0–8 all pass, no manifest mismatch.
+- **Memoria:** sections 2, 10 and the appendices rendered; Word and PDF built.
+- Phase 8 spend: Anthropic USD 0.30 (four findings calls); no OpenAI calls.
+
+**Decisions taken by rule**
+- Verdicts, value classes, persistent errors and automatic sending exactly as pre-registered in `configs/analysis_plan.yaml`; the automatic-sending thresholds were chosen on the 400 natural dev emails only.
+
+**Decisions taken by the run**
+- **D-008-01 (cost per acceptable response):** under the cost model every reply that is not acceptable is corrected by a person, so the cost per acceptable response is the cost per email (the API cost per acceptable reply is reported next to it); dividing by the acceptable rate would charge the correction twice, and the API cost alone would ignore the review time. No H1 verdict depends on it (the non-inferiority test fails for every small model).
+- **D-008-02 (exchange rate):** the Phase 6 validation recomputes the pre-registered analysis plan from `cost_model.yaml` and failed once the exchange rate was written there; the rate (0.8402 CHF per USD, 30 Nov 2026, with its source) now lives in `experiments.yaml` (`analysis.exchange_rate`) and `cost_model.yaml` keeps its pre-registered content. Values unchanged; Phase 6 validation passes again.
+- Both are in `results/logs/decisions.jsonl`, `docs/decisions.md` and memoria section 10.
+
+**Plan documents** updated in the Project and in `docs/`: `action-plan-phases-2.md` (Phase 8: routing confidence, cost per acceptable response, exchange rate, sensitivity scenarios, fixed-cost families, break-even on both cached-share bases, persistent-error rule, exploratory automatic-sending variant, findings sections and checker, outputs and tests) and `action-plan.md` (§2.3: the analysis settings in `experiments.yaml`).
+
+**Key points**
+- The pre-registered hypothesis is not supported: on `defect_free`, GPT-6 Sol with the document only stays clearly ahead of every small model with the architecture, and the architecture's gains over the document alone are not significant. The architecture does raise the judge-independent score for every model, and the whole layer (F-6L) is the cheapest configuration once review and correction time are counted.
+- Routing by classification is both worse than the whole layer (H4) and, with provider caching as measured, never cheaper at any layer size.
+
+**Saved**
+- The memoria was built by the Phase 8 memoria step (Word and PDF).
+- Git: this run's `git-sync` restores the database from `vcs/repo.bundle`, commits the completed Phase 8 and this log entry, pushes to `Jorgesan99/FinalProjectCAS` and writes the bundle back.
+
+**Spend so far:** OpenAI USD 14.72 of the USD 20 cap; Anthropic USD 101.80 in total since the start of the project, of which USD 55.79 in December (cap USD 150 per month).
+
+**Author action:** none. The author was notified that Phase 8 is complete.
+
+**Next:** Phase 9 — analysis dashboard (static HTML and Streamlit app reading `results.sqlite`, report figures), implemented and run by the next run.

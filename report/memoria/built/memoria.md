@@ -136,7 +136,7 @@ Costs are computed from the documented prices in `configs/prices.yaml` (USD per 
 | claude-sonnet-5-5 | 2.000 | 0.100 | 10.00 | 0.5 | 2026-11-28 |
 | claude-opus-5-5 | 4.000 | 0.200 | 20.00 | 0.5 | 2026-11-28 |
 
-A budget guard refuses any call whose projected cost would push spend over its cap: USD 20 for OpenAI (generation and classification) and USD 150 per month for Anthropic (reviews and utility tasks). Spend so far: OpenAI USD 14.7160, Anthropic USD 101.4971.
+A budget guard refuses any call whose projected cost would push spend over its cap: USD 20 for OpenAI (generation and classification) and USD 150 per month for Anthropic (reviews and utility tasks). Spend so far: OpenAI USD 14.7160, Anthropic USD 101.7997.
 
 ## Run modes and response cache
 
@@ -1502,7 +1502,315 @@ Self-consistency on 189 replies reviewed again as real calls: weighted kappa on 
 
 # 10. Analysis and business implications
 
-*Planned (Phase 8).* Verdicts with robustness labels, gap closure, value classes, persistent errors, cost model, automatic sending, orchestrator and information control.
+## Objective
+
+This part answers the research questions of the proposal with the evidence of the final evaluation: the verdict on the hypothesis, where the architecture adds value, which errors persist, what a reply costs when review time is counted, when a reply could be sent without review, and how the architecture would extend to several knowledge sources and to information control based on the sender. Every rule below was written in the analysis plan before the test set was opened (`configs/analysis_plan.yaml`); this phase only applies them to the results of Phase 7.
+
+## Method
+
+**Verdicts.** H1 is decided per small model m: *supported* when the non-inferiority test of A-m against D-6S passes after the Holm correction, a model-power gap exists without the architecture (the lower 95% bound of D-m − D-6S is at or below the margin of -5 pp) and the cost per acceptable response of A-m under the base cost model is lower than that of D-6S; *not informative* when the test passes but D-m alone is also non-inferior; *not supported* when the test fails. H2–H6 are decided by their pre-registered tests (Holm, α = 0.05): *supported* when significant in the hypothesised direction, *opposite* when significant in the other direction. The overall verdict is *supported* when H1 is supported for at least one small model and H5 or H6 is supported; *partly supported* when H1 is supported for at least one model, or H2 for at least one model, or H6; *not supported* otherwise. Each verdict keeps the robustness label of its test (*judge-dependent* when the judge-independent score moves significantly in the opposite direction); the overall verdict is judge-dependent when any test it rests on is.
+
+**Value classes.** For every query type and situation (primary) and every tag (exploratory), the architecture effect on `defect_free` (A with the final layer minus D, per small model and pooled over the three) gets exactly one class, checked in this order: *harmful* (upper 95% bound below 0), *benefits* (effect of at least 10 pp and lower bound above 0), *not worth its cost* (effect below 5 pp and a higher cost per acceptable response under the base cost model), *limited* (every other case).
+
+**Persistent errors.** An error category is persistent when it is found in at least 5% of the replies of every test run with company knowledge and of every dev version of A-6L (v1, v2, v3). Its likely cause is the most frequent cause in the error attribution of the revision loop (generation, classification, layer or document). Typed values that fail the fact checks are counted across runs.
+
+**Cost model.** Cost per email = API cost + (1 − automatic-sending share) × review minutes × hourly rate + (1 − acceptable rate) × correction minutes × hourly rate. API costs are taken at the common price basis of Phase 7 (classification included) and converted at 0.8402 CHF per USD (2026-11-30). Every reply that is not acceptable is corrected by a person, so each email ends with one acceptable reply: the cost per acceptable response under the cost model is the cost per email. Assumptions (default, range): review 1.0 min (0.5–3.0), correction 4.0 min (2.0–10.0), hourly rate CHF 50.0 (30.0–90.0). The sensitivity analysis moves one assumption at a time to each end of its range, then all of them together. Fixed costs are the one-off API spend of the project by category (document, layer, classification, revisions, evaluation), amortised over 1,000 emails for each configuration family.
+
+**Break-even layer size.** From the measured tokens of D-6L, A-6L and F-6L with the final layer: the layer tokens that F delivers per email, the share of them that A routes, the classification cost of A and the output difference. Routing becomes cheaper than the whole layer above L* = (classification + output difference) / ((1 − routed share) × price per input token), at the common cached share; with the cached shares measured for each configuration, the layer part of F is almost fully cached while the routed sections of A are not, and the same equation uses the two measured prices.
+
+**Automatic sending.** For A-6L, an email is sent without review when its routing confidence (the highest classifier confidence among the routed topics) reaches the threshold of its query type, the reply does not ask for escalation, and every deterministic check counted in JIS and every format check passed. The threshold of each query type is the lowest of 0.00, 0.05, …, 1.00 at which the Wilson lower bound (95%) of the `defect_free` rate among the natural dev emails that would be sent reaches 90%; a query type without such a threshold is never sent automatically. The same rule on `acceptable` is reported as exploratory. The thresholds use dev data only; the test emails only measure coverage and rates.
+
+**Findings and designs.** The utility model drafted the findings from the result tables only (`report/analysis/findings_input.json`); a numeric checker verified that every number in the text matches a table value after rounding, and sections with an untraceable number were regenerated with the checker's list (at most twice). The orchestrator and information-control designs are written from rules on the verdicts, with Graphviz diagrams whose sources are kept next to the figures.
+
+## Results
+
+### Hypothesis verdicts
+
+| Small model | H1 verdict | Non-inferiority after Holm | A − D-6S (95% CI) | Model-power gap | Cheaper per acceptable response | Gap closure (95% CI) | Robustness |
+|---|---|---|---|---|---|---|---|
+| 4.1m | not supported | no | -18.8 pp [-24.1, -13.8] | yes (-20.7 pp) | no (CHF 1.615 vs 1.236) | 0.09 [-0.02, 0.21] | robust |
+| 5.4m | not supported | no | -19.9 pp [-24.9, -14.6] | yes (-21.1 pp) | no (CHF 1.743 vs 1.236) | 0.05 [-0.02, 0.15] | robust |
+| 6L | not supported | no | -16.1 pp [-21.5, -11.1] | yes (-16.9 pp) | yes (CHF 1.076 vs 1.236) | 0.05 [-0.24, 0.25] | robust |
+
+| Test | Contrast | Estimate | 95% CI | Holm p | Verdict | Robustness |
+|---|---|---|---|---|---|---|
+| H2-4.1m | A-4.1m (v2) vs D-4.1m | +1.9 pp | [-0.4, +4.2] | 1.0000 | not supported | robust |
+| H2-5.4m | A-5.4m (v2) vs D-5.4m | +1.1 pp | [-0.4, +3.1] | 1.0000 | not supported | robust |
+| H2-6L | A-6L (v2) vs D-6L | +0.8 pp | [-3.1, +4.6] | 1.0000 | not supported | robust |
+| H3 | A-6L v2 vs A-6L v1 | +3.1 pp | [+0.0, +6.1] | 0.8663 | not supported | robust |
+| H4 | A-6L (v2) vs F-6L (v2) | -10.7 pp | [-15.3, -6.1] | 0.0002 | opposite | judge-dependent |
+| H5 | model x configuration interaction (D-m and A-m, m in the three small models) | +0.4 pp | [-3.4, +4.2] | 1.0000 | not supported | robust |
+| H6 | A-6L (v2) vs D-6L | 0.072 | [-0.032, 0.173] | 1.0000 | not supported | robust |
+
+**Overall verdict: not supported (robust).** No small model with the architecture was shown to be non-inferior to GPT-6 Sol with the document only on `defect_free`, the architecture gave no significant gain over the document alone for any small model (H2), and neither the dependence on model power (H5) nor the run-to-run consistency (H6) improved significantly. H4 is significant in the direction opposite to the hypothesis (A-6L (v2) vs F-6L (v2): -10.7 pp), and the judge-independent score moves the other way, so this result depends on the reviewer.
+
+Secondary results: F-6L against D-6S on `defect_free` -5.4 pp [-11.9, +1.1], non-inferiority not shown (p = 0.5218); H7 (architecture × query type, GEE) p = 0.9811, not significant.
+
+### Three levels of company knowledge
+
+| Level | Run | Acceptable | Defect-free | QI | JIS |
+|---|---|---|---|---|---|
+| no company knowledge | `D0-6L/none` | 24.5% | 0.0% | 3.73 | 85.2% |
+| technical document | `D-6L/none` | 88.5% | 4.6% | 4.39 | 91.3% |
+| architecture | `A-6L/v2` | 92.7% | 5.4% | 4.38 | 99.6% |
+
+| Step | Endpoint | Difference | 95% CI | p |
+|---|---|---|---|---|
+| document vs no knowledge | acceptable | +64.0 pp | [+57.5, +70.1] | < 0.0001 |
+| document vs no knowledge | defect_free | +4.6 pp | [+2.3, +7.3] | 0.0005 |
+| document vs no knowledge | qi | +0.67 | [+0.60, +0.73] | < 0.0001 |
+| document vs no knowledge | jis | +6.0 pp | [+4.7, +7.4] | < 0.0001 |
+| architecture 6L | acceptable | +4.2 pp | [-0.4, +8.8] | 0.0989 |
+| architecture 6L | defect_free | +0.8 pp | [-3.1, +4.6] | 0.8450 |
+| architecture 6L | qi | -0.01 | [-0.05, +0.02] | 0.1426 |
+| architecture 6L | jis | +8.3 pp | [+6.8, +9.9] | < 0.0001 |
+| architecture vs no knowledge | acceptable | +68.2 pp | [+62.1, +73.9] | < 0.0001 |
+| architecture vs no knowledge | defect_free | +5.4 pp | [+2.7, +8.0] | 0.0001 |
+| architecture vs no knowledge | qi | +0.65 | [+0.59, +0.72] | < 0.0001 |
+| architecture vs no knowledge | jis | +14.5 pp | [+11.9, +17.1] | < 0.0001 |
+
+These comparisons are descriptive (secondary analyses of the plan).
+
+### Where the architecture adds value
+
+Primary groups (architecture effect on `defect_free`, pooled over the three small models; cost per email under the base cost model, mean of the three models):
+
+| Group | n | Effect | 95% CI | Cost A (CHF) | Cost D (CHF) | Class |
+|---|---|---|---|---|---|---|
+| query type: procedure policy | 73 | +1.8 pp | [-1.8, +5.9] | 1.931 | 1.839 | not worth its cost |
+| query type: technical | 147 | +0.9 pp | [-0.9, +2.9] | 1.319 | 1.553 | limited |
+| query type: general info | 41 | +1.6 pp | [-3.3, +6.5] | 1.242 | 1.837 | limited |
+| situation: none | 154 | +0.4 pp | [-1.5, +2.4] | 1.463 | 1.794 | limited |
+| situation: urgent | 77 | +1.7 pp | [-1.7, +5.6] | 1.427 | 1.426 | not worth its cost |
+| situation: other department | 30 | +4.4 pp | [-2.2, +12.2] | 1.687 | 1.724 | limited |
+| situation: aggressive tone (stress set) | 55 | +1.2 pp | [-1.8, +4.2] | 1.664 | 1.966 | limited |
+
+Per small model (primary groups):
+
+| Group | GPT-4.1 mini | GPT-5.4 mini | GPT-6 Luna |
+|---|---|---|---|
+| procedure policy | limited (+0.0 pp) | not worth its cost (+2.7 pp) | not worth its cost (+2.7 pp) |
+| technical | limited (+3.4 pp) | not worth its cost (+0.0 pp) | limited (-0.7 pp) |
+| general info | limited (+0.0 pp) | limited (+2.4 pp) | limited (+2.4 pp) |
+| none | limited (+0.6 pp) | limited (+0.6 pp) | limited (+0.0 pp) |
+| urgent | limited (+2.6 pp) | not worth its cost (+1.3 pp) | limited (+1.3 pp) |
+| other department | limited (+6.7 pp) | limited (+3.3 pp) | not worth its cost (+3.3 pp) |
+| aggressive tone | limited (+0.0 pp) | limited (+0.0 pp) | not worth its cost (+3.6 pp) |
+
+Tags (exploratory, pooled): benefits 1, harmful 0, limited 13, not worth its cost 8.
+
+| Tag | n | Effect | 95% CI | Class |
+|---|---|---|---|---|
+| customer feedback | 63 | +2.6 pp | [-0.5, +5.8] | limited |
+| bug reports | 52 | -1.3 pp | [-3.8, +1.3] | not worth its cost |
+| service outage | 78 | -0.9 pp | [-3.0, +1.3] | not worth its cost |
+| feature requests | 56 | -1.2 pp | [-5.4, +3.0] | limited |
+| security threats | 76 | +6.1 pp | [+2.2, +10.5] | limited |
+| documentation training | 60 | -0.6 pp | [-3.9, +2.8] | limited |
+| product information | 52 | -1.9 pp | [-5.8, +1.9] | limited |
+| network connectivity | 47 | +2.8 pp | [-1.4, +7.8] | limited |
+| sales inquiries | 36 | +2.8 pp | [-2.8, +8.3] | limited |
+| data recovery | 37 | +0.0 pp | [+0.0, +0.0] | not worth its cost |
+| general support | 38 | -2.6 pp | [-6.1, +0.9] | limited |
+| billing invoices | 33 | -1.0 pp | [-7.1, +5.1] | not worth its cost |
+| hardware issues | 29 | -1.1 pp | [-3.4, +0.0] | not worth its cost |
+| marketing campaigns | 28 | +6.0 pp | [+0.0, +11.9] | limited |
+| business strategy | 35 | +0.0 pp | [-4.8, +5.7] | limited |
+| updates maintenance | 31 | +1.1 pp | [-3.2, +6.5] | not worth its cost |
+| security incidents | 29 | +16.1 pp | [+8.0, +25.3] | benefits |
+| infrastructure performance | 31 | -1.1 pp | [-3.2, +0.0] | limited |
+| integration compatibility | 28 | +2.4 pp | [+0.0, +7.1] | limited |
+| account access | 28 | +2.4 pp | [-2.4, +8.3] | not worth its cost |
+| privacy compliance | 29 | +4.6 pp | [+0.0, +10.3] | limited |
+| analytics data | 33 | +1.0 pp | [-3.0, +6.1] | not worth its cost |
+
+### Persistent errors and document gaps
+
+| Error category | Persistent | Rate across test runs (min–max) | Dev A-6L by version | Without knowledge (D0-6L) | Attributed units | Likely cause |
+|---|---|---|---|---|---|---|
+| factual error | no | 0.0%–9.2% | v1 2.5%, v2 0.0%, v3 0.2% | 13.0% | 23 | generation |
+| hallucination | no | 0.0%–8.8% | v1 0.0%, v2 0.0%, v3 0.0% | 2.3% | 0 | – |
+| missing request | no | 1.1%–15.7% | v1 4.8%, v2 4.8%, v3 5.0% | 28.4% | 27 | generation |
+| wrong handling | yes | 42.9%–87.0% | v1 64.0%, v2 45.8%, v3 48.8% | 96.2% | 415 | generation |
+| unsafe promise | no | 0.0%–2.3% | v1 0.2%, v2 0.0%, v3 0.0% | 0.0% | 1 | document |
+| privacy | no | 0.0%–0.4% | v1 0.0%, v2 0.0%, v3 0.0% | 0.0% | 0 | – |
+| discourtesy | no | 0.0%–1.5% | v1 0.0%, v2 0.2%, v3 0.2% | 0.0% | 6 | generation |
+| unprofessional | no | 3.8%–27.2% | v1 5.5%, v2 11.2%, v3 9.2% | 8.8% | 68 | generation |
+| imprecise | yes | 34.9%–82.0% | v1 80.5%, v2 74.0%, v3 64.0% | 81.6% | 496 | generation |
+| format | no | 0.0%–6.5% | v1 0.0%, v2 0.0%, v3 0.2% | 0.8% | 1 | generation |
+
+No typed value in a test reply failed the fact checks, so no unsupported value persists: the unsupported claims the reviewer found are statements without a typed value (for example a procedure or a condition that the document does not state). Share of valid replies with at least one unsupported claim: `A-4.1m/v1` 8.4%; `A-4.1m/v2` 8.0%; `A-5.4m/v1` 2.7%; `A-5.4m/v2` 2.7%; `A-6L/v1` 1.9%; `A-6L/v2` 0.4%; `D-4.1m/none` 14.6%; `D-5.4m/none` 2.3%; `D-6L/none` 0.4%; `D-6S/none` 0.8%; `D0-6L/none` 5.0%; `F-6L/v2` 0.4%.
+
+Document gaps: 15 error units of the revision loop were attributed to information missing from the technical document; the reviser agent named these gaps:
+- Iteration 1, cluster C01: The documentation does not describe the process or solutions for implementing security protocol and software integration updates in hospital systems.
+- Iteration 1, cluster C03: No documented capacity limits or constraints for Taskwell Cloud scalability, and no step-by-step integration instructions for specific third-party tools.
+- Iteration 1, cluster C06: The documentation does not detail which agency-style services Campaign Lift offers (such as social media management or content development) or how campaign success metrics are chosen and adapted.
+- Iteration 2, cluster C01: Documented scalability limits or constraints of Taskwell Cloud (such as maximum users, projects or data volumes) and which project management tools integrate with it.
+- Iteration 2, cluster C03: Security best-practice guidance for customer-managed third-party systems (for example database or CRM encryption settings) and step-by-step integration instructions for specific third-party tools.
+- Iteration 2, cluster C02: Which metrics Campaign Lift uses to evaluate campaign success and how they are adapted over time; only Sales can answer this.
+
+### Cost model
+
+Base assumptions, natural test emails (CHF per email; the cost per acceptable response equals the cost per email):
+
+| Rank | Run | API | Review | Correction | Total | Acceptable | Automatic sending | Fixed costs per email | Total with fixed costs |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | `F-6L/v2` | 0.00036 | 0.833 | 0.115 | 0.949 | 96.6% | 0.0% | 0.0374 | 0.986 |
+| 2 | `A-6L/v2` | 0.00043 | 0.833 | 0.243 | 1.076 | 92.7% | 0.0% | 0.0404 | 1.117 |
+| 3 | `D-6L/none` | 0.00027 | 0.833 | 0.383 | 1.217 | 88.5% | 0.0% | 0.0242 | 1.241 |
+| 4 | `D-6S/none` | 0.00649 | 0.833 | 0.396 | 1.236 | 88.1% | 0.0% | 0.0242 | 1.260 |
+| 5 | `A-6L/v1` | 0.00043 | 0.833 | 0.421 | 1.255 | 87.4% | 0.0% | 0.0404 | 1.296 |
+| 6 | `A-4.1m/v2` | 0.00236 | 0.833 | 0.779 | 1.615 | 76.6% | 0.0% | 0.0404 | 1.655 |
+| 7 | `D-5.4m/none` | 0.00212 | 0.833 | 0.881 | 1.717 | 73.6% | 0.0% | 0.0242 | 1.741 |
+| 8 | `A-5.4m/v2` | 0.00319 | 0.833 | 0.907 | 1.743 | 72.8% | 0.0% | 0.0404 | 1.784 |
+| 9 | `A-4.1m/v1` | 0.00236 | 0.833 | 1.086 | 1.921 | 67.4% | 0.0% | 0.0404 | 1.962 |
+| 10 | `A-5.4m/v1` | 0.00322 | 0.833 | 1.162 | 1.999 | 65.1% | 0.0% | 0.0404 | 2.039 |
+| 11 | `D-4.1m/none` | 0.00163 | 0.833 | 1.264 | 2.099 | 62.1% | 0.0% | 0.0242 | 2.124 |
+| 12 | `D0-6L/none` | 0.00007 | 0.833 | 2.516 | 3.349 | 24.5% | 0.0% | 0.0232 | 3.373 |
+
+Sensitivity (cheapest run per scenario): base: `F-6L/v2` (CHF 0.949); review minutes low: `F-6L/v2` (CHF 0.532); review minutes high: `F-6L/v2` (CHF 2.615); correction minutes low: `F-6L/v2` (CHF 0.891); correction minutes high: `F-6L/v2` (CHF 1.121); hourly rate chf low: `F-6L/v2` (CHF 0.569); hourly rate chf high: `F-6L/v2` (CHF 1.707); all low: `F-6L/v2` (CHF 0.285); all high: `F-6L/v2` (CHF 5.018); auto send exploratory: `A-6L/v2` (CHF 0.818).
+
+| Run | Base total | Range over the scenarios | Base rank | Best–worst rank |
+|---|---|---|---|---|
+| `A-4.1m/v1` | 1.921 | 0.578–9.387 | 9 | 9–9 |
+| `A-4.1m/v2` | 1.615 | 0.486–8.008 | 6 | 6–6 |
+| `D-4.1m/none` | 2.099 | 0.631–10.191 | 11 | 11–11 |
+| `A-6L/v1` | 1.255 | 0.377–6.397 | 5 | 5–5 |
+| `A-6L/v2` | 1.076 | 0.323–5.592 | 2 | 2–2 |
+| `D-6L/none` | 1.217 | 0.365–6.224 | 3 | 3–3 |
+| `D0-6L/none` | 3.349 | 1.005–15.822 | 12 | 12–12 |
+| `F-6L/v2` | 0.949 | 0.285–5.018 | 1 | 1–1 |
+| `A-5.4m/v1` | 1.999 | 0.602–9.733 | 10 | 10–10 |
+| `A-5.4m/v2` | 1.743 | 0.525–8.584 | 8 | 8–8 |
+| `D-5.4m/none` | 1.717 | 0.516–8.468 | 7 | 7–7 |
+| `D-6S/none` | 1.236 | 0.375–6.288 | 4 | 4–4 |
+
+Fixed costs (one-off API spend, CHF): classification 3.06, document 1.01, evaluation 23.20, layer 3.76, revisions 9.41. Amortised over 1,000 emails: A configurations CHF 0.0404 per email, D configurations CHF 0.0242 per email, D0 configurations CHF 0.0232 per email, F configurations CHF 0.0374 per email.
+
+API cost is CHF 0.0065 per email for D-6S and below that for every small model, while the review alone costs CHF 0.833 per email at the base assumptions; the ranking of the configurations is therefore decided by the acceptable rate (correction time), not by the model price.
+
+Break-even layer size (A-6L against F-6L with the final layer, gpt-6-luna): F delivers 7484 layer tokens per email and A 2554 (routed share 34.1%); classification costs USD 0.000110 per email. At the common cached share (98.2%), routing becomes cheaper above this size: 19693 delivered layer tokens, 2.63 times the final layer. With the measured cached shares (the layer part of F 99.6% cached, the routed part of A 46.4%), routing never becomes cheaper: the routed sections are placed after the email-specific part of the prompt and are mostly not cached.
+
+### Automatic sending
+
+| Rule | Query type | Threshold | Dev emails sent | Dev rate (sent) | Dev Wilson bound | Test coverage | Test `defect_free` (sent) | Test acceptable (sent) |
+|---|---|---|---|---|---|---|---|---|
+| pre-registered (defect_free) | procedure policy | never | 0 / 72 | – | – | 0.0% (0 / 73) | – | – |
+| pre-registered (defect_free) | technical | never | 0 / 240 | – | – | 0.0% (0 / 147) | – | – |
+| pre-registered (defect_free) | general info | never | 0 / 88 | – | – | 0.0% (0 / 41) | – | – |
+| pre-registered (defect_free) | all | – | 0 / 400 | – | – | 0.0% (0 / 261) | – | – |
+| exploratory (acceptable) | procedure policy | never | 0 / 72 | – | – | 0.0% (0 / 73) | – | – |
+| exploratory (acceptable) | technical | 0.80 | 131 / 240 | 95.4% | 90.4% | 55.1% (81 / 147) | 0.0% | 98.8% |
+| exploratory (acceptable) | general info | never | 0 / 88 | – | – | 0.0% (0 / 41) | – | – |
+| exploratory (acceptable) | all | – | 131 / 400 | 95.4% | 90.4% | 31.0% (81 / 261) | 0.0% | 98.8% |
+
+Under the pre-registered rule no query type reaches the Wilson bound on `defect_free`, so no email would be sent without review and the review time of the cost model is unchanged. With the exploratory rule on `acceptable`, A-6L would send 31.0% of the test emails without review and its cost per email would fall to CHF 0.818 (exploratory, not part of the pre-registered analysis).
+
+### Orchestrator with several knowledge sources (design)
+
+The prototype gives the generator one knowledge source: the company's technical document, with the structured response layer on top. A production system needs live, customer-specific information as well: the customer record, the customer's bookings and orders, and the state of external services. An orchestrator coordinates these sources for every email before the generator writes the reply.
+
+The orchestrator receives the email together with the result of the classification (topics, situations and intent) and the sender's identification. It plans the lookups the request needs: the customer database and the booking or order database through read-only APIs, the technical document and the structured layer, and external APIs such as a service status page, a shipping tracker or the payment provider. Each lookup returns structured data with its source, so that the reply can be checked against it in the same way the deterministic checks of the project compare typed values with the fact catalogue.
+
+A context builder assembles the prompt from the results, after the information-control policy has removed everything the sender may not see. The generator drafts the reply; the deterministic checks and the reviewer check it; a decision step sends it automatically, passes it to a person for review, or hands the case over to another department. Every step is written to an audit log, and the errors found by the reviewer feed the revision loop of the structured layer.
+
+In this project the whole structured layer without classification (F-6L) gave better replies than routing (H4), and the break-even analysis of the cost model shows when routing would become cheaper. The orchestrator therefore sends the whole knowledge layer while it is below that size, and routes by classification only beyond it or when the sources are too large for one prompt.
+
+![Orchestrator with several knowledge sources (design)](report/figures/architecture_orchestrator.png)
+
+### Information control based on the sender (design)
+
+Customer emails can ask for information that only some senders may receive: account details, invoices, security incidents or another customer's data. Information control decides, for every email, which data may enter the prompt and the reply, based on who the sender is.
+
+The sender is identified and verified first: the address is matched with the customer database, and a request about an account requires a verification step before account data is used. The result is a clearance level: public, verified customer, account administrator or internal. Every knowledge item and every database field carries a data classification label, and a policy engine admits into the context only the data whose label the clearance level allows. The generator therefore cannot reveal what it never received.
+
+The reply is checked again before it leaves: no data above the sender's level, no request for passwords, full card numbers or security codes (the privacy check of the project), and no promise outside policy. A reply that fails is redacted or replaced by a request for verification, and a sensitive request (a security incident, a data-protection request) is escalated to a person. The policy decisions and the checks are logged for audit.
+
+The architecture of the project already separates the knowledge the generator receives by section and checks every reply deterministically; information control adds the sender's clearance as a second key for that selection, so it fits the same pipeline without changing the generator.
+
+![Information control based on the sender (design)](report/figures/architecture_information_control.png)
+
+The architecture tested in the project, for reference:
+
+![Architecture tested in the project](report/figures/architecture_system.png)
+
+### Findings
+
+*Drafted by the utility model (`claude-sonnet-5-5`, prompt `findings_v1`) from the result tables; every number was checked against them.*
+
+#### Hypothesis and verdicts
+
+The pre-registered hypothesis is not supported overall, and this verdict is robust. The primary endpoint is defect_free with a non-inferiority margin of -5.0 pp. For H1 (A-m with layer v2 versus D-6S), the differences are -18.8 pp for 4.1m (CI -24.1 to -13.8), -19.9 pp for 5.4m (CI -24.9 to -14.6) and -16.1 pp for 6L (CI -21.5 to -11.1). All three are not supported and robust, with Holm p of 1.0. Only A-6L is cheaper than D-6S (1.08 versus 1.24 CHF per email). The model-power gap exists for every small model: D-6S exceeds D-m by 20.7 pp for 4.1m, 21.1 pp for 5.4m and 16.9 pp for 6L. Gap closure is 9.3% (CI -1.7 to 21.2), 5.5% (CI -2.0 to 14.8) and 4.6% (CI -23.5 to 25.0). Every interval includes zero.
+
+H2 (A-m versus D-m) shows no significant difference for any model, robust: 4.1m 1.9 pp (CI -0.4 to 4.2), 5.4m 1.2 pp (CI -0.4 to 3.1), 6L 0.8 pp (CI -3.1 to 4.6), Holm p 1.0. H3 (v2 versus v1 for A-6L) shows no significant difference, robust: 3.1 pp (CI 0.0 to 6.1), Holm p 0.8663. H4 is significant in the opposite direction: A-6L is worse than F-6L by 10.7 pp (CI -15.3 to -6.1, Holm p 0.0002), and this result is judge-dependent. H5 shows no significant interaction, robust (p 0.2869). H6 shows no significant difference, robust.
+
+Secondary results: H1 for F-6L gives -5.4 pp (CI -11.9 to 1.2). Non-inferiority is not shown (p 0.5218). H7 is estimable and not significant (p 0.9811).
+
+#### Three levels of company knowledge
+
+This section is descriptive. Moving from no company knowledge (D0-6L) to the technical document (D-6L) raises the acceptable share from 24.5% to 88.5%, a difference of 64.0 pp (CI 57.5 to 70.1, exact McNemar p < 0.001). The defect_free share rises from 0.0% to 4.6%, a difference of 4.6 pp (CI 2.3 to 7.3, p 0.0005). QI rises from 3.73 to 4.39 (Wilcoxon estimate 0.67, CI 0.60 to 0.73, p < 0.001). JIS rises from 85.2% to 91.3%, a difference of 6.0 pp (CI 4.7 to 7.4, p < 0.001). Common cost per email grows from 0.0001 to 0.0003 USD.
+
+Moving from the document to the architecture (A-6L with the final layer v2), the acceptable share goes from 88.5% to 92.7%. The difference is 4.2 pp (CI -0.4 to 8.8, p 0.0989), which is no significant difference. The defect_free share goes from 4.6% to 5.4%, a difference of 0.8 pp (CI -3.1 to 4.6, p 0.845), also no significant difference. QI is 4.39 for D-6L and 4.38 for A-6L, with an estimate of -0.01 (CI -0.05 to 0.02, p 0.1426), again no significant difference. JIS goes from 91.3% to 99.6%, a difference of 8.3 pp (CI 6.8 to 9.9, p < 0.001). This is the only endpoint with a significant step at this level. Common cost per email is 0.0005 USD for A-6L.
+
+#### Where the architecture adds value
+
+The value class of the architecture effect (A versus D) follows pre-registered thresholds. A benefit requires an effect of at least 10.0 pp. The not_worth_its_cost class applies to effects up to 5.0 pp that come with higher cost. Classes are limited, benefits, not_worth_its_cost and harmful. In the primary analysis, no group on the test set reached the benefits class in the pooled estimate. By query type, the pooled effects are 1.8 pp for procedure_policy (CI -1.8 to 5.9, not_worth_its_cost), 0.9 pp for technical (CI -0.9 to 3.0, limited) and 1.6 pp for general_info (CI -3.3 to 6.5, limited). By situation, the pooled effects are 0.4 pp for none (limited), 1.7 pp for urgent (not_worth_its_cost) and 4.4 pp for other_department (limited). In the aggressive_tone stress set, the effect is 1.2 pp (limited). Per-model classes vary within these groups, but all effects are at most 6.7 pp.
+
+The tag analysis is exploratory and pooled over models. One tag reached benefits: security_incidents, with an effect of 16.1 pp (CI 8.1 to 25.3, n 29). Thirteen tags are limited, eight are not_worth_its_cost and none is harmful. Security_threats is limited at 6.1 pp (CI 2.2 to 10.5). Because the tag result is exploratory, it should be read as a hypothesis for further testing, not as a confirmed benefit.
+
+#### Persistent errors and document gaps
+
+Two error categories persist across configurations and layer versions. Wrong_handling has a dev rate of 64.0% with layer v1, 45.8% with v2 and 48.8% with v3, against 96.2% for D0. Its test mean is 67.4% (range 42.9% to 87.0%). Imprecise has dev rates of 80.5%, 74.0% and 64.0%, against 81.6% for D0, and a test mean of 71.7% (range 34.9% to 82.0%). The revision loop attributes most units to generation: 331 of 415 wrong_handling units and 383 of 496 imprecise units. Classification accounts for 67 and 83 units, the layer for 15 and 25, and the document for 2 and 5. Unprofessional, missing_request and factual_error are not persistent; their main attributed cause is also generation. Unprofessional has a test mean of 12.6% and a maximum of 27.2%.
+
+The list of top unsupported values is empty. The unsupported rate by run ranges from 0.4% (A-6L/v2, D-6L, F-6L) to 14.6% (D-4.1m). Fifteen error units are attributed to the document. The reviser named six gaps: hospital security and integration updates, Taskwell Cloud capacity limits, step-by-step third-party integration, Campaign Lift services and success metrics, and security guidance for customer-managed systems.
+
+#### Consistency
+
+H6 compares run-to-run consistency of A-6L (v2) with D-6L over repeated generations of 50 emails each. The mean standard deviation of the overall score is 0.21 for A-6L and 0.14 for D-6L. The difference is 0.07 (CI -0.03 to 0.17, p 0.2008, Holm p 1.0). This is no significant difference, robust, so H6 is not supported. The other runs are descriptive only. The mean standard deviation of the overall score is 0.27 for D-6S and 0.22 for F-6L. The mean standard deviation of JIS is 0.0017 for A-6L, 0.022 for D-6L, 0.0054 for D-6S and 0.0103 for F-6L.
+
+Agreement across repeats also varies by dimension. Facts agreement is 85.6% for A-6L, 66.3% for D-6L, 75.8% for D-6S and 79.1% for F-6L. Handling agreement is 90.0%, 80.0%, 90.0% and 93.9%. Primary agreement is 82.0%, 90.0%, 68.0% and 70.0%. No run is uniformly most stable.
+
+Cross-email consistency shows a contradiction rate of 0.0% in every configuration. The mean number of distinct values per tag kind ranges from 1.76 for D-4.1m to 3.72 for A-6L/v1, and the number of groups ranges from 22 for D0-6L to 123 for A-5.4m/v2. Within each small model, the architecture runs show more distinct values per tag kind than the document-only runs.
+
+#### Reliability and cost trade-offs
+
+The reviewer is claude-sonnet-5-5, and its dev status is pass. Self-consistency over 189 of 189 planned reviews gives acceptable agreement of 92.1%, defect_free agreement of 97.4% and an overall kappa of 0.78. Cross-judge comparison on 450 replies gives acceptable agreement of 92.2%, a kappa of 0.72 and a mean difference of 0.07. Length bias is absent (r -0.01, p 0.5283, n 3129). The structure-bias test gives p 0.1033, with mean differences of 0.035 for A and F and 0.104 for D.
+
+The cost model is amortised over 1000 emails. Base assumptions are 1.0 review minutes (range 0.5 to 3.0), 4.0 correction minutes (range 2.0 to 10.0) and 50 CHF per hour (range 30 to 90). Review costs 0.83 CHF per email for every run. Total base cost is lowest for F-6L/v2 at 0.95 CHF, then A-6L/v2 at 1.08, D-6L at 1.22 and D-6S at 1.24. D0-6L is highest at 3.35. Ranks do not change across the assumption ranges. F-6L/v2 stays cheapest in every scenario except the exploratory auto-send case, where A-6L/v2 is cheapest at 0.82 CHF. Totals for F-6L/v2 span 0.28 to 5.02 CHF.
+
+Fixed costs are 3.06 CHF for classification, 1.01 for the document, 23.20 for evaluation, 3.76 for the layer and 9.41 for revisions. The final layer has 7468 tokens. Under common pricing, routing becomes cheaper above 19,693 tokens. Under measured costs, routing never becomes cheaper.
+
+#### Automatic sending
+
+The pre-registered rule on defect_free selected no threshold for any query type on dev data. Procedure_policy (72 dev emails), technical (240) and general_info (88) all had zero emails sent. Test coverage is therefore 0.0% for every query type. The share of test emails that meet the primary endpoint is 6.8% for procedure_policy, 2.7% for technical, 12.2% for general_info and 5.4% overall. Without any sent emails, no rate among sent emails can be estimated.
+
+The exploratory variant on the acceptable endpoint used a Wilson lower-bound target of 0.9. Only technical queries passed, at a threshold of 0.8. On dev, 131 of 240 technical emails were sent. The acceptable rate among them was 95.4%, with a Wilson lower bound of 90.4%. On test, 81 of 147 technical emails were sent, a coverage of 55.1%. The acceptable rate among sent emails was 98.8%, and none of them met the primary endpoint (0.0%). Procedure_policy and general_info sent nothing. Over all 261 test emails, coverage is 31.0%. This result is exploratory. Under this variant, A-6L/v2 is the cheapest run in the cost sensitivity analysis, at 0.82 CHF per email.
+
+## Validation
+
+| Test | Outcome |
+|---|---|
+| `test_auto_send_no_leak` | passed |
+| `test_cost_model` | passed |
+| `test_diagrams` | passed |
+| `test_findings_cached` | passed |
+| `test_numbers_traceable` | passed |
+| `test_persistent_errors` | passed |
+| `test_questions_answered` | passed |
+| `test_sqlite_phase08` | passed |
+| `test_test_lock` | passed |
+| `test_value_classes_exclusive` | passed |
+| `test_verdict_rules` | passed |
+| `test_memoria` | checked at the gate |
+
+## Limitations
+
+- The results describe a synthetic dataset and a simulated company; the cost conclusions depend on the assumed review and correction times and hourly rate, whose ranges the sensitivity analysis covers.
+- The verdicts follow the automated reviewer; every confirmatory result carries its robustness label from the judge-independent score.
+- The value classes by tag are exploratory: with the test block of the plan, a tag holds a few dozen emails and the confidence intervals are wide.
+- The orchestrator and information-control sections are designs; they were not built or tested in this project.
+- Decision D-008-01 (cost_model): Under the cost model the correction makes every reply acceptable, so the cost of one acceptable reply is the cost per email; (b) would charge the correction twice and (c) would ignore the review time the plan's cost model exists to include. No H1 verdict depends on the choice: the non-inferiority test fails for every small model.
+- Decision D-008-02 (cost_model): The pre-registered assumptions stay byte-identical and the Phase 6 check keeps its full strength; the exchange rate is a documented input, not a pre-registered element, and its value is unchanged.
 
 
 # 11. Analysis dashboard
@@ -1541,6 +1849,7 @@ Self-consistency on 189 replies reviewed again as real calls: weighted kappa on 
 - `classifier_v2.md`
 - `classifier_v3.md`
 - `company_profile_v1.md`
+- `findings_v1.md`
 - `generator_arch_v1.md`
 - `generator_base_v1.md`
 - `generator_doc_v1.md`
@@ -1584,6 +1893,7 @@ Self-consistency on 189 replies reviewed again as real calls: weighted kappa on 
 | 5 | pass |
 | 6 | pass |
 | 7 | pass |
+| 8 | pass |
 
 ## A.4 Model roles and usage
 
@@ -1594,7 +1904,7 @@ Self-consistency on 189 replies reviewed again as real calls: weighted kappa on 
 | anthropic | reviewer | claude-sonnet-5-5 | 7468 | 210,497,063 | 11,405,402 | 71.1202 |
 | anthropic | reviewer_secondary | claude-opus-5-5 | 550 | 15,481,493 | 734,233 | 9.4845 |
 | anthropic | utility | claude-opus-5-5 | 1 | 284 | 18 | 0.0015 |
-| anthropic | utility | claude-sonnet-5-5 | 3559 | 19,302,060 | 1,764,803 | 19.9236 |
+| anthropic | utility | claude-sonnet-5-5 | 3563 | 19,392,118 | 1,807,951 | 20.2262 |
 | openai | classification | gpt-4.1-mini-2025-04-14 | 1414 | 4,489,118 | 142,898 | 1.0121 |
 | openai | classification | gpt-5.4-mini-2026-03-17 | 1414 | 4,959,515 | 157,733 | 1.4101 |
 | openai | classification | gpt-6-luna | 1414 | 4,959,515 | 171,244 | 0.0745 |

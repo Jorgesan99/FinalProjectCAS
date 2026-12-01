@@ -1,0 +1,210 @@
+{% macro p(v, nd=1) %}{% if v is none %}–{% else %}{{ v | pct(nd) }}{% endif %}{% endmacro %}
+{% macro f(v, nd=2) %}{% if v is none %}–{% else %}{{ "%.*f" | format(nd, v) }}{% endif %}{% endmacro %}
+{% macro pp(v) %}{% if v is none %}–{% else %}{{ "%+.1f" | format(100 * v) }} pp{% endif %}{% endmacro %}
+{% macro ci_pp(c) %}{% if c is none %}–{% else %}[{{ "%+.1f" | format(100 * c[0]) }}, {{ "%+.1f" | format(100 * c[1]) }}]{% endif %}{% endmacro %}
+{% macro pv(v) %}{% if v is none %}–{% elif v < 0.0001 %}< 0.0001{% else %}{{ "%.4f" | format(v) }}{% endif %}{% endmacro %}
+{% macro words(s) %}{{ s | replace("_", " ") }}{% endmacro %}
+{% set v = summary.verdicts %}
+{% set c = summary.cost %}
+# 10. Analysis and business implications
+
+## Objective
+
+This part answers the research questions of the proposal with the evidence of the final evaluation: the verdict on the hypothesis, where the architecture adds value, which errors persist, what a reply costs when review time is counted, when a reply could be sent without review, and how the architecture would extend to several knowledge sources and to information control based on the sender. Every rule below was written in the analysis plan before the test set was opened (`configs/analysis_plan.yaml`); this phase only applies them to the results of Phase 7.
+
+## Method
+
+**Verdicts.** H1 is decided per small model m: *supported* when the non-inferiority test of A-m against D-6S passes after the Holm correction, a model-power gap exists without the architecture (the lower 95% bound of D-m − D-6S is at or below the margin of {{ "%+.0f" | format(100 * summary.margin) }} pp) and the cost per acceptable response of A-m under the base cost model is lower than that of D-6S; *not informative* when the test passes but D-m alone is also non-inferior; *not supported* when the test fails. H2–H6 are decided by their pre-registered tests (Holm, α = {{ summary.alpha }}): *supported* when significant in the hypothesised direction, *opposite* when significant in the other direction. The overall verdict is *supported* when H1 is supported for at least one small model and H5 or H6 is supported; *partly supported* when H1 is supported for at least one model, or H2 for at least one model, or H6; *not supported* otherwise. Each verdict keeps the robustness label of its test (*judge-dependent* when the judge-independent score moves significantly in the opposite direction); the overall verdict is judge-dependent when any test it rests on is.
+
+**Value classes.** For every query type and situation (primary) and every tag (exploratory), the architecture effect on `{{ summary.primary }}` (A with the final layer minus D, per small model and pooled over the three) gets exactly one class, checked in this order: *harmful* (upper 95% bound below 0), *benefits* (effect of at least 10 pp and lower bound above 0), *not worth its cost* (effect below 5 pp and a higher cost per acceptable response under the base cost model), *limited* (every other case).
+
+**Persistent errors.** An error category is persistent when it is found in at least {{ p(summary.persistent_extra.min_rate, 0) }} of the replies of every test run with company knowledge and of every dev version of A-6L ({{ summary.persistent_extra.dev_versions | join(", ") }}). Its likely cause is the most frequent cause in the error attribution of the revision loop (generation, classification, layer or document). Typed values that fail the fact checks are counted across runs.
+
+**Cost model.** Cost per email = API cost + (1 − automatic-sending share) × review minutes × hourly rate + (1 − acceptable rate) × correction minutes × hourly rate. API costs are taken at the common price basis of Phase 7 (classification included) and converted at {{ c.params.chf_per_usd }} CHF per USD ({{ c.params.exchange_rate_date }}). Every reply that is not acceptable is corrected by a person, so each email ends with one acceptable reply: the cost per acceptable response under the cost model is the cost per email. Assumptions (default, range): review {{ c.params.review_minutes.default }} min ({{ c.params.review_minutes.range[0] }}–{{ c.params.review_minutes.range[1] }}), correction {{ c.params.correction_minutes.default }} min ({{ c.params.correction_minutes.range[0] }}–{{ c.params.correction_minutes.range[1] }}), hourly rate CHF {{ c.params.hourly_rate_chf.default }} ({{ c.params.hourly_rate_chf.range[0] }}–{{ c.params.hourly_rate_chf.range[1] }}). The sensitivity analysis moves one assumption at a time to each end of its range, then all of them together. Fixed costs are the one-off API spend of the project by category (document, layer, classification, revisions, evaluation), amortised over {{ c.fixed.amortised_per | num }} emails for each configuration family.
+
+**Break-even layer size.** From the measured tokens of D-6L, A-6L and F-6L with the final layer: the layer tokens that F delivers per email, the share of them that A routes, the classification cost of A and the output difference. Routing becomes cheaper than the whole layer above L* = (classification + output difference) / ((1 − routed share) × price per input token), at the common cached share; with the cached shares measured for each configuration, the layer part of F is almost fully cached while the routed sections of A are not, and the same equation uses the two measured prices.
+
+**Automatic sending.** For A-6L, an email is sent without review when its routing confidence (the highest classifier confidence among the routed topics) reaches the threshold of its query type, the reply does not ask for escalation, and every deterministic check counted in JIS and every format check passed. The threshold of each query type is the lowest of 0.00, 0.05, …, 1.00 at which the Wilson lower bound (95%) of the `{{ summary.primary }}` rate among the natural dev emails that would be sent reaches {{ p(summary.auto_send_config.wilson_target, 0) }}; a query type without such a threshold is never sent automatically. The same rule on `{{ summary.auto_send_config.exploratory_endpoint }}` is reported as exploratory. The thresholds use dev data only; the test emails only measure coverage and rates.
+
+**Findings and designs.** The utility model drafted the findings from the result tables only (`report/analysis/findings_input.json`); a numeric checker verified that every number in the text matches a table value after rounding, and sections with an untraceable number were regenerated with the checker's list (at most twice). The orchestrator and information-control designs are written from rules on the verdicts, with Graphviz diagrams whose sources are kept next to the figures.
+
+## Results
+
+### Hypothesis verdicts
+
+| Small model | H1 verdict | Non-inferiority after Holm | A − D-6S (95% CI) | Model-power gap | Cheaper per acceptable response | Gap closure (95% CI) | Robustness |
+|---|---|---|---|---|---|---|---|
+{% for m, x in v.h1.items() %}
+| {{ m }} | {{ words(x.verdict) }} | {{ x.test_passed | yesno }} | {{ pp(x.estimate) }} {{ ci_pp(x.ci) }} | {{ x.gap_exists | yesno }} ({{ pp(x.gap) }}) | {{ x.cheaper | yesno }} (CHF {{ f(x.cost_a_chf, 3) }} vs {{ f(x.cost_strong_chf, 3) }}) | {% if x.gap_closure is none %}–{% else %}{{ f(x.gap_closure) }}{% if x.gap_closure_ci %} [{{ f(x.gap_closure_ci[0]) }}, {{ f(x.gap_closure_ci[1]) }}]{% endif %}{% endif %} | {{ x.robustness }} |
+{% endfor %}
+
+| Test | Contrast | Estimate | 95% CI | Holm p | Verdict | Robustness |
+|---|---|---|---|---|---|---|
+{% for k, x in v.tests.items() %}
+| {{ k }} | {{ x.contrast }} | {% if k == "H6" %}{{ f(x.estimate, 3) }}{% else %}{{ pp(x.estimate) }}{% endif %} | {% if k == "H6" %}[{{ f(x.ci[0], 3) }}, {{ f(x.ci[1], 3) }}]{% else %}{{ ci_pp(x.ci) }}{% endif %} | {{ pv(x.p_holm) }} | {{ words(x.verdict) }} | {{ x.robustness }} |
+{% endfor %}
+
+**Overall verdict: {{ words(v.overall.verdict) }} ({{ v.overall.robustness }}).** {% if v.overall.verdict == "not_supported" %}No small model with the architecture was shown to be non-inferior to GPT-6 Sol with the document only on `{{ summary.primary }}`, the architecture gave no significant gain over the document alone for any small model (H2), and neither the dependence on model power (H5) nor the run-to-run consistency (H6) improved significantly.{% elif v.overall.verdict == "partly_supported" %}Part of the hypothesis holds: {% if v.overall.h1_supported_any %}H1 is supported for at least one small model{% elif v.overall.h2_supported_any %}the architecture improves on the document alone for at least one small model (H2){% else %}the architecture makes the replies more consistent (H6){% endif %}, but the full condition of the rule is not met.{% else %}A small model with the architecture is non-inferior to the strong model at a lower cost, and the architecture reduces the dependence on model power or makes the replies more consistent.{% endif %}
+{% for k, x in v.tests.items() if x.verdict == "opposite" %} {{ k }} is significant in the direction opposite to the hypothesis ({{ x.contrast }}: {{ pp(x.estimate) }}){% if x.robustness == "judge-dependent" %}, and the judge-independent score moves the other way, so this result depends on the reviewer{% endif %}.{% endfor %}
+
+
+Secondary results: F-6L against D-6S on `{{ summary.primary }}` {{ pp(v.secondary.H1_F6L.estimate) }} {{ ci_pp(v.secondary.H1_F6L.ci) }}, non-inferiority {{ "shown" if v.secondary.H1_F6L.noninferior else "not shown" }} (p = {{ pv(v.secondary.H1_F6L.p_noninferiority) }}); H7 (architecture × query type, GEE) {% if v.secondary.H7.estimable %}p = {{ pv(v.secondary.H7.p) }}, {{ "significant" if v.secondary.H7.significant else "not significant" }}{% else %}not estimable{% endif %}.
+
+### Three levels of company knowledge
+
+| Level | Run | Acceptable | Defect-free | QI | JIS |
+|---|---|---|---|---|---|
+{% for l in summary.levels.levels %}
+| {{ l.level }} | `{{ l.run_name }}` | {{ p(l.acceptable) }} | {{ p(l.defect_free) }} | {{ f(l.qi) }} | {{ p(l.jis) }} |
+{% endfor %}
+
+| Step | Endpoint | Difference | 95% CI | p |
+|---|---|---|---|---|
+{% for s in summary.levels.steps %}
+| {{ s.step }} | {{ s.endpoint }} | {% if s.endpoint == "qi" %}{{ "%+.2f" | format(s.estimate) }}{% else %}{{ pp(s.estimate) }}{% endif %} | {% if s.endpoint == "qi" %}[{{ "%+.2f" | format(s.ci_low) }}, {{ "%+.2f" | format(s.ci_high) }}]{% else %}[{{ "%+.1f" | format(100 * s.ci_low) }}, {{ "%+.1f" | format(100 * s.ci_high) }}]{% endif %} | {{ pv(s.p) }} |
+{% endfor %}
+
+These comparisons are descriptive (secondary analyses of the plan).
+
+### Where the architecture adds value
+
+Primary groups (architecture effect on `{{ summary.primary }}`, pooled over the three small models; cost per email under the base cost model, mean of the three models):
+
+| Group | n | Effect | 95% CI | Cost A (CHF) | Cost D (CHF) | Class |
+|---|---|---|---|---|---|---|
+{% for r in summary.value_classes if r.model == "pooled" and r.analysis == "primary" %}
+| {{ words(r.group_kind) }}: {{ words(r.group) }}{% if r.split == "test_stress" %} (stress set){% endif %} | {{ r.n }} | {{ pp(r.effect) }} | [{{ "%+.1f" | format(100 * r.ci_low) }}, {{ "%+.1f" | format(100 * r.ci_high) }}] | {{ f(r.cost_a_chf, 3) }} | {{ f(r.cost_d_chf, 3) }} | {{ words(r.value_class) }} |
+{% endfor %}
+
+Per small model (primary groups):
+
+| Group | GPT-4.1 mini | GPT-5.4 mini | GPT-6 Luna |
+|---|---|---|---|
+{% for r in summary.value_classes if r.model == "pooled" and r.analysis == "primary" %}
+| {{ words(r.group) }} | {% for m in ["4.1m", "5.4m", "6L"] %}{% for x in summary.value_classes if x.model == m and x.group == r.group and x.group_kind == r.group_kind %}{{ words(x.value_class) }} ({{ pp(x.effect) }}){% endfor %}{{ " | " if not loop.last else "" }}{% endfor %} |
+{% endfor %}
+
+Tags (exploratory, pooled): {% for k, n in summary.value_class_counts.tag.items() %}{{ words(k) }} {{ n }}{{ ", " if not loop.last else "." }}{% endfor %}
+
+
+| Tag | n | Effect | 95% CI | Class |
+|---|---|---|---|---|
+{% for r in summary.value_classes if r.model == "pooled" and r.group_kind == "tag" %}
+| {{ words(r.group) }} | {{ r.n }} | {{ pp(r.effect) }} | [{{ "%+.1f" | format(100 * r.ci_low) }}, {{ "%+.1f" | format(100 * r.ci_high) }}] | {{ words(r.value_class) }} |
+{% endfor %}
+
+### Persistent errors and document gaps
+
+| Error category | Persistent | Rate across test runs (min–max) | Dev A-6L by version | Without knowledge (D0-6L) | Attributed units | Likely cause |
+|---|---|---|---|---|---|---|
+{% for r in summary.persistent if r.kind == "error_category" %}
+| {{ words(r.name) }} | {{ r.persistent | yesno }} | {{ p(r.test_min_rate) }}–{{ p(r.test_max_rate) }} | {% for ver in summary.persistent_extra.dev_versions %}{{ ver }} {{ p(r["dev_" ~ ver]) }}{{ ", " if not loop.last else "" }}{% endfor %} | {{ p(r.rate_D0) }} | {{ r.units | int }} | {{ words(r.likely_cause) if r.likely_cause else "–" }} |
+{% endfor %}
+
+{% set uv = summary.persistent | selectattr("kind", "equalto", "unsupported_value") | list %}
+{% if uv %}Typed values that failed the fact checks most often (persistent when found in at least {{ summary.persistent_extra.unsupported_min_runs }} runs):
+
+| Value | Kind | Runs | Replies | Persistent |
+|---|---|---|---|---|
+{% for r in uv %}
+| {{ r.name }} | {{ r.value_kind }} | {{ r.runs | int }} | {{ r.replies | int }} | {{ r.persistent | yesno }} |
+{% endfor %}
+{% else %}No typed value in a test reply failed the fact checks, so no unsupported value persists: the unsupported claims the reviewer found are statements without a typed value (for example a procedure or a condition that the document does not state). Share of valid replies with at least one unsupported claim: {% for n, r in summary.persistent_extra.unsupported_rate.items() %}`{{ n }}` {{ p(r) }}{{ "; " if not loop.last else "." }}{% endfor %}
+{% endif %}
+
+
+Document gaps: {{ summary.persistent_extra.document_gaps.units | length }} error units of the revision loop were attributed to information missing from the technical document; the reviser agent named these gaps:
+{% for g in summary.persistent_extra.document_gaps.reviser %}
+- Iteration {{ g.iteration }}, cluster {{ g.cluster_id }}: {{ g.missing_information }}
+{% endfor %}
+
+### Cost model
+
+Base assumptions, natural test emails (CHF per email; the cost per acceptable response equals the cost per email):
+
+| Rank | Run | API | Review | Correction | Total | Acceptable | Automatic sending | Fixed costs per email | Total with fixed costs |
+|---|---|---|---|---|---|---|---|---|---|
+{% for r in c.base %}
+| {{ r.rank }} | `{{ r.run_name }}` | {{ f(r.api_chf, 5) }} | {{ f(r.review_chf, 3) }} | {{ f(r.correction_chf, 3) }} | {{ f(r.total_chf, 3) }} | {{ p(r.acceptable) }} | {{ p(r.auto_share) }} | {{ f(r.fixed_per_email_chf, 4) }} | {{ f(r.total_with_fixed_chf, 3) }} |
+{% endfor %}
+
+Sensitivity (cheapest run per scenario): {% for s in c.sensitivity %}{{ words(s.scenario) }}: `{{ s.cheapest_run }}` (CHF {{ f(s.cheapest_total_chf, 3) }}){{ "; " if not loop.last else "." }}{% endfor %}
+
+
+| Run | Base total | Range over the scenarios | Base rank | Best–worst rank |
+|---|---|---|---|---|
+{% for r in c.ranges %}
+| `{{ r.run_name }}` | {{ f(r.base_total_chf, 3) }} | {{ f(r.min_total_chf, 3) }}–{{ f(r.max_total_chf, 3) }} | {{ r.base_rank }} | {{ r.best_rank }}–{{ r.worst_rank }} |
+{% endfor %}
+
+Fixed costs (one-off API spend, CHF): {% for k, x in c.fixed.chf.items() %}{{ k }} {{ f(x) }}{{ ", " if not loop.last else "" }}{% endfor %}. Amortised over {{ c.fixed.amortised_per | num }} emails: {% for k, x in c.fixed.families.items() %}{{ k }} configurations CHF {{ f(x.per_email_chf, 4) }} per email{{ ", " if not loop.last else "." }}{% endfor %}
+
+
+API cost is {% for r in c.base if r.run_name == "D-6S/none" %}CHF {{ f(r.api_chf, 4) }} per email for D-6S{% endfor %} and below that for every small model, while the review alone costs CHF {{ f(c.base[0].review_chf, 3) }} per email at the base assumptions; the ranking of the configurations is therefore decided by the acceptable rate (correction time), not by the model price.
+
+Break-even layer size (A-6L against F-6L with the final layer, {{ c.break_even.model }}): F delivers {{ c.break_even.delivered_layer_tokens_F | round | int }} layer tokens per email and A {{ c.break_even.delivered_layer_tokens_A | round | int }} (routed share {{ p(c.break_even.routed_share) }}); classification costs USD {{ "%.6f" | format(c.break_even.classification_usd_common) }} per email. At the common cached share ({{ p(c.break_even.common_cached_share) }}), {% if c.break_even.break_even_tokens_common is none %}{{ c.break_even.break_even_common_note }}{% else %}{{ c.break_even.break_even_common_note }}: {{ c.break_even.break_even_tokens_common | round | int }} delivered layer tokens, {{ f(c.break_even.break_even_ratio_common) }} times the final layer{% endif %}. With the measured cached shares (the layer part of F {{ p(c.break_even.cached_share_layer_F) }} cached, the routed part of A {{ p(c.break_even.cached_share_layer_A) }}), {% if c.break_even.break_even_tokens_measured is none %}{{ c.break_even.break_even_measured_note }}: the routed sections are placed after the email-specific part of the prompt and are mostly not cached{% else %}{{ c.break_even.break_even_measured_note }}: {{ c.break_even.break_even_tokens_measured | round | int }} delivered layer tokens{% endif %}.
+
+### Automatic sending
+
+| Rule | Query type | Threshold | Dev emails sent | Dev rate (sent) | Dev Wilson bound | Test coverage | Test `{{ summary.primary }}` (sent) | Test acceptable (sent) |
+|---|---|---|---|---|---|---|---|---|
+{% for r in summary.auto_send %}
+| {{ r.rule }} ({{ r.endpoint }}) | {{ words(r.query_type) }} | {% if r.query_type == "all" %}–{% elif r.threshold is none %}never{% else %}{{ f(r.threshold) }}{% endif %} | {{ r.dev_sent }} / {{ r.dev_emails }} | {{ p(r.dev_rate_sent) }} | {{ p(r.dev_wilson_lb) }} | {{ p(r.test_coverage) }} ({{ r.test_sent }} / {{ r.test_emails }}) | {{ p(r.test_rate_sent_primary) }} | {{ p(r.test_rate_sent_acceptable) }} |
+{% endfor %}
+
+{% set pre = summary.auto_send | selectattr("rule", "equalto", "pre-registered") | selectattr("query_type", "equalto", "all") | first %}
+{% if pre.test_sent == 0 %}Under the pre-registered rule no query type reaches the Wilson bound on `{{ summary.primary }}`, so no email would be sent without review and the review time of the cost model is unchanged.{% else %}Under the pre-registered rule {{ p(pre.test_coverage) }} of the test emails would be sent without review.{% endif %}
+{% for r in c.exploratory_auto %} With the exploratory rule on `{{ summary.auto_send_config.exploratory_endpoint }}`, A-6L would send {{ p(r.auto_share) }} of the test emails without review and its cost per email would fall to CHF {{ f(r.total_chf, 3) }} (exploratory, not part of the pre-registered analysis).{% endfor %}
+
+
+### {{ summary.designs.orchestrator.title }}
+
+{% for para in summary.designs.orchestrator.paragraphs %}
+{{ para }}
+
+{% endfor %}
+![{{ summary.designs.orchestrator.title }}]({{ summary.designs.orchestrator.diagram }})
+
+### {{ summary.designs.information_control.title }}
+
+{% for para in summary.designs.information_control.paragraphs %}
+{{ para }}
+
+{% endfor %}
+![{{ summary.designs.information_control.title }}]({{ summary.designs.information_control.diagram }})
+
+The architecture tested in the project, for reference:
+
+![Architecture tested in the project](report/figures/architecture_system.png)
+
+### Findings
+
+*Drafted by the utility model (`{{ summary.findings.model }}`, prompt `{{ summary.findings.prompt }}`) from the result tables; every number was checked against them.*
+
+{% for s in summary.findings.sections if s.source == "utility model" %}
+#### {{ s.title }}
+
+{{ s.text }}
+
+{% endfor %}
+## Validation
+
+| Test | Outcome |
+|---|---|
+{% for name, t in tests.tests.items() %}
+| `{{ name }}` | {{ t.outcome }} |
+{% endfor %}
+| `test_memoria` | checked at the gate |
+
+## Limitations
+
+- The results describe a synthetic dataset and a simulated company; the cost conclusions depend on the assumed review and correction times and hourly rate, whose ranges the sensitivity analysis covers.
+- The verdicts follow the automated reviewer; every confirmatory result carries its robustness label from the judge-independent score.
+- The value classes by tag are exploratory: with the test block of the plan, a tag holds a few dozen emails and the confidence intervals are wide.
+- The orchestrator and information-control sections are designs; they were not built or tested in this project.
+{% for s in summary.findings.sections if s.replaced %}
+- Findings section "{{ s.title }}": numbers that matched no table value were replaced by a reference to the result tables ({{ s.replaced | join(", ") }}).
+{% endfor %}
+{% for d in summary.decisions %}
+- Decision {{ d.id }} ({{ d.step }}): {{ d.reason }}
+{% endfor %}

@@ -136,6 +136,11 @@ sections:
     title: Analysis and business implications
     owner: 8
     updated_by: []
+    template: 10_analysis.md.j2
+    data:
+      summary: results/phase08/summary.json
+      tests: results/phase08/tests.json
+      plan: configs/analysis_plan.yaml
     planned: >-
       Verdicts with robustness labels, gap closure, value classes, persistent errors, cost model,
       automatic sending, orchestrator and information control.

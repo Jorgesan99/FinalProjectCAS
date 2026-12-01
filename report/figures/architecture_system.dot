@@ -1,0 +1,32 @@
+digraph G {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=11, nodesep=0.35, ranksep=0.45, pad=0.2, bgcolor="white"];
+  node [shape=box, style="rounded,filled", fillcolor="#EEF3F8", color="#1F3A5F", fontname="Helvetica", fontsize=10];
+  edge [color="#4A5B6E", fontname="Helvetica", fontsize=9];
+  labelloc="t"; label="Architecture tested in the project";
+  email [label="Customer email"];
+  cls [label="Classification\n(topics and situations:\nLLM classifier + baseline)"];
+  router [label="Router\n(sections of the\npredicted topics and situations)"];
+  td [label="Technical document\n(every configuration)"];
+  layer [label="Structured response layer\n(global items + sections)"];
+  prompt [label="Prompt assembly\n(base prompt, document,\nglobal items, routed sections)"];
+  gen [label="Generator\n(small GPT model)"];
+  checks [label="Deterministic checks\n(facts, handling, privacy)"];
+  review [label="Automated reviewer\n(Claude, document only)"];
+  human [label="Human review\nor automatic sending"];
+  reply [label="Reply to the customer"];
+  rev [label="Revision loop\n(error attribution,\nreviser agent)"];
+  email -> cls;
+  cls -> router;
+  layer -> router;
+  router -> prompt;
+  td -> prompt;
+  email -> prompt;
+  prompt -> gen;
+  gen -> checks;
+  gen -> review;
+  checks -> human;
+  review -> human;
+  human -> reply;
+  review -> rev [label="errors on dev"];
+  rev -> layer [label="new version"];
+}

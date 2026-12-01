@@ -1,0 +1,165 @@
+{
+  "levels": [
+    {
+      "acceptable": 0.2452107279693486,
+      "cost_common_per_email_usd": 8.153015325670498e-05,
+      "defect_free": 0.0,
+      "jis": 0.8515325670498084,
+      "level": "no company knowledge",
+      "qi": 3.727969348659004,
+      "run_name": "D0-6L/none"
+    },
+    {
+      "acceptable": 0.8850574712643678,
+      "cost_common_per_email_usd": 0.0003173117624521,
+      "defect_free": 0.0459770114942528,
+      "jis": 0.9129075091575092,
+      "level": "technical document",
+      "qi": 4.392948717948717,
+      "run_name": "D-6L/none"
+    },
+    {
+      "acceptable": 0.9272030651340996,
+      "cost_common_per_email_usd": 0.0005171306896551,
+      "defect_free": 0.053639846743295,
+      "jis": 0.995816405816406,
+      "level": "architecture",
+      "qi": 4.380128205128206,
+      "run_name": "A-6L/v2"
+    }
+  ],
+  "steps": [
+    {
+      "a": "D-6L/none",
+      "b": "D0-6L/none",
+      "ci_high": 0.7011494252873564,
+      "ci_low": 0.5747126436781609,
+      "endpoint": "acceptable",
+      "estimate": 0.6398467432950191,
+      "method": "exact McNemar",
+      "p": 1.1345424911694114e-43,
+      "step": "document vs no knowledge"
+    },
+    {
+      "a": "D-6L/none",
+      "b": "D0-6L/none",
+      "ci_high": 0.07279693486590039,
+      "ci_low": 0.022988505747126436,
+      "endpoint": "defect_free",
+      "estimate": 0.04597701149425287,
+      "method": "exact McNemar",
+      "p": 0.00048828125,
+      "step": "document vs no knowledge"
+    },
+    {
+      "a": "D-6L/none",
+      "b": "D0-6L/none",
+      "ci_high": 0.7282051282051282,
+      "ci_low": 0.6025641025641025,
+      "endpoint": "qi",
+      "estimate": 0.6653846153846154,
+      "method": "Wilcoxon signed-rank",
+      "p": 7.958600185130416e-38,
+      "step": "document vs no knowledge"
+    },
+    {
+      "a": "D-6L/none",
+      "b": "D0-6L/none",
+      "ci_high": 0.07369528388278387,
+      "ci_low": 0.04694127747252746,
+      "endpoint": "jis",
+      "estimate": 0.06002289377289377,
+      "method": "Wilcoxon signed-rank",
+      "p": 2.5881266580025226e-14,
+      "step": "document vs no knowledge"
+    },
+    {
+      "a": "A-6L/v2",
+      "b": "D-6L/none",
+      "ci_high": 0.08812260536398467,
+      "ci_low": -0.0038314176245210726,
+      "endpoint": "acceptable",
+      "estimate": 0.0421455938697318,
+      "method": "exact McNemar",
+      "p": 0.09887174959294498,
+      "step": "architecture 6L"
+    },
+    {
+      "a": "A-6L/v2",
+      "b": "D-6L/none",
+      "ci_high": 0.04597701149425287,
+      "ci_low": -0.03065134099616858,
+      "endpoint": "defect_free",
+      "estimate": 0.007662835249042145,
+      "method": "exact McNemar",
+      "p": 0.8450189828872681,
+      "step": "architecture 6L"
+    },
+    {
+      "a": "A-6L/v2",
+      "b": "D-6L/none",
+      "ci_high": 0.023809523809523753,
+      "ci_low": -0.05276705276705286,
+      "endpoint": "qi",
+      "estimate": -0.014800514800514855,
+      "method": "Wilcoxon signed-rank",
+      "p": 0.14261273719446876,
+      "step": "architecture 6L"
+    },
+    {
+      "a": "A-6L/v2",
+      "b": "D-6L/none",
+      "ci_high": 0.09899806462306461,
+      "ci_low": 0.06787238421166993,
+      "endpoint": "jis",
+      "estimate": 0.08322900822900824,
+      "method": "Wilcoxon signed-rank",
+      "p": 7.547490459342434e-16,
+      "step": "architecture 6L"
+    },
+    {
+      "a": "A-6L/v2",
+      "b": "D0-6L/none",
+      "ci_high": 0.7394636015325671,
+      "ci_low": 0.6206896551724138,
+      "endpoint": "acceptable",
+      "estimate": 0.6819923371647509,
+      "method": "exact McNemar",
+      "p": 5.433621030502371e-51,
+      "step": "architecture vs no knowledge"
+    },
+    {
+      "a": "A-6L/v2",
+      "b": "D0-6L/none",
+      "ci_high": 0.08045977011494253,
+      "ci_low": 0.02681992337164751,
+      "endpoint": "defect_free",
+      "estimate": 0.05363984674329502,
+      "method": "exact McNemar",
+      "p": 0.0001220703125,
+      "step": "architecture vs no knowledge"
+    },
+    {
+      "a": "A-6L/v2",
+      "b": "D0-6L/none",
+      "ci_high": 0.7160256410256411,
+      "ci_low": 0.5878205128205127,
+      "endpoint": "qi",
+      "estimate": 0.6525641025641025,
+      "method": "Wilcoxon signed-rank",
+      "p": 1.0110837035266303e-36,
+      "step": "architecture vs no knowledge"
+    },
+    {
+      "a": "A-6L/v2",
+      "b": "D0-6L/none",
+      "ci_high": 0.17073843517593518,
+      "ci_low": 0.11882434232434233,
+      "endpoint": "jis",
+      "estimate": 0.14485486735486736,
+      "method": "Wilcoxon signed-rank",
+      "p": 3.1798491902069516e-17,
+      "step": "architecture vs no knowledge"
+    }
+  ]
+}

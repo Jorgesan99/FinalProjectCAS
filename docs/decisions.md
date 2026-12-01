@@ -80,3 +80,20 @@ Decisions taken by the pipeline's pre-written rules, by phase. Generated from `r
 - H6: no significant difference (Holm-adjusted p 1.0000; robust)
 - D-007-01 (taken by the run, unlock): The lock assertion is meant to prove that Phases 1-6 never saw the test set; after Phase 7 the stricter check would fail for a legitimate access. The new check keeps that guarantee (Phase 7 only, after the pre-registration) and keeps every earlier phase verifiable in replay mode. No result changes.
 - D-007-02 (taken by the run, reviews): The rollback is the one SQLite performs itself; the recovered cache passed the integrity check with every earlier entry (43,445 rows), and the review batches had already finished, so collecting them again costs nothing, while re-submitting would pay for the same 4,185 reviews twice.
+
+## Phase 8
+
+- overall verdict on the hypothesis: not supported (robust)
+- H1-4.1m: not supported (the non-inferiority test fails after the Holm correction)
+- H1-5.4m: not supported (the non-inferiority test fails after the Holm correction)
+- H1-6L: not supported (the non-inferiority test fails after the Holm correction)
+- H2-4.1m: not supported (robust)
+- H2-5.4m: not supported (robust)
+- H2-6L: not supported (robust)
+- H3: not supported (robust)
+- H4: opposite (judge-dependent)
+- H5: not supported (robust)
+- H6: not supported (robust)
+- automatic sending (A-6L): thresholds per query type chosen on natural dev emails with the rule of the analysis plan: procedure_policy never, technical never, general_info never
+- D-008-01 (taken by the run, cost_model): Under the cost model the correction makes every reply acceptable, so the cost of one acceptable reply is the cost per email; (b) would charge the correction twice and (c) would ignore the review time the plan's cost model exists to include. No H1 verdict depends on the choice: the non-inferiority test fails for every small model.
+- D-008-02 (taken by the run, cost_model): The pre-registered assumptions stay byte-identical and the Phase 6 check keeps its full strength; the exchange rate is a documented input, not a pre-registered element, and its value is unchanged.

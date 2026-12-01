@@ -82,7 +82,7 @@ CAS Final Project/
 
 - `models.yaml`: model ID per role, fallback list, resolved snapshot, reasoning effort per configuration, Flex support, the account limits read in Phase 0 and the available tools.
 - `prices.yaml`: USD per 1M tokens (input, cached input, output) and the batch/flex discount for every resolved model. It is a documented input, filled from the official pricing pages with URL and date, plus the caching behaviour per processing mode measured in Phase 0.
-- `experiments.yaml`: seeds, budget caps, execution limits, concurrency, iteration limits, gate targets and floors, ladder levels, and the settings of the revision loop (clusters, change limits, stopping rule). The test block and the expansion items are written by the Phase 5 decision.
+- `experiments.yaml`: seeds, budget caps, execution limits, concurrency, iteration limits, gate targets and floors, ladder levels, the settings of the revision loop (clusters, change limits, stopping rule) and of the analysis (the USD–CHF exchange rate with its date and source, automatic-sending grid, persistent-error rule, fixed-cost categories, findings drafting). The test block and the expansion items are written by the Phase 5 decision.
 - `situations.yaml`: situation definitions, anchors, short codes, the `urgent` rule and the queues handled by other departments.
 - `cost_model.yaml`: review and correction minutes and hourly rate, each with a range (Phase 8).
 - `analysis_plan.yaml`: the pre-registration, written at the end of Phase 6.

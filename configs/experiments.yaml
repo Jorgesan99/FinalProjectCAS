@@ -202,3 +202,35 @@ revision:
     one_sided_level: 0.90
     bootstrap: 10000
   routing_adjustment_share: 0.40      # classification-caused share of dev-A errors that triggers re-tuning
+analysis:                             # Phase 8: analysis and business implications (rules of the analysis plan)
+  exchange_rate:                      # converts the API cost (USD) of the cost model to CHF
+    chf_per_usd: 0.8402
+    usd_per_chf: 1.1902
+    date: "2026-11-30"
+    source: https://www.marketalleys.com/post/usd-chf-rose-0-53-to-0-8402-on-nov-30-2026-2026-11-30
+  auto_send:
+    config: A-6L                      # the configuration with dev data for every layer version
+    threshold_grid_step: 0.05         # routing-confidence thresholds 0.00, 0.05, ..., 1.00
+    wilson_target: 0.90               # Wilson lower bound of the primary-endpoint rate among sent emails
+    wilson_z: 1.96                    # 95% Wilson interval
+    exploratory_endpoint: acceptable  # the same rule on `acceptable`, reported as exploratory
+  persistent_errors:
+    min_rate: 0.05                    # an error category is persistent when its rate is at least this in every
+                                      # test run with company knowledge and in every dev version of A-6L
+    unsupported_min_runs: 3           # an unsupported typed value is persistent when it recurs in this many runs
+    unsupported_top: 10
+  fixed_costs:                        # one-off API spend by category (phase, prompt prefixes); `*` = every prompt
+    document: {phase: 2, prompts: [td_, company_profile, topic_profile]}
+    layer: {phase: 2, prompts: [layer]}
+    classification: {phase: 3, prompts: [classifier]}
+    revisions: {phase: 6, prompts: ["*"]}
+    evaluation: [{phase: 5, prompts: ["*"]}, {phase: 2, prompts: [applicability]}]
+  fixed_costs_by_family:              # categories a deployment of each configuration family needs
+    D0: [evaluation]
+    D: [document, evaluation]
+    A: [document, layer, classification, revisions, evaluation]
+    F: [document, layer, revisions, evaluation]
+  findings:
+    prompt: findings_v1
+    output_cap: 9000
+    attempts: 3                       # the draft + at most 2 regenerations of the sections with untraceable numbers

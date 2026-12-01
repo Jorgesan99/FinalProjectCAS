@@ -1,0 +1,123 @@
+{
+  "measured": {
+    "break_even_tokens_common": 19692.832848196642,
+    "cheapest_base": "F-6L/v2",
+    "findings_numbers_replaced": {},
+    "h1": {
+      "4.1m": "not_supported",
+      "5.4m": "not_supported",
+      "6L": "not_supported"
+    },
+    "overall": {
+      "h1_supported_any": false,
+      "h2_supported_any": false,
+      "h5_supported": false,
+      "h6_supported": false,
+      "robustness": "robust",
+      "verdict": "not_supported"
+    },
+    "spend_usd": {
+      "anthropic": 0.302544
+    },
+    "tests": {
+      "H2-4.1m": "not_supported",
+      "H2-5.4m": "not_supported",
+      "H2-6L": "not_supported",
+      "H3": "not_supported",
+      "H4": "opposite",
+      "H5": "not_supported",
+      "H6": "not_supported"
+    },
+    "value_class_counts": {
+      "query_type": {
+        "benefits": 0,
+        "harmful": 0,
+        "limited": 2,
+        "not_worth_its_cost": 1
+      },
+      "situation": {
+        "benefits": 0,
+        "harmful": 0,
+        "limited": 3,
+        "not_worth_its_cost": 1
+      },
+      "tag": {
+        "benefits": 1,
+        "harmful": 0,
+        "limited": 13,
+        "not_worth_its_cost": 8
+      }
+    }
+  },
+  "notes": [],
+  "phase": 8,
+  "run_id": "p8-20261201T0450-e7e8",
+  "status": "pass",
+  "tests": {
+    "test_auto_send_no_leak": {
+      "file": "tests.phase08.test_phase08",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_cost_model": {
+      "file": "tests.phase08.test_phase08",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_diagrams": {
+      "file": "tests.phase08.test_phase08",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_findings_cached": {
+      "file": "tests.phase08.test_phase08",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_memoria": {
+      "file": "tests.phase08.test_phase08",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_numbers_traceable": {
+      "file": "tests.phase08.test_phase08",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_persistent_errors": {
+      "file": "tests.phase08.test_phase08",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_questions_answered": {
+      "file": "tests.phase08.test_phase08",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_sqlite_phase08": {
+      "file": "tests.phase08.test_phase08",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_test_lock": {
+      "file": "tests.phase08.test_phase08",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_value_classes_exclusive": {
+      "file": "tests.phase08.test_phase08",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_verdict_rules": {
+      "file": "tests.phase08.test_phase08",
+      "message": "",
+      "outcome": "passed"
+    }
+  },
+  "thresholds": {
+    "alpha": 0.05,
+    "margin": -0.05
+  },
+  "written": "2026-12-01T04:50:50Z"
+}

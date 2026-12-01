@@ -1,0 +1,271 @@
+{
+  "break_even": {
+    "break_even_common_note": "routing becomes cheaper above this size",
+    "break_even_measured_note": "routing never becomes cheaper",
+    "break_even_ratio_common": 2.6312275510850456,
+    "break_even_ratio_measured": null,
+    "break_even_tokens_common": 19692.832848196642,
+    "break_even_tokens_measured": null,
+    "cached_share_layer_A": 0.4640547679726157,
+    "cached_share_layer_F": 0.9962060944119882,
+    "classification_usd_actual": 5.513873563218391e-05,
+    "classification_usd_common": 0.00011026888888888888,
+    "common_cached_share": 0.9824,
+    "delivered_layer_tokens_A": 2554.279693486589,
+    "delivered_layer_tokens_F": 7484.275862068966,
+    "layer_tokens_final": 7468,
+    "model": "gpt-6-luna",
+    "output_difference_usd": 3.999808429118769e-05,
+    "prices_per_million": {
+      "cached_input": 0.01,
+      "input": 0.1,
+      "output": 0.5
+    },
+    "routed_share": 0.3412861498641339
+  },
+  "fixed": {
+    "amortised_per": 1000,
+    "chf": {
+      "classification": 3.062024947215996,
+      "document": 1.0098125183199995,
+      "evaluation": 23.200882268257967,
+      "layer": 3.7619827289600005,
+      "revisions": 9.410925981289992
+    },
+    "families": {
+      "A": {
+        "categories": [
+          "document",
+          "layer",
+          "classification",
+          "revisions",
+          "evaluation"
+        ],
+        "per_email_chf": 0.04044562844404395,
+        "total_chf": 40.445628444043955
+      },
+      "D": {
+        "categories": [
+          "document",
+          "evaluation"
+        ],
+        "per_email_chf": 0.024210694786577967,
+        "total_chf": 24.210694786577967
+      },
+      "D0": {
+        "categories": [
+          "evaluation"
+        ],
+        "per_email_chf": 0.023200882268257967,
+        "total_chf": 23.200882268257967
+      },
+      "F": {
+        "categories": [
+          "document",
+          "layer",
+          "revisions",
+          "evaluation"
+        ],
+        "per_email_chf": 0.03738360349682796,
+        "total_chf": 37.38360349682796
+      }
+    },
+    "usd": {
+      "classification": 3.644400079999995,
+      "document": 1.2018715999999996,
+      "evaluation": 27.61352328999996,
+      "layer": 4.477484800000001,
+      "revisions": 11.20081644999999
+    }
+  },
+  "params": {
+    "amortised_per": 1000,
+    "chf_per_usd": 0.8402,
+    "correction_minutes": {
+      "default": 4.0,
+      "range": [
+        2.0,
+        10.0
+      ]
+    },
+    "exchange_rate_date": "2026-11-30",
+    "exchange_rate_source": "https://www.marketalleys.com/post/usd-chf-rose-0-53-to-0-8402-on-nov-30-2026-2026-11-30",
+    "hourly_rate_chf": {
+      "default": 50.0,
+      "range": [
+        30.0,
+        90.0
+      ]
+    },
+    "review_minutes": {
+      "default": 1.0,
+      "range": [
+        0.5,
+        3.0
+      ]
+    },
+    "usd_per_chf": 1.1902
+  },
+  "ranges": [
+    {
+      "base_rank": 9,
+      "base_total_chf": 1.921258297987254,
+      "best_rank": 9,
+      "max_total_chf": 9.38741410897065,
+      "min_total_chf": 0.5780271357905746,
+      "run_name": "A-4.1m/v1",
+      "worst_rank": 9
+    },
+    {
+      "base_rank": 6,
+      "base_total_chf": 1.6147439966409705,
+      "best_rank": 6,
+      "max_total_chf": 8.008102872758467,
+      "min_total_chf": 0.4860722214174712,
+      "run_name": "A-4.1m/v2",
+      "worst_rank": 6
+    },
+    {
+      "base_rank": 11,
+      "base_total_chf": 2.099329394251724,
+      "best_rank": 11,
+      "max_total_chf": 10.19128341724023,
+      "min_total_chf": 0.6309385896540229,
+      "run_name": "D-4.1m/none",
+      "worst_rank": 11
+    },
+    {
+      "base_rank": 5,
+      "base_total_chf": 1.25522136718941,
+      "best_rank": 5,
+      "max_total_chf": 6.396983819296689,
+      "min_total_chf": 0.37686887676795394,
+      "run_name": "A-6L/v1",
+      "worst_rank": 5
+    },
+    {
+      "base_rank": 2,
+      "base_total_chf": 1.076424276091783,
+      "best_rank": 2,
+      "max_total_chf": 5.592388516193955,
+      "min_total_chf": 0.32323142807134864,
+      "run_name": "A-6L/v2",
+      "worst_rank": 2
+    },
+    {
+      "base_rank": 3,
+      "base_total_chf": 1.2167417011282529,
+      "best_rank": 3,
+      "max_total_chf": 6.224404536377294,
+      "min_total_chf": 0.3652091340784444,
+      "run_name": "D-6L/none",
+      "worst_rank": 3
+    },
+    {
+      "base_rank": 12,
+      "base_total_chf": 3.3493660750702707,
+      "best_rank": 12,
+      "max_total_chf": 15.821907582094537,
+      "min_total_chf": 1.0048577736654176,
+      "run_name": "D0-6L/none",
+      "worst_rank": 12
+    },
+    {
+      "base_rank": 1,
+      "base_total_chf": 0.9486320818561148,
+      "best_rank": 1,
+      "max_total_chf": 5.017597599097494,
+      "min_total_chf": 0.284838978407839,
+      "run_name": "F-6L/v2",
+      "worst_rank": 1
+    },
+    {
+      "base_rank": 10,
+      "base_total_chf": 1.9987499110704343,
+      "best_rank": 10,
+      "max_total_chf": 9.733104955770308,
+      "min_total_chf": 0.6018789021304598,
+      "run_name": "A-5.4m/v1",
+      "worst_rank": 10
+    },
+    {
+      "base_rank": 8,
+      "base_total_chf": 1.743288627672968,
+      "best_rank": 8,
+      "max_total_chf": 8.583646226651256,
+      "min_total_chf": 0.5252171078773102,
+      "run_name": "A-5.4m/v2",
+      "worst_rank": 8
+    },
+    {
+      "base_rank": 7,
+      "base_total_chf": 1.716682626841318,
+      "best_rank": 7,
+      "max_total_chf": 8.467640481247448,
+      "min_total_chf": 0.5164910559600919,
+      "run_name": "D-5.4m/none",
+      "worst_rank": 7
+    },
+    {
+      "base_rank": 4,
+      "base_total_chf": 1.235738855553921,
+      "best_rank": 4,
+      "max_total_chf": 6.288101563089042,
+      "min_total_chf": 0.37526631404689653,
+      "run_name": "D-6S/none",
+      "worst_rank": 4
+    }
+  ],
+  "sensitivity": [
+    {
+      "cheapest_run": "F-6L/v2",
+      "cheapest_total_chf": 0.9486320818561148,
+      "scenario": "base"
+    },
+    {
+      "cheapest_run": "F-6L/v2",
+      "cheapest_total_chf": 0.5319654151894482,
+      "scenario": "review_minutes_low"
+    },
+    {
+      "cheapest_run": "F-6L/v2",
+      "cheapest_total_chf": 2.6152987485227817,
+      "scenario": "review_minutes_high"
+    },
+    {
+      "cheapest_run": "F-6L/v2",
+      "cheapest_total_chf": 0.8911608174882988,
+      "scenario": "correction_minutes_low"
+    },
+    {
+      "cheapest_run": "F-6L/v2",
+      "cheapest_total_chf": 1.1210458749595629,
+      "scenario": "correction_minutes_high"
+    },
+    {
+      "cheapest_run": "F-6L/v2",
+      "cheapest_total_chf": 0.5693217370285286,
+      "scenario": "hourly_rate_chf_low"
+    },
+    {
+      "cheapest_run": "F-6L/v2",
+      "cheapest_total_chf": 1.707252771511287,
+      "scenario": "hourly_rate_chf_high"
+    },
+    {
+      "cheapest_run": "F-6L/v2",
+      "cheapest_total_chf": 0.284838978407839,
+      "scenario": "all_low"
+    },
+    {
+      "cheapest_run": "F-6L/v2",
+      "cheapest_total_chf": 5.017597599097494,
+      "scenario": "all_high"
+    },
+    {
+      "cheapest_run": "A-6L/v2",
+      "cheapest_total_chf": 0.8178035864366107,
+      "scenario": "auto_send_exploratory"
+    }
+  ]
+}

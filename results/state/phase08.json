@@ -1,0 +1,363 @@
+{
+  "completed": "2026-12-01T04:50:50Z",
+  "mode": "live",
+  "phase": 8,
+  "runs": [
+    {
+      "mode": "live",
+      "run_id": "p8-20261201T0430-0d38",
+      "started": "2026-12-01T04:30:03Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p8-20261201T0431-82eb",
+      "started": "2026-12-01T04:31:38Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p8-20261201T0433-f32a",
+      "started": "2026-12-01T04:33:03Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p8-20261201T0434-3dea",
+      "started": "2026-12-01T04:34:41Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p8-20261201T0436-a997",
+      "started": "2026-12-01T04:36:18Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p8-20261201T0436-9116",
+      "started": "2026-12-01T04:36:57Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p8-20261201T0438-3dc4",
+      "started": "2026-12-01T04:38:46Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p8-20261201T0440-f63b",
+      "started": "2026-12-01T04:40:29Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p8-20261201T0441-6c7d",
+      "started": "2026-12-01T04:41:15Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p8-20261201T0441-0f79",
+      "started": "2026-12-01T04:41:34Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p8-20261201T0445-4c9f",
+      "started": "2026-12-01T04:45:19Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p8-20261201T0450-e7e8",
+      "started": "2026-12-01T04:50:33Z"
+    }
+  ],
+  "steps": {
+    "auto_send": {
+      "attempts": 0,
+      "finished": "2026-12-01T04:30:03Z",
+      "result": {
+        "coverage": 0.0,
+        "thresholds": {
+          "general_info": null,
+          "procedure_policy": null,
+          "technical": null
+        },
+        "thresholds_exploratory": {
+          "general_info": null,
+          "procedure_policy": null,
+          "technical": 0.8
+        }
+      },
+      "started": "2026-12-01T04:30:03Z",
+      "status": "done"
+    },
+    "cost_model": {
+      "attempts": 0,
+      "finished": "2026-12-01T04:30:05Z",
+      "result": {
+        "break_even_tokens": 19692.832848196642,
+        "cheapest": "F-6L/v2"
+      },
+      "started": "2026-12-01T04:30:03Z",
+      "status": "done"
+    },
+    "diagrams": {
+      "attempts": 0,
+      "finished": "2026-12-01T04:30:09Z",
+      "result": {
+        "information_control": "graphviz",
+        "orchestrator": "graphviz",
+        "system": "graphviz"
+      },
+      "started": "2026-12-01T04:30:08Z",
+      "status": "done"
+    },
+    "findings": {
+      "attempts": 0,
+      "finished": "2026-12-01T04:41:19Z",
+      "result": {
+        "attempts": {
+          "automatic_sending": 0,
+          "consistency": 0,
+          "hypothesis": 0,
+          "knowledge_levels": 0,
+          "persistent_errors": 0,
+          "reliability_cost": 0,
+          "value": 0
+        },
+        "replaced": {}
+      },
+      "started": "2026-12-01T04:41:19Z",
+      "status": "done"
+    },
+    "findings_a0": {
+      "attempts": 0,
+      "chunks": [
+        {
+          "batch_id": "msgbatch_013wt9bsu7jLcTbvpvykX5xy",
+          "custom_ids": [
+            "9e4ea85cd196a8f7da0c44befd0b708ebd0134fe"
+          ],
+          "halvings": 0,
+          "part": 0,
+          "provider": "anthropic",
+          "size": 1,
+          "status": "collected",
+          "submitted": "2026-12-01T04:37:00Z"
+        }
+      ],
+      "finished": "2026-12-01T04:38:49Z",
+      "last_poll": "2026-12-01T04:37:00Z",
+      "result": {
+        "failed": 1,
+        "items": 1,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-12-01T04:37:00Z"
+    },
+    "findings_a0_retry": {
+      "attempts": 0,
+      "chunks": [
+        {
+          "batch_id": "msgbatch_015L3nVxktF6X6aBoC5Tq3iU",
+          "custom_ids": [
+            "68b3b38e68c9bdbe9d6e2cd017500faeeea58420"
+          ],
+          "halvings": 0,
+          "part": 0,
+          "provider": "anthropic",
+          "size": 1,
+          "status": "collected",
+          "submitted": "2026-12-01T04:38:50Z"
+        }
+      ],
+      "finished": "2026-12-01T04:41:18Z",
+      "last_poll": "2026-12-01T04:40:32Z",
+      "result": {
+        "failed": 0,
+        "items": 1,
+        "ok": 1
+      },
+      "status": "done",
+      "submitted": "2026-12-01T04:38:50Z"
+    },
+    "findings_a1": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-12-01T04:41:19Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-12-01T04:41:19Z"
+    },
+    "findings_a1_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-12-01T04:41:19Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-12-01T04:41:19Z"
+    },
+    "findings_a2": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-12-01T04:41:19Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-12-01T04:41:19Z"
+    },
+    "findings_a2_retry": {
+      "attempts": 0,
+      "chunks": [],
+      "finished": "2026-12-01T04:41:19Z",
+      "result": {
+        "failed": 0,
+        "items": 0,
+        "ok": 0
+      },
+      "status": "done",
+      "submitted": "2026-12-01T04:41:19Z"
+    },
+    "findings_check_0": {
+      "attempts": 0,
+      "finished": "2026-12-01T04:41:19Z",
+      "result": {
+        "failing": []
+      },
+      "started": "2026-12-01T04:41:18Z",
+      "status": "done"
+    },
+    "findings_check_1": {
+      "attempts": 0,
+      "finished": "2026-12-01T04:41:19Z",
+      "result": {
+        "failing": []
+      },
+      "started": "2026-12-01T04:41:19Z",
+      "status": "done"
+    },
+    "findings_check_2": {
+      "attempts": 0,
+      "finished": "2026-12-01T04:41:19Z",
+      "result": {
+        "failing": []
+      },
+      "started": "2026-12-01T04:41:19Z",
+      "status": "done"
+    },
+    "findings_input": {
+      "attempts": 0,
+      "finished": "2026-12-01T04:36:57Z",
+      "result": {
+        "numbers": 519
+      },
+      "started": "2026-12-01T04:36:57Z",
+      "status": "done"
+    },
+    "gate": {
+      "attempts": 0,
+      "finished": "2026-12-01T04:50:50Z",
+      "result": {
+        "status": "pass",
+        "tests": 12
+      },
+      "started": "2026-12-01T04:50:48Z",
+      "status": "done"
+    },
+    "levels": {
+      "attempts": 0,
+      "finished": "2026-12-01T04:30:05Z",
+      "result": {
+        "levels": 3,
+        "steps": 12
+      },
+      "started": "2026-12-01T04:30:05Z",
+      "status": "done"
+    },
+    "memoria": {
+      "attempts": 0,
+      "finished": "2026-12-01T04:50:48Z",
+      "result": {
+        "pdf": true,
+        "sections": [
+          "2",
+          "10",
+          "A"
+        ]
+      },
+      "started": "2026-12-01T04:50:41Z",
+      "status": "done"
+    },
+    "persistent": {
+      "attempts": 0,
+      "finished": "2026-12-01T04:30:08Z",
+      "result": {
+        "persistent": [
+          "wrong_handling",
+          "imprecise"
+        ]
+      },
+      "started": "2026-12-01T04:30:08Z",
+      "status": "done"
+    },
+    "sqlite": {
+      "attempts": 0,
+      "finished": "2026-12-01T04:41:21Z",
+      "result": {
+        "tables": 9
+      },
+      "started": "2026-12-01T04:41:19Z",
+      "status": "done"
+    },
+    "summary": {
+      "attempts": 0,
+      "finished": "2026-12-01T04:50:34Z",
+      "result": {
+        "overall": "not_supported"
+      },
+      "started": "2026-12-01T04:50:34Z",
+      "status": "done"
+    },
+    "tests": {
+      "attempts": 0,
+      "finished": "2026-12-01T04:50:41Z",
+      "result": {
+        "status": "pass",
+        "tests": 11
+      },
+      "started": "2026-12-01T04:50:35Z",
+      "status": "done"
+    },
+    "value_classes": {
+      "attempts": 0,
+      "finished": "2026-12-01T04:30:08Z",
+      "result": {
+        "benefits": 1,
+        "harmful": 0,
+        "limited": 18,
+        "not_worth_its_cost": 10
+      },
+      "started": "2026-12-01T04:30:05Z",
+      "status": "done"
+    },
+    "verdicts": {
+      "attempts": 0,
+      "finished": "2026-12-01T04:30:05Z",
+      "result": {
+        "h1": {
+          "4.1m": "not_supported",
+          "5.4m": "not_supported",
+          "6L": "not_supported"
+        },
+        "overall": "not_supported"
+      },
+      "started": "2026-12-01T04:30:05Z",
+      "status": "done"
+    }
+  }
+}

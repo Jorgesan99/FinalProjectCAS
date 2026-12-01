@@ -1,0 +1,37 @@
+digraph G {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=11, nodesep=0.35, ranksep=0.45, pad=0.2, bgcolor="white"];
+  node [shape=box, style="rounded,filled", fillcolor="#EEF3F8", color="#1F3A5F", fontname="Helvetica", fontsize=10];
+  edge [color="#4A5B6E", fontname="Helvetica", fontsize=9];
+  labelloc="t"; label="Orchestrator with several knowledge sources";
+  email [label="Inbound email"];
+  sender [label="Sender identification\n(CRM match, verification level)"];
+  cls [label="Classification\n(topics, situations, intent)"];
+  orch [label="Orchestrator\n(plans the lookups)"];
+  crm [label="Customer database\n(read-only API)"];
+  orders [label="Booking and order\ndatabase (read-only API)"];
+  kb [label="Technical document and\nstructured layer"];
+  ext [label="External APIs\n(status page, shipping,\npayment provider)"];
+  policy [label="Context builder\n(policy filter by sender level)"];
+  gen [label="Generator"];
+  checks [label="Checks and reviewer"];
+  decide [label="Decision\n(send, human review,\nescalate)"];
+  dept [label="Other department\n(handover)"];
+  log [label="Audit log and\nrevision loop"];
+  email -> sender;
+  email -> cls;
+  sender -> orch;
+  cls -> orch;
+  orch -> crm;
+  orch -> orders;
+  orch -> kb;
+  orch -> ext;
+  crm -> policy;
+  orders -> policy;
+  kb -> policy;
+  ext -> policy;
+  policy -> gen;
+  gen -> checks;
+  checks -> decide;
+  decide -> dept [label="other department"];
+  decide -> log;
+}

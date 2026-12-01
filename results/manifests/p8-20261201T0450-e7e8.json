@@ -1,0 +1,57 @@
+{
+  "config_snapshot": {
+    "analysis_plan.yaml": "ac22bb6f3419c7117e0c9c90a07abe4cb238e08db22a85644b6919864bc5512e",
+    "cost_model.yaml": "ef18086efc074e9604ceb43f8be85dd67da16a7ec8fb04bef3d49d33fb6d73f0",
+    "experiments.yaml": "45dead5e85b527fcac914125e6de8ec0e8f8b6454638fcda5d82106f6a14eade",
+    "models.yaml": "1fb2d46c74023a203bd86f1cb45d7752376b4e450340ef43e5309ced179bb416",
+    "prices.yaml": "b8c4df77d4d383d11f72e611d8531168ba33ea0b1319283e95a221c73c85ef12",
+    "situations.yaml": "8636933459275d3ba6d75fbd9f9eab21155b829fed68f43462fad6516cae2a6a"
+  },
+  "environment": {
+    "env_hash": "dafe2271e8d7bd6f",
+    "platform": "Linux",
+    "python": "3.10.12",
+    "venv": "/tmp/cas-rcw-01ghjfzgwjewqil5sw6cy3sg/venv"
+  },
+  "inputs": {
+    "configs/analysis_plan.yaml": "ac22bb6f3419c7117e0c9c90a07abe4cb238e08db22a85644b6919864bc5512e",
+    "configs/cost_model.yaml": "ef18086efc074e9604ceb43f8be85dd67da16a7ec8fb04bef3d49d33fb6d73f0",
+    "configs/experiments.yaml": "45dead5e85b527fcac914125e6de8ec0e8f8b6454638fcda5d82106f6a14eade",
+    "prompts/findings_v1.md": "792bd8c26139ffe52e5fe0d6080aea8790671cada84730d6c92fb0092a9fba11",
+    "results/phase06/summary.json": "667c8c5820babd03d013626d5cf9e1beb56ff87901ad1d8396ecd6216153faf9",
+    "results/phase07/consistency.json": "4d7230323e8ce3dbd398a117fede9a9ad2daa9db420528bef3d0a51f822df4f9",
+    "results/phase07/metrics_by_config.csv": "63eff091185f08e2b2156d4f93d93858d1ca8da9b86e1bf114b77ac292672b75",
+    "results/phase07/reliability_test.json": "b1c39b1739d708fe4c6e1678abd0e74858739f10d7a2c2d009c8d32609bf99c6",
+    "results/phase07/stats.json": "1a0c98553c667d874adf55388f7749d2faba08df31e4ce2f14222a19b8d61613"
+  },
+  "mode": "live",
+  "outputs": {
+    "report/analysis/auto_send.csv": "3bc1591b989804be1a2ea7f8261b8ee285db97f00c6fb13b170d98a3ff037e56",
+    "report/analysis/cost_model_results.csv": "9ced18e3585d7543db27933ae820789e713387b98025cb5c64db7eb3c631c12e",
+    "report/analysis/designs.json": "754249b6e934982a6f028adf2d89e35381a72f355fd2bbd3fcf99a440abd8995",
+    "report/analysis/findings.json": "af761bc607b92ba03981f06a98348cf76109599301fba4c87bf85757e0195ce1",
+    "report/analysis/findings.md": "de2a1c646cc0c75936878780167e6484e2fed4f060426d66b66bd3cee4686839",
+    "report/analysis/findings_input.json": "5e4daca3ecf66e753e4811bb2d0cbe6bb5a16eef9d7833f37819d78320fa10be",
+    "report/analysis/knowledge_levels.csv": "5ace0b288355f0e157bae1a1c4efb82dc6988f9cb89144f4ae2f234069a32e4b",
+    "report/analysis/persistent_errors.csv": "f028f928f053e3d8676ad423acb9a65f218404aa00db1850ffdd65dc3583f450",
+    "report/analysis/value_classes.csv": "a6c6278331669175c3834988e4fb99c5c3765fac7f4d78f6345766badf36d439",
+    "report/analysis/verdicts.json": "64c622788194aa8cc0ea74a8375d83d018dcc59b2f948c5515b2e396356abb4d",
+    "report/figures/architecture_information_control.dot": "bf31594654c68b51c20a9d2c673a6eb943777a3db706a1a98c01147b6dc464b6",
+    "report/figures/architecture_information_control.png": "999f85f91c31930e6fe1b7568855b73f4ca08a417f8d74476512220bf754e282",
+    "report/figures/architecture_orchestrator.dot": "af109eff3f8fe40005ee39cacc8fb554b5584062860208ea753b9732237369f7",
+    "report/figures/architecture_orchestrator.png": "3618e0132d41cc6a10365fcaf7bdaf08c63f941efd96bcc6735847decffe3033",
+    "report/figures/architecture_system.dot": "951adad750dfccba08149122500c72e177625cfbafdb2a0ca0e8886ec00c5d1a",
+    "report/figures/architecture_system.png": "999c013e422a0fc91897da439b43f5d2a76dea35a926acd2de59ee080655f78a",
+    "report/memoria/built/CAS_project_memoria.docx": "docx:ce79474f55f3c0751d1fa39b1847921ebbaafe45416d9446ce24f53ca1997e8c",
+    "report/memoria/built/CAS_project_memoria.pdf": "pdf:built",
+    "report/memoria/built/memoria.md": "cc3eb60385443940e3a02fa013f88b10eb3b0b002f5bf4e455cf93c86f593504",
+    "results/gates/phase08.json": "dfc6aff07c98aa2a8f665a7dd07569940d37f82a011aa8c42f5f847ec92756a1",
+    "results/phase08/auto_send.json": "7508ac990b0d91dbde79b3593819fd2a630f26818f9304443d333812765404ff",
+    "results/phase08/cost_model.json": "f731404a098cf4f797b5e5887cd3917f616481082d4ac21afc8fe6439ed506a9",
+    "results/phase08/knowledge_levels.json": "58b3fafb7a91415bf6c4cdc604afb317fc14b4b455add5fb95b8e40b99b5163f",
+    "results/phase08/persistent_errors.json": "0e64ed0a04817948a39eec232de51292eebe0399f9ed091c2aff036b028f3a55",
+    "results/phase08/summary.json": "81f9dfb93809bcca32d0db54ed290a663e4010b536f14fb7fbdeead6f026486b"
+  },
+  "phase": 8,
+  "run_id": "p8-20261201T0450-e7e8"
+}

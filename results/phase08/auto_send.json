@@ -1,0 +1,3896 @@
+{
+  "config": "A-6L",
+  "dev_keys": [
+    "T000002",
+    "T000012",
+    "T000074",
+    "T000088",
+    "T000122",
+    "T000140",
+    "T000151",
+    "T000179",
+    "T000188",
+    "T000277",
+    "T000333",
+    "T000419",
+    "T000464",
+    "T000492",
+    "T000505",
+    "T000559",
+    "T000662",
+    "T000763",
+    "T000774",
+    "T000893",
+    "T000930",
+    "T000948",
+    "T000960",
+    "T001038",
+    "T001051",
+    "T001066",
+    "T001096",
+    "T001120",
+    "T001194",
+    "T001222",
+    "T001231",
+    "T001236",
+    "T001280",
+    "T001298",
+    "T001315",
+    "T001329",
+    "T001355",
+    "T001369",
+    "T001392",
+    "T001459",
+    "T001462",
+    "T001507",
+    "T001607",
+    "T001621",
+    "T001662",
+    "T001723",
+    "T001761",
+    "T001765",
+    "T001783",
+    "T001799",
+    "T001906",
+    "T002090",
+    "T002121",
+    "T002279",
+    "T002285",
+    "T002305",
+    "T002343",
+    "T002353",
+    "T002360",
+    "T002378",
+    "T002403",
+    "T002404",
+    "T002415",
+    "T002455",
+    "T002552",
+    "T002618",
+    "T002714",
+    "T002753",
+    "T002801",
+    "T002854",
+    "T002904",
+    "T002956",
+    "T003042",
+    "T003061",
+    "T003094",
+    "T003150",
+    "T003154",
+    "T003156",
+    "T003161",
+    "T003191",
+    "T003208",
+    "T003241",
+    "T003258",
+    "T003403",
+    "T003513",
+    "T003537",
+    "T003547",
+    "T003594",
+    "T003703",
+    "T003723",
+    "T003743",
+    "T003885",
+    "T003898",
+    "T003993",
+    "T004034",
+    "T004060",
+    "T004079",
+    "T004115",
+    "T004158",
+    "T004194",
+    "T004254",
+    "T004285",
+    "T004467",
+    "T004621",
+    "T004721",
+    "T004724",
+    "T004747",
+    "T004801",
+    "T004836",
+    "T004868",
+    "T004963",
+    "T005017",
+    "T005112",
+    "T005276",
+    "T005342",
+    "T005447",
+    "T005458",
+    "T005499",
+    "T005511",
+    "T005518",
+    "T005574",
+    "T005595",
+    "T005694",
+    "T005731",
+    "T005748",
+    "T005801",
+    "T005804",
+    "T005813",
+    "T005887",
+    "T005964",
+    "T005983",
+    "T005991",
+    "T006042",
+    "T006082",
+    "T006128",
+    "T006183",
+    "T006295",
+    "T006450",
+    "T006473",
+    "T006505",
+    "T006633",
+    "T006710",
+    "T006874",
+    "T007002",
+    "T007076",
+    "T007307",
+    "T007365",
+    "T007382",
+    "T007482",
+    "T007490",
+    "T007602",
+    "T007647",
+    "T007655",
+    "T007684",
+    "T007873",
+    "T007898",
+    "T007943",
+    "T007979",
+    "T008009",
+    "T008176",
+    "T008187",
+    "T008217",
+    "T008311",
+    "T008400",
+    "T008423",
+    "T008433",
+    "T008452",
+    "T008477",
+    "T008552",
+    "T008674",
+    "T008753",
+    "T008797",
+    "T008799",
+    "T008843",
+    "T008928",
+    "T008963",
+    "T009067",
+    "T009092",
+    "T009221",
+    "T009229",
+    "T009334",
+    "T009506",
+    "T009668",
+    "T009718",
+    "T009837",
+    "T010072",
+    "T010183",
+    "T010245",
+    "T010266",
+    "T010387",
+    "T010421",
+    "T010503",
+    "T010548",
+    "T010552",
+    "T010929",
+    "T010970",
+    "T011067",
+    "T011162",
+    "T011186",
+    "T011325",
+    "T011370",
+    "T011478",
+    "T011481",
+    "T011748",
+    "T011762",
+    "T011831",
+    "T011844",
+    "T011877",
+    "T012035",
+    "T012068",
+    "T012111",
+    "T012148",
+    "T012295",
+    "T012297",
+    "T012457",
+    "T012664",
+    "T012751",
+    "T012810",
+    "T012970",
+    "T013112",
+    "T013214",
+    "T013271",
+    "T013420",
+    "T013503",
+    "T013527",
+    "T013529",
+    "T013532",
+    "T013640",
+    "T013673",
+    "T013758",
+    "T013803",
+    "T013828",
+    "T013849",
+    "T013873",
+    "T013974",
+    "T014015",
+    "T014088",
+    "T014259",
+    "T014289",
+    "T014382",
+    "T014613",
+    "T014662",
+    "T014666",
+    "T014706",
+    "T014717",
+    "T014733",
+    "T014893",
+    "T015054",
+    "T015142",
+    "T015160",
+    "T015171",
+    "T015202",
+    "T015251",
+    "T015363",
+    "T015458",
+    "T015563",
+    "T015626",
+    "T015662",
+    "T015686",
+    "T015830",
+    "T015854",
+    "T016021",
+    "T016027",
+    "T016040",
+    "T016231",
+    "T016398",
+    "T016491",
+    "T016512",
+    "T016516",
+    "T016614",
+    "T016644",
+    "T016692",
+    "T016773",
+    "T017338",
+    "T017380",
+    "T017557",
+    "T017606",
+    "T017607",
+    "T017749",
+    "T017899",
+    "T018132",
+    "T018163",
+    "T018563",
+    "T018724",
+    "T018738",
+    "T018765",
+    "T018837",
+    "T018865",
+    "T018912",
+    "T018930",
+    "T019009",
+    "T019102",
+    "T019201",
+    "T019247",
+    "T019274",
+    "T019422",
+    "T019489",
+    "T019580",
+    "T019628",
+    "T019674",
+    "T019909",
+    "T020551",
+    "T020605",
+    "T020653",
+    "T020681",
+    "T020739",
+    "T020764",
+    "T020771",
+    "T020797",
+    "T020844",
+    "T020950",
+    "T021192",
+    "T021248",
+    "T021310",
+    "T021343",
+    "T021346",
+    "T021372",
+    "T021598",
+    "T021621",
+    "T021725",
+    "T021733",
+    "T021735",
+    "T021857",
+    "T021874",
+    "T021954",
+    "T021988",
+    "T022153",
+    "T022307",
+    "T022447",
+    "T022568",
+    "T022623",
+    "T022641",
+    "T022667",
+    "T022698",
+    "T022716",
+    "T022726",
+    "T022817",
+    "T022822",
+    "T022941",
+    "T023051",
+    "T023139",
+    "T023145",
+    "T023763",
+    "T023874",
+    "T023960",
+    "T023965",
+    "T023996",
+    "T023999",
+    "T024017",
+    "T024399",
+    "T024431",
+    "T024459",
+    "T024524",
+    "T024629",
+    "T024706",
+    "T024886",
+    "T024888",
+    "T024936",
+    "T025069",
+    "T025169",
+    "T025193",
+    "T025270",
+    "T025322",
+    "T025364",
+    "T025469",
+    "T025596",
+    "T025631",
+    "T025648",
+    "T025683",
+    "T025703",
+    "T025848",
+    "T025889",
+    "T025926",
+    "T026002",
+    "T026220",
+    "T026231",
+    "T026287",
+    "T026594",
+    "T026635",
+    "T026677",
+    "T026691",
+    "T026753",
+    "T026765",
+    "T026802",
+    "T026923",
+    "T027133",
+    "T027134",
+    "T027187",
+    "T027208",
+    "T027328",
+    "T027618",
+    "T027704",
+    "T027763",
+    "T027821",
+    "T028017",
+    "T028334",
+    "T028437",
+    "T028454",
+    "T028490",
+    "T028519"
+  ],
+  "endpoint": "defect_free",
+  "exploratory_endpoint": "acceptable",
+  "flags": [
+    {
+      "conf": 0.99,
+      "key": "T000034",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.95,
+      "key": "T000055",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.97,
+      "key": "T000066",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.39,
+      "key": "T000093",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.92,
+      "key": "T000240",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T000339",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T000370",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.72,
+      "key": "T000472",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T000486",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T000511",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T000587",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T000857",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.92,
+      "key": "T000886",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.96,
+      "key": "T000903",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T000966",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T000972",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.97,
+      "key": "T000995",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.94,
+      "key": "T001085",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T001108",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T001142",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T001268",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.86,
+      "key": "T001297",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.93,
+      "key": "T001440",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.91,
+      "key": "T001485",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.84,
+      "key": "T001500",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.97,
+      "key": "T001613",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.97,
+      "key": "T001624",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.94,
+      "key": "T001637",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T001851",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T001878",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T001956",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T001966",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T002066",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.94,
+      "key": "T002154",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T002352",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T002526",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.96,
+      "key": "T002541",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.67,
+      "key": "T002674",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.88,
+      "key": "T002719",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T002774",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T002790",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.93,
+      "key": "T002934",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T002967",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.9,
+      "key": "T003007",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.97,
+      "key": "T003081",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T003104",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T003149",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.67,
+      "key": "T003215",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T003220",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.97,
+      "key": "T003223",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T003249",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T003267",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.93,
+      "key": "T003351",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.96,
+      "key": "T003435",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.88,
+      "key": "T003487",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T003613",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.96,
+      "key": "T003687",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.91,
+      "key": "T003796",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.97,
+      "key": "T003830",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T003964",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T004013",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.94,
+      "key": "T004061",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T004167",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T004227",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.94,
+      "key": "T004297",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T004454",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T004614",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.91,
+      "key": "T004633",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.96,
+      "key": "T004660",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T004663",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.91,
+      "key": "T004737",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T004983",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.97,
+      "key": "T004986",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T005051",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T005090",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T005169",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T005216",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.97,
+      "key": "T005325",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.94,
+      "key": "T005416",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T005470",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T005588",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T005642",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T005655",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T005788",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.95,
+      "key": "T005800",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.95,
+      "key": "T005913",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.93,
+      "key": "T005921",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T006106",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.96,
+      "key": "T006157",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T006164",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.94,
+      "key": "T006317",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.97,
+      "key": "T006397",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T006416",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.92,
+      "key": "T006467",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T006674",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T006707",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T006849",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T007005",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.94,
+      "key": "T007030",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T007128",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.97,
+      "key": "T007205",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.97,
+      "key": "T007213",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T007315",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T007739",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.95,
+      "key": "T007785",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.88,
+      "key": "T007815",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.94,
+      "key": "T007821",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.94,
+      "key": "T007822",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.94,
+      "key": "T007923",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T007970",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.87,
+      "key": "T008045",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T008112",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.95,
+      "key": "T008247",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.84,
+      "key": "T008650",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.92,
+      "key": "T008700",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.97,
+      "key": "T008856",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.96,
+      "key": "T008897",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.96,
+      "key": "T009025",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.86,
+      "key": "T009056",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T009096",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.91,
+      "key": "T009105",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.97,
+      "key": "T009269",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T009342",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.91,
+      "key": "T009415",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.82,
+      "key": "T009460",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.94,
+      "key": "T009479",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T009523",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.96,
+      "key": "T009562",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.96,
+      "key": "T009581",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T009596",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.91,
+      "key": "T009710",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.96,
+      "key": "T009775",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T009779",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T009841",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.97,
+      "key": "T009923",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.95,
+      "key": "T009930",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.83,
+      "key": "T009964",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.91,
+      "key": "T009993",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.96,
+      "key": "T010142",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.94,
+      "key": "T010430",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.97,
+      "key": "T010575",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.96,
+      "key": "T010624",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T010701",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.96,
+      "key": "T010769",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.97,
+      "key": "T010855",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T010894",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T011159",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T011408",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.93,
+      "key": "T011699",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T011998",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T012043",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T012173",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.91,
+      "key": "T012238",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.97,
+      "key": "T012524",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T012635",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.96,
+      "key": "T012668",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.96,
+      "key": "T012693",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T012857",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T012909",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.97,
+      "key": "T012942",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T012946",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.97,
+      "key": "T013194",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.86,
+      "key": "T013273",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.97,
+      "key": "T013358",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.97,
+      "key": "T013388",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T013662",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T013766",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.96,
+      "key": "T013771",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T014038",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T014066",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T014279",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.96,
+      "key": "T014356",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.75,
+      "key": "T014409",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.9,
+      "key": "T014487",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.91,
+      "key": "T014511",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T014758",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.96,
+      "key": "T014807",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T015425",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T016015",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T016248",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T016507",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T016572",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.78,
+      "key": "T016602",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.91,
+      "key": "T016704",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.93,
+      "key": "T016978",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.96,
+      "key": "T017005",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.97,
+      "key": "T017070",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.92,
+      "key": "T017231",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T017370",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T017492",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.94,
+      "key": "T017905",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T017959",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.96,
+      "key": "T018030",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.93,
+      "key": "T018084",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.93,
+      "key": "T018093",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.96,
+      "key": "T018328",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.58,
+      "key": "T018422",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.95,
+      "key": "T018442",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.91,
+      "key": "T018473",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T018638",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.83,
+      "key": "T018648",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.88,
+      "key": "T018919",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T018935",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.96,
+      "key": "T019293",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T019394",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T019468",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.97,
+      "key": "T019607",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T019684",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T019782",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T020025",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T020202",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.93,
+      "key": "T020278",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.97,
+      "key": "T020305",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T020381",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.97,
+      "key": "T020413",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.96,
+      "key": "T020699",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.89,
+      "key": "T020969",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.95,
+      "key": "T021113",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.91,
+      "key": "T021386",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.96,
+      "key": "T021437",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T021467",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T021878",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.94,
+      "key": "T022003",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T022122",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T022321",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.85,
+      "key": "T022883",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.95,
+      "key": "T022916",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T023073",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T023106",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.92,
+      "key": "T023264",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T023368",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.91,
+      "key": "T023420",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.91,
+      "key": "T023650",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.95,
+      "key": "T023784",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.91,
+      "key": "T023828",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.97,
+      "key": "T023974",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T024120",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T024132",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.94,
+      "key": "T024185",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T024305",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.94,
+      "key": "T024351",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T024390",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T024432",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.96,
+      "key": "T024464",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.94,
+      "key": "T024475",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T024978",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T025111",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.89,
+      "key": "T025305",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T025505",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.97,
+      "key": "T026093",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T026254",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T026263",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T026946",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.97,
+      "key": "T026992",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "T027097",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.48,
+      "key": "T027605",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.91,
+      "key": "T027644",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test"
+    },
+    {
+      "conf": 0.97,
+      "key": "T027736",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.99,
+      "key": "T027897",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.93,
+      "key": "T028191",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.87,
+      "key": "T028241",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test"
+    },
+    {
+      "conf": 0.98,
+      "key": "ST000180",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.99,
+      "key": "ST000673",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.97,
+      "key": "ST001419",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.98,
+      "key": "ST001445",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.99,
+      "key": "ST001491",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.96,
+      "key": "ST001837",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.99,
+      "key": "ST002271",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.99,
+      "key": "ST002352",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.99,
+      "key": "ST003562",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.96,
+      "key": "ST004102",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.97,
+      "key": "ST005063",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.98,
+      "key": "ST005553",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.99,
+      "key": "ST005686",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.96,
+      "key": "ST005761",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.98,
+      "key": "ST006416",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.94,
+      "key": "ST007921",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.96,
+      "key": "ST008045",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.91,
+      "key": "ST008154",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.98,
+      "key": "ST008834",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.98,
+      "key": "ST009025",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.91,
+      "key": "ST010088",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.99,
+      "key": "ST010807",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.99,
+      "key": "ST011000",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.98,
+      "key": "ST011476",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.99,
+      "key": "ST011763",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.94,
+      "key": "ST011773",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.99,
+      "key": "ST012646",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.88,
+      "key": "ST012805",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.95,
+      "key": "ST013358",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.98,
+      "key": "ST013727",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.97,
+      "key": "ST015088",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.86,
+      "key": "ST015599",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.97,
+      "key": "ST016186",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.99,
+      "key": "ST016748",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.96,
+      "key": "ST017303",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.99,
+      "key": "ST017458",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.99,
+      "key": "ST017663",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.99,
+      "key": "ST018281",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.99,
+      "key": "ST018596",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.98,
+      "key": "ST020071",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.99,
+      "key": "ST021996",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.99,
+      "key": "ST022453",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.99,
+      "key": "ST022744",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.99,
+      "key": "ST022846",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.99,
+      "key": "ST023298",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.99,
+      "key": "ST023319",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.99,
+      "key": "ST024280",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.98,
+      "key": "ST024373",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.98,
+      "key": "ST024598",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.99,
+      "key": "ST024874",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": true,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.99,
+      "key": "ST025325",
+      "query_type": "procedure_policy",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.98,
+      "key": "ST026214",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.99,
+      "key": "ST027215",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.96,
+      "key": "ST027341",
+      "query_type": "general_info",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    },
+    {
+      "conf": 0.99,
+      "key": "ST027531",
+      "query_type": "technical",
+      "sent": false,
+      "sent_exploratory": false,
+      "split": "test_stress"
+    }
+  ],
+  "grid": [
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    1.0
+  ],
+  "layer": "v2",
+  "thresholds": {
+    "general_info": {
+      "best_threshold": 0.95,
+      "best_wilson_lb": 0.09663835601719065,
+      "curve": [
+        {
+          "k": 5,
+          "n": 31,
+          "rate": 0.16129032258064516,
+          "threshold": 0.0,
+          "wilson_lb": 0.07092519905439935
+        },
+        {
+          "k": 5,
+          "n": 31,
+          "rate": 0.16129032258064516,
+          "threshold": 0.05,
+          "wilson_lb": 0.07092519905439935
+        },
+        {
+          "k": 5,
+          "n": 31,
+          "rate": 0.16129032258064516,
+          "threshold": 0.1,
+          "wilson_lb": 0.07092519905439935
+        },
+        {
+          "k": 5,
+          "n": 31,
+          "rate": 0.16129032258064516,
+          "threshold": 0.15,
+          "wilson_lb": 0.07092519905439935
+        },
+        {
+          "k": 5,
+          "n": 31,
+          "rate": 0.16129032258064516,
+          "threshold": 0.2,
+          "wilson_lb": 0.07092519905439935
+        },
+        {
+          "k": 5,
+          "n": 31,
+          "rate": 0.16129032258064516,
+          "threshold": 0.25,
+          "wilson_lb": 0.07092519905439935
+        },
+        {
+          "k": 5,
+          "n": 31,
+          "rate": 0.16129032258064516,
+          "threshold": 0.3,
+          "wilson_lb": 0.07092519905439935
+        },
+        {
+          "k": 5,
+          "n": 31,
+          "rate": 0.16129032258064516,
+          "threshold": 0.35,
+          "wilson_lb": 0.07092519905439935
+        },
+        {
+          "k": 5,
+          "n": 31,
+          "rate": 0.16129032258064516,
+          "threshold": 0.4,
+          "wilson_lb": 0.07092519905439935
+        },
+        {
+          "k": 5,
+          "n": 31,
+          "rate": 0.16129032258064516,
+          "threshold": 0.45,
+          "wilson_lb": 0.07092519905439935
+        },
+        {
+          "k": 5,
+          "n": 31,
+          "rate": 0.16129032258064516,
+          "threshold": 0.5,
+          "wilson_lb": 0.07092519905439935
+        },
+        {
+          "k": 5,
+          "n": 31,
+          "rate": 0.16129032258064516,
+          "threshold": 0.55,
+          "wilson_lb": 0.07092519905439935
+        },
+        {
+          "k": 5,
+          "n": 31,
+          "rate": 0.16129032258064516,
+          "threshold": 0.6,
+          "wilson_lb": 0.07092519905439935
+        },
+        {
+          "k": 5,
+          "n": 31,
+          "rate": 0.16129032258064516,
+          "threshold": 0.65,
+          "wilson_lb": 0.07092519905439935
+        },
+        {
+          "k": 5,
+          "n": 31,
+          "rate": 0.16129032258064516,
+          "threshold": 0.7,
+          "wilson_lb": 0.07092519905439935
+        },
+        {
+          "k": 5,
+          "n": 31,
+          "rate": 0.16129032258064516,
+          "threshold": 0.75,
+          "wilson_lb": 0.07092519905439935
+        },
+        {
+          "k": 5,
+          "n": 30,
+          "rate": 0.16666666666666666,
+          "threshold": 0.8,
+          "wilson_lb": 0.07336434240351682
+        },
+        {
+          "k": 5,
+          "n": 30,
+          "rate": 0.16666666666666666,
+          "threshold": 0.85,
+          "wilson_lb": 0.07336434240351682
+        },
+        {
+          "k": 5,
+          "n": 29,
+          "rate": 0.1724137931034483,
+          "threshold": 0.9,
+          "wilson_lb": 0.07597745271479929
+        },
+        {
+          "k": 5,
+          "n": 23,
+          "rate": 0.21739130434782608,
+          "threshold": 0.95,
+          "wilson_lb": 0.09663835601719065
+        },
+        {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "threshold": 1.0,
+          "wilson_lb": 0.0
+        }
+      ],
+      "dev_emails": 88,
+      "threshold": null
+    },
+    "procedure_policy": {
+      "best_threshold": 0.95,
+      "best_wilson_lb": 0.008455769471923294,
+      "curve": [
+        {
+          "k": 1,
+          "n": 27,
+          "rate": 0.037037037037037035,
+          "threshold": 0.0,
+          "wilson_lb": 0.006567976533097596
+        },
+        {
+          "k": 1,
+          "n": 27,
+          "rate": 0.037037037037037035,
+          "threshold": 0.05,
+          "wilson_lb": 0.006567976533097596
+        },
+        {
+          "k": 1,
+          "n": 27,
+          "rate": 0.037037037037037035,
+          "threshold": 0.1,
+          "wilson_lb": 0.006567976533097596
+        },
+        {
+          "k": 1,
+          "n": 27,
+          "rate": 0.037037037037037035,
+          "threshold": 0.15,
+          "wilson_lb": 0.006567976533097596
+        },
+        {
+          "k": 1,
+          "n": 27,
+          "rate": 0.037037037037037035,
+          "threshold": 0.2,
+          "wilson_lb": 0.006567976533097596
+        },
+        {
+          "k": 1,
+          "n": 27,
+          "rate": 0.037037037037037035,
+          "threshold": 0.25,
+          "wilson_lb": 0.006567976533097596
+        },
+        {
+          "k": 1,
+          "n": 27,
+          "rate": 0.037037037037037035,
+          "threshold": 0.3,
+          "wilson_lb": 0.006567976533097596
+        },
+        {
+          "k": 1,
+          "n": 27,
+          "rate": 0.037037037037037035,
+          "threshold": 0.35,
+          "wilson_lb": 0.006567976533097596
+        },
+        {
+          "k": 1,
+          "n": 27,
+          "rate": 0.037037037037037035,
+          "threshold": 0.4,
+          "wilson_lb": 0.006567976533097596
+        },
+        {
+          "k": 1,
+          "n": 27,
+          "rate": 0.037037037037037035,
+          "threshold": 0.45,
+          "wilson_lb": 0.006567976533097596
+        },
+        {
+          "k": 1,
+          "n": 27,
+          "rate": 0.037037037037037035,
+          "threshold": 0.5,
+          "wilson_lb": 0.006567976533097596
+        },
+        {
+          "k": 1,
+          "n": 27,
+          "rate": 0.037037037037037035,
+          "threshold": 0.55,
+          "wilson_lb": 0.006567976533097596
+        },
+        {
+          "k": 1,
+          "n": 27,
+          "rate": 0.037037037037037035,
+          "threshold": 0.6,
+          "wilson_lb": 0.006567976533097596
+        },
+        {
+          "k": 1,
+          "n": 27,
+          "rate": 0.037037037037037035,
+          "threshold": 0.65,
+          "wilson_lb": 0.006567976533097596
+        },
+        {
+          "k": 1,
+          "n": 27,
+          "rate": 0.037037037037037035,
+          "threshold": 0.7,
+          "wilson_lb": 0.006567976533097596
+        },
+        {
+          "k": 1,
+          "n": 27,
+          "rate": 0.037037037037037035,
+          "threshold": 0.75,
+          "wilson_lb": 0.006567976533097596
+        },
+        {
+          "k": 1,
+          "n": 27,
+          "rate": 0.037037037037037035,
+          "threshold": 0.8,
+          "wilson_lb": 0.006567976533097596
+        },
+        {
+          "k": 1,
+          "n": 26,
+          "rate": 0.038461538461538464,
+          "threshold": 0.85,
+          "wilson_lb": 0.006821808976989882
+        },
+        {
+          "k": 1,
+          "n": 25,
+          "rate": 0.04,
+          "threshold": 0.9,
+          "wilson_lb": 0.007096050386699169
+        },
+        {
+          "k": 1,
+          "n": 21,
+          "rate": 0.047619047619047616,
+          "threshold": 0.95,
+          "wilson_lb": 0.008455769471923294
+        },
+        {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "threshold": 1.0,
+          "wilson_lb": 0.0
+        }
+      ],
+      "dev_emails": 72,
+      "threshold": null
+    },
+    "technical": {
+      "best_threshold": 0.7,
+      "best_wilson_lb": 0.015921678957910863,
+      "curve": [
+        {
+          "k": 5,
+          "n": 137,
+          "rate": 0.0364963503649635,
+          "threshold": 0.0,
+          "wilson_lb": 0.015687758895868903
+        },
+        {
+          "k": 5,
+          "n": 137,
+          "rate": 0.0364963503649635,
+          "threshold": 0.05,
+          "wilson_lb": 0.015687758895868903
+        },
+        {
+          "k": 5,
+          "n": 137,
+          "rate": 0.0364963503649635,
+          "threshold": 0.1,
+          "wilson_lb": 0.015687758895868903
+        },
+        {
+          "k": 5,
+          "n": 137,
+          "rate": 0.0364963503649635,
+          "threshold": 0.15,
+          "wilson_lb": 0.015687758895868903
+        },
+        {
+          "k": 5,
+          "n": 137,
+          "rate": 0.0364963503649635,
+          "threshold": 0.2,
+          "wilson_lb": 0.015687758895868903
+        },
+        {
+          "k": 5,
+          "n": 137,
+          "rate": 0.0364963503649635,
+          "threshold": 0.25,
+          "wilson_lb": 0.015687758895868903
+        },
+        {
+          "k": 5,
+          "n": 137,
+          "rate": 0.0364963503649635,
+          "threshold": 0.3,
+          "wilson_lb": 0.015687758895868903
+        },
+        {
+          "k": 5,
+          "n": 137,
+          "rate": 0.0364963503649635,
+          "threshold": 0.35,
+          "wilson_lb": 0.015687758895868903
+        },
+        {
+          "k": 5,
+          "n": 137,
+          "rate": 0.0364963503649635,
+          "threshold": 0.4,
+          "wilson_lb": 0.015687758895868903
+        },
+        {
+          "k": 5,
+          "n": 137,
+          "rate": 0.0364963503649635,
+          "threshold": 0.45,
+          "wilson_lb": 0.015687758895868903
+        },
+        {
+          "k": 5,
+          "n": 136,
+          "rate": 0.03676470588235294,
+          "threshold": 0.5,
+          "wilson_lb": 0.01580385334103154
+        },
+        {
+          "k": 5,
+          "n": 136,
+          "rate": 0.03676470588235294,
+          "threshold": 0.55,
+          "wilson_lb": 0.01580385334103154
+        },
+        {
+          "k": 5,
+          "n": 136,
+          "rate": 0.03676470588235294,
+          "threshold": 0.6,
+          "wilson_lb": 0.01580385334103154
+        },
+        {
+          "k": 5,
+          "n": 136,
+          "rate": 0.03676470588235294,
+          "threshold": 0.65,
+          "wilson_lb": 0.01580385334103154
+        },
+        {
+          "k": 5,
+          "n": 135,
+          "rate": 0.037037037037037035,
+          "threshold": 0.7,
+          "wilson_lb": 0.015921678957910863
+        },
+        {
+          "k": 5,
+          "n": 135,
+          "rate": 0.037037037037037035,
+          "threshold": 0.75,
+          "wilson_lb": 0.015921678957910863
+        },
+        {
+          "k": 4,
+          "n": 131,
+          "rate": 0.030534351145038167,
+          "threshold": 0.8,
+          "wilson_lb": 0.011936776219166957
+        },
+        {
+          "k": 4,
+          "n": 126,
+          "rate": 0.031746031746031744,
+          "threshold": 0.85,
+          "wilson_lb": 0.012413078146214646
+        },
+        {
+          "k": 4,
+          "n": 112,
+          "rate": 0.03571428571428571,
+          "threshold": 0.9,
+          "wilson_lb": 0.01397438629425541
+        },
+        {
+          "k": 2,
+          "n": 75,
+          "rate": 0.02666666666666667,
+          "threshold": 0.95,
+          "wilson_lb": 0.007343535023600551
+        },
+        {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "threshold": 1.0,
+          "wilson_lb": 0.0
+        }
+      ],
+      "dev_emails": 240,
+      "threshold": null
+    }
+  },
+  "thresholds_exploratory": {
+    "general_info": {
+      "best_threshold": 0.0,
+      "best_wilson_lb": 0.7509971000182296,
+      "curve": [
+        {
+          "k": 28,
+          "n": 31,
+          "rate": 0.9032258064516129,
+          "threshold": 0.0,
+          "wilson_lb": 0.7509971000182296
+        },
+        {
+          "k": 28,
+          "n": 31,
+          "rate": 0.9032258064516129,
+          "threshold": 0.05,
+          "wilson_lb": 0.7509971000182296
+        },
+        {
+          "k": 28,
+          "n": 31,
+          "rate": 0.9032258064516129,
+          "threshold": 0.1,
+          "wilson_lb": 0.7509971000182296
+        },
+        {
+          "k": 28,
+          "n": 31,
+          "rate": 0.9032258064516129,
+          "threshold": 0.15,
+          "wilson_lb": 0.7509971000182296
+        },
+        {
+          "k": 28,
+          "n": 31,
+          "rate": 0.9032258064516129,
+          "threshold": 0.2,
+          "wilson_lb": 0.7509971000182296
+        },
+        {
+          "k": 28,
+          "n": 31,
+          "rate": 0.9032258064516129,
+          "threshold": 0.25,
+          "wilson_lb": 0.7509971000182296
+        },
+        {
+          "k": 28,
+          "n": 31,
+          "rate": 0.9032258064516129,
+          "threshold": 0.3,
+          "wilson_lb": 0.7509971000182296
+        },
+        {
+          "k": 28,
+          "n": 31,
+          "rate": 0.9032258064516129,
+          "threshold": 0.35,
+          "wilson_lb": 0.7509971000182296
+        },
+        {
+          "k": 28,
+          "n": 31,
+          "rate": 0.9032258064516129,
+          "threshold": 0.4,
+          "wilson_lb": 0.7509971000182296
+        },
+        {
+          "k": 28,
+          "n": 31,
+          "rate": 0.9032258064516129,
+          "threshold": 0.45,
+          "wilson_lb": 0.7509971000182296
+        },
+        {
+          "k": 28,
+          "n": 31,
+          "rate": 0.9032258064516129,
+          "threshold": 0.5,
+          "wilson_lb": 0.7509971000182296
+        },
+        {
+          "k": 28,
+          "n": 31,
+          "rate": 0.9032258064516129,
+          "threshold": 0.55,
+          "wilson_lb": 0.7509971000182296
+        },
+        {
+          "k": 28,
+          "n": 31,
+          "rate": 0.9032258064516129,
+          "threshold": 0.6,
+          "wilson_lb": 0.7509971000182296
+        },
+        {
+          "k": 28,
+          "n": 31,
+          "rate": 0.9032258064516129,
+          "threshold": 0.65,
+          "wilson_lb": 0.7509971000182296
+        },
+        {
+          "k": 28,
+          "n": 31,
+          "rate": 0.9032258064516129,
+          "threshold": 0.7,
+          "wilson_lb": 0.7509971000182296
+        },
+        {
+          "k": 28,
+          "n": 31,
+          "rate": 0.9032258064516129,
+          "threshold": 0.75,
+          "wilson_lb": 0.7509971000182296
+        },
+        {
+          "k": 27,
+          "n": 30,
+          "rate": 0.9,
+          "threshold": 0.8,
+          "wilson_lb": 0.7437855868473338
+        },
+        {
+          "k": 27,
+          "n": 30,
+          "rate": 0.9,
+          "threshold": 0.85,
+          "wilson_lb": 0.7437855868473338
+        },
+        {
+          "k": 26,
+          "n": 29,
+          "rate": 0.896551724137931,
+          "threshold": 0.9,
+          "wilson_lb": 0.7361455275293085
+        },
+        {
+          "k": 20,
+          "n": 23,
+          "rate": 0.8695652173913043,
+          "threshold": 0.95,
+          "wilson_lb": 0.678721020269818
+        },
+        {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "threshold": 1.0,
+          "wilson_lb": 0.0
+        }
+      ],
+      "dev_emails": 88,
+      "threshold": null
+    },
+    "procedure_policy": {
+      "best_threshold": 0.0,
+      "best_wilson_lb": 0.7663002270926939,
+      "curve": [
+        {
+          "k": 25,
+          "n": 27,
+          "rate": 0.9259259259259259,
+          "threshold": 0.0,
+          "wilson_lb": 0.7663002270926939
+        },
+        {
+          "k": 25,
+          "n": 27,
+          "rate": 0.9259259259259259,
+          "threshold": 0.05,
+          "wilson_lb": 0.7663002270926939
+        },
+        {
+          "k": 25,
+          "n": 27,
+          "rate": 0.9259259259259259,
+          "threshold": 0.1,
+          "wilson_lb": 0.7663002270926939
+        },
+        {
+          "k": 25,
+          "n": 27,
+          "rate": 0.9259259259259259,
+          "threshold": 0.15,
+          "wilson_lb": 0.7663002270926939
+        },
+        {
+          "k": 25,
+          "n": 27,
+          "rate": 0.9259259259259259,
+          "threshold": 0.2,
+          "wilson_lb": 0.7663002270926939
+        },
+        {
+          "k": 25,
+          "n": 27,
+          "rate": 0.9259259259259259,
+          "threshold": 0.25,
+          "wilson_lb": 0.7663002270926939
+        },
+        {
+          "k": 25,
+          "n": 27,
+          "rate": 0.9259259259259259,
+          "threshold": 0.3,
+          "wilson_lb": 0.7663002270926939
+        },
+        {
+          "k": 25,
+          "n": 27,
+          "rate": 0.9259259259259259,
+          "threshold": 0.35,
+          "wilson_lb": 0.7663002270926939
+        },
+        {
+          "k": 25,
+          "n": 27,
+          "rate": 0.9259259259259259,
+          "threshold": 0.4,
+          "wilson_lb": 0.7663002270926939
+        },
+        {
+          "k": 25,
+          "n": 27,
+          "rate": 0.9259259259259259,
+          "threshold": 0.45,
+          "wilson_lb": 0.7663002270926939
+        },
+        {
+          "k": 25,
+          "n": 27,
+          "rate": 0.9259259259259259,
+          "threshold": 0.5,
+          "wilson_lb": 0.7663002270926939
+        },
+        {
+          "k": 25,
+          "n": 27,
+          "rate": 0.9259259259259259,
+          "threshold": 0.55,
+          "wilson_lb": 0.7663002270926939
+        },
+        {
+          "k": 25,
+          "n": 27,
+          "rate": 0.9259259259259259,
+          "threshold": 0.6,
+          "wilson_lb": 0.7663002270926939
+        },
+        {
+          "k": 25,
+          "n": 27,
+          "rate": 0.9259259259259259,
+          "threshold": 0.65,
+          "wilson_lb": 0.7663002270926939
+        },
+        {
+          "k": 25,
+          "n": 27,
+          "rate": 0.9259259259259259,
+          "threshold": 0.7,
+          "wilson_lb": 0.7663002270926939
+        },
+        {
+          "k": 25,
+          "n": 27,
+          "rate": 0.9259259259259259,
+          "threshold": 0.75,
+          "wilson_lb": 0.7663002270926939
+        },
+        {
+          "k": 25,
+          "n": 27,
+          "rate": 0.9259259259259259,
+          "threshold": 0.8,
+          "wilson_lb": 0.7663002270926939
+        },
+        {
+          "k": 24,
+          "n": 26,
+          "rate": 0.9230769230769231,
+          "threshold": 0.85,
+          "wilson_lb": 0.7585805251948495
+        },
+        {
+          "k": 23,
+          "n": 25,
+          "rate": 0.92,
+          "threshold": 0.9,
+          "wilson_lb": 0.7503348787704218
+        },
+        {
+          "k": 19,
+          "n": 21,
+          "rate": 0.9047619047619048,
+          "threshold": 0.95,
+          "wilson_lb": 0.7108541613925933
+        },
+        {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "threshold": 1.0,
+          "wilson_lb": 0.0
+        }
+      ],
+      "dev_emails": 72,
+      "threshold": null
+    },
+    "technical": {
+      "best_threshold": 0.9,
+      "best_wilson_lb": 0.9117520412990205,
+      "curve": [
+        {
+          "k": 130,
+          "n": 137,
+          "rate": 0.948905109489051,
+          "threshold": 0.0,
+          "wilson_lb": 0.8982891450909164
+        },
+        {
+          "k": 130,
+          "n": 137,
+          "rate": 0.948905109489051,
+          "threshold": 0.05,
+          "wilson_lb": 0.8982891450909164
+        },
+        {
+          "k": 130,
+          "n": 137,
+          "rate": 0.948905109489051,
+          "threshold": 0.1,
+          "wilson_lb": 0.8982891450909164
+        },
+        {
+          "k": 130,
+          "n": 137,
+          "rate": 0.948905109489051,
+          "threshold": 0.15,
+          "wilson_lb": 0.8982891450909164
+        },
+        {
+          "k": 130,
+          "n": 137,
+          "rate": 0.948905109489051,
+          "threshold": 0.2,
+          "wilson_lb": 0.8982891450909164
+        },
+        {
+          "k": 130,
+          "n": 137,
+          "rate": 0.948905109489051,
+          "threshold": 0.25,
+          "wilson_lb": 0.8982891450909164
+        },
+        {
+          "k": 130,
+          "n": 137,
+          "rate": 0.948905109489051,
+          "threshold": 0.3,
+          "wilson_lb": 0.8982891450909164
+        },
+        {
+          "k": 130,
+          "n": 137,
+          "rate": 0.948905109489051,
+          "threshold": 0.35,
+          "wilson_lb": 0.8982891450909164
+        },
+        {
+          "k": 130,
+          "n": 137,
+          "rate": 0.948905109489051,
+          "threshold": 0.4,
+          "wilson_lb": 0.8982891450909164
+        },
+        {
+          "k": 130,
+          "n": 137,
+          "rate": 0.948905109489051,
+          "threshold": 0.45,
+          "wilson_lb": 0.8982891450909164
+        },
+        {
+          "k": 129,
+          "n": 136,
+          "rate": 0.9485294117647058,
+          "threshold": 0.5,
+          "wilson_lb": 0.8975685007172176
+        },
+        {
+          "k": 129,
+          "n": 136,
+          "rate": 0.9485294117647058,
+          "threshold": 0.55,
+          "wilson_lb": 0.8975685007172176
+        },
+        {
+          "k": 129,
+          "n": 136,
+          "rate": 0.9485294117647058,
+          "threshold": 0.6,
+          "wilson_lb": 0.8975685007172176
+        },
+        {
+          "k": 129,
+          "n": 136,
+          "rate": 0.9485294117647058,
+          "threshold": 0.65,
+          "wilson_lb": 0.8975685007172176
+        },
+        {
+          "k": 128,
+          "n": 135,
+          "rate": 0.9481481481481482,
+          "threshold": 0.7,
+          "wilson_lb": 0.8968375764662608
+        },
+        {
+          "k": 128,
+          "n": 135,
+          "rate": 0.9481481481481482,
+          "threshold": 0.75,
+          "wilson_lb": 0.8968375764662608
+        },
+        {
+          "k": 125,
+          "n": 131,
+          "rate": 0.9541984732824428,
+          "threshold": 0.8,
+          "wilson_lb": 0.9036745643503938
+        },
+        {
+          "k": 121,
+          "n": 126,
+          "rate": 0.9603174603174603,
+          "threshold": 0.85,
+          "wilson_lb": 0.9104631226702407
+        },
+        {
+          "k": 108,
+          "n": 112,
+          "rate": 0.9642857142857143,
+          "threshold": 0.9,
+          "wilson_lb": 0.9117520412990205
+        },
+        {
+          "k": 72,
+          "n": 75,
+          "rate": 0.96,
+          "threshold": 0.95,
+          "wilson_lb": 0.8888683137691624
+        },
+        {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "threshold": 1.0,
+          "wilson_lb": 0.0
+        }
+      ],
+      "dev_emails": 240,
+      "threshold": 0.8
+    }
+  },
+  "wilson_target": 0.9
+}

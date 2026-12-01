@@ -24,6 +24,7 @@
 - `classifier_v2.md`
 - `classifier_v3.md`
 - `company_profile_v1.md`
+- `findings_v1.md`
 - `generator_arch_v1.md`
 - `generator_base_v1.md`
 - `generator_doc_v1.md`
@@ -67,6 +68,7 @@
 | 5 | pass |
 | 6 | pass |
 | 7 | pass |
+| 8 | pass |
 
 ## A.4 Model roles and usage
 
@@ -77,7 +79,7 @@
 | anthropic | reviewer | claude-sonnet-5-5 | 7468 | 210,497,063 | 11,405,402 | 71.1202 |
 | anthropic | reviewer_secondary | claude-opus-5-5 | 550 | 15,481,493 | 734,233 | 9.4845 |
 | anthropic | utility | claude-opus-5-5 | 1 | 284 | 18 | 0.0015 |
-| anthropic | utility | claude-sonnet-5-5 | 3559 | 19,302,060 | 1,764,803 | 19.9236 |
+| anthropic | utility | claude-sonnet-5-5 | 3563 | 19,392,118 | 1,807,951 | 20.2262 |
 | openai | classification | gpt-4.1-mini-2025-04-14 | 1414 | 4,489,118 | 142,898 | 1.0121 |
 | openai | classification | gpt-5.4-mini-2026-03-17 | 1414 | 4,959,515 | 157,733 | 1.4101 |
 | openai | classification | gpt-6-luna | 1414 | 4,959,515 | 171,244 | 0.0745 |

@@ -1,0 +1,30 @@
+digraph G {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=11, nodesep=0.35, ranksep=0.45, pad=0.2, bgcolor="white"];
+  node [shape=box, style="rounded,filled", fillcolor="#EEF3F8", color="#1F3A5F", fontname="Helvetica", fontsize=10];
+  edge [color="#4A5B6E", fontname="Helvetica", fontsize=9];
+  labelloc="t"; label="Information control based on the sender";
+  sender [label="Sender"];
+  verify [label="Identity and verification\n(address, account match,\nverification step)"];
+  level [label="Clearance level\n(public, verified customer,\naccount administrator, internal)"];
+  labels [label="Data classification\n(labels on layer items\nand database fields)"];
+  policy [label="Policy engine"];
+  ctx [label="Filtered context"];
+  gen [label="Generator"];
+  out [label="Output checks\n(no data above the level,\nno credentials requested)"];
+  send [label="Send"];
+  redact [label="Redact or ask\nfor verification"];
+  esc [label="Escalate to a person"];
+  audit [label="Audit log"];
+  sender -> verify;
+  verify -> level;
+  level -> policy;
+  labels -> policy;
+  policy -> ctx;
+  ctx -> gen;
+  gen -> out;
+  out -> send [label="passes"];
+  out -> redact [label="data above level"];
+  out -> esc [label="sensitive request"];
+  policy -> audit;
+  out -> audit;
+}
