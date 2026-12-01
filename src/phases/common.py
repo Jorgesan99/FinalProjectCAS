@@ -98,6 +98,15 @@ def content_hash(p: Path) -> str:
         import docx  # type: ignore
 
         return "docx:" + config.sha256_text("\n".join(x.text for x in docx.Document(str(p)).paragraphs))
+    if suf == ".pptx":
+        from pptx import Presentation  # type: ignore
+
+        prs = Presentation(str(p))
+        parts = []
+        for sl in prs.slides:
+            parts += [sh.text_frame.text for sh in sl.shapes if sh.has_text_frame]
+            parts.append(sl.notes_slide.notes_text_frame.text if sl.has_notes_slide else "")
+        return "pptx:" + config.sha256_text("\n".join(parts))
     if suf == ".pdf":
         return "pdf:built" if p.read_bytes()[:5] == b"%PDF-" else "pdf:invalid"
     if suf == ".parquet":
@@ -133,7 +142,7 @@ def write_manifest(ctx: Context, inputs: list[str], outputs: list[str]) -> Path:
     return p
 
 
-SHARED_OUTPUTS = ("report/memoria/built/", "knowledge/CHANGELOG.md")
+SHARED_OUTPUTS = ("report/memoria/built/", "knowledge/CHANGELOG.md", "dashboard/", "src/dashboard/")
 
 
 def _rewritten_later(phase: int, rel: str) -> bool:

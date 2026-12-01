@@ -1,0 +1,29 @@
+## 7.1 Splits, configurations and reasoning effort
+
+The clean emails were split before any company knowledge was built: a 30% test pool held out first and locked (read only by the guarded loader of Phase 7, after the pre-registration), a pool for the baseline classifier and the company documents, and a development set split into dev-A (layer revisions and threshold tuning) and dev-B (measurement only). The test pool is ordered in nested blocks; the budget and power decision of Phase 5 fixed block 1 ({{ explo.summary["D-6L/none"].n }} natural emails, plus {{ explo.summary_stress["D-6L/none"].n }} aggressive-tone stress emails reported apart).
+
+Every configuration answers with the same base prompt and output schema; they differ in the model and in the company knowledge added to the prompt. Reasoning effort was fixed per configuration before the test, as a company would deploy each model:
+
+| Configuration | Model | Effort | Company knowledge |
+|---|---|---|---|
+{% for r in explo.tokens %}
+| {{ r.run_name }} | {{ r.generation }} | {{ r.effort }} | {{ {"D0": "company profile only", "D": "technical document", "A": "technical document, classification and routed layer " ~ r.layer_version, "F": "technical document and whole layer " ~ r.layer_version}[r.config_id.split("-")[0]] }} |
+{% endfor %}
+
+## 7.2 The technical document and the structured layer
+
+The technical document is the company's ground truth: identical bytes in every configuration with company knowledge and for the reviewer, frozen after Phase 2. The structured response layer (question-and-answer entries, guidelines and forms) selects, rephrases and orders facts of the document but never adds one, which an automatic traceability check verifies on every layer version. The architecture configurations (A) receive the global items and the sections routed by the predicted topics and situations; F-6L receives the whole layer without classification.
+
+## 7.3 Methodological choices that differ from the proposal
+
+- **Automated evaluation in place of manual review.** The proposal planned a human reviewer (ratings, an error log and a corrected reply). The author had no time for manual review of thousands of replies, so a reviewer program run by a Claude model does the same work with a frozen rubric, and its reliability was measured (self-consistency, perturbation detection, corrected replies, a second reviewer, bias checks) before it was used. Deterministic checks give a judge-independent score next to every result [@zheng2023judge; @panickssery2024selfpref].
+- **The company document given to the main baseline.** A baseline without any company knowledge would lose by construction, since it cannot know the company's facts; the main baseline (D) therefore receives the whole technical document, as companies typically give their documentation to an AI. The proposal's direct configuration without company knowledge is kept as a reference (D0-6L).
+- **GPT models under test and Claude as the judge,** so that no generator is judged by its own model family.
+
+## 7.4 Endpoint, sample size and statistics
+
+The primary endpoint was chosen on development data by a pre-written rule (the first of acceptable and defect-free whose dev rate for D-6L is at most 85%), the test size by a power target and the budget, and both were written to the analysis plan before the test set was opened [@nosek2018prereg]. Paired differences are estimated with a bootstrap by ticket [@efron1979bootstrap]; binary endpoints are tested with the exact McNemar test [@mcnemar1947], scores with the Wilcoxon signed-rank test [@wilcoxon1945], non-inferiority with a margin of −5 pp [@piaggio2012consort], the model × configuration interaction with GEE clustered by ticket [@liang1986gee], and the confirmatory family with the Holm correction [@holm1979]. Rates are shown with Wilson intervals [@wilson1927], reviewer agreement with weighted kappa [@cohen1968kappa]. The splits use iterative stratification for multi-label data [@sechidis2011stratification]; the baseline classifier uses scikit-learn [@pedregosa2011sklearn].
+
+## 7.5 The exploratory analysis, kept apart
+
+The exploratory analysis (Section 8.2) was defined after the confirmatory results were known. It uses the same methods on the same test results, with its own Holm correction over {{ explo.meta.family_size }} tests, and its wording comes from fixed rules. It is labelled exploratory in every table, figure, section and slide, and it changes no pre-registered verdict: the analysis plan and the Phase 7–8 outputs are only read.

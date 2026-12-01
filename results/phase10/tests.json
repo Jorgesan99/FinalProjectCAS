@@ -1,0 +1,55 @@
+{
+  "status": "pass",
+  "tests": {
+    "test_dashboard_exploratory": {
+      "file": "tests.phase10.test_phase10",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_exploratory": {
+      "file": "tests.phase10.test_phase10",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_exploratory_labels": {
+      "file": "tests.phase10.test_phase10",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_length": {
+      "file": "tests.phase10.test_phase10",
+      "message": "no CAS guide in the project: no length limit to check",
+      "outcome": "skipped"
+    },
+    "test_presentation": {
+      "file": "tests.phase10.test_phase10",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_references": {
+      "file": "tests.phase10.test_phase10",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_replay_end_to_end": {
+      "file": "tests.phase10.test_phase10",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_report_numbers": {
+      "file": "tests.phase10.test_phase10",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_report_sections": {
+      "file": "tests.phase10.test_phase10",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_test_lock": {
+      "file": "tests.phase10.test_phase10",
+      "message": "",
+      "outcome": "passed"
+    }
+  }
+}

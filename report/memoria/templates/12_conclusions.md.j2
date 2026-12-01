@@ -1,0 +1,28 @@
+{% set fl = explo.meta.final_layer %}
+{% set tok = {} %}{% for r in explo.tokens %}{% set _ = tok.update({r.run_name: r}) %}{% endfor %}
+# 12. Limitations and conclusions
+
+## Limitations
+
+- **The exploratory analysis was defined after the test results were known.** The comparisons of the main message (model generation, the GPT-6 configurations against each other, tokens and cost) are not in the analysis plan. They use the confirmatory methods with a Holm correction over their own family of {{ explo.meta.family_size }} tests, but they can only suggest hypotheses; the refined hypothesis needs a new pre-registered study.
+- **Reasoning effort is not matched between GPT-6 Luna and GPT-6 Sol.** It was fixed per configuration before the test: GPT-6 Luna ran at its minimum effort ({{ tok["D-6L/none"].tokens_reasoning_mean | round | int }} reasoning tokens per reply on average with the document only), GPT-6 Sol at its default effort ({{ tok["D-6S/none"].tokens_reasoning_mean | round | int }} reasoning tokens per reply on average, at most {{ tok["D-6S/none"].tokens_reasoning_max | int }}). The within-generation comparison is therefore a comparison of two deployments as a company would run them, not of the two models at equal effort.
+- **Synthetic data and a simulated company.** The emails are synthetic helpdesk tickets (Customer Support Tickets, CC BY-NC 4.0) with noisy tags, and the company, its technical document and its structured layer were generated for the study; the results describe this setting and do not establish external validity.
+- **The automated reviewer.** Every reply was judged by {{ rel.reviewer }} with the rubric `{{ rel.rubric }}` (reviewer status `{{ p5.selection.status }}` in the reliability study on development data). On the test set its self-consistency was a weighted kappa of {{ "%.2f" | format(rel.self_consistency.kappa_overall) }} on `overall` and its agreement with the secondary reviewer a weighted kappa of {{ "%.2f" | format(rel.cross_judge.kappa_overall) }}. No human calibration sample was rated, so agreement with a human reviewer is not measured; the judge-independent score is reported next to every result.
+- **One test run.** Each configuration answered each test email once ({{ explo.summary["D-6L/none"].n }} natural emails of block 1 and {{ explo.summary_stress["D-6L/none"].n }} stress emails), apart from the consistency study; the test size was the largest block the budget allowed.
+{% for d in decisions if d.phase == 10 %}
+- **Decision {{ d.id }} ({{ d.step }}), taken by the run.** {{ d.trigger }} Choice {{ d.choice }}: {{ d.reason }}
+{% endfor %}
+- **The GPT-4.1 shutdown.** GPT-4.1 mini is shut down on 14 January 2027, so its runs can be replayed from the response cache but not re-run live after that date.
+
+## Conclusions
+
+**Pre-registered result.** {{ explo.verdict_line }} The architecture did not let a small model match GPT-6 Sol with the document only on defect-free replies, and none of the confirmatory tests of the architecture's effect (H2, H3, H5, H6) is significant; routing by classification is worse than the whole layer (H4, opposite direction).
+
+**Main message (exploratory).** {{ explo.meta.main_message }}
+
+{% for h in explo.headline %}
+- {% for c in explo.contrasts if c.id == h.statement %}{{ c.statement }}{% endfor %}
+
+{% endfor %}
+
+**Refined hypothesis, for confirmation in a new pre-registered study.** "{{ explo.refined_hypothesis.text }}" Status: {{ explo.refined_hypothesis.support }}.

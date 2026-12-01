@@ -1,0 +1,67 @@
+## Exploratory analysis
+
+*Every result in this part is exploratory.* These comparisons of the test results are not in the analysis plan (`configs/analysis_plan.yaml`): they were defined after the confirmatory analysis, once the test results were known, and they never change a pre-registered verdict. The analysis plan, `report/analysis/verdicts.json` and every output of Phases 7 and 8 are only read (`src/analysis/exploratory.py`, no model calls).
+
+**Method.** Natural test emails (the stress set is reported apart), with the layer versions of the confirmatory analysis (final layer {{ explo.meta.final_layer }}); a system error counts as not acceptable. Differences come from a paired bootstrap by ticket ({{ explo.meta.resamples | num }} resamples, fixed seed per contrast); the difference tests are the exact McNemar test for `acceptable` and `defect_free`, the Wilcoxon signed-rank test for QI and JIS, and a two-sided bootstrap test for the total cost per email under the base cost model of Phase 8 (API cost at the common price basis, review time and the correction of every reply that is not acceptable). Non-inferiority uses the pre-registered margins (−5 pp for the rates and JIS, −0.15 for QI; the cost has no margin). The exploratory family holds {{ explo.meta.family_size }} tests ({{ explo.meta.difference_tests }} difference tests and {{ explo.meta.non_inferiority_tests }} non-inferiority tests over {{ explo.meta.contrasts }} contrasts), with the Holm correction within the family (α = {{ explo.meta.alpha }}); raw and adjusted p-values are in `report/analysis/exploratory_contrasts.csv`. With {{ explo.meta.resamples | num }} resamples the smallest bootstrap p-value is about 1/{{ explo.meta.resamples | num }}, so several adjusted p-values share the same value. Each contrast becomes one sentence by fixed rules: *better* when the difference is significant after Holm in the favourable direction; *worse* when it is significant in the other direction; *not worse than* when non-inferiority holds at its margin without a significant difference; otherwise *not significantly different, non-inferiority not shown*. These sentences (`report/analysis/exploratory_statements.json`) are the only wording of exploratory results in the report, the memoria, the deck, the speaker notes and the question bank.
+
+### Model generation
+
+Every GPT-6 Luna configuration with company knowledge (D-6L, A-6L with layers v1 and {{ explo.meta.final_layer }}, F-6L) was compared with every GPT-4.1 mini and GPT-5.4 mini configuration on acceptable, defect-free, QI, JIS and the total cost per email. An older-generation configuration is *dominated* when it is better on no endpoint and has a significantly higher total cost per email: {{ explo.dominance | selectattr("dominated") | list | length }} of the {{ explo.dominance | length }} pairs are dominated.
+
+| GPT-6 Luna | Older configuration | Older better on | GPT-6 Luna better on | Older costs more | Dominated |
+|---|---|---|---|---|---|
+{% for d in explo.dominance %}
+| {{ d.luna }} | {{ d.older }} | {{ d.older_better_on | join(", ") or "none" }} | {{ d.luna_better_on | join(", ") or "none" }} | {{ d.older_costs_more | yesno }} | {{ d.dominated | yesno }} |
+{% endfor %}
+
+GPT-6 Luna without the layer against the older models with the architecture and the final layer:
+
+{% for c in explo.contrasts if c.family_contrast and c.endpoint in ["acceptable", "defect_free"] %}
+- {{ c.statement }}
+{% endfor %}
+
+![Model generation vs structure: quality against total cost per email (exploratory)](report/figures/p10_generation.png)
+
+### Within the GPT-6 generation
+
+{% for c in explo.contrasts if c.group == "within" %}
+- {{ c.statement }}
+{% endfor %}
+
+**Gap closure.** Where GPT-6 Sol with the document only (D-6S) is ahead of GPT-6 Luna with the document only (D-6L), the gap-closure ratio is the share of that gap that the structure recovers, (X − D-6L) / (D-6S − D-6L), with a bootstrap interval:
+
+{% for g in explo.gap_closure %}
+{% if g.gap_exists or loop.index0 % 2 == 0 %}
+- {% for s in explo.statements if s.id == g.id %}{{ s.text }}{% endfor %}
+
+{% endif %}
+{% endfor %}
+![Within the GPT-6 generation, with 95% intervals (exploratory)](report/figures/p10_within_gpt6.png)
+
+### Tokens and reasoning
+
+Reasoning effort was fixed per configuration before the test: minimum effort for the small models (GPT-4.1 mini at temperature 0) and the default effort for GPT-6 Sol. Mean tokens per reply on the natural test emails, from the provider's usage object stored with every response:
+
+| Configuration | Model | Effort | Input | Cached | Output | Reasoning (mean / max) | Visible output | API USD per reply, spent | API USD per reply, common basis |
+|---|---|---|---|---|---|---|---|---|---|
+{% for r in explo.tokens %}
+| {{ r.run_name }} | {{ r.generation }} | {{ r.effort }} | {{ r.tokens_in_mean | round | int }} | {{ r.tokens_cached_mean | round | int }} | {{ r.tokens_out_mean | round | int }} | {{ r.tokens_reasoning_mean | round | int }} / {{ r.tokens_reasoning_max | int }} | {{ r.visible_out_mean | round | int }} | {{ r.api_usd_spent_mean | usd(5) }} | {{ r.api_usd_common_mean | usd(5) }} |
+{% endfor %}
+
+![Tokens per reply by configuration, reasoning shown apart (exploratory)](report/figures/p10_tokens.png)
+
+### Cost
+
+API cost and total cost per email under the base cost model and over the sensitivity scenarios of Phase 8 (rank among the {{ explo.summary | length }} test configurations):
+
+| Configuration | API CHF per email | Total CHF per email (base) | Total CHF over the scenarios | Rank (base) | Rank range |
+|---|---|---|---|---|---|
+{% for r in explo.cost.rows %}
+| {{ r.run_name }} | {{ "%.4f" | format(r.api_chf) }} | {{ "%.3f" | format(r.total_chf_base) }} | {{ "%.3f" | format(r.total_chf_min) }}–{{ "%.3f" | format(r.total_chf_max) }} | {{ r.rank_base }} | {{ r.rank_best }}–{{ r.rank_worst }} |
+{% endfor %}
+
+The ratio F-6L / D-6S is {{ "%.3f" | format(explo.cost.ratio_api.ratio) }} for the API cost per email (95% CI {{ "%.3f" | format(explo.cost.ratio_api.ci_low) }} to {{ "%.3f" | format(explo.cost.ratio_api.ci_high) }}) and {{ "%.2f" | format(explo.cost.ratio_total.ratio) }} for the total cost per email (95% CI {{ "%.2f" | format(explo.cost.ratio_total.ci_low) }} to {{ "%.2f" | format(explo.cost.ratio_total.ci_high) }}); exploratory.
+
+### Refined hypothesis
+
+The conclusion of the exploratory analysis, and the hypothesis for a new pre-registered study (never the hypothesis tested in Phase 7): "{{ explo.refined_hypothesis.text }}" It is {{ explo.refined_hypothesis.support }}. {{ explo.refined_hypothesis.support_line }}

@@ -1,0 +1,15 @@
+The study tested one hypothesis, written in the analysis plan (`configs/analysis_plan.yaml`) before the test set was opened: a lower-cost model with the architecture (classification of the email, a routed structured response layer and automated review) can match a stronger model that has only the company's technical document, at a lower cost per acceptable reply. It was broken into seven hypotheses, tested on the primary endpoint (`{{ plan.endpoints.primary }}`) with the Holm correction over the confirmatory family:
+
+| | Hypothesis | Main comparison |
+|---|---|---|
+| H1 (primary) | Where a model-power gap exists, a small model with the architecture is non-inferior to the strong model with the document only (margin −5 pp), at a lower cost per acceptable response | A-m vs D-6S, for each small model m |
+| H2 | The architecture improves quality over the document alone | A-m vs D-m |
+| H3 | Revising the layer from errors improves quality | A-6L final vs v1 |
+| H4 | Routing by classification is worth it | A-6L vs F-6L |
+| H5 | The architecture reduces the dependence on model power | Model × configuration interaction across the small models |
+| H6 | The architecture gives more consistent responses | A-6L vs D-6L over repeated generations |
+| H7 (secondary) | The architecture helps most where structure matters | Effect by query type and situation |
+
+**Objectives.** Build a reproducible prototype that classifies business emails and drafts replies for a simulated company; evaluate it against document-only baselines across three model generations with an automated reviewer and judge-independent checks; analyse quality, consistency and cost, including review time; and deliver the dataset, the knowledge base, an analysis dashboard, this report and the presentation material.
+
+These hypotheses are reported exactly as written and tested. The main message of the report comes from an exploratory analysis of the same test results (Section 8.2), which is never presented as the hypothesis tested before the test.

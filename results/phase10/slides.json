@@ -1,0 +1,156 @@
+{
+  "slides": [
+    {
+      "bullets": [
+        "Companies often give an AI assistant their technical documentation and let it answer customer emails.",
+        "Question: can company structure (classification of the email, a structured response layer, automated review) let a cheaper model replace a stronger one?",
+        "Prototype: {{v:n.test_emails}} natural test emails of a public support dataset, a simulated company, GPT models under test and an automated Claude reviewer."
+      ],
+      "exploratory": false,
+      "figure": null,
+      "number": 1,
+      "title": "Problem and question"
+    },
+    {
+      "bullets": [
+        "Main message (exploratory analysis): {{v:text.main_message}}",
+        "Usable replies: F-6L {{v:F6L_v2.acceptable}}, D-6S {{v:D6S.acceptable}}; {{s:within.F6L_v2_vs_D6S.acceptable|short}}.",
+        "Total cost per email: F-6L {{v:F6L_v2.total_cost}}, D-6S {{v:D6S.total_cost}}; {{s:within.F6L_v2_vs_D6S.total_cost|short}}.",
+        "Usable replies: D-6L {{v:D6L.acceptable}}, A-4.1m with the architecture {{v:A41m_v2.acceptable}}; {{s:generation.D6L_vs_A41m_v2.acceptable|short}}.",
+        "{{v:text.verdict_line}}"
+      ],
+      "exploratory": true,
+      "figure": null,
+      "number": 2,
+      "title": "The answer"
+    },
+    {
+      "bullets": [
+        "Customer Support Tickets dataset (CC BY-NC 4.0): {{v:n.clean_emails}} clean English emails, {{v:n.tags}} tags, situations urgent, other department and aggressive tone (stress rewrites).",
+        "Simulated company {{v:company.name}}: a technical document of {{v:td.tokens}} tokens, frozen and identical for every configuration.",
+        "Structured response layer (final version {{v:layer.final.version}}): {{v:layer.final.items}} items, {{v:layer.final.tokens}} tokens of question-and-answer entries, guidelines and forms; it adds no facts.",
+        "Development set of {{v:n.dev_emails}} emails for every rule and revision; a locked test set opened once."
+      ],
+      "exploratory": false,
+      "figure": null,
+      "number": 3,
+      "title": "Data and the simulated company"
+    },
+    {
+      "bullets": [
+        "Model generations and tiers: GPT-4.1 mini, GPT-5.4 mini, GPT-6 Luna (lower cost) and GPT-6 Sol (stronger, more expensive).",
+        "Reasoning effort fixed before the test: minimum for the small models (GPT-4.1 mini at temperature 0), default for GPT-6 Sol.",
+        "D: technical document only. F: document and the whole structured layer. A: classification of topics and situations, then the document and the routed layer sections.",
+        "D0-6L: no company knowledge (the proposal's direct configuration, as a reference)."
+      ],
+      "exploratory": false,
+      "figure": "report/figures/architecture_system.png",
+      "number": 4,
+      "title": "System and configurations"
+    },
+    {
+      "bullets": [
+        "Automated reviewer {{v:reviewer.model}}: frozen rubric, facts judged only against the technical document; it never sees the layer, the tags or the configuration (status {{v:reviewer.status}}).",
+        "Reliability: self-consistency kappa {{v:reviewer.kappa_dev}} on development data and {{v:reviewer.kappa_test}} on test; agreement with Claude Opus 5.5 kappa {{v:reviewer.cross_kappa_test}}.",
+        "Endpoints: acceptable (a usable reply), defect-free (a flawless reply), quality index; judge-independent score from deterministic checks."
+      ],
+      "exploratory": false,
+      "figure": null,
+      "number": 5,
+      "title": "Evaluation"
+    },
+    {
+      "bullets": [
+        "Pre-registered hypothesis H1: a small model with the architecture is non-inferior to D-6S (margin {{v:margin}}) at a lower cost per acceptable reply.",
+        "Primary endpoint chosen by rule on development data: {{v:primary.endpoint}}.",
+        "{{v:text.verdict_line}}",
+        "Where the gap lies, flawless replies: D-6S {{v:D6S.defect_free}}; A-6L {{v:A6L_v2.defect_free}}, A-4.1m {{v:A41m_v2.defect_free}}, A-5.4m {{v:A54m_v2.defect_free}}."
+      ],
+      "exploratory": false,
+      "figure": "report/figures/phase09_verdicts.png",
+      "number": 6,
+      "title": "Pre-registered test"
+    },
+    {
+      "bullets": [
+        "Exploratory analysis: {{v:x.dominated}} of the {{v:x.pairs}} pairs of an older-generation configuration and a GPT-6 Luna configuration are dominated (better on no endpoint, higher total cost).",
+        "{{s:generation.D6L_vs_A41m_v2.acceptable|short}}.",
+        "{{s:generation.D6L_vs_A54m_v2.acceptable|short}}."
+      ],
+      "exploratory": true,
+      "figure": "report/figures/p10_generation.png",
+      "number": 7,
+      "title": "Finding 1: model generation matters more than structure"
+    },
+    {
+      "bullets": [
+        "Exploratory analysis within the GPT-6 generation:",
+        "{{s:within.F6L_v2_vs_D6S.acceptable|short}}.",
+        "{{s:within.F6L_v2_vs_D6S.defect_free|short}}.",
+        "Gap closure on flawless replies: F-6L closes {{v:x.gap.F6L_v2.defect_free}} of the D-6L to D-6S gap (exploratory)."
+      ],
+      "exploratory": true,
+      "figure": "report/figures/p10_within_gpt6.png",
+      "number": 8,
+      "title": "Finding 2: within GPT-6, the lower-cost model with the whole layer"
+    },
+    {
+      "bullets": [
+        "Exploratory analysis: every reply reads about {{v:tokens.D6L.input}} input tokens (the technical document), mostly cached.",
+        "Output tokens: D-6L {{v:tokens.D6L.output}}, D-6S {{v:tokens.D6S.output}}, of which {{v:tokens.D6S.reasoning}} reasoning tokens on average (at most {{v:tokens.D6S.reasoning_max}}).",
+        "API cost per reply: D-6L {{v:tokens.D6L.api_usd}}, F-6L {{v:tokens.F6L_v2.api_usd}}, D-6S {{v:tokens.D6S.api_usd}}.",
+        "Review and correction time dominate the total: F-6L {{v:F6L_v2.total_cost}} vs D-6S {{v:D6S.total_cost}} per email; {{s:within.F6L_v2_vs_D6S.total_cost|short}}."
+      ],
+      "exploratory": true,
+      "figure": "report/figures/p10_tokens.png",
+      "number": 9,
+      "title": "Finding 3: tokens and cost"
+    },
+    {
+      "bullets": [
+        "H4: routing (A-6L) against the whole layer (F-6L), {{v:verdict.H4}}: {{v:estimate.H4}} on flawless replies.",
+        "Break-even: routing would become cheaper only above about {{v:cost.break_even_tokens}} layer tokens at the common cached share; with the measured caching it never does.",
+        "Layer revision (H3): {{v:verdict.H3}}. Consistency (H6): {{v:verdict.H6}}."
+      ],
+      "exploratory": false,
+      "figure": null,
+      "number": 10,
+      "title": "Finding 4: routing by classification does not pay at this layer size"
+    },
+    {
+      "bullets": [
+        "The exploratory analysis was defined after the test results were known: it suggests, it does not confirm.",
+        "Reasoning effort is not matched between GPT-6 Luna (minimum) and GPT-6 Sol (default).",
+        "Synthetic data and a simulated company; an automated reviewer without a human calibration sample.",
+        "One test run; GPT-4.1 mini shuts down on {{v:date.gpt41_shutdown}}."
+      ],
+      "exploratory": false,
+      "figure": null,
+      "number": 11,
+      "title": "Limitations"
+    },
+    {
+      "bullets": [
+        "Run the lower-cost model with the whole structured layer: F-6L has the lowest total cost per email under the cost model ({{v:F6L_v2.total_cost}}).",
+        "Automatic sending: none under the pre-registered rule; in the exploratory variant, {{v:auto.exploratory.technical.coverage}} of the technical emails would be sent, {{v:auto.exploratory.technical.acceptable}} of them acceptable (exploratory).",
+        "Next steps: an orchestrator over several knowledge sources, and information control based on the sender."
+      ],
+      "exploratory": false,
+      "figure": "report/figures/architecture_orchestrator.png",
+      "number": 12,
+      "title": "Business implications"
+    },
+    {
+      "bullets": [
+        "{{v:text.verdict_line}}",
+        "Main message, from the exploratory analysis: {{v:text.main_message}}",
+        "Refined hypothesis, for confirmation in a new pre-registered study: {{v:text.refined_hypothesis}}",
+        "{{s:refined.support}}"
+      ],
+      "exploratory": false,
+      "figure": null,
+      "number": 13,
+      "title": "Conclusion and refined hypothesis"
+    }
+  ]
+}

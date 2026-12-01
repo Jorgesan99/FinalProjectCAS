@@ -1,0 +1,471 @@
+{
+  "notes": {
+    "1": {
+      "attempt": 0,
+      "problems": [],
+      "text": "Many companies give an AI assistant their technical documentation and let it answer customer emails. My question was whether adding company structure could let a cheaper model replace a stronger one. By structure I mean classifying the email, a structured response layer, and an automated review of the replies. To test this I built a prototype. It uses {{v:n.test_emails}} natural test emails from a public support dataset, a simulated company, several GPT models under test, and an automated Claude reviewer. The stronger model is the benchmark, and the cheaper model has to match it. I will first give you the answer and say clearly what kind of evidence it rests on. Then I will go back through the data, the method, the pre-registered test and the findings."
+    },
+    "10": {
+      "attempt": 0,
+      "problems": [],
+      "text": "The fourth finding is that routing by classification does not pay at this layer size. Hypothesis H4 compared routing, A-6L, with the whole layer, F-6L. The pre-registered verdict is {{v:verdict.H4}}, with an estimate of {{v:estimate.H4}} on flawless replies. Opposite means the effect went against routing, and it depended on the judge. On cost, routing would become cheaper only above about {{v:cost.break_even_tokens}} layer tokens, at the common cached share. That is {{v:cost.break_even_ratio}} times the final layer. With the measured caching, the whole layer is cached at {{v:cost.cached_share_layer_F}} against {{v:cost.cached_share_layer_A}} for the routed sections, so it never gets there. For the layer revision, H3, the verdict is {{v:verdict.H3}}. For consistency, H6, it is {{v:verdict.H6}}."
+    },
+    "11": {
+      "attempt": 0,
+      "problems": [],
+      "text": "Here are the limitations. First, the exploratory analysis was defined after I knew the test results. It suggests and does not confirm, and it never changes a pre-registered verdict. Second, reasoning effort is not matched between GPT-6 Luna, at minimum, and GPT-6 Sol, at default. I fixed these settings before the test, but any comparison between the two carries this caveat. Third, the data are synthetic and the company is simulated, and the reviewer is automated. It has no human calibration sample, even though its agreement figures are good. Fourth, there is one test run only. Last, GPT-4.1 mini shuts down on {{v:date.gpt41_shutdown}}, which limits that configuration's practical relevance."
+    },
+    "12": {
+      "attempt": 0,
+      "problems": [],
+      "text": "What does this mean for a business? The suggestion, from exploratory evidence, is to run the lower-cost model with the whole structured layer. F-6L has the lowest total cost per email under my cost model, at {{v:F6L_v2.total_cost}}. This holds only under the assumptions of that model. On automatic sending, the answer under the pre-registered rule is none. In an exploratory variant, {{v:auto.exploratory.technical.coverage}} of the technical emails would be sent automatically, and {{v:auto.exploratory.technical.acceptable}} of them are acceptable. I stress that this is exploratory and based on synthetic data. Replies should still be reviewed by people. The next steps are an orchestrator over several knowledge sources, and information control based on the sender."
+    },
+    "13": {
+      "attempt": 0,
+      "problems": [],
+      "text": "To conclude, I separate what is confirmed from what is suggested. The pre-registered verdict is shown unchanged: {{v:text.verdict_line}} The main message comes from an exploratory analysis of the same test results, defined after the confirmatory analysis, so it is a suggestion. It reads: {{v:text.main_message}} That leads to a refined hypothesis, to be confirmed in a new pre-registered study: {{v:text.refined_hypothesis}} The support in this study, exploratory again, is this: {{s:refined.support}}. That is a reason to run the next study, not a conclusion. Thank you, and I am happy to take your questions."
+    },
+    "2": {
+      "attempt": 0,
+      "problems": [],
+      "text": "Let me give the answer, and be precise about its status. The main message comes from an exploratory analysis of the same test results. I defined that analysis after the confirmatory analysis, so it suggests and does not confirm. The pre-registered verdict is shown unchanged on the slide: it is not supported. Now the message itself: {{v:text.main_message}} On usable replies, F-6L reaches {{v:F6L_v2.acceptable}} and D-6S reaches {{v:D6S.acceptable}}; {{s:within.F6L_v2_vs_D6S.acceptable|short}}. On total cost per email, F-6L is at {{v:F6L_v2.total_cost}} and D-6S at {{v:D6S.total_cost}}; {{s:within.F6L_v2_vs_D6S.total_cost|short}}. Across generations, {{s:generation.D6L_vs_A41m_v2.acceptable|short}}."
+    },
+    "3": {
+      "attempt": 0,
+      "problems": [],
+      "text": "The data come from the public Customer Support Tickets dataset, licensed for non-commercial use. After filtering and deduplication I had {{v:n.clean_emails}} clean English emails, grouped under {{v:n.tags}} tags. I also marked three situations: urgent, other department, and aggressive tone. The aggressive tone exists only in rewritten stress emails. The simulated company is {{v:company.name}}. Its technical document has {{v:td.tokens}} tokens and is frozen, identical for every configuration. On top of it sits a structured response layer, final version {{v:layer.final.version}}, with {{v:layer.final.items}} items and {{v:layer.final.tokens}} tokens. It holds question-and-answer entries, guidelines and forms, and it adds no new facts. I used a development set of {{v:n.dev_emails}} emails for every rule and every revision. The test set was locked and opened once."
+    },
+    "4": {
+      "attempt": 0,
+      "problems": [],
+      "text": "Here are the models and the configurations. There are three lower-cost models: GPT-4.1 mini, GPT-5.4 mini and GPT-6 Luna. The stronger and more expensive one is GPT-6 Sol. I fixed the reasoning effort for each configuration before the test: minimum for the small models, with GPT-4.1 mini at temperature zero, and default for GPT-6 Sol. There are three ways to build the prompt. In D, the model gets only the technical document. In F, it gets the document and the whole structured layer. In A, the email is first classified by topic and situation, and the model then gets the document and only the routed layer sections. Finally, D0-6L has no company knowledge at all. It is the proposal's original direct configuration, kept as a reference."
+    },
+    "5": {
+      "attempt": 0,
+      "problems": [],
+      "text": "Every reply was judged by an automated reviewer, {{v:reviewer.model}}. It is a program with a frozen rubric. It judges facts only against the technical document, and it never sees the layer, the tags or the configuration. Its status in the reliability study is {{v:reviewer.status}}. Self-consistency, measured by weighted kappa, is {{v:reviewer.kappa_dev}} on development data and {{v:reviewer.kappa_test}} on the test set. Agreement with a second reviewer, Claude Opus 5.5, is {{v:reviewer.cross_kappa_test}}. I used several endpoints. Acceptable means a usable reply. Defect-free means a flawless reply with no error at all. There is also a quality index. Finally, a judge-independent score comes from deterministic checks, so I do not rely on the reviewer alone."
+    },
+    "6": {
+      "attempt": 0,
+      "problems": [],
+      "text": "This slide is the confirmatory part. Hypothesis H1 said that a small model with the architecture is non-inferior to D-6S, with a margin of {{v:margin}}, at a lower cost per acceptable reply. The primary endpoint was chosen by a rule on development data, and it is {{v:primary.endpoint}}. The result is stated plainly: {{v:text.verdict_line}} The estimates on the primary endpoint were {{v:estimate.H1-4.1m}} for A-4.1m, {{v:estimate.H1-5.4m}} for A-5.4m and {{v:estimate.H1-6L}} for A-6L. Non-inferiority was not shown, so H1 fails. The gap lies in flawless replies. D-6S reaches {{v:D6S.defect_free}}, while A-6L reaches {{v:A6L_v2.defect_free}}, A-4.1m {{v:A41m_v2.defect_free}} and A-5.4m {{v:A54m_v2.defect_free}}. This verdict stands as registered."
+    },
+    "7": {
+      "attempt": 0,
+      "problems": [],
+      "text": "Now the exploratory findings, defined after the test results were known. The first is that model generation matters more than structure added to the prompt. Of the {{v:x.pairs}} pairs of an older-generation configuration and a GPT-6 Luna configuration, {{v:x.dominated}} are dominated. That means the older one is better on no endpoint and has a higher total cost. This is exploratory. To make it concrete, on usable replies: {{s:generation.D6L_vs_A41m_v2.acceptable|short}}. And for the other older small model: {{s:generation.D6L_vs_A54m_v2.acceptable|short}}. So the architecture did not rescue the older generations."
+    },
+    "8": {
+      "attempt": 0,
+      "problems": [],
+      "text": "The second finding is also exploratory. I look within the GPT-6 generation only, so the comparison is fair on generation. Here is what the analysis says about the lower-cost model with the whole layer against the stronger model. On usable replies: {{s:within.F6L_v2_vs_D6S.acceptable|short}}. On flawless replies: {{s:within.F6L_v2_vs_D6S.defect_free|short}}. I will not read more into that second line than it says. I can also express it as gap closure. On flawless replies, F-6L closes {{v:x.gap.F6L_v2.defect_free}} of the gap between D-6L and D-6S. Again, this is exploratory, and a new pre-registered study must test it."
+    },
+    "9": {
+      "attempt": 0,
+      "problems": [],
+      "text": "The third finding is about tokens and cost, and it is exploratory too. Every reply reads about {{v:tokens.D6L.input}} input tokens, which is essentially the technical document, mostly cached. For output, D-6L writes {{v:tokens.D6L.output}} tokens and D-6S writes {{v:tokens.D6S.output}}. For D-6S, {{v:tokens.D6S.reasoning}} of them are reasoning tokens on average, and at most {{v:tokens.D6S.reasoning_max}}. The API cost per reply is {{v:tokens.D6L.api_usd}} for D-6L, {{v:tokens.F6L_v2.api_usd}} for F-6L and {{v:tokens.D6S.api_usd}} for D-6S. These amounts are tiny. Review and correction time dominate the total. F-6L is at {{v:F6L_v2.total_cost}} per email and D-6S at {{v:D6S.total_cost}}; {{s:within.F6L_v2_vs_D6S.total_cost|short}}."
+    }
+  },
+  "qbank": {
+    "attempt": 1,
+    "bank": [],
+    "per": {},
+    "questions": [
+      {
+        "answer": "A company that gives its documentation to an AI assistant wants to know whether it must pay for the strongest model. If a lower-cost model with well-structured company guidance gives usable replies, the saving is large at high email volume. The study tests this on a simulated company, Quillmere Digital Solutions, with a pre-registered design, so the answer does not depend on what the author hoped to find.",
+        "dashboard_view": "Overview",
+        "question": "Why does this question matter for a company that wants to answer customer emails with AI?",
+        "slides": [
+          1,
+          2
+        ],
+        "theme": "motivation"
+      },
+      {
+        "answer": "The layer is a set of question-and-answer entries, guidelines and forms. The final version has {{v:layer.final.items}} items and {{v:layer.final.tokens}} tokens. It adds no facts beyond the technical document, which has {{v:td.tokens}} tokens. Its purpose is to tell the model how to handle a situation, such as an urgent case or a request for another department. The idea comes from company structure, and the study tests whether it helps a cheaper model.",
+        "dashboard_view": "Layer evolution",
+        "question": "What exactly is the structured response layer, and why add it to the technical document?",
+        "slides": [
+          3,
+          4
+        ],
+        "theme": "motivation"
+      },
+      {
+        "answer": "Price per reply differs between models, and the cheaper model is attractive only if quality holds. The pre-registered hypothesis H1 asked for non-inferiority on the primary endpoint, defect-free replies, with a margin of {{v:margin}}, at a lower cost per acceptable reply. The study makes the trade-off measurable with a total cost that includes review and correction time, not only the API price.",
+        "dashboard_view": "Cost vs quality",
+        "question": "Why compare a lower-cost model against a stronger one instead of just using the strongest?",
+        "slides": [
+          1,
+          2,
+          12
+        ],
+        "theme": "motivation"
+      },
+      {
+        "answer": "I used the public Customer Support Tickets dataset, which contains synthetic English helpdesk emails under a CC BY-NC license. After filtering and deduplication, {{v:n.clean_emails}} clean emails remained. Tags were grouped into a taxonomy of {{v:n.tags}} tags, and situations were added: urgent, other department and aggressive tone. The data are synthetic, so they only approximate real customer mail.",
+        "dashboard_view": "By query type, situation and tag",
+        "question": "Which data did you use, and how did you prepare it?",
+        "slides": [
+          3
+        ],
+        "theme": "data"
+      },
+      {
+        "answer": "There were {{v:n.dev_emails}} development emails, used to design the layer and to fix the primary endpoint, the test size and the hypotheses before the test set was opened. The test set has {{v:n.test_emails}} natural emails. In addition, {{v:n.stress_emails}} stress emails were rewritten with an aggressive tone, the only place where that situation appears. The test set was run on {{v:n.configurations}} configuration-layer runs.",
+        "dashboard_view": "Overview",
+        "question": "How large were the development and test sets, and what are the stress emails?",
+        "slides": [
+          3,
+          5
+        ],
+        "theme": "data"
+      },
+      {
+        "answer": "{{v:company.name}} is an invented company created so that the technical document and the response layer have a known content against which replies can be judged. Real company knowledge would not be shareable and could not be checked cleanly. The cost is realism: the company, its document and its emails are all synthetic, so results may not transfer directly to a real helpdesk.",
+        "dashboard_view": "Covered vs not covered",
+        "question": "Why simulate a company, and who is Quillmere Digital Solutions?",
+        "slides": [
+          3,
+          11
+        ],
+        "theme": "data"
+      },
+      {
+        "answer": "Manual review of every reply of every configuration was not feasible within the project. The reviewer is {{v:reviewer.model}}, a program with a frozen rubric that judges facts only against the technical document. It never sees the layer, the tags or the configuration. Deterministic checks give a judge-independent score as a second view. This differs from the proposal, and the reliability study status is {{v:reviewer.status}}, but it remains a limitation.",
+        "dashboard_view": "Consistency",
+        "question": "Why did you use an automated reviewer instead of manual human review?",
+        "slides": [
+          5,
+          11
+        ],
+        "theme": "design"
+      },
+      {
+        "answer": "A baseline without any company knowledge would almost surely lose, and it would not isolate the effect of the support architecture. So the main baselines receive the whole technical document. The proposal's original comparison survives as a reference, D0-6L, with no company knowledge. Its acceptable share is {{v:D06L.acceptable}}, which shows how much the document alone adds.",
+        "dashboard_view": "Overview",
+        "question": "Why did you give the technical document to the main baseline?",
+        "slides": [
+          4
+        ],
+        "theme": "design"
+      },
+      {
+        "answer": "No. Reasoning effort was fixed per configuration before the test: minimum for the small models and default for GPT-6 Sol. So the comparison is between each model as it would be deployed, not at identical effort. In the exploratory token analysis, GPT-6 Sol used a mean of {{v:tokens.D6S.reasoning}} reasoning tokens per reply, with a maximum of {{v:tokens.D6S.reasoning_max}}, while GPT-6 Luna used {{v:tokens.D6L.reasoning}}. A matched-effort comparison is a limitation and a task for future work.",
+        "dashboard_view": "Within-generation comparison (exploratory)",
+        "question": "Did you compare GPT-6 Luna and GPT-6 Sol at the same reasoning effort?",
+        "slides": [
+          4,
+          11
+        ],
+        "theme": "design"
+      },
+      {
+        "answer": "D0-6L is the reference without company knowledge. D-m gives model m the technical document only. A-m adds classification of topics and situations and a routed structured layer. F-6L gives GPT-6 Luna the whole layer with no classification, which isolates routing. D-6S is GPT-6 Sol, the stronger and more expensive model, with the document only. The small models are GPT-4.1 mini, GPT-5.4 mini and GPT-6 Luna.",
+        "dashboard_view": "Overview",
+        "question": "Which configurations did you test and what does each one isolate?",
+        "slides": [
+          4
+        ],
+        "theme": "design"
+      },
+      {
+        "answer": "On the test set the reviewer's self-consistency, as weighted kappa, was {{v:reviewer.kappa_test}}, and on development data {{v:reviewer.kappa_dev}}. Agreement with a secondary reviewer, Claude Opus 5.5, was {{v:reviewer.cross_kappa_test}}. The reliability study status is {{v:reviewer.status}}. These are good but not perfect, and a model judge can still carry biases that a human panel would not.",
+        "dashboard_view": "Consistency",
+        "question": "How reliable is your automated reviewer?",
+        "slides": [
+          5
+        ],
+        "theme": "validity"
+      },
+      {
+        "answer": "Judge self-preference and verbosity bias are documented risks. The reviewer is from a different family than the GPT models under test, which is the standard precaution. In addition, the judge-independent score from deterministic checks does not depend on any language model, and the report discloses where the two views disagree. This reduces the risk but does not remove it.",
+        "dashboard_view": "Consistency",
+        "question": "Could the judge favour one model family, and how did you address that?",
+        "slides": [
+          5,
+          11
+        ],
+        "theme": "validity"
+      },
+      {
+        "answer": "The layer was revised on development data only, and the primary endpoint, test size and hypotheses were fixed before the test set was opened. The test set then served as a clean check. The pre-registered revision test H3 gave an estimate of {{v:estimate.H3}} on the primary endpoint, with the verdict {{v:verdict.H3}}. So the revision did not show a confirmed gain on unseen emails.",
+        "dashboard_view": "Layer evolution",
+        "question": "Is there a risk of overfitting to the development data?",
+        "slides": [
+          5,
+          6
+        ],
+        "theme": "validity"
+      },
+      {
+        "answer": "They would if left uncorrected. The exploratory family has {{v:x.family_size}} tests and I applied Holm correction within that family. This controls errors inside the family, but the family was defined after the test results were known, so the choice of comparisons is itself data-driven. That is why every exploratory result is labelled exploratory, is not confirmatory, and never changes a pre-registered verdict. It needs a new pre-registered study.",
+        "dashboard_view": "Within-generation comparison (exploratory)",
+        "question": "Do many exploratory comparisons not inflate false positives?",
+        "slides": [
+          7,
+          11,
+          13
+        ],
+        "theme": "validity"
+      },
+      {
+        "answer": "Yes, on both sides. On acceptable replies the stronger configurations are close to the top, for example {{v:F6L_v2.acceptable}} for F-6L, which leaves little room to separate them. On the primary endpoint, defect-free replies, the rates are low, for example {{v:A6L_v2.defect_free}} for A-6L (v2), because the reviewer finds some small error in almost every reply. Neither end separates configurations as well as I would like, so I show several endpoints and the judge-independent score.",
+        "dashboard_view": "Overview",
+        "question": "Is there a ceiling or floor effect in your endpoints?",
+        "slides": [
+          5,
+          6,
+          11
+        ],
+        "theme": "validity"
+      },
+      {
+        "answer": "{{v:text.verdict_line}} For H1 the non-inferiority margin was {{v:margin}}, and the estimate for A-6L was {{v:estimate.H1-6L}}, far below the margin. The primary endpoint is strict: a reply must have no error at all. Even though A-6L (v2) reached {{v:A6L_v2.acceptable}} acceptable replies, its defect-free share was {{v:A6L_v2.defect_free}}, against {{v:D6S.defect_free}} for D-6S. The same verdict holds for the other small models.",
+        "dashboard_view": "Verdicts",
+        "question": "Why is the pre-registered hypothesis not supported?",
+        "slides": [
+          6
+        ],
+        "theme": "preregistration"
+      },
+      {
+        "answer": "No. The pre-registered hypothesis was H1, and it is not supported. The within-generation claim came from the exploratory analysis, which was defined after the test results were known. It is exploratory and not confirmatory. The refined hypothesis is: {{v:text.refined_hypothesis}} It is meant for a new pre-registered study, and it never changes the verdicts of the first one.",
+        "dashboard_view": "Verdicts",
+        "question": "Was the within-generation claim your hypothesis from the start?",
+        "slides": [
+          6,
+          7,
+          13
+        ],
+        "theme": "preregistration"
+      },
+      {
+        "answer": "The primary endpoint, defect-free replies, the test size, the hypotheses H1 to H7 and their statistical tests were fixed on development data and pre-registered. The rule for choosing the endpoint was that D-6L on development data exceeded a threshold of acceptable replies, and it reached {{v:endpoint.d6l_dev_acceptable}}, so the stricter endpoint was chosen. Reasoning effort per configuration was also fixed beforehand.",
+        "dashboard_view": "Verdicts",
+        "question": "What was fixed before the test set was opened?",
+        "slides": [
+          5,
+          6
+        ],
+        "theme": "preregistration"
+      },
+      {
+        "answer": "Confirmatory results are the pre-registered tests, summarised in the overall verdict, {{v:verdict.overall}}. The exploratory analysis compares model generations, the GPT-6 configurations, and tokens and cost. It has its own Holm family and is labelled exploratory on slides and in the dashboard. It can suggest a new hypothesis, but it can never overturn a pre-registered verdict.",
+        "dashboard_view": "Within-generation comparison (exploratory)",
+        "question": "How do you keep confirmatory and exploratory results apart?",
+        "slides": [
+          6,
+          7,
+          13
+        ],
+        "theme": "preregistration"
+      },
+      {
+        "answer": "On defect-free replies of the natural test emails, the values were {{v:D6S.defect_free}} for D-6S, {{v:D6L.defect_free}} for D-6L, {{v:A6L_v2.defect_free}} for A-6L (v2) and {{v:F6L_v2.defect_free}} for F-6L. The pre-registered H1 test is not supported for the small models with the architecture, and the overall verdict is {{v:verdict.overall}}. Usable replies tell a more favourable story, but that is a secondary endpoint.",
+        "dashboard_view": "Verdicts",
+        "question": "What were the main results on the primary endpoint?",
+        "slides": [
+          6
+        ],
+        "theme": "results"
+      },
+      {
+        "answer": "Not as a general claim. These are exploratory comparisons. On usable replies: {{s:within.D6L_vs_D6S.acceptable}} On defect-free replies: {{s:within.D6L_vs_D6S.defect_free}} On quality: {{s:within.D6L_vs_D6S.qi}} With the whole layer: {{s:within.F6L_v2_vs_D6S.acceptable}} None of this is confirmatory, and none changes the pre-registered verdict.",
+        "dashboard_view": "Within-generation comparison (exploratory)",
+        "question": "Is GPT-6 Luna better than GPT-6 Sol?",
+        "slides": [
+          8
+        ],
+        "theme": "results"
+      },
+      {
+        "answer": "The pre-registered test H4 compared routing, A-6L, with the whole layer, F-6L. The estimate on the primary endpoint was {{v:estimate.H4}}, and the verdict is {{v:verdict.H4}}, so the direction was opposite to the expectation, and it depends on the judge. A plausible reason is that routing can withhold relevant guidance when classification errs, while the whole layer, with {{v:layer.final.tokens}} tokens, always gives the model all of it. This explanation is a hypothesis, not a result.",
+        "dashboard_view": "Classification",
+        "question": "Why is the whole layer better than classification with a routed layer?",
+        "slides": [
+          10
+        ],
+        "theme": "results"
+      },
+      {
+        "answer": "In this study, yes, as an exploratory finding. For usable replies: {{s:generation.D6L_vs_A41m_v2.acceptable}} And: {{s:generation.D6L_vs_A54m_v2.acceptable}} A newer generation without structure beat older generations with the architecture. It was not a pre-registered test, so it points to a direction and does not prove a rule.",
+        "dashboard_view": "Model gap",
+        "question": "Does model generation matter more than the architecture?",
+        "slides": [
+          7
+        ],
+        "theme": "results"
+      },
+      {
+        "answer": "This is exploratory. On defect-free replies: {{s:gap.F6L_v2.defect_free}} On quality: {{s:gap.F6L_v2.qi}} For the routed layer: {{s:gap.A6L_v2.defect_free}} And: {{s:gap.A6L_v2.qi}} The wide intervals mean the estimates are imprecise, and on some endpoints there is no gap to close at all.",
+        "dashboard_view": "Model gap",
+        "question": "How much of the gap between GPT-6 Luna and GPT-6 Sol does the support close?",
+        "slides": [
+          8
+        ],
+        "theme": "results"
+      },
+      {
+        "answer": "H2 compared the architecture with document only, with estimates of {{v:estimate.H2-4.1m}}, {{v:estimate.H2-5.4m}} and {{v:estimate.H2-6L}} for the three small models, and a verdict of {{v:verdict.H2-6L}} for GPT-6 Luna. H3, the layer revision, gave {{v:estimate.H3}}, and H5, reduced dependence on model power, gave {{v:estimate.H5}}, with the verdict {{v:verdict.H5}}. H6, consistency, gave {{v:estimate.H6}} with the verdict {{v:verdict.H6}}. None were supported on the primary endpoint.",
+        "dashboard_view": "Verdicts",
+        "question": "What did the other pre-registered hypotheses show, H2, H3, H5 and H6?",
+        "slides": [
+          6
+        ],
+        "theme": "results"
+      },
+      {
+        "answer": "These token figures are exploratory. A D-6L reply uses a mean of {{v:tokens.D6L.input}} input tokens and {{v:tokens.D6L.output}} output tokens, and an F-6L reply {{v:tokens.F6L_v2.input}} input tokens and {{v:tokens.F6L_v2.output}} output tokens. D-6S adds a mean of {{v:tokens.D6S.reasoning}} reasoning tokens. Cost is decided less by tokens than by human time: total cost adds review and correction time to the API price, so API cost is a tiny share. For the whole layer versus the stronger model: {{s:within.F6L_v2_vs_D6S.total_cost}}",
+        "dashboard_view": "Cost vs quality",
+        "question": "How many tokens does each reply use, and what decides the cost?",
+        "slides": [
+          9
+        ],
+        "theme": "tokens_cost"
+      },
+      {
+        "answer": "Only when the layer is large enough. At the common cached share, the break-even size is {{v:cost.break_even_tokens}} tokens delivered, about {{v:cost.break_even_ratio}} times the final layer. Our final layer has {{v:layer.final.tokens}} tokens, so routing does not pay at this size. The measured cached share was {{v:cost.cached_share_layer_F}} for the whole layer in F-6L prompts and {{v:cost.cached_share_layer_A}} for the routed layer sections in A-6L prompts.",
+        "dashboard_view": "Volume",
+        "question": "When does routing become cheaper than giving the whole layer?",
+        "slides": [
+          10
+        ],
+        "theme": "tokens_cost"
+      },
+      {
+        "answer": "The cost model adds three parts: the API cost of the reply, a fixed review time for every reply, and a correction time for every non-acceptable reply, all priced at an hourly rate for staff time. Because human time dominates, quality drives cost. For GPT-6 Luna with the whole layer the total was {{v:F6L_v2.total_cost}} per email, and the exploratory API price was {{v:tokens.F6L_v2.api_usd}} per reply. The cost figures depend on the assumed review and correction times.",
+        "dashboard_view": "Cost vs quality",
+        "question": "How is total cost per email computed?",
+        "slides": [
+          9
+        ],
+        "theme": "tokens_cost"
+      },
+      {
+        "answer": "The whole project spent {{v:spend.anthropic}} on the Anthropic API, mostly for the reviewer, and {{v:spend.openai}} on the OpenAI API for the models under test. Processing modes and caching discounts were used to keep the bill low. The point is that evaluating replies costs more than generating them, which is also a warning for any company that wants to monitor quality at scale.",
+        "dashboard_view": "Volume",
+        "question": "How much did the project itself spend on API calls?",
+        "slides": [
+          9,
+          12
+        ],
+        "theme": "tokens_cost"
+      },
+      {
+        "answer": "The emails and the company are synthetic. The reviewer is automated rather than human, and it judges facts only against the technical document. Reasoning effort was not matched between GPT-6 Luna and GPT-6 Sol. The primary endpoint is strict and shows low rates. The exploratory analysis was defined after the results were known. I do not claim that the findings transfer to a real helpdesk.",
+        "dashboard_view": "Overview",
+        "question": "What are the main limitations of the study?",
+        "slides": [
+          11
+        ],
+        "theme": "limitations"
+      },
+      {
+        "answer": "Wrong handling and imprecise content remain in every configuration. Wrong handling ranged from {{v:errors.wrong_handling.min}} to {{v:errors.wrong_handling.max}} of errors and imprecise content from {{v:errors.imprecise.min}} to {{v:errors.imprecise.max}}, with the minimum taken over runs with company knowledge. They are attributed mostly to generation: the model had the right guidance in the prompt but still made the error. So more structure in the prompt does not remove them.",
+        "dashboard_view": "Errors",
+        "question": "Which errors persist in every configuration?",
+        "slides": [
+          11
+        ],
+        "theme": "limitations"
+      },
+      {
+        "answer": "They are a very strict measure, so the pre-registered verdict rests on a demanding bar. Almost every configuration shows low rates, and the judge may flag minor imprecision. A defect-free reply is flawless, whereas an acceptable reply is usable. For a company, both matter. I therefore report acceptable replies, the quality index and the judge-independent score alongside the primary endpoint.",
+        "dashboard_view": "Overview",
+        "question": "Can defect-free replies be trusted to say something about real quality?",
+        "slides": [
+          5,
+          6,
+          11
+        ],
+        "theme": "limitations"
+      },
+      {
+        "answer": "This is a suggestion from exploratory evidence, not a confirmed result. {{s:refined.support}} A company could therefore consider GPT-6 Luna with the whole layer, but with human review of replies, because defect-free replies stay rare. This should be confirmed in a new pre-registered study on real company mail before any investment.",
+        "dashboard_view": "Cost vs quality",
+        "question": "Which configuration should a company run?",
+        "slides": [
+          8,
+          12
+        ],
+        "theme": "business"
+      },
+      {
+        "answer": "Only in part, and this is exploratory. Under an exploratory rule on acceptable replies for A-6L, the share of technical test emails sent automatically was {{v:auto.exploratory.technical.coverage}}, and the acceptable rate of those emails was {{v:auto.exploratory.technical.acceptable}}. The rule was defined after seeing results. The remaining emails would go to a person, and a real deployment would need its own validation.",
+        "dashboard_view": "Automatic sending",
+        "question": "Could replies be sent automatically without human review?",
+        "slides": [
+          12
+        ],
+        "theme": "business"
+      },
+      {
+        "answer": "Models are retired on a schedule. GPT-4.1 mini will be shut down on {{v:date.gpt41_shutdown}}, which shows that a company must be able to re-evaluate and switch models. Our finding that a newer generation matters is exploratory, but it fits this practice: a company should keep the evaluation set and the pipeline reusable rather than tie its design to one model.",
+        "dashboard_view": "Within-generation comparison (exploratory)",
+        "question": "What does model lifecycle mean for a company using these models?",
+        "slides": [
+          12
+        ],
+        "theme": "business"
+      },
+      {
+        "answer": "At this layer size, no evidence supports it for GPT-6 Luna. The pre-registered H4 estimate on the primary endpoint was {{v:estimate.H4}}, with the verdict {{v:verdict.H4}}. Classification may still help with other tasks, such as routing an email to the right department or controlling which information a model sees. A larger layer could change the picture, since the break-even size is {{v:cost.break_even_tokens}} tokens.",
+        "dashboard_view": "Classification",
+        "question": "Is the classification step worth keeping in production?",
+        "slides": [
+          10,
+          12
+        ],
+        "theme": "business"
+      },
+      {
+        "answer": "It would test the refined hypothesis: {{v:text.refined_hypothesis}} It would fix the endpoint and the margin before any data are seen, match reasoning effort between models, use human reviewers on a sample, and ideally use real company emails. The exploratory finding is only the motivation, not evidence for the hypothesis.",
+        "dashboard_view": "Within-generation comparison (exploratory)",
+        "question": "What would the new pre-registered study look like?",
+        "slides": [
+          13
+        ],
+        "theme": "future"
+      },
+      {
+        "answer": "First, add manual review on a sample to calibrate the automated reviewer. Second, run GPT-6 Luna and GPT-6 Sol at matched reasoning effort. Third, test larger layers, where routing may pay off beyond the break-even size of {{v:cost.break_even_tokens}} tokens. Fourth, address the persistent errors of wrong handling and imprecise content, which stay in every configuration.",
+        "dashboard_view": "Errors",
+        "question": "What would you improve first if you had more time?",
+        "slides": [
+          11,
+          13
+        ],
+        "theme": "future"
+      }
+    ],
+    "score": 0
+  },
+  "report": {
+    "abstract": {
+      "attempt": 0,
+      "problems": [],
+      "text": "Companies increasingly give language models their own documentation so that the models can draft replies to customer-support emails. This study asks whether a lower-cost model supported by a structured architecture (classification of topics and situations, plus a routed layer of question-and-answer entries, guidelines and forms) can answer the emails of a simulated company, {{v:company.name}}, as well as a stronger model that receives only the company's technical document. The systems under test were GPT models. Every reply to the {{v:n.test_emails}} natural test emails and the {{v:n.stress_emails}} aggressive-tone stress emails was judged by an automated reviewer ({{v:reviewer.model}}) with a frozen rubric and by deterministic checks. The primary endpoint ({{v:primary.endpoint}}), the test size, the hypotheses and their tests were fixed on development data and pre-registered before the test set was opened. {{v:text.verdict_line}} The confirmatory estimate of H1 for GPT-6 Luna was {{v:estimate.H1-6L}}, against a non-inferiority margin of {{v:margin}}. The overall pre-registered verdict is {{v:verdict.overall}}. A separate analysis, defined after the test results were known and therefore exploratory, led to the following main message, which is exploratory and was not the hypothesis tested before the test set was opened: {{v:text.main_message}} {{s:refined.support}} All results concern one synthetic dataset and one simulated company and are not generalised beyond them."
+    },
+    "conclusion": {
+      "attempt": 0,
+      "problems": [],
+      "text": "The pre-registered question was whether a lower-cost model with the support architecture is non-inferior to the stronger model on flawless replies at a lower cost per acceptable reply. The answer is negative. {{v:text.verdict_line}} The overall verdict is {{v:verdict.overall}}, and no later analysis changes it. The persistent errors, wrong handling and imprecise content, come mostly from generation and remained on every configuration, so extra structure in the prompt did not remove them.\n\nThe exploratory analysis, defined after the test results were known, gives a different and more specific message. It is exploratory and not a confirmed result: {{v:text.main_message}} {{s:refined.support}} Routing by classification did not pay at the size of the final layer, so giving the whole layer was the better choice in this study. These findings concern one synthetic dataset and a simulated company, with an automated reviewer, and they should not be taken beyond them.\n\nThe exploratory analysis leads to a refined hypothesis for a new pre-registered study: {{v:text.refined_hypothesis}} A new study should fix the endpoint, the margin and the test size before it opens its test data. It should also keep a human review of a sample of replies, and it should report the exploratory contrasts of this study only as the motivation for the new hypothesis."
+    },
+    "discussion": {
+      "attempt": 1,
+      "problems": [],
+      "text": "The pre-registered hypothesis is not supported, and the support is robust rather than marginal. The verdict line reads: {{v:text.verdict_line}} The primary endpoint was defect-free replies. It was chosen because D-6L already reached {{v:endpoint.d6l_dev_acceptable}} acceptable replies on development data, so usability alone could not separate the configurations. The non-inferiority margin was {{v:margin}}, following the usual design of such comparisons [@piaggio2012consort]. The estimates are far outside it: {{v:estimate.H1-4.1m}} for A-4.1m, {{v:estimate.H1-5.4m}} for A-5.4m and {{v:estimate.H1-6L}} for A-6L against D-6S. D-6S gave {{v:D6S.defect_free}} defect-free replies, A-6L (v2) gave {{v:A6L_v2.defect_free}}, and the older small models with the architecture stayed close to zero. The comparison with the document-only baseline fares no better. H2 estimates are {{v:estimate.H2-4.1m}}, {{v:estimate.H2-5.4m}} and {{v:estimate.H2-6L}}, and all three are not supported. The layer revision (H3, {{v:estimate.H3}}), the reduced dependence on model power (H5, {{v:estimate.H5}}) and consistency (H6, {{v:estimate.H6}}) are also not supported. For H4 the verdict is {{v:verdict.H4}}: routing did worse than the whole layer ({{v:estimate.H4}}), the opposite of what was predicted.\n\nThe reason is visible in the error analysis. Two errors persist on every configuration: wrong handling of the case and imprecise content. Over the test runs with company knowledge, wrong handling ranges from {{v:errors.wrong_handling.min}} to {{v:errors.wrong_handling.max}} of the errors, and imprecise content from {{v:errors.imprecise.min}} to {{v:errors.imprecise.max}}. Both were attributed mostly to generation: the prompt contained the right guidance and the model still made the error. The structured layer adds no facts, only organisation of facts the model already had in the technical document, so it cannot repair a failure to apply guidance precisely. Models follow in-prompt instructions imperfectly, and their use of supplied documents is uneven [@brown2020fewshot; @chen2024ragbench]. A defect-free reply also needs the reviewer to find nothing at all, which is a demanding criterion for any long free-text answer. The reviewer was reliable enough for the study (weighted kappa {{v:reviewer.kappa_test}} on the test set, status {{v:reviewer.status}}). Still, a model judge has known biases [@zheng2023judge], and a frozen rubric that checks facts only against the technical document may be strict about details of wording and completeness. The judge-independent checks and the reviewer therefore measure different things, and the rest of this section treats them separately.\n\nThe finding that model generation dominates comes from the exploratory analysis. That analysis was defined after the test results were known, used Holm correction within its own family of {{v:x.family_size}} tests [@holm1979], and does not alter any pre-registered verdict. {{s:generation.D6L_vs_A41m_v2.acceptable}} {{s:generation.D6L_vs_A54m_v2.acceptable}} {{s:generation.D6L_vs_A41m_v2.qi}} Of {{v:x.pairs}} pairs of GPT-6 Luna against an older-generation configuration, {{v:x.dominated}} older configurations are dominated by a GPT-6 Luna configuration. The picture is not uniform. {{s:generation.D6L_vs_A41m_v2.jis}} The deterministic score, which measures mostly form and rule compliance, therefore points the other way from the reviewer. The older small models were run without reasoning tokens and at fixed settings, so generation is confounded with everything else that changed between model releases, and I make no claim about its mechanism. The practical corollary is that a model has a lifetime: GPT-4.1 mini is scheduled to shut down on {{v:date.gpt41_shutdown}} [@openai2026deprecations]. Tuning a support architecture to one model is a perishable investment.\n\nWithin the GPT-6 generation, the whole layer closes a large part of the gap, but only on some endpoints. For acceptable replies, {{s:gap.F6L_v2.acceptable|short}}. {{s:within.F6L_v2_vs_D6S.acceptable}} On flawless replies the whole layer closes a large share of the gap, though not all of it. {{s:gap.F6L_v2.defect_free}} {{s:within.F6L_v2_vs_D6S.defect_free}} {{s:gap.F6L_v2.qi}} Against its own document-only baseline, {{s:within.F6L_v2_vs_D6L.acceptable|short}}, and {{s:within.F6L_v2_vs_D6L.defect_free|short}}. These contrasts were not pre-registered and the confidence intervals are wide, so they are hypotheses for a new study. The architecture with classification and routing does much less. {{s:gap.A6L_v2.defect_free}} {{s:within.A6L_v2_vs_D6S.defect_free}} {{s:within.A6L_v2_vs_D6S.acceptable}} Even without routing, the document alone already moves GPT-6 Luna far from the reference without company knowledge, which gave {{v:D06L.acceptable}} acceptable replies. Most of the gain therefore comes from giving the model the company's facts, and the layer adds a smaller increment on top.\n\nRouting by classification does not pay at this layer size, and the cost data explain why. The final layer has {{v:layer.final.items}} items and {{v:layer.final.tokens}} tokens, about half the size of the technical document ({{v:td.tokens}} tokens). Routing removes tokens, but the whole layer is almost entirely served from the prompt cache ({{v:cost.cached_share_layer_F}} cached for F-6L) against {{v:cost.cached_share_layer_A}} for the routed sections of A-6L [@openai2026batch]. A stable prefix is cheap, and a variable routed selection is not. F-6L sends more input tokens per reply ({{v:tokens.F6L_v2.input}} against {{v:tokens.A6L_v2.input}} for A-6L (v2)) yet costs less in API terms ({{v:tokens.F6L_v2.api_usd}} against {{v:tokens.A6L_v2.api_usd}}). Routing becomes cheaper only above a layer of {{v:cost.break_even_tokens}} tokens, which is {{v:cost.break_even_ratio}} times the final layer. Classification also adds a step that can discard the guidance a reply needs. Retrieval-style selection is designed for collections far larger than a prompt can hold [@lewis2020rag; @gao2023ragsurvey]. Below that scale, including everything is simpler and, here, better.\n\nFor a company the implications are cautious. The exploratory main message is: {{v:text.main_message}} It was formulated after the test results were known, so it is not the hypothesis tested before the test set was opened. What the study does show, exploratorily, is that cost is driven by people and not by the model. The API cost is a tiny share of the total because every reply is reviewed and every non-acceptable one corrected. {{s:within.F6L_v2_vs_D6S.total_cost}} The total cost ratio of F-6L to D-6S is {{v:x.ratio_total}} (95% interval {{v:x.ratio_total_ci}}), and the API cost ratio is {{v:x.ratio_api}}. The saving comes mainly from fewer replies to correct, not from cheaper tokens. Even with the whole layer, F-6L produced only {{v:F6L_v2.defect_free}} defect-free replies, so human review stays necessary. An exploratory rule sending technical emails automatically would cover {{v:auto.exploratory.technical.coverage}} of them at {{v:auto.exploratory.technical.acceptable}} acceptable, a figure chosen on the test set and to be confirmed before any use. The refined hypothesis for a new pre-registered study is: {{v:text.refined_hypothesis}} All of this refers to one synthetic dataset [@bueck2026tickets], {{v:n.test_emails}} natural test emails and the simulated company {{v:company.name}}, and I do not extend it to real helpdesks, other languages or other models."
+    },
+    "introduction": {
+      "attempt": 0,
+      "problems": [],
+      "text": "A language model that has never seen a company's products, policies and procedures cannot answer that company's customer emails reliably. The usual remedy is to place the company's documentation in the prompt, which turns a general assistant into one that is grounded in company knowledge [@lewis2020rag; @ouyang2022instructgpt]. In this study the simulated company {{v:company.name}} has a technical document of {{v:td.tokens}} tokens. Every configuration with company knowledge receives that document whole. The question that motivates the work is an economic one. A stronger model is more expensive per reply, so a company may ask whether adding structure around a cheaper model can make it an acceptable substitute. The structure studied here has two parts. The first is a classification of each email by topic and situation, which determines what is shown to the model. The second is a structured response layer of question-and-answer entries, guidelines and forms, with {{v:layer.final.items}} items and {{v:layer.final.tokens}} tokens in its final version ({{v:layer.final.version}}). The layer adds no facts that are absent from the technical document.\n\nThe emails come from a public collection of English synthetic helpdesk tickets [@bueck2026tickets], which after filtering and deduplication left {{v:n.clean_emails}} clean emails. The models under test are GPT models with a fixed reasoning effort per configuration [@openai2026models]. A model from another family acts as the reviewer, so that the judge does not belong to the family it judges.\n\nThe study has three objectives. The first is to test, with a pre-registered non-inferiority design, whether a small model with the architecture matches the stronger model GPT-6 Sol on flawless replies at a lower cost per acceptable reply. The second is to measure what the revision of the layer, the routing by classification and the model generation each contribute. The third is to express the result as a total cost per email, in which API cost, review time and correction time of non-acceptable replies are all counted.\n\nThe design keeps confirmatory and exploratory work apart, as recommended for pre-registered research [@nosek2018prereg]. The primary endpoint, the hypotheses H1 to H7 and their tests were fixed on development data before the test set was opened, and the layer was revised on development data only. Verdicts on these hypotheses are reported as computed and are never changed afterwards. A second analysis was defined only after the test results were known. It compares model generations, the GPT-6 configurations, tokens and cost, and it uses its own multiplicity correction. Everything that comes from it is labelled exploratory throughout the report and serves to formulate a refined hypothesis for a new study, not to confirm one. Two methodological choices differ from the original proposal. An automated reviewer replaces manual human review, and the technical document is given to the main baseline, while a configuration without company knowledge is kept as a reference."
+    },
+    "related_work": {
+      "attempt": 0,
+      "problems": [],
+      "text": "Instruction-following language models are the basis of assistants that answer customer requests [@ouyang2022instructgpt], and they can follow instructions and examples placed in the prompt without further training [@brown2020fewshot]. Company knowledge is therefore normally supplied in the prompt. Retrieval-augmented generation formalises this idea by conditioning a generator on retrieved documents [@lewis2020rag], and a survey describes the variants of the approach for large language models [@gao2023ragsurvey]. Benchmarks of how models use retrieved material show that noise robustness and the ability to refuse are separate abilities that vary between models [@chen2024ragbench]. The present study sits next to this literature. It does not retrieve passages from a large corpus. It gives the whole technical document to every configuration with company knowledge and varies only a small structured layer, which is either routed by classification or given whole. The comparison of routing against the whole layer is therefore a question about how much guidance to show, not about how to search.\n\nEvaluating free-text replies at scale requires a judge. A strong language model can agree well with human raters but shows biases, including position, verbosity and self-enhancement [@zheng2023judge]. Rubric-based evaluation of generated text with a language model is an established approach [@liu2023geval]. Position bias can be reduced by calibration [@wang2023fair], and a judge from a different family than the judged models is a safeguard against self-preference [@panickssery2024selfpref]. This study follows those recommendations. The reviewer is a Claude model, the judged systems are GPT models, and the rubric is frozen. The reviewer sees neither the layer, the tags nor the configuration. Reviewer reliability is measured with weighted kappa [@cohen1968kappa]. Deterministic checks give a judge-independent score as a second line of evidence.\n\nThe statistical design follows methods for comparing paired outcomes. Paired binary outcomes are tested with McNemar's test [@mcnemar1947], paired scores with the signed-rank test [@wilcoxon1945], intervals with the bootstrap [@efron1979bootstrap] or the Wilson score interval [@wilson1927], and multiple tests are corrected with the Holm procedure [@holm1979]. Non-inferiority with a margin is designed and reported as described for non-inferiority trials [@piaggio2012consort], where failing to show non-inferiority is not evidence of inferiority and non-inferiority is not superiority. Finally, the separation of pre-registered confirmatory analyses from exploratory ones follows the logic of pre-registration [@nosek2018prereg]. Exploratory results can suggest hypotheses but cannot confirm them."
+    }
+  }
+}

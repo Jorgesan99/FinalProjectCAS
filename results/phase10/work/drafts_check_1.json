@@ -1,0 +1,25 @@
+{
+  "notes": [],
+  "qbank": [
+    {
+      "id": "bank",
+      "problems": [
+        "required question missing or invalid: Is GPT-6 Luna better than GPT-6 Sol?"
+      ]
+    },
+    {
+      "id": "question 'Is GPT-6 Luna better than GPT-6 Sol?'",
+      "problems": [
+        "an exploratory result is called confirmatory: \"On usable replies: {{s:within.D6L_vs_D6S.acceptable}} On defect-free replies: {{s:within.D\""
+      ]
+    }
+  ],
+  "report": [
+    {
+      "id": "discussion",
+      "problems": [
+        "length 1486 words, outside 600-1400"
+      ]
+    }
+  ]
+}

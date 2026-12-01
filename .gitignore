@@ -9,6 +9,9 @@ __pycache__/
 vcs/
 # Files moved aside for the author to empty
 _to_delete/
+# Clean copy of the end-to-end replay check, and the shareable package (Phase 10)
+_replay/
+CAS-final-project.zip
 # Wheelhouse (rebuilt with `python -m src.cli bootstrap --refresh-wheels`)
 vendor/wheels/
 # Raw data (re-created by `python -m src.data.download`)

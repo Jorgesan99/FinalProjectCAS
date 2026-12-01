@@ -1,0 +1,101 @@
+{
+  "attempt": "a1",
+  "calls_logged": 0,
+  "hashes": 300,
+  "keys_in_environment": [],
+  "minutes": 5.8,
+  "mismatches": [],
+  "phases": [
+    {
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 0,
+      "seconds": 16.2,
+      "tests": 20
+    },
+    {
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 1,
+      "seconds": 16.6,
+      "tests": 12
+    },
+    {
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 2,
+      "seconds": 5.8,
+      "tests": 14
+    },
+    {
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 3,
+      "seconds": 4.1,
+      "tests": 9
+    },
+    {
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 4,
+      "seconds": 90.1,
+      "tests": 9
+    },
+    {
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 5,
+      "seconds": 102.1,
+      "tests": 11
+    },
+    {
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 6,
+      "seconds": 31.5,
+      "tests": 12
+    },
+    {
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 7,
+      "seconds": 22.3,
+      "tests": 14
+    },
+    {
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 8,
+      "seconds": 8.7,
+      "tests": 12
+    },
+    {
+      "manifest_mismatch": [
+        "dashboard/app.py",
+        "dashboard/static_dashboard.html",
+        "src/dashboard/static.py"
+      ],
+      "ok": false,
+      "phase": 9,
+      "seconds": 13.0,
+      "tests": 6
+    },
+    {
+      "manifest_mismatch": null,
+      "ok": true,
+      "phase": "10a",
+      "seconds": 29.9,
+      "tests": null
+    },
+    {
+      "manifest_mismatch": null,
+      "ok": true,
+      "phase": "10b",
+      "seconds": 7.5,
+      "tests": null
+    }
+  ],
+  "provider_requests": 0,
+  "reproduced": 300,
+  "share": 1.0
+}

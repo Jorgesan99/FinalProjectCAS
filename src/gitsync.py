@@ -40,7 +40,7 @@ AUTHOR_EMAIL = "jorgedesan99@gmail.com"
 BRANCH = "refs/heads/main"
 REMOTE_BRANCH = "refs/remotes/origin/main"
 MAX_FILE_BYTES = 90 * 1024 * 1024
-SKIP_DIRS = (".git", "vcs", "_to_delete", "vendor/wheels", "data/raw")
+SKIP_DIRS = (".git", "vcs", "_to_delete", "_replay", "vendor/wheels", "data/raw")
 GITIGNORE_BASE = """# Secrets and environment
 .env
 .venv/
@@ -52,6 +52,9 @@ __pycache__/
 vcs/
 # Files moved aside for the author to empty
 _to_delete/
+# Clean copy of the end-to-end replay check, and the shareable package (Phase 10)
+_replay/
+CAS-final-project.zip
 # Wheelhouse (rebuilt with `python -m src.cli bootstrap --refresh-wheels`)
 vendor/wheels/
 # Raw data (re-created by `python -m src.data.download`)

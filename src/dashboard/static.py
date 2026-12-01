@@ -374,18 +374,51 @@ def figure_specs(views: dict) -> tuple[dict, dict]:
     return specs, ids
 
 
-def build_html(views: dict, plotly_js: str) -> str:
+def extra_view() -> dict | None:
+    """The Phase 10 view (within-generation comparison, exploratory) when its tables exist in results.sqlite."""
+    from src.dashboard import exploratory_view as XV
+
+    v = XV.view_data()
+    if v is None:
+        return None
+    specs = {f"fig-{fid}": json.loads(pio.to_json(fig, validate=False, pretty=False, engine="json"))
+             for fid, _t, fig in XV.figures(v)}
+    return {"id": XV.VID, "title": XV.TITLE, "purpose": XV.PURPOSE, "data": v, "specs": specs, "tables": XV.tables_html(v)}
+
+
+EXTRA_JS = r"""
+(function(){
+  const specs = JSON.parse(document.getElementById('figure-specs-extra').textContent);
+  for (const id in specs) {
+    const el = document.getElementById(id);
+    if (el && window.Plotly) { Plotly.newPlot(el, specs[id].data, specs[id].layout, {responsive: true, displaylogo: false}); }
+  }
+})();
+"""
+
+
+def build_html(views: dict, plotly_js: str, extra: dict | None = None) -> str:
     if "</script" in plotly_js.lower():
         raise ValueError("the Plotly bundle cannot be embedded inline")
     specs, ids = figure_specs(views)
     meta = views["meta"]
     nav = "".join(f'<a href="#view-{vid}">{esc(t)}</a>' for vid, t, _p in VIEWS)
+    if extra:
+        nav += f'<a href="#view-{extra["id"]}">{esc(extra["title"])}</a>'
     secs = []
     for vid, title, purpose in VIEWS:
         figs = "".join(f'<div class="plot" id="{fid}"></div>' for fid in ids[vid])
         secs.append(f'<section class="view" id="view-{vid}"><h2>{esc(title)}</h2><p class="purpose">{esc(purpose)}</p>'
                     f'{figs}{TABLES[vid](views[vid])}</section>')
     blobs = "".join(f'<script type="application/json" id="view-data-{vid}">{_blob(views[vid])}</script>' for vid, _t, _p in VIEWS)
+    tail = ""
+    if extra:
+        figs = "".join(f'<div class="plot" id="{fid}"></div>' for fid in extra["specs"])
+        secs.append(f'<section class="view" id="view-{extra["id"]}"><h2>{esc(extra["title"])}</h2>'
+                    f'<p class="purpose">{esc(extra["purpose"])}</p>{figs}{extra["tables"]}</section>')
+        blobs += f'<script type="application/json" id="view-data-{extra["id"]}">{_blob(extra["data"])}</script>'
+        tail = (f'<script type="application/json" id="figure-specs-extra">{_blob(extra["specs"])}</script>'
+                f'<script>{EXTRA_JS}</script>')
     head = (f'<p>{esc(meta["author"])}</p><p>Data: <code>{esc(meta["source"])}</code> · primary endpoint '
             f'<b>{esc(meta["primary"])}</b> · final layer {esc(meta["final_layer"])} · {meta["emails"][NAT]} natural test emails '
             f'and {meta["emails"][STRESS]} stress emails · {len(meta["runs"])} configuration–layer runs</p>')
@@ -394,4 +427,4 @@ def build_html(views: dict, plotly_js: str) -> str:
             f"<title>CAS project dashboard</title><style>{CSS}</style><script>{plotly_js}</script></head><body>"
             f"<header><h1>{esc(meta['title'])} — analysis dashboard</h1>{head}</header><nav>{nav}</nav><main>{''.join(secs)}</main>"
             f'<script type="application/json" id="view-data-meta">{_blob(meta)}</script>{blobs}'
-            f'<script type="application/json" id="figure-specs">{_blob(specs)}</script><script>{JS}</script></body></html>\n')
+            f'<script type="application/json" id="figure-specs">{_blob(specs)}</script><script>{JS}</script>{tail}</body></html>\n')

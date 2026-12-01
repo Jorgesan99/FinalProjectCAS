@@ -1,0 +1,114 @@
+{
+  "attempt": "a1",
+  "results": [
+    {
+      "exit": 0,
+      "failed": [],
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 0,
+      "seconds": 16.2,
+      "tests": 20
+    },
+    {
+      "exit": 0,
+      "failed": [],
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 1,
+      "seconds": 16.6,
+      "tests": 12
+    },
+    {
+      "exit": 0,
+      "failed": [],
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 2,
+      "seconds": 5.8,
+      "tests": 14
+    },
+    {
+      "exit": 0,
+      "failed": [],
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 3,
+      "seconds": 4.1,
+      "tests": 9
+    },
+    {
+      "exit": 0,
+      "failed": [],
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 4,
+      "seconds": 90.1,
+      "tests": 9
+    },
+    {
+      "exit": 0,
+      "failed": [],
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 5,
+      "seconds": 102.1,
+      "tests": 11
+    },
+    {
+      "exit": 0,
+      "failed": [],
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 6,
+      "seconds": 31.5,
+      "tests": 12
+    },
+    {
+      "exit": 0,
+      "failed": [],
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 7,
+      "seconds": 22.3,
+      "tests": 14
+    },
+    {
+      "exit": 0,
+      "failed": [],
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 8,
+      "seconds": 8.7,
+      "tests": 12
+    },
+    {
+      "exit": 1,
+      "failed": [],
+      "manifest_mismatch": [
+        "dashboard/app.py",
+        "dashboard/static_dashboard.html",
+        "src/dashboard/static.py"
+      ],
+      "ok": false,
+      "phase": 9,
+      "seconds": 13.0,
+      "tests": 6
+    },
+    {
+      "exit": 0,
+      "ok": true,
+      "phase": "10a",
+      "seconds": 29.9,
+      "tail": ".....                                                                    [100%]\n5 passed, 9 deselected in 29.06s\n"
+    },
+    {
+      "exit": 0,
+      "ok": true,
+      "phase": "10b",
+      "seconds": 7.5,
+      "tail": "...                                                                      [100%]\n3 passed, 11 deselected in 6.71s\n"
+    }
+  ],
+  "seconds": 347.79999999999995
+}

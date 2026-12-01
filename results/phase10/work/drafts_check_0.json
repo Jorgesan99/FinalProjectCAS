@@ -1,0 +1,31 @@
+{
+  "notes": [],
+  "qbank": [
+    {
+      "id": "bank",
+      "problems": [
+        "required question missing or invalid: How many tokens does each reply use, and what decides the cost?"
+      ]
+    },
+    {
+      "id": "question 'How many tokens does each reply use, and what decides the cost?'",
+      "problems": [
+        "numbers written without a value placeholder: 95"
+      ]
+    },
+    {
+      "id": "question 'Which configuration should a company run?'",
+      "problems": [
+        "unknown placeholder {{v:refined.support}}"
+      ]
+    }
+  ],
+  "report": [
+    {
+      "id": "discussion",
+      "problems": [
+        "numbers written without a value placeholder: 95"
+      ]
+    }
+  ]
+}

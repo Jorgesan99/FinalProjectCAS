@@ -44,18 +44,23 @@ CAS Final Project/
 │                                         # applicability_*.parquet, final.json, CHANGELOG.md
 ├── prompts/                              # versioned templates (classifier, generator_*, reviewer, reviser, applicability, …)
 ├── configs/                              # models, prices, experiments, situations, cost_model, analysis_plan
-├── src/                                  # code: one package per phase + llm.py, runner.py, io_safe.py, guards.py, cli.py,
+├── src/                                  # code: one package per phase (analysis/ holds the exploratory analysis) + llm.py,
+│                                         # runner.py, io_safe.py, guards.py, cli.py,
 │                                         # env.py (virtual environment), gitsync.py (version control)
 ├── tests/                                # pytest suites per phase
 ├── results/                              # outputs per phase, results.sqlite, state/, logs/, cache/, gates/, manifests/
 ├── dashboard/                            # static HTML + Streamlit app
-├── report/                               # figures, tables, sections, final report
+├── report/                               # figures, analysis tables, final report, references.bib
+│   ├── sections/                         # framing sections drafted by the utility model (placeholders only)
+│   ├── templates/                        # report-only templates (hypotheses, methodology)
 │   └── memoria/                          # templates/, sections.yaml, reference.docx, built/
 ├── presentation/                         # slide content, deck, speaker notes, question bank, demo script
 ├── docs/                                 # this plan, decisions.md, project-log.md (copy of the daily log)
 ├── vendor/wheels/                        # wheelhouse of the pinned packages (offline installs)
 ├── vcs/                                  # repo.bundle: the git repository (its database lives in the VM)
 ├── _to_delete/                           # files moved aside for the author to empty (runs never delete)
+├── _replay/                              # clean copies of the package for the end-to-end replay check
+├── CAS-final-project.zip                 # the shareable package (Phase 10)
 ├── .env.example / .env                   # keys and GitHub settings (.env written by the author only)
 ├── .gitignore
 ├── requirements.in / requirements.txt    # top-level packages / full pinned set
@@ -82,7 +87,7 @@ CAS Final Project/
 
 - `models.yaml`: model ID per role, fallback list, resolved snapshot, reasoning effort per configuration, Flex support, the account limits read in Phase 0 and the available tools.
 - `prices.yaml`: USD per 1M tokens (input, cached input, output) and the batch/flex discount for every resolved model. It is a documented input, filled from the official pricing pages with URL and date, plus the caching behaviour per processing mode measured in Phase 0.
-- `experiments.yaml`: seeds, budget caps, execution limits, concurrency, iteration limits, gate targets and floors, ladder levels, the settings of the revision loop (clusters, change limits, stopping rule) and of the analysis (the USD–CHF exchange rate with its date and source, automatic-sending grid, persistent-error rule, fixed-cost categories, findings drafting) and of the dashboard (overview intervals, calibration bins, case-explorer selection, the app's smoke-test timeout). The test block and the expansion items are written by the Phase 5 decision.
+- `experiments.yaml`: seeds, budget caps, execution limits, concurrency, iteration limits, gate targets and floors, ladder levels, the settings of the revision loop (clusters, change limits, stopping rule) and of the analysis (the USD–CHF exchange rate with its date and source, automatic-sending grid, persistent-error rule, fixed-cost categories, findings drafting), of the dashboard (overview intervals, calibration bins, case-explorer selection, the app's smoke-test timeout) and of Phase 10 (`exploratory`: seed, resamples, Holm α, margins, the compared configurations, the main message and the refined hypothesis; `report`: drafting prompt, attempts and the framing sections with their word ranges; `presentation`: notes and question-bank prompts, question-bank size, talk and demo length; `package`: the zip's exclusions and the replay-check directory). The test block and the expansion items are written by the Phase 5 decision.
 - `situations.yaml`: situation definitions, anchors, short codes, the `urgent` rule and the queues handled by other departments.
 - `cost_model.yaml`: review and correction minutes and hourly rate, each with a range (Phase 8).
 - `analysis_plan.yaml`: the pre-registration, written at the end of Phase 6.

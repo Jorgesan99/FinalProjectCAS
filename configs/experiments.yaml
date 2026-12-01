@@ -250,3 +250,47 @@ dashboard:                            # Phase 9: analysis dashboard (reads only 
     per_stratum: 3                    # then natural emails per query type x situation stratum
     max_cases: 50
   app_smoke_timeout_seconds: 60       # per run of the Streamlit app in the smoke test
+exploratory:                          # Phase 10: exploratory analysis of the test results (not in the analysis plan)
+  seed_offset: 10                     # bootstrap seed = global seed + offset (per contrast: + a hash of its id)
+  resamples: 10000                    # paired bootstrap by ticket
+  alpha: 0.05                         # Holm correction within the exploratory family
+  margins: {acceptable: -0.05, defect_free: -0.05, qi: -0.15, jis: -0.05}   # non-inferiority margins (no margin for cost)
+  p_floor: 0.001                      # p-values below this are written as "p < 0.001"
+  luna_configs: [D-6L/none, A-6L/v1, A-6L/final, F-6L/final]
+  older_configs: [D-4.1m/none, A-4.1m/v1, A-4.1m/final, D-5.4m/none, A-5.4m/v1, A-5.4m/final]
+  family_contrasts: [[D-6L/none, A-4.1m/final], [D-6L/none, A-5.4m/final]]
+  within_gpt6: [[D-6L/none, D-6S/none], [F-6L/final, D-6L/none], [F-6L/final, D-6S/none], [A-6L/final, D-6S/none]]
+  gap_closure: [F-6L/final, A-6L/final]
+  cost_configs: [F-6L/final, A-6L/final, D-6L/none, D-6S/none]
+  main_message: >-
+    Model generation matters more than any structure added to the prompt; within the same generation, a lower-cost
+    model with complete structured company guidance gives at least as many usable replies as the stronger model, at a
+    lower total cost.
+  refined_hypothesis: >-
+    Within the same model generation, a lower-cost model with complete structured company guidance gives at least as
+    many usable replies as the stronger model, at a lower total cost.
+report:                               # Phase 10: final report
+  draft_prompt: report_draft_v1
+  draft_output_cap: 7000
+  attempts: 3                         # the draft + at most 2 regenerations of the failing parts
+  framing_sections:                   # id: [title, minimum words, maximum words]
+    abstract: [Abstract, 150, 320]
+    introduction: [Introduction and motivation, 350, 800]
+    related_work: [Related work, 300, 800]
+    discussion: [Discussion, 600, 1400]
+    conclusion: [Conclusion, 200, 550]
+  reference_timeout_seconds: 8
+presentation:                         # Phase 10: deck, speaker notes, question bank, demo script
+  notes_prompt: speaker_notes_v1
+  notes_output_cap: 6000
+  questions_prompt: question_bank_v1
+  questions_output_cap: 12000
+  questions: [30, 40]                 # size of the question bank
+  talk_minutes: 15
+  demo_minutes: [3, 5]
+package:                              # Phase 10: reproducibility package
+  zip_name: CAS-final-project.zip
+  exclude: [.env, .git/, _to_delete/, _replay/, vendor/wheels/, data/raw/, CAS-final-project.zip]
+  keep: [data/raw/customer-support-tickets/SOURCE.md]
+  stored_suffixes: [.bundle, .png, .zip, .pdf, .docx, .pptx, .joblib]
+  replay_dir: _replay                 # clean copy for the end-to-end replay check (excluded from git and the zip)

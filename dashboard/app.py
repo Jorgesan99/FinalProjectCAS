@@ -21,6 +21,7 @@ import streamlit as st  # noqa: E402
 
 from src.dashboard import data as D  # noqa: E402
 from src.dashboard import plots as PL  # noqa: E402
+from src.dashboard import exploratory_view as XV  # noqa: E402
 
 st.set_page_config(page_title="CAS project dashboard", layout="wide")
 
@@ -34,6 +35,12 @@ def connection():
 def load() -> dict:
     c = connection()
     return {"views": D.build_views(c), "frame": D.email_frame(c), "signal": D.signal_frame(c)}
+
+
+@st.cache_data(show_spinner=False)
+def load_exploratory():
+    """The Phase 10 view (within-generation comparison, exploratory), read only from the p10_* tables."""
+    return XV.view_data()
 
 
 @st.cache_data(show_spinner=False)
@@ -60,7 +67,17 @@ META = V["meta"]
 PE = META["primary"]
 
 labels = [t for _i, t, _p in D.VIEWS]
+XDATA = load_exploratory()
+if XDATA is not None:
+    labels.append(XV.TITLE)
 view = st.sidebar.radio("View", labels, key="view")
+if view == XV.TITLE:
+    st.title(view)
+    st.caption(XV.PURPOSE)
+    for _fid, _title, fig in XV.figures(XDATA):
+        st.plotly_chart(fig, use_container_width=True)
+    st.markdown(XV.tables_html(XDATA), unsafe_allow_html=True)
+    st.stop()
 vid = D.VIEW_IDS[labels.index(view)]
 
 st.sidebar.markdown("### Filters")

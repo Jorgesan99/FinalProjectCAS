@@ -1,0 +1,260 @@
+{
+  "gates": [
+    {
+      "passed": 18,
+      "phase": 0,
+      "status": "pass",
+      "tests": 18
+    },
+    {
+      "passed": 12,
+      "phase": 1,
+      "status": "pass",
+      "tests": 12
+    },
+    {
+      "passed": 14,
+      "phase": 2,
+      "status": "pass",
+      "tests": 14
+    },
+    {
+      "passed": 9,
+      "phase": 3,
+      "status": "degraded",
+      "tests": 9
+    },
+    {
+      "passed": 9,
+      "phase": 4,
+      "status": "degraded",
+      "tests": 9
+    },
+    {
+      "passed": 11,
+      "phase": 5,
+      "status": "pass",
+      "tests": 11
+    },
+    {
+      "passed": 12,
+      "phase": 6,
+      "status": "pass",
+      "tests": 12
+    },
+    {
+      "passed": 14,
+      "phase": 7,
+      "status": "pass",
+      "tests": 14
+    },
+    {
+      "passed": 12,
+      "phase": 8,
+      "status": "pass",
+      "tests": 12
+    },
+    {
+      "passed": 6,
+      "phase": 9,
+      "status": "pass",
+      "tests": 6
+    }
+  ],
+  "prompts": [
+    "applicability_refine_v1.md",
+    "applicability_v1.md",
+    "caching_probe_v1.md",
+    "check_verify_v1.md",
+    "classifier_refine_v1.md",
+    "classifier_v1.md",
+    "classifier_v2.md",
+    "classifier_v3.md",
+    "company_profile_v1.md",
+    "findings_v1.md",
+    "generator_arch_v1.md",
+    "generator_base_v1.md",
+    "generator_doc_v1.md",
+    "generator_full_v1.md",
+    "generator_nodoc_v1.md",
+    "layer_consistency_v1.md",
+    "layer_repair_v1.md",
+    "layer_trace_v1.md",
+    "layer_v1.md",
+    "perturb_v1.md",
+    "ping_v1.md",
+    "question_bank_v1.md",
+    "report_draft_v1.md",
+    "reviewer_correct_v1.md",
+    "reviewer_v1.md",
+    "reviewer_v2.md",
+    "reviser_v1.md",
+    "situation_labels_v1.md",
+    "speaker_notes_v1.md",
+    "stress_check_v1.md",
+    "stress_check_v2.md",
+    "stress_rewrite_v1.md",
+    "stress_rewrite_v2.md",
+    "stress_rewrite_v3.md",
+    "taxonomy_group_v1.md",
+    "taxonomy_longtail_v1.md",
+    "taxonomy_qtypes_v1.md",
+    "td_coverage_v1.md",
+    "td_facts_v1.md",
+    "td_outline_v1.md",
+    "td_section_v1.md",
+    "td_style_check_v1.md",
+    "topic_profile_v1.md"
+  ],
+  "rendered_by_phase": 10,
+  "spend": {
+    "anthropic": 102.61860998999983,
+    "openai": 14.715964320000001
+  },
+  "usage": [
+    {
+      "calls": 20527,
+      "cost_usd": 0.5538601999999988,
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "role": "bulk_label",
+      "tokens_in": 16798619,
+      "tokens_out": 1386785
+    },
+    {
+      "calls": 620,
+      "cost_usd": 0.4134036899999999,
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "role": "reviewer",
+      "tokens_in": 17527905,
+      "tokens_out": 1221856
+    },
+    {
+      "calls": 7468,
+      "cost_usd": 71.12023279999985,
+      "model": "claude-sonnet-5-5",
+      "provider": "anthropic",
+      "role": "reviewer",
+      "tokens_in": 210497063,
+      "tokens_out": 11405402
+    },
+    {
+      "calls": 550,
+      "cost_usd": 9.484494600000001,
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "role": "reviewer_secondary",
+      "tokens_in": 15481493,
+      "tokens_out": 734233
+    },
+    {
+      "calls": 1,
+      "cost_usd": 0.001496,
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "role": "utility",
+      "tokens_in": 284,
+      "tokens_out": 18
+    },
+    {
+      "calls": 3574,
+      "cost_usd": 21.04512269999997,
+      "model": "claude-sonnet-5-5",
+      "provider": "anthropic",
+      "role": "utility",
+      "tokens_in": 19648639,
+      "tokens_out": 1920621
+    },
+    {
+      "calls": 1414,
+      "cost_usd": 1.0121419999999994,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "provider": "openai",
+      "role": "classification",
+      "tokens_in": 4489118,
+      "tokens_out": 142898
+    },
+    {
+      "calls": 1414,
+      "cost_usd": 1.41011581,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "provider": "openai",
+      "role": "classification",
+      "tokens_in": 4959515,
+      "tokens_out": 157733
+    },
+    {
+      "calls": 1414,
+      "cost_usd": 0.07452544000000015,
+      "model": "gpt-6-luna",
+      "provider": "openai",
+      "role": "classification",
+      "tokens_in": 4959515,
+      "tokens_out": 171244
+    },
+    {
+      "calls": 1098,
+      "cost_usd": 1.7393126999999997,
+      "model": "gpt-6-sol",
+      "provider": "openai",
+      "role": "classification",
+      "tokens_in": 3397592,
+      "tokens_out": 253538
+    },
+    {
+      "calls": 1,
+      "cost_usd": 5e-05,
+      "model": "gpt-4.1-mini",
+      "provider": "openai",
+      "role": "gen_small_gpt4",
+      "tokens_in": 85,
+      "tokens_out": 10
+    },
+    {
+      "calls": 1391,
+      "cost_usd": 4.853401199999999,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "provider": "openai",
+      "role": "gen_small_gpt4",
+      "tokens_in": 22680117,
+      "tokens_out": 374934
+    },
+    {
+      "calls": 1,
+      "cost_usd": 0.00013425,
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "role": "gen_small_gpt5",
+      "tokens_in": 83,
+      "tokens_out": 16
+    },
+    {
+      "calls": 990,
+      "cost_usd": 1.8225331400000004,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "provider": "openai",
+      "role": "gen_small_gpt5",
+      "tokens_in": 16203603,
+      "tokens_out": 307329
+    },
+    {
+      "calls": 4142,
+      "cost_usd": 0.8490090799999996,
+      "model": "gpt-6-luna",
+      "provider": "openai",
+      "role": "gen_small_gpt6",
+      "tokens_in": 68054108,
+      "tokens_out": 1385492
+    },
+    {
+      "calls": 681,
+      "cost_usd": 2.9547407000000017,
+      "model": "gpt-6-sol",
+      "provider": "openai",
+      "role": "gen_strong",
+      "tokens_in": 10238682,
+      "tokens_out": 287371
+    }
+  ]
+}

@@ -59,6 +59,12 @@
       "phase": 9,
       "status": "pass",
       "tests": 6
+    },
+    {
+      "passed": 9,
+      "phase": 10,
+      "status": "pass",
+      "tests": 10
     }
   ],
   "prompts": [
@@ -83,11 +89,14 @@
     "layer_v1.md",
     "perturb_v1.md",
     "ping_v1.md",
+    "question_bank_v1.md",
+    "report_draft_v1.md",
     "reviewer_correct_v1.md",
     "reviewer_v1.md",
     "reviewer_v2.md",
     "reviser_v1.md",
     "situation_labels_v1.md",
+    "speaker_notes_v1.md",
     "stress_check_v1.md",
     "stress_check_v2.md",
     "stress_rewrite_v1.md",
@@ -103,9 +112,9 @@
     "td_style_check_v1.md",
     "topic_profile_v1.md"
   ],
-  "rendered_by_phase": 9,
+  "rendered_by_phase": 10,
   "spend": {
-    "anthropic": 101.79966608999983,
+    "anthropic": 102.61860998999983,
     "openai": 14.715964320000001
   },
   "usage": [
@@ -155,13 +164,13 @@
       "tokens_out": 18
     },
     {
-      "calls": 3563,
-      "cost_usd": 20.226178799999968,
+      "calls": 3574,
+      "cost_usd": 21.04512269999997,
       "model": "claude-sonnet-5-5",
       "provider": "anthropic",
       "role": "utility",
-      "tokens_in": 19392118,
-      "tokens_out": 1807951
+      "tokens_in": 19648639,
+      "tokens_out": 1920621
     },
     {
       "calls": 1414,

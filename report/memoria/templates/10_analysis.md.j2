@@ -224,3 +224,7 @@ The architecture tested in the project, for reference:
 {% for d in summary.decisions %}
 - Decision {{ d.id }} ({{ d.step }}): {{ d.reason }}
 {% endfor %}
+{% if (rendered_by_phase | default(0)) >= 10 and explo %}
+
+{% include "10x_exploratory.md.j2" %}
+{% endif %}

@@ -1,0 +1,69 @@
+{
+  "notes": {
+    "ok": true,
+    "parsed": {
+      "notes": [
+        {
+          "slide": 1,
+          "text": "Many companies give an AI assistant their technical documentation and let it answer customer emails. My question was whether adding company structure could let a cheaper model replace a stronger one. By structure I mean classifying the email, a structured response layer, and an automated review of the replies. To test this I built a prototype. It uses {{v:n.test_emails}} natural test emails from a public support dataset, a simulated company, several GPT models under test, and an automated Claude reviewer. The stronger model is the benchmark, and the cheaper model has to match it. I will first give you the answer and say clearly what kind of evidence it rests on. Then I will go back through the data, the method, the pre-registered test and the findings."
+        },
+        {
+          "slide": 2,
+          "text": "Let me give the answer, and be precise about its status. The main message comes from an exploratory analysis of the same test results. I defined that analysis after the confirmatory analysis, so it suggests and does not confirm. The pre-registered verdict is shown unchanged on the slide: it is not supported. Now the message itself: {{v:text.main_message}} On usable replies, F-6L reaches {{v:F6L_v2.acceptable}} and D-6S reaches {{v:D6S.acceptable}}; {{s:within.F6L_v2_vs_D6S.acceptable|short}}. On total cost per email, F-6L is at {{v:F6L_v2.total_cost}} and D-6S at {{v:D6S.total_cost}}; {{s:within.F6L_v2_vs_D6S.total_cost|short}}. Across generations, {{s:generation.D6L_vs_A41m_v2.acceptable|short}}."
+        },
+        {
+          "slide": 3,
+          "text": "The data come from the public Customer Support Tickets dataset, licensed for non-commercial use. After filtering and deduplication I had {{v:n.clean_emails}} clean English emails, grouped under {{v:n.tags}} tags. I also marked three situations: urgent, other department, and aggressive tone. The aggressive tone exists only in rewritten stress emails. The simulated company is {{v:company.name}}. Its technical document has {{v:td.tokens}} tokens and is frozen, identical for every configuration. On top of it sits a structured response layer, final version {{v:layer.final.version}}, with {{v:layer.final.items}} items and {{v:layer.final.tokens}} tokens. It holds question-and-answer entries, guidelines and forms, and it adds no new facts. I used a development set of {{v:n.dev_emails}} emails for every rule and every revision. The test set was locked and opened once."
+        },
+        {
+          "slide": 4,
+          "text": "Here are the models and the configurations. There are three lower-cost models: GPT-4.1 mini, GPT-5.4 mini and GPT-6 Luna. The stronger and more expensive one is GPT-6 Sol. I fixed the reasoning effort for each configuration before the test: minimum for the small models, with GPT-4.1 mini at temperature zero, and default for GPT-6 Sol. There are three ways to build the prompt. In D, the model gets only the technical document. In F, it gets the document and the whole structured layer. In A, the email is first classified by topic and situation, and the model then gets the document and only the routed layer sections. Finally, D0-6L has no company knowledge at all. It is the proposal's original direct configuration, kept as a reference."
+        },
+        {
+          "slide": 5,
+          "text": "Every reply was judged by an automated reviewer, {{v:reviewer.model}}. It is a program with a frozen rubric. It judges facts only against the technical document, and it never sees the layer, the tags or the configuration. Its status in the reliability study is {{v:reviewer.status}}. Self-consistency, measured by weighted kappa, is {{v:reviewer.kappa_dev}} on development data and {{v:reviewer.kappa_test}} on the test set. Agreement with a second reviewer, Claude Opus 5.5, is {{v:reviewer.cross_kappa_test}}. I used several endpoints. Acceptable means a usable reply. Defect-free means a flawless reply with no error at all. There is also a quality index. Finally, a judge-independent score comes from deterministic checks, so I do not rely on the reviewer alone."
+        },
+        {
+          "slide": 6,
+          "text": "This slide is the confirmatory part. Hypothesis H1 said that a small model with the architecture is non-inferior to D-6S, with a margin of {{v:margin}}, at a lower cost per acceptable reply. The primary endpoint was chosen by a rule on development data, and it is {{v:primary.endpoint}}. The result is stated plainly: {{v:text.verdict_line}} The estimates on the primary endpoint were {{v:estimate.H1-4.1m}} for A-4.1m, {{v:estimate.H1-5.4m}} for A-5.4m and {{v:estimate.H1-6L}} for A-6L. Non-inferiority was not shown, so H1 fails. The gap lies in flawless replies. D-6S reaches {{v:D6S.defect_free}}, while A-6L reaches {{v:A6L_v2.defect_free}}, A-4.1m {{v:A41m_v2.defect_free}} and A-5.4m {{v:A54m_v2.defect_free}}. This verdict stands as registered."
+        },
+        {
+          "slide": 7,
+          "text": "Now the exploratory findings, defined after the test results were known. The first is that model generation matters more than structure added to the prompt. Of the {{v:x.pairs}} pairs of an older-generation configuration and a GPT-6 Luna configuration, {{v:x.dominated}} are dominated. That means the older one is better on no endpoint and has a higher total cost. This is exploratory. To make it concrete, on usable replies: {{s:generation.D6L_vs_A41m_v2.acceptable|short}}. And for the other older small model: {{s:generation.D6L_vs_A54m_v2.acceptable|short}}. So the architecture did not rescue the older generations."
+        },
+        {
+          "slide": 8,
+          "text": "The second finding is also exploratory. I look within the GPT-6 generation only, so the comparison is fair on generation. Here is what the analysis says about the lower-cost model with the whole layer against the stronger model. On usable replies: {{s:within.F6L_v2_vs_D6S.acceptable|short}}. On flawless replies: {{s:within.F6L_v2_vs_D6S.defect_free|short}}. I will not read more into that second line than it says. I can also express it as gap closure. On flawless replies, F-6L closes {{v:x.gap.F6L_v2.defect_free}} of the gap between D-6L and D-6S. Again, this is exploratory, and a new pre-registered study must test it."
+        },
+        {
+          "slide": 9,
+          "text": "The third finding is about tokens and cost, and it is exploratory too. Every reply reads about {{v:tokens.D6L.input}} input tokens, which is essentially the technical document, mostly cached. For output, D-6L writes {{v:tokens.D6L.output}} tokens and D-6S writes {{v:tokens.D6S.output}}. For D-6S, {{v:tokens.D6S.reasoning}} of them are reasoning tokens on average, and at most {{v:tokens.D6S.reasoning_max}}. The API cost per reply is {{v:tokens.D6L.api_usd}} for D-6L, {{v:tokens.F6L_v2.api_usd}} for F-6L and {{v:tokens.D6S.api_usd}} for D-6S. These amounts are tiny. Review and correction time dominate the total. F-6L is at {{v:F6L_v2.total_cost}} per email and D-6S at {{v:D6S.total_cost}}; {{s:within.F6L_v2_vs_D6S.total_cost|short}}."
+        },
+        {
+          "slide": 10,
+          "text": "The fourth finding is that routing by classification does not pay at this layer size. Hypothesis H4 compared routing, A-6L, with the whole layer, F-6L. The pre-registered verdict is {{v:verdict.H4}}, with an estimate of {{v:estimate.H4}} on flawless replies. Opposite means the effect went against routing, and it depended on the judge. On cost, routing would become cheaper only above about {{v:cost.break_even_tokens}} layer tokens, at the common cached share. That is {{v:cost.break_even_ratio}} times the final layer. With the measured caching, the whole layer is cached at {{v:cost.cached_share_layer_F}} against {{v:cost.cached_share_layer_A}} for the routed sections, so it never gets there. For the layer revision, H3, the verdict is {{v:verdict.H3}}. For consistency, H6, it is {{v:verdict.H6}}."
+        },
+        {
+          "slide": 11,
+          "text": "Here are the limitations. First, the exploratory analysis was defined after I knew the test results. It suggests and does not confirm, and it never changes a pre-registered verdict. Second, reasoning effort is not matched between GPT-6 Luna, at minimum, and GPT-6 Sol, at default. I fixed these settings before the test, but any comparison between the two carries this caveat. Third, the data are synthetic and the company is simulated, and the reviewer is automated. It has no human calibration sample, even though its agreement figures are good. Fourth, there is one test run only. Last, GPT-4.1 mini shuts down on {{v:date.gpt41_shutdown}}, which limits that configuration's practical relevance."
+        },
+        {
+          "slide": 12,
+          "text": "What does this mean for a business? The suggestion, from exploratory evidence, is to run the lower-cost model with the whole structured layer. F-6L has the lowest total cost per email under my cost model, at {{v:F6L_v2.total_cost}}. This holds only under the assumptions of that model. On automatic sending, the answer under the pre-registered rule is none. In an exploratory variant, {{v:auto.exploratory.technical.coverage}} of the technical emails would be sent automatically, and {{v:auto.exploratory.technical.acceptable}} of them are acceptable. I stress that this is exploratory and based on synthetic data. Replies should still be reviewed by people. The next steps are an orchestrator over several knowledge sources, and information control based on the sender."
+        },
+        {
+          "slide": 13,
+          "text": "To conclude, I separate what is confirmed from what is suggested. The pre-registered verdict is shown unchanged: {{v:text.verdict_line}} The main message comes from an exploratory analysis of the same test results, defined after the confirmatory analysis, so it is a suggestion. It reads: {{v:text.main_message}} That leads to a refined hypothesis, to be confirmed in a new pre-registered study: {{v:text.refined_hypothesis}} The support in this study, exploratory again, is this: {{s:refined.support}}. That is a reason to run the next study, not a conclusion. Thank you, and I am happy to take your questions."
+        }
+      ]
+    }
+  },
+  "qbank": {
+    "error": "cached invalid output",
+    "ok": false
+  },
+  "report": {
+    "error": "cached invalid output",
+    "ok": false
+  }
+}

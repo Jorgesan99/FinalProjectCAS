@@ -1,0 +1,187 @@
+{
+  "links": [
+    {
+      "error": null,
+      "key": "anthropic2026models",
+      "resolved": true,
+      "status": 200,
+      "url": "https://docs.anthropic.com/en/docs/about-claude/models"
+    },
+    {
+      "error": null,
+      "key": "brown2020fewshot",
+      "resolved": true,
+      "status": 200,
+      "url": "https://arxiv.org/abs/2005.14165"
+    },
+    {
+      "error": null,
+      "key": "bueck2026tickets",
+      "resolved": true,
+      "status": 200,
+      "url": "https://doi.org/10.57967/hf/6184"
+    },
+    {
+      "error": null,
+      "key": "chen2024ragbench",
+      "resolved": true,
+      "status": 200,
+      "url": "https://arxiv.org/abs/2309.01431"
+    },
+    {
+      "error": "HTTP 403 (host reached; automated requests refused)",
+      "key": "cohen1968kappa",
+      "resolved": true,
+      "status": 403,
+      "url": "https://doi.org/10.1037/h0026256"
+    },
+    {
+      "error": null,
+      "key": "efron1979bootstrap",
+      "resolved": true,
+      "status": 200,
+      "url": "https://doi.org/10.1214/aos/1176344552"
+    },
+    {
+      "error": null,
+      "key": "gao2023ragsurvey",
+      "resolved": true,
+      "status": 200,
+      "url": "https://arxiv.org/abs/2312.10997"
+    },
+    {
+      "error": null,
+      "key": "guo2017calibration",
+      "resolved": true,
+      "status": 200,
+      "url": "https://arxiv.org/abs/1706.04599"
+    },
+    {
+      "error": null,
+      "key": "holm1979",
+      "resolved": true,
+      "status": 200,
+      "url": "https://www.jstor.org/stable/4615733"
+    },
+    {
+      "error": null,
+      "key": "lewis2020rag",
+      "resolved": true,
+      "status": 200,
+      "url": "https://arxiv.org/abs/2005.11401"
+    },
+    {
+      "error": "HTTP 403 (host reached; automated requests refused)",
+      "key": "liang1986gee",
+      "resolved": true,
+      "status": 403,
+      "url": "https://doi.org/10.1093/biomet/73.1.13"
+    },
+    {
+      "error": null,
+      "key": "liu2023geval",
+      "resolved": true,
+      "status": 200,
+      "url": "https://arxiv.org/abs/2303.16634"
+    },
+    {
+      "error": null,
+      "key": "mcnemar1947",
+      "resolved": true,
+      "status": 200,
+      "url": "https://doi.org/10.1007/BF02295996"
+    },
+    {
+      "error": "HTTP 403 (host reached; automated requests refused)",
+      "key": "nosek2018prereg",
+      "resolved": true,
+      "status": 403,
+      "url": "https://doi.org/10.1073/pnas.1708274114"
+    },
+    {
+      "error": null,
+      "key": "openai2026batch",
+      "resolved": true,
+      "status": 200,
+      "url": "https://platform.openai.com/docs/guides/batch"
+    },
+    {
+      "error": null,
+      "key": "openai2026deprecations",
+      "resolved": true,
+      "status": 200,
+      "url": "https://platform.openai.com/docs/deprecations"
+    },
+    {
+      "error": null,
+      "key": "openai2026models",
+      "resolved": true,
+      "status": 200,
+      "url": "https://platform.openai.com/docs/models"
+    },
+    {
+      "error": null,
+      "key": "ouyang2022instructgpt",
+      "resolved": true,
+      "status": 200,
+      "url": "https://arxiv.org/abs/2203.02155"
+    },
+    {
+      "error": null,
+      "key": "panickssery2024selfpref",
+      "resolved": true,
+      "status": 200,
+      "url": "https://arxiv.org/abs/2404.13076"
+    },
+    {
+      "error": null,
+      "key": "pedregosa2011sklearn",
+      "resolved": true,
+      "status": 200,
+      "url": "https://jmlr.org/papers/v12/pedregosa11a.html"
+    },
+    {
+      "error": "HTTP 403 (host reached; automated requests refused)",
+      "key": "piaggio2012consort",
+      "resolved": true,
+      "status": 403,
+      "url": "https://doi.org/10.1001/jama.2012.87802"
+    },
+    {
+      "error": null,
+      "key": "sechidis2011stratification",
+      "resolved": true,
+      "status": 200,
+      "url": "https://doi.org/10.1007/978-3-642-23808-6_10"
+    },
+    {
+      "error": null,
+      "key": "wang2023fair",
+      "resolved": true,
+      "status": 200,
+      "url": "https://arxiv.org/abs/2305.17926"
+    },
+    {
+      "error": null,
+      "key": "wilcoxon1945",
+      "resolved": true,
+      "status": 200,
+      "url": "https://doi.org/10.2307/3001968"
+    },
+    {
+      "error": "HTTP 403 (host reached; automated requests refused)",
+      "key": "wilson1927",
+      "resolved": true,
+      "status": 403,
+      "url": "https://doi.org/10.1080/01621459.1927.10502953"
+    },
+    {
+      "error": null,
+      "key": "zheng2023judge",
+      "resolved": true,
+      "status": 200,
+      "url": "https://arxiv.org/abs/2306.05685"
+    }
+  ],
+  "unresolved": []
+}

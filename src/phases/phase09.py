@@ -66,7 +66,7 @@ def step_html(ctx: Context) -> dict:
     from src.dashboard import static as S
 
     js = plotly_js()
-    text = S.build_html(views(), js)
+    text = S.build_html(views(), js, S.extra_view())
     work = scratch_dir("phase09-html")
     tmp = work / "static_dashboard.html"
     tmp.write_text(text, encoding="utf-8")

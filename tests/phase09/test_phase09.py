@@ -75,7 +75,7 @@ def close(a, b) -> bool:
 def test_static_html():
     v = J(R / "views.json")
     text = HTML.read_text(encoding="utf-8")
-    assert text == S.build_html(v, p9.plotly_js()), "the static dashboard differs from the page rebuilt from views.json"
+    assert text == S.build_html(v, p9.plotly_js(), S.extra_view()), "the static dashboard differs from the page rebuilt from views.json"
     sc = scan()
     for tag, a in sc.attrs:
         assert "src" not in a, f"external resource in <{tag} src=...>"

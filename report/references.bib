@@ -1,0 +1,268 @@
+% References of the final report. Versioned with the project; checked by src/report/references.py
+% (every cited key exists, every listed entry is cited, DOIs and URLs are resolved where the network allows).
+
+@misc{bueck2026tickets,
+  author = {Tobi Bueck},
+  title = {Customer Support Tickets (Tobi-Bueck/customer-support-tickets), revision ddf1c81a},
+  howpublished = {Hugging Face dataset},
+  year = {2026},
+  doi = {10.57967/hf/6184},
+  url = {https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets},
+  note = {Licence CC BY-NC 4.0; downloaded 2026-11-23 at revision ddf1c81a5475992c4fa6752bf1e8b4e31f07bbeb},
+  what = {the dataset of synthetic customer-support emails used in the study}
+}
+
+@inproceedings{lewis2020rag,
+  author = {Patrick Lewis and Ethan Perez and Aleksandra Piktus and Fabio Petroni and Vladimir Karpukhin and Naman Goyal and Heinrich K{\"u}ttler and Mike Lewis and Wen-tau Yih and Tim Rockt{\"a}schel and Sebastian Riedel and Douwe Kiela},
+  title = {Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks},
+  booktitle = {Advances in Neural Information Processing Systems 33 (NeurIPS 2020)},
+  year = {2020},
+  url = {https://arxiv.org/abs/2005.11401},
+  what = {retrieval-augmented generation: a generator conditioned on retrieved documents}
+}
+
+@misc{gao2023ragsurvey,
+  author = {Yunfan Gao and Yun Xiong and Xinyu Gao and Kangxiang Jia and Jinliu Pan and Yuxi Bi and Yi Dai and Jiawei Sun and Meng Wang and Haofen Wang},
+  title = {Retrieval-Augmented Generation for Large Language Models: A Survey},
+  howpublished = {arXiv:2312.10997},
+  year = {2023},
+  url = {https://arxiv.org/abs/2312.10997},
+  what = {survey of retrieval-augmented generation for large language models}
+}
+
+@inproceedings{chen2024ragbench,
+  author = {Jiawei Chen and Hongyu Lin and Xianpei Han and Le Sun},
+  title = {Benchmarking Large Language Models in Retrieval-Augmented Generation},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year = {2024},
+  url = {https://arxiv.org/abs/2309.01431},
+  what = {benchmark of how language models use retrieved documents, including noise robustness and refusal}
+}
+
+@inproceedings{brown2020fewshot,
+  author = {Tom B. Brown and others},
+  title = {Language Models are Few-Shot Learners},
+  booktitle = {Advances in Neural Information Processing Systems 33 (NeurIPS 2020)},
+  year = {2020},
+  url = {https://arxiv.org/abs/2005.14165},
+  what = {large language models follow instructions and examples given in the prompt (in-context learning)}
+}
+
+@inproceedings{ouyang2022instructgpt,
+  author = {Long Ouyang and others},
+  title = {Training language models to follow instructions with human feedback},
+  booktitle = {Advances in Neural Information Processing Systems 35 (NeurIPS 2022)},
+  year = {2022},
+  url = {https://arxiv.org/abs/2203.02155},
+  what = {instruction-following assistant models, the basis of assistants that answer customer requests}
+}
+
+@inproceedings{zheng2023judge,
+  author = {Lianmin Zheng and Wei-Lin Chiang and Ying Sheng and Siyuan Zhuang and Zhanghao Wu and Yonghao Zhuang and Zi Lin and Zhuohan Li and Dacheng Li and Eric P. Xing and Hao Zhang and Joseph E. Gonzalez and Ion Stoica},
+  title = {Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena},
+  booktitle = {Advances in Neural Information Processing Systems 36 (NeurIPS 2023), Datasets and Benchmarks Track},
+  year = {2023},
+  url = {https://arxiv.org/abs/2306.05685},
+  what = {a strong language model as a judge of answers: agreement with humans and biases (position, verbosity, self-enhancement)}
+}
+
+@inproceedings{liu2023geval,
+  author = {Yang Liu and Dan Iter and Yichong Xu and Shuohang Wang and Ruochen Xu and Chenguang Zhu},
+  title = {G-Eval: NLG Evaluation using GPT-4 with Better Human Alignment},
+  booktitle = {Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing},
+  year = {2023},
+  url = {https://arxiv.org/abs/2303.16634},
+  what = {rubric-based evaluation of generated text by a language model}
+}
+
+@misc{wang2023fair,
+  author = {Peiyi Wang and Lei Li and Liang Chen and Zefan Cai and Dawei Zhu and Binghuai Lin and Yunbo Cao and Qi Liu and Tianyu Liu and Zhifang Sui},
+  title = {Large Language Models are not Fair Evaluators},
+  howpublished = {arXiv:2305.17926},
+  year = {2023},
+  url = {https://arxiv.org/abs/2305.17926},
+  what = {position bias of language-model judges and ways to calibrate it}
+}
+
+@misc{panickssery2024selfpref,
+  author = {Arjun Panickssery and Samuel R. Bowman and Shi Feng},
+  title = {LLM Evaluators Recognize and Favor Their Own Generations},
+  howpublished = {arXiv:2404.13076},
+  year = {2024},
+  url = {https://arxiv.org/abs/2404.13076},
+  what = {self-preference bias of language-model judges, a reason to judge a model family with a judge of another family}
+}
+
+@inproceedings{guo2017calibration,
+  author = {Chuan Guo and Geoff Pleiss and Yu Sun and Kilian Q. Weinberger},
+  title = {On Calibration of Modern Neural Networks},
+  booktitle = {Proceedings of the 34th International Conference on Machine Learning},
+  year = {2017},
+  url = {https://arxiv.org/abs/1706.04599},
+  what = {calibration of predicted confidences and the expected calibration error}
+}
+
+@article{pedregosa2011sklearn,
+  author = {Fabian Pedregosa and others},
+  title = {Scikit-learn: Machine Learning in Python},
+  journal = {Journal of Machine Learning Research},
+  volume = {12},
+  pages = {2825--2830},
+  year = {2011},
+  url = {https://jmlr.org/papers/v12/pedregosa11a.html},
+  what = {the library of the classical TF-IDF and logistic-regression baseline}
+}
+
+@inproceedings{sechidis2011stratification,
+  author = {Konstantinos Sechidis and Grigorios Tsoumakas and Ioannis Vlahavas},
+  title = {On the Stratification of Multi-label Data},
+  booktitle = {Machine Learning and Knowledge Discovery in Databases (ECML PKDD 2011)},
+  pages = {145--158},
+  year = {2011},
+  doi = {10.1007/978-3-642-23808-6_10},
+  what = {iterative stratification used to split multi-label data}
+}
+
+@article{efron1979bootstrap,
+  author = {Bradley Efron},
+  title = {Bootstrap Methods: Another Look at the Jackknife},
+  journal = {The Annals of Statistics},
+  volume = {7},
+  number = {1},
+  pages = {1--26},
+  year = {1979},
+  doi = {10.1214/aos/1176344552},
+  what = {the bootstrap used for the paired confidence intervals}
+}
+
+@article{mcnemar1947,
+  author = {Quinn McNemar},
+  title = {Note on the sampling error of the difference between correlated proportions or percentages},
+  journal = {Psychometrika},
+  volume = {12},
+  number = {2},
+  pages = {153--157},
+  year = {1947},
+  doi = {10.1007/BF02295996},
+  what = {the test for paired binary outcomes}
+}
+
+@article{wilcoxon1945,
+  author = {Frank Wilcoxon},
+  title = {Individual Comparisons by Ranking Methods},
+  journal = {Biometrics Bulletin},
+  volume = {1},
+  number = {6},
+  pages = {80--83},
+  year = {1945},
+  doi = {10.2307/3001968},
+  what = {the signed-rank test for paired scores}
+}
+
+@article{holm1979,
+  author = {Sture Holm},
+  title = {A Simple Sequentially Rejective Multiple Test Procedure},
+  journal = {Scandinavian Journal of Statistics},
+  volume = {6},
+  number = {2},
+  pages = {65--70},
+  year = {1979},
+  url = {https://www.jstor.org/stable/4615733},
+  what = {the Holm correction for multiple tests}
+}
+
+@article{wilson1927,
+  author = {Edwin B. Wilson},
+  title = {Probable Inference, the Law of Succession, and Statistical Inference},
+  journal = {Journal of the American Statistical Association},
+  volume = {22},
+  number = {158},
+  pages = {209--212},
+  year = {1927},
+  doi = {10.1080/01621459.1927.10502953},
+  what = {the Wilson score interval for a proportion}
+}
+
+@article{liang1986gee,
+  author = {Kung-Yee Liang and Scott L. Zeger},
+  title = {Longitudinal data analysis using generalized linear models},
+  journal = {Biometrika},
+  volume = {73},
+  number = {1},
+  pages = {13--22},
+  year = {1986},
+  doi = {10.1093/biomet/73.1.13},
+  what = {generalized estimating equations (GEE) for clustered data}
+}
+
+@article{cohen1968kappa,
+  author = {Jacob Cohen},
+  title = {Weighted kappa: Nominal scale agreement provision for scaled disagreement or partial credit},
+  journal = {Psychological Bulletin},
+  volume = {70},
+  number = {4},
+  pages = {213--220},
+  year = {1968},
+  doi = {10.1037/h0026256},
+  what = {weighted kappa, the agreement measure of the reviewer reliability study}
+}
+
+@article{piaggio2012consort,
+  author = {Gilda Piaggio and Diana R. Elbourne and Stuart J. Pocock and Stephen J. W. Evans and Douglas G. Altman},
+  title = {Reporting of Noninferiority and Equivalence Randomized Trials: Extension of the CONSORT 2010 Statement},
+  journal = {JAMA},
+  volume = {308},
+  number = {24},
+  pages = {2594--2604},
+  year = {2012},
+  doi = {10.1001/jama.2012.87802},
+  what = {how non-inferiority comparisons with a margin are designed and reported}
+}
+
+@article{nosek2018prereg,
+  author = {Brian A. Nosek and Charles R. Ebersole and Alexander C. DeHaven and David T. Mellor},
+  title = {The preregistration revolution},
+  journal = {Proceedings of the National Academy of Sciences},
+  volume = {115},
+  number = {11},
+  pages = {2600--2606},
+  year = {2018},
+  doi = {10.1073/pnas.1708274114},
+  what = {pre-registration and the separation of confirmatory and exploratory analyses}
+}
+
+@misc{openai2026models,
+  author = {{OpenAI}},
+  title = {Models (API documentation)},
+  year = {2026},
+  url = {https://platform.openai.com/docs/models},
+  note = {Accessed 2026-11-30},
+  what = {the GPT models under test (GPT-4.1 mini, GPT-5.4 mini, GPT-6 Luna, GPT-6 Sol), reasoning effort}
+}
+
+@misc{openai2026deprecations,
+  author = {{OpenAI}},
+  title = {Deprecations (API documentation)},
+  year = {2026},
+  url = {https://platform.openai.com/docs/deprecations},
+  note = {Accessed 2026-11-23},
+  what = {model lifecycle: the shutdown of GPT-4.1 mini on 14 January 2027}
+}
+
+@misc{openai2026batch,
+  author = {{OpenAI}},
+  title = {Batch API, Flex processing and prompt caching (API documentation)},
+  year = {2026},
+  url = {https://platform.openai.com/docs/guides/batch},
+  note = {Accessed 2026-11-24},
+  what = {the processing modes and the caching discounts used to lower the API cost}
+}
+
+@misc{anthropic2026models,
+  author = {{Anthropic}},
+  title = {Models overview and Message Batches (Claude API documentation)},
+  year = {2026},
+  url = {https://docs.anthropic.com/en/docs/about-claude/models},
+  note = {Accessed 2026-11-28},
+  what = {the Claude models used as reviewer and utility model, and the Message Batches API}
+}

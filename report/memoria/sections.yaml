@@ -135,12 +135,13 @@ sections:
   - id: "10"
     title: Analysis and business implications
     owner: 8
-    updated_by: [9]
+    updated_by: [9, 10]
     template: 10_analysis.md.j2
     data:
       summary: results/phase08/summary.json
       tests: results/phase08/tests.json
       plan: configs/analysis_plan.yaml
+      explo: report/analysis/exploratory.json
     planned: >-
       Verdicts with robustness labels, gap closure, value classes, persistent errors, cost model,
       automatic sending, orchestrator and information control.
@@ -157,6 +158,13 @@ sections:
     title: Limitations and conclusions
     owner: 10
     updated_by: []
+    template: 12_conclusions.md.j2
+    data:
+      explo: report/analysis/exploratory.json
+      rel: results/phase07/reliability_test.json
+      p5: results/phase05/summary.json
+      verdicts: report/analysis/verdicts.json
+      decisions: results/logs/decisions.jsonl
     planned: Limitations of the study and conclusions.
   - id: "A"
     title: Appendices

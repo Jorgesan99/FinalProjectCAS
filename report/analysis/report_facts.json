@@ -1,0 +1,2883 @@
+{
+  "all_statements": {
+    "dom.A6L_v1_over_A41m_v1": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "Exploratory analysis: A-4.1m (v1) is dominated by A-6L (v1) (better on no endpoint and a higher total cost per email)",
+      "text": "Exploratory analysis: A-4.1m (v1) is dominated by A-6L (v1) (better on no endpoint and a higher total cost per email).",
+      "verdict": "dominated"
+    },
+    "dom.A6L_v1_over_A41m_v2": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "Exploratory analysis: A-4.1m (v2) is dominated by A-6L (v1) (better on no endpoint and a higher total cost per email)",
+      "text": "Exploratory analysis: A-4.1m (v2) is dominated by A-6L (v1) (better on no endpoint and a higher total cost per email).",
+      "verdict": "dominated"
+    },
+    "dom.A6L_v1_over_A54m_v1": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "Exploratory analysis: A-5.4m (v1) is dominated by A-6L (v1) (better on no endpoint and a higher total cost per email)",
+      "text": "Exploratory analysis: A-5.4m (v1) is dominated by A-6L (v1) (better on no endpoint and a higher total cost per email).",
+      "verdict": "dominated"
+    },
+    "dom.A6L_v1_over_A54m_v2": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "Exploratory analysis: A-5.4m (v2) is dominated by A-6L (v1) (better on no endpoint and a higher total cost per email)",
+      "text": "Exploratory analysis: A-5.4m (v2) is dominated by A-6L (v1) (better on no endpoint and a higher total cost per email).",
+      "verdict": "dominated"
+    },
+    "dom.A6L_v1_over_D41m": {
+      "a_cfg": "A-6L",
+      "b_cfg": "D-4.1m",
+      "exploratory": true,
+      "short": "Exploratory analysis: D-4.1m is dominated by A-6L (v1) (better on no endpoint and a higher total cost per email)",
+      "text": "Exploratory analysis: D-4.1m is dominated by A-6L (v1) (better on no endpoint and a higher total cost per email).",
+      "verdict": "dominated"
+    },
+    "dom.A6L_v1_over_D54m": {
+      "a_cfg": "A-6L",
+      "b_cfg": "D-5.4m",
+      "exploratory": true,
+      "short": "Exploratory analysis: D-5.4m is dominated by A-6L (v1) (better on no endpoint and a higher total cost per email)",
+      "text": "Exploratory analysis: D-5.4m is dominated by A-6L (v1) (better on no endpoint and a higher total cost per email).",
+      "verdict": "dominated"
+    },
+    "dom.A6L_v2_over_A41m_v1": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "Exploratory analysis: A-4.1m (v1) is dominated by A-6L (v2) (better on no endpoint and a higher total cost per email)",
+      "text": "Exploratory analysis: A-4.1m (v1) is dominated by A-6L (v2) (better on no endpoint and a higher total cost per email).",
+      "verdict": "dominated"
+    },
+    "dom.A6L_v2_over_A41m_v2": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "Exploratory analysis: A-4.1m (v2) is dominated by A-6L (v2) (better on no endpoint and a higher total cost per email)",
+      "text": "Exploratory analysis: A-4.1m (v2) is dominated by A-6L (v2) (better on no endpoint and a higher total cost per email).",
+      "verdict": "dominated"
+    },
+    "dom.A6L_v2_over_A54m_v1": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "Exploratory analysis: A-5.4m (v1) is dominated by A-6L (v2) (better on no endpoint and a higher total cost per email)",
+      "text": "Exploratory analysis: A-5.4m (v1) is dominated by A-6L (v2) (better on no endpoint and a higher total cost per email).",
+      "verdict": "dominated"
+    },
+    "dom.A6L_v2_over_A54m_v2": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "Exploratory analysis: A-5.4m (v2) is dominated by A-6L (v2) (better on no endpoint and a higher total cost per email)",
+      "text": "Exploratory analysis: A-5.4m (v2) is dominated by A-6L (v2) (better on no endpoint and a higher total cost per email).",
+      "verdict": "dominated"
+    },
+    "dom.A6L_v2_over_D41m": {
+      "a_cfg": "A-6L",
+      "b_cfg": "D-4.1m",
+      "exploratory": true,
+      "short": "Exploratory analysis: D-4.1m is dominated by A-6L (v2) (better on no endpoint and a higher total cost per email)",
+      "text": "Exploratory analysis: D-4.1m is dominated by A-6L (v2) (better on no endpoint and a higher total cost per email).",
+      "verdict": "dominated"
+    },
+    "dom.A6L_v2_over_D54m": {
+      "a_cfg": "A-6L",
+      "b_cfg": "D-5.4m",
+      "exploratory": true,
+      "short": "Exploratory analysis: D-5.4m is dominated by A-6L (v2) (better on no endpoint and a higher total cost per email)",
+      "text": "Exploratory analysis: D-5.4m is dominated by A-6L (v2) (better on no endpoint and a higher total cost per email).",
+      "verdict": "dominated"
+    },
+    "dom.D6L_over_A41m_v1": {
+      "a_cfg": "D-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "Exploratory analysis: A-4.1m (v1) is not dominated by D-6L (A-4.1m (v1) is better on JIS)",
+      "text": "Exploratory analysis: A-4.1m (v1) is not dominated by D-6L (A-4.1m (v1) is better on JIS).",
+      "verdict": "not_dominated"
+    },
+    "dom.D6L_over_A41m_v2": {
+      "a_cfg": "D-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "Exploratory analysis: A-4.1m (v2) is not dominated by D-6L (A-4.1m (v2) is better on JIS)",
+      "text": "Exploratory analysis: A-4.1m (v2) is not dominated by D-6L (A-4.1m (v2) is better on JIS).",
+      "verdict": "not_dominated"
+    },
+    "dom.D6L_over_A54m_v1": {
+      "a_cfg": "D-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "Exploratory analysis: A-5.4m (v1) is not dominated by D-6L (A-5.4m (v1) is better on JIS)",
+      "text": "Exploratory analysis: A-5.4m (v1) is not dominated by D-6L (A-5.4m (v1) is better on JIS).",
+      "verdict": "not_dominated"
+    },
+    "dom.D6L_over_A54m_v2": {
+      "a_cfg": "D-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "Exploratory analysis: A-5.4m (v2) is not dominated by D-6L (A-5.4m (v2) is better on JIS)",
+      "text": "Exploratory analysis: A-5.4m (v2) is not dominated by D-6L (A-5.4m (v2) is better on JIS).",
+      "verdict": "not_dominated"
+    },
+    "dom.D6L_over_D41m": {
+      "a_cfg": "D-6L",
+      "b_cfg": "D-4.1m",
+      "exploratory": true,
+      "short": "Exploratory analysis: D-4.1m is dominated by D-6L (better on no endpoint and a higher total cost per email)",
+      "text": "Exploratory analysis: D-4.1m is dominated by D-6L (better on no endpoint and a higher total cost per email).",
+      "verdict": "dominated"
+    },
+    "dom.D6L_over_D54m": {
+      "a_cfg": "D-6L",
+      "b_cfg": "D-5.4m",
+      "exploratory": true,
+      "short": "Exploratory analysis: D-5.4m is dominated by D-6L (better on no endpoint and a higher total cost per email)",
+      "text": "Exploratory analysis: D-5.4m is dominated by D-6L (better on no endpoint and a higher total cost per email).",
+      "verdict": "dominated"
+    },
+    "dom.F6L_v2_over_A41m_v1": {
+      "a_cfg": "F-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "Exploratory analysis: A-4.1m (v1) is dominated by F-6L (better on no endpoint and a higher total cost per email)",
+      "text": "Exploratory analysis: A-4.1m (v1) is dominated by F-6L (better on no endpoint and a higher total cost per email).",
+      "verdict": "dominated"
+    },
+    "dom.F6L_v2_over_A41m_v2": {
+      "a_cfg": "F-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "Exploratory analysis: A-4.1m (v2) is dominated by F-6L (better on no endpoint and a higher total cost per email)",
+      "text": "Exploratory analysis: A-4.1m (v2) is dominated by F-6L (better on no endpoint and a higher total cost per email).",
+      "verdict": "dominated"
+    },
+    "dom.F6L_v2_over_A54m_v1": {
+      "a_cfg": "F-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "Exploratory analysis: A-5.4m (v1) is dominated by F-6L (better on no endpoint and a higher total cost per email)",
+      "text": "Exploratory analysis: A-5.4m (v1) is dominated by F-6L (better on no endpoint and a higher total cost per email).",
+      "verdict": "dominated"
+    },
+    "dom.F6L_v2_over_A54m_v2": {
+      "a_cfg": "F-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "Exploratory analysis: A-5.4m (v2) is dominated by F-6L (better on no endpoint and a higher total cost per email)",
+      "text": "Exploratory analysis: A-5.4m (v2) is dominated by F-6L (better on no endpoint and a higher total cost per email).",
+      "verdict": "dominated"
+    },
+    "dom.F6L_v2_over_D41m": {
+      "a_cfg": "F-6L",
+      "b_cfg": "D-4.1m",
+      "exploratory": true,
+      "short": "Exploratory analysis: D-4.1m is dominated by F-6L (better on no endpoint and a higher total cost per email)",
+      "text": "Exploratory analysis: D-4.1m is dominated by F-6L (better on no endpoint and a higher total cost per email).",
+      "verdict": "dominated"
+    },
+    "dom.F6L_v2_over_D54m": {
+      "a_cfg": "F-6L",
+      "b_cfg": "D-5.4m",
+      "exploratory": true,
+      "short": "Exploratory analysis: D-5.4m is dominated by F-6L (better on no endpoint and a higher total cost per email)",
+      "text": "Exploratory analysis: D-5.4m is dominated by F-6L (better on no endpoint and a higher total cost per email).",
+      "verdict": "dominated"
+    },
+    "gap.A6L_v2.acceptable": {
+      "a_cfg": null,
+      "b_cfg": null,
+      "exploratory": true,
+      "short": "no D-6L to D-6S gap to close on acceptable (usable) replies (exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: there is no gap between D-6L and D-6S to close (D-6S minus D-6L −0.4 pp, 95% CI −6.1 pp to +5.0 pp).",
+      "verdict": "no_gap"
+    },
+    "gap.A6L_v2.defect_free": {
+      "a_cfg": null,
+      "b_cfg": null,
+      "exploratory": true,
+      "short": "A-6L (v2) closes 0.05 of the D-6L to D-6S gap on defect-free replies (exploratory)",
+      "text": "Exploratory analysis, defect-free replies: A-6L (v2) closes 0.05 of the gap between D-6L and D-6S (95% CI −0.23 to 0.25).",
+      "verdict": "gap"
+    },
+    "gap.A6L_v2.jis": {
+      "a_cfg": null,
+      "b_cfg": null,
+      "exploratory": true,
+      "short": "no D-6L to D-6S gap to close on judge-independent score (JIS) (exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): there is no gap between D-6L and D-6S to close (D-6S minus D-6L −1.2 pp, 95% CI −1.9 pp to −0.5 pp).",
+      "verdict": "no_gap"
+    },
+    "gap.A6L_v2.qi": {
+      "a_cfg": null,
+      "b_cfg": null,
+      "exploratory": true,
+      "short": "A-6L (v2) closes -0.14 of the D-6L to D-6S gap on quality index (QI) (exploratory)",
+      "text": "Exploratory analysis, quality index (QI): A-6L (v2) closes −0.14 of the gap between D-6L and D-6S (95% CI −0.77 to 0.20).",
+      "verdict": "gap"
+    },
+    "gap.A6L_v2.total_cost": {
+      "a_cfg": null,
+      "b_cfg": null,
+      "exploratory": true,
+      "short": "no D-6L to D-6S gap to close on total cost per email (exploratory)",
+      "text": "Exploratory analysis, total cost per email: there is no gap between D-6L and D-6S to close (D-6S minus D-6L CHF +0.019, 95% CI CHF −0.173 to CHF +0.211).",
+      "verdict": "no_gap"
+    },
+    "gap.F6L_v2.acceptable": {
+      "a_cfg": null,
+      "b_cfg": null,
+      "exploratory": true,
+      "short": "no D-6L to D-6S gap to close on acceptable (usable) replies (exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: there is no gap between D-6L and D-6S to close (D-6S minus D-6L −0.4 pp, 95% CI −6.1 pp to +5.0 pp).",
+      "verdict": "no_gap"
+    },
+    "gap.F6L_v2.defect_free": {
+      "a_cfg": null,
+      "b_cfg": null,
+      "exploratory": true,
+      "short": "F-6L closes 0.68 of the D-6L to D-6S gap on defect-free replies (exploratory)",
+      "text": "Exploratory analysis, defect-free replies: F-6L closes 0.68 of the gap between D-6L and D-6S (95% CI 0.38 to 1.09).",
+      "verdict": "gap"
+    },
+    "gap.F6L_v2.jis": {
+      "a_cfg": null,
+      "b_cfg": null,
+      "exploratory": true,
+      "short": "no D-6L to D-6S gap to close on judge-independent score (JIS) (exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): there is no gap between D-6L and D-6S to close (D-6S minus D-6L −1.2 pp, 95% CI −1.9 pp to −0.5 pp).",
+      "verdict": "no_gap"
+    },
+    "gap.F6L_v2.qi": {
+      "a_cfg": null,
+      "b_cfg": null,
+      "exploratory": true,
+      "short": "F-6L closes 0.87 of the D-6L to D-6S gap on quality index (QI) (exploratory)",
+      "text": "Exploratory analysis, quality index (QI): F-6L closes 0.87 of the gap between D-6L and D-6S (95% CI 0.52 to 1.56).",
+      "verdict": "gap"
+    },
+    "gap.F6L_v2.total_cost": {
+      "a_cfg": null,
+      "b_cfg": null,
+      "exploratory": true,
+      "short": "no D-6L to D-6S gap to close on total cost per email (exploratory)",
+      "text": "Exploratory analysis, total cost per email: there is no gap between D-6L and D-6S to close (D-6S minus D-6L CHF +0.019, 95% CI CHF −0.173 to CHF +0.211).",
+      "verdict": "no_gap"
+    },
+    "generation.A6L_v1_vs_A41m_v1.acceptable": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "A-6L (v1) is better than A-4.1m (v1) on acceptable (usable) replies (+19.9 pp, 95% CI +13.8 pp to +26.1 pp; exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: A-6L (v1) is better than A-4.1m (v1) (+19.9 pp, 95% CI +13.8 pp to +26.1 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.A6L_v1_vs_A41m_v1.defect_free": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "A-6L (v1) is not worse than A-4.1m (v1) on defect-free replies (+2.3 pp, 95% CI +0.8 pp to +4.2 pp; exploratory)",
+      "text": "Exploratory analysis, defect-free replies: A-6L (v1) is not worse than A-4.1m (v1) (+2.3 pp, 95% CI +0.8 pp to +4.2 pp; Holm-adjusted p = 0.656 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "not_worse"
+    },
+    "generation.A6L_v1_vs_A41m_v1.jis": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "A-6L (v1) is better than A-4.1m (v1) on judge-independent score (JIS) (+5.5 pp, 95% CI +4.4 pp to +6.7 pp; exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): A-6L (v1) is better than A-4.1m (v1) (+5.5 pp, 95% CI +4.4 pp to +6.7 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.A6L_v1_vs_A41m_v1.qi": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "A-6L (v1) is better than A-4.1m (v1) on quality index (QI) (+0.24, 95% CI +0.18 to +0.29; exploratory)",
+      "text": "Exploratory analysis, quality index (QI): A-6L (v1) is better than A-4.1m (v1) (+0.24, 95% CI +0.18 to +0.29; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −0.15).",
+      "verdict": "better"
+    },
+    "generation.A6L_v1_vs_A41m_v1.total_cost": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "A-6L (v1) has a lower total cost per email than A-4.1m (v1) (CHF −0.666, 95% CI CHF −0.870 to CHF −0.462; exploratory)",
+      "text": "Exploratory analysis, total cost per email: A-6L (v1) has a lower total cost per email than A-4.1m (v1) (CHF −0.666, 95% CI CHF −0.870 to CHF −0.462; Holm-adjusted p = 0.017 for the difference).",
+      "verdict": "better"
+    },
+    "generation.A6L_v1_vs_A41m_v2.acceptable": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "A-6L (v1) is better than A-4.1m (v2) on acceptable (usable) replies (+10.7 pp, 95% CI +5.0 pp to +16.5 pp; exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: A-6L (v1) is better than A-4.1m (v2) (+10.7 pp, 95% CI +5.0 pp to +16.5 pp; Holm-adjusted p = 0.017 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.A6L_v1_vs_A41m_v2.defect_free": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "A-6L (v1) is not worse than A-4.1m (v2) on defect-free replies (−0.4 pp, 95% CI −3.1 pp to +2.3 pp; exploratory)",
+      "text": "Exploratory analysis, defect-free replies: A-6L (v1) is not worse than A-4.1m (v2) (−0.4 pp, 95% CI −3.1 pp to +2.3 pp; Holm-adjusted p = 1.000 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "not_worse"
+    },
+    "generation.A6L_v1_vs_A41m_v2.jis": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "A-6L (v1) is better than A-4.1m (v2) on judge-independent score (JIS) (+4.7 pp, 95% CI +3.6 pp to +5.9 pp; exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): A-6L (v1) is better than A-4.1m (v2) (+4.7 pp, 95% CI +3.6 pp to +5.9 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.A6L_v1_vs_A41m_v2.qi": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "A-6L (v1) is better than A-4.1m (v2) on quality index (QI) (+0.19, 95% CI +0.14 to +0.24; exploratory)",
+      "text": "Exploratory analysis, quality index (QI): A-6L (v1) is better than A-4.1m (v2) (+0.19, 95% CI +0.14 to +0.24; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −0.15).",
+      "verdict": "better"
+    },
+    "generation.A6L_v1_vs_A41m_v2.total_cost": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "A-6L (v1) has a lower total cost per email than A-4.1m (v2) (CHF −0.360, 95% CI CHF −0.551 to CHF −0.168; exploratory)",
+      "text": "Exploratory analysis, total cost per email: A-6L (v1) has a lower total cost per email than A-4.1m (v2) (CHF −0.360, 95% CI CHF −0.551 to CHF −0.168; Holm-adjusted p = 0.017 for the difference).",
+      "verdict": "better"
+    },
+    "generation.A6L_v1_vs_A54m_v1.acceptable": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "A-6L (v1) is better than A-5.4m (v1) on acceptable (usable) replies (+22.2 pp, 95% CI +16.1 pp to +28.4 pp; exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: A-6L (v1) is better than A-5.4m (v1) (+22.2 pp, 95% CI +16.1 pp to +28.4 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.A6L_v1_vs_A54m_v1.defect_free": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "A-6L (v1) is not worse than A-5.4m (v1) on defect-free replies (+1.9 pp, 95% CI +0.0 pp to +3.8 pp; exploratory)",
+      "text": "Exploratory analysis, defect-free replies: A-6L (v1) is not worse than A-5.4m (v1) (+1.9 pp, 95% CI +0.0 pp to +3.8 pp; Holm-adjusted p = 1.000 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "not_worse"
+    },
+    "generation.A6L_v1_vs_A54m_v1.jis": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "A-6L (v1) is better than A-5.4m (v1) on judge-independent score (JIS) (+3.2 pp, 95% CI +2.3 pp to +4.1 pp; exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): A-6L (v1) is better than A-5.4m (v1) (+3.2 pp, 95% CI +2.3 pp to +4.1 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.A6L_v1_vs_A54m_v1.qi": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "A-6L (v1) is better than A-5.4m (v1) on quality index (QI) (+0.31, 95% CI +0.26 to +0.35; exploratory)",
+      "text": "Exploratory analysis, quality index (QI): A-6L (v1) is better than A-5.4m (v1) (+0.31, 95% CI +0.26 to +0.35; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −0.15).",
+      "verdict": "better"
+    },
+    "generation.A6L_v1_vs_A54m_v1.total_cost": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "A-6L (v1) has a lower total cost per email than A-5.4m (v1) (CHF −0.744, 95% CI CHF −0.948 to CHF −0.539; exploratory)",
+      "text": "Exploratory analysis, total cost per email: A-6L (v1) has a lower total cost per email than A-5.4m (v1) (CHF −0.744, 95% CI CHF −0.948 to CHF −0.539; Holm-adjusted p = 0.017 for the difference).",
+      "verdict": "better"
+    },
+    "generation.A6L_v1_vs_A54m_v2.acceptable": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "A-6L (v1) is better than A-5.4m (v2) on acceptable (usable) replies (+14.6 pp, 95% CI +9.2 pp to +19.9 pp; exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: A-6L (v1) is better than A-5.4m (v2) (+14.6 pp, 95% CI +9.2 pp to +19.9 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.A6L_v1_vs_A54m_v2.defect_free": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "A-6L (v1) is not worse than A-5.4m (v2) on defect-free replies (+0.8 pp, 95% CI −1.5 pp to +3.1 pp; exploratory)",
+      "text": "Exploratory analysis, defect-free replies: A-6L (v1) is not worse than A-5.4m (v2) (+0.8 pp, 95% CI −1.5 pp to +3.1 pp; Holm-adjusted p = 1.000 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "not_worse"
+    },
+    "generation.A6L_v1_vs_A54m_v2.jis": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "A-6L (v1) is better than A-5.4m (v2) on judge-independent score (JIS) (+4.8 pp, 95% CI +3.5 pp to +6.2 pp; exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): A-6L (v1) is better than A-5.4m (v2) (+4.8 pp, 95% CI +3.5 pp to +6.2 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.A6L_v1_vs_A54m_v2.qi": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "A-6L (v1) is better than A-5.4m (v2) on quality index (QI) (+0.20, 95% CI +0.15 to +0.25; exploratory)",
+      "text": "Exploratory analysis, quality index (QI): A-6L (v1) is better than A-5.4m (v2) (+0.20, 95% CI +0.15 to +0.25; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −0.15).",
+      "verdict": "better"
+    },
+    "generation.A6L_v1_vs_A54m_v2.total_cost": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "A-6L (v1) has a lower total cost per email than A-5.4m (v2) (CHF −0.488, 95% CI CHF −0.667 to CHF −0.309; exploratory)",
+      "text": "Exploratory analysis, total cost per email: A-6L (v1) has a lower total cost per email than A-5.4m (v2) (CHF −0.488, 95% CI CHF −0.667 to CHF −0.309; Holm-adjusted p = 0.017 for the difference).",
+      "verdict": "better"
+    },
+    "generation.A6L_v1_vs_D41m.acceptable": {
+      "a_cfg": "A-6L",
+      "b_cfg": "D-4.1m",
+      "exploratory": true,
+      "short": "A-6L (v1) is better than D-4.1m on acceptable (usable) replies (+25.3 pp, 95% CI +18.8 pp to +31.8 pp; exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: A-6L (v1) is better than D-4.1m (+25.3 pp, 95% CI +18.8 pp to +31.8 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.A6L_v1_vs_D41m.defect_free": {
+      "a_cfg": "A-6L",
+      "b_cfg": "D-4.1m",
+      "exploratory": true,
+      "short": "A-6L (v1) is not worse than D-4.1m on defect-free replies (+1.5 pp, 95% CI −0.4 pp to +3.8 pp; exploratory)",
+      "text": "Exploratory analysis, defect-free replies: A-6L (v1) is not worse than D-4.1m (+1.5 pp, 95% CI −0.4 pp to +3.8 pp; Holm-adjusted p = 1.000 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "not_worse"
+    },
+    "generation.A6L_v1_vs_D41m.jis": {
+      "a_cfg": "A-6L",
+      "b_cfg": "D-4.1m",
+      "exploratory": true,
+      "short": "A-6L (v1) is better than D-4.1m on judge-independent score (JIS) (+15.1 pp, 95% CI +12.4 pp to +17.8 pp; exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): A-6L (v1) is better than D-4.1m (+15.1 pp, 95% CI +12.4 pp to +17.8 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.A6L_v1_vs_D41m.qi": {
+      "a_cfg": "A-6L",
+      "b_cfg": "D-4.1m",
+      "exploratory": true,
+      "short": "A-6L (v1) is better than D-4.1m on quality index (QI) (+0.26, 95% CI +0.20 to +0.31; exploratory)",
+      "text": "Exploratory analysis, quality index (QI): A-6L (v1) is better than D-4.1m (+0.26, 95% CI +0.20 to +0.31; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −0.15).",
+      "verdict": "better"
+    },
+    "generation.A6L_v1_vs_D41m.total_cost": {
+      "a_cfg": "A-6L",
+      "b_cfg": "D-4.1m",
+      "exploratory": true,
+      "short": "A-6L (v1) has a lower total cost per email than D-4.1m (CHF −0.844, 95% CI CHF −1.074 to CHF −0.627; exploratory)",
+      "text": "Exploratory analysis, total cost per email: A-6L (v1) has a lower total cost per email than D-4.1m (CHF −0.844, 95% CI CHF −1.074 to CHF −0.627; Holm-adjusted p = 0.017 for the difference).",
+      "verdict": "better"
+    },
+    "generation.A6L_v1_vs_D54m.acceptable": {
+      "a_cfg": "A-6L",
+      "b_cfg": "D-5.4m",
+      "exploratory": true,
+      "short": "A-6L (v1) is better than D-5.4m on acceptable (usable) replies (+13.8 pp, 95% CI +8.0 pp to +19.5 pp; exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: A-6L (v1) is better than D-5.4m (+13.8 pp, 95% CI +8.0 pp to +19.5 pp; Holm-adjusted p = 0.002 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.A6L_v1_vs_D54m.defect_free": {
+      "a_cfg": "A-6L",
+      "b_cfg": "D-5.4m",
+      "exploratory": true,
+      "short": "A-6L (v1) is not worse than D-5.4m on defect-free replies (+1.9 pp, 95% CI +0.0 pp to +4.2 pp; exploratory)",
+      "text": "Exploratory analysis, defect-free replies: A-6L (v1) is not worse than D-5.4m (+1.9 pp, 95% CI +0.0 pp to +4.2 pp; Holm-adjusted p = 1.000 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "not_worse"
+    },
+    "generation.A6L_v1_vs_D54m.jis": {
+      "a_cfg": "A-6L",
+      "b_cfg": "D-5.4m",
+      "exploratory": true,
+      "short": "A-6L (v1) is better than D-5.4m on judge-independent score (JIS) (+13.7 pp, 95% CI +11.3 pp to +16.3 pp; exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): A-6L (v1) is better than D-5.4m (+13.7 pp, 95% CI +11.3 pp to +16.3 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.A6L_v1_vs_D54m.qi": {
+      "a_cfg": "A-6L",
+      "b_cfg": "D-5.4m",
+      "exploratory": true,
+      "short": "A-6L (v1) is better than D-5.4m on quality index (QI) (+0.16, 95% CI +0.11 to +0.20; exploratory)",
+      "text": "Exploratory analysis, quality index (QI): A-6L (v1) is better than D-5.4m (+0.16, 95% CI +0.11 to +0.20; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −0.15).",
+      "verdict": "better"
+    },
+    "generation.A6L_v1_vs_D54m.total_cost": {
+      "a_cfg": "A-6L",
+      "b_cfg": "D-5.4m",
+      "exploratory": true,
+      "short": "A-6L (v1) has a lower total cost per email than D-5.4m (CHF −0.461, 95% CI CHF −0.653 to CHF −0.270; exploratory)",
+      "text": "Exploratory analysis, total cost per email: A-6L (v1) has a lower total cost per email than D-5.4m (CHF −0.461, 95% CI CHF −0.653 to CHF −0.270; Holm-adjusted p = 0.017 for the difference).",
+      "verdict": "better"
+    },
+    "generation.A6L_v2_vs_A41m_v1.acceptable": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "A-6L (v2) is better than A-4.1m (v1) on acceptable (usable) replies (+25.3 pp, 95% CI +19.5 pp to +31.0 pp; exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: A-6L (v2) is better than A-4.1m (v1) (+25.3 pp, 95% CI +19.5 pp to +31.0 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.A6L_v2_vs_A41m_v1.defect_free": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "A-6L (v2) is better than A-4.1m (v1) on defect-free replies (+5.4 pp, 95% CI +2.7 pp to +8.0 pp; exploratory)",
+      "text": "Exploratory analysis, defect-free replies: A-6L (v2) is better than A-4.1m (v1) (+5.4 pp, 95% CI +2.7 pp to +8.0 pp; Holm-adjusted p = 0.017 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.A6L_v2_vs_A41m_v1.jis": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "A-6L (v2) is better than A-4.1m (v1) on judge-independent score (JIS) (+5.5 pp, 95% CI +4.4 pp to +6.6 pp; exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): A-6L (v2) is better than A-4.1m (v1) (+5.5 pp, 95% CI +4.4 pp to +6.6 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.A6L_v2_vs_A41m_v1.qi": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "A-6L (v2) is better than A-4.1m (v1) on quality index (QI) (+0.27, 95% CI +0.22 to +0.31; exploratory)",
+      "text": "Exploratory analysis, quality index (QI): A-6L (v2) is better than A-4.1m (v1) (+0.27, 95% CI +0.22 to +0.31; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −0.15).",
+      "verdict": "better"
+    },
+    "generation.A6L_v2_vs_A41m_v1.total_cost": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "A-6L (v2) has a lower total cost per email than A-4.1m (v1) (CHF −0.845, 95% CI CHF −1.036 to CHF −0.653; exploratory)",
+      "text": "Exploratory analysis, total cost per email: A-6L (v2) has a lower total cost per email than A-4.1m (v1) (CHF −0.845, 95% CI CHF −1.036 to CHF −0.653; Holm-adjusted p = 0.017 for the difference).",
+      "verdict": "better"
+    },
+    "generation.A6L_v2_vs_A41m_v2.acceptable": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "A-6L (v2) is better than A-4.1m (v2) on acceptable (usable) replies (+16.1 pp, 95% CI +11.1 pp to +21.1 pp; exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: A-6L (v2) is better than A-4.1m (v2) (+16.1 pp, 95% CI +11.1 pp to +21.1 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.A6L_v2_vs_A41m_v2.defect_free": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "A-6L (v2) is not worse than A-4.1m (v2) on defect-free replies (+2.7 pp, 95% CI +0.0 pp to +5.7 pp; exploratory)",
+      "text": "Exploratory analysis, defect-free replies: A-6L (v2) is not worse than A-4.1m (v2) (+2.7 pp, 95% CI +0.0 pp to +5.7 pp; Holm-adjusted p = 1.000 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "not_worse"
+    },
+    "generation.A6L_v2_vs_A41m_v2.jis": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "A-6L (v2) is better than A-4.1m (v2) on judge-independent score (JIS) (+4.6 pp, 95% CI +3.5 pp to +5.8 pp; exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): A-6L (v2) is better than A-4.1m (v2) (+4.6 pp, 95% CI +3.5 pp to +5.8 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.A6L_v2_vs_A41m_v2.qi": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "A-6L (v2) is better than A-4.1m (v2) on quality index (QI) (+0.22, 95% CI +0.17 to +0.27; exploratory)",
+      "text": "Exploratory analysis, quality index (QI): A-6L (v2) is better than A-4.1m (v2) (+0.22, 95% CI +0.17 to +0.27; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −0.15).",
+      "verdict": "better"
+    },
+    "generation.A6L_v2_vs_A41m_v2.total_cost": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "A-6L (v2) has a lower total cost per email than A-4.1m (v2) (CHF −0.538, 95% CI CHF −0.704 to CHF −0.372; exploratory)",
+      "text": "Exploratory analysis, total cost per email: A-6L (v2) has a lower total cost per email than A-4.1m (v2) (CHF −0.538, 95% CI CHF −0.704 to CHF −0.372; Holm-adjusted p = 0.017 for the difference).",
+      "verdict": "better"
+    },
+    "generation.A6L_v2_vs_A54m_v1.acceptable": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "A-6L (v2) is better than A-5.4m (v1) on acceptable (usable) replies (+27.6 pp, 95% CI +21.5 pp to +33.7 pp; exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: A-6L (v2) is better than A-5.4m (v1) (+27.6 pp, 95% CI +21.5 pp to +33.7 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.A6L_v2_vs_A54m_v1.defect_free": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "A-6L (v2) is better than A-5.4m (v1) on defect-free replies (+5.0 pp, 95% CI +2.3 pp to +8.0 pp; exploratory)",
+      "text": "Exploratory analysis, defect-free replies: A-6L (v2) is better than A-5.4m (v1) (+5.0 pp, 95% CI +2.3 pp to +8.0 pp; Holm-adjusted p = 0.031 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.A6L_v2_vs_A54m_v1.jis": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "A-6L (v2) is better than A-5.4m (v1) on judge-independent score (JIS) (+3.1 pp, 95% CI +2.2 pp to +4.0 pp; exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): A-6L (v2) is better than A-5.4m (v1) (+3.1 pp, 95% CI +2.2 pp to +4.0 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.A6L_v2_vs_A54m_v1.qi": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "A-6L (v2) is better than A-5.4m (v1) on quality index (QI) (+0.34, 95% CI +0.29 to +0.39; exploratory)",
+      "text": "Exploratory analysis, quality index (QI): A-6L (v2) is better than A-5.4m (v1) (+0.34, 95% CI +0.29 to +0.39; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −0.15).",
+      "verdict": "better"
+    },
+    "generation.A6L_v2_vs_A54m_v1.total_cost": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "A-6L (v2) has a lower total cost per email than A-5.4m (v1) (CHF −0.922, 95% CI CHF −1.127 to CHF −0.718; exploratory)",
+      "text": "Exploratory analysis, total cost per email: A-6L (v2) has a lower total cost per email than A-5.4m (v1) (CHF −0.922, 95% CI CHF −1.127 to CHF −0.718; Holm-adjusted p = 0.017 for the difference).",
+      "verdict": "better"
+    },
+    "generation.A6L_v2_vs_A54m_v2.acceptable": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "A-6L (v2) is better than A-5.4m (v2) on acceptable (usable) replies (+19.9 pp, 95% CI +14.6 pp to +25.3 pp; exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: A-6L (v2) is better than A-5.4m (v2) (+19.9 pp, 95% CI +14.6 pp to +25.3 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.A6L_v2_vs_A54m_v2.defect_free": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "A-6L (v2) is not worse than A-5.4m (v2) on defect-free replies (+3.8 pp, 95% CI +1.1 pp to +6.9 pp; exploratory)",
+      "text": "Exploratory analysis, defect-free replies: A-6L (v2) is not worse than A-5.4m (v2) (+3.8 pp, 95% CI +1.1 pp to +6.9 pp; Holm-adjusted p = 0.336 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "not_worse"
+    },
+    "generation.A6L_v2_vs_A54m_v2.jis": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "A-6L (v2) is better than A-5.4m (v2) on judge-independent score (JIS) (+4.7 pp, 95% CI +3.4 pp to +6.1 pp; exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): A-6L (v2) is better than A-5.4m (v2) (+4.7 pp, 95% CI +3.4 pp to +6.1 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.A6L_v2_vs_A54m_v2.qi": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "A-6L (v2) is better than A-5.4m (v2) on quality index (QI) (+0.23, 95% CI +0.19 to +0.28; exploratory)",
+      "text": "Exploratory analysis, quality index (QI): A-6L (v2) is better than A-5.4m (v2) (+0.23, 95% CI +0.19 to +0.28; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −0.15).",
+      "verdict": "better"
+    },
+    "generation.A6L_v2_vs_A54m_v2.total_cost": {
+      "a_cfg": "A-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "A-6L (v2) has a lower total cost per email than A-5.4m (v2) (CHF −0.667, 95% CI CHF −0.858 to CHF −0.488; exploratory)",
+      "text": "Exploratory analysis, total cost per email: A-6L (v2) has a lower total cost per email than A-5.4m (v2) (CHF −0.667, 95% CI CHF −0.858 to CHF −0.488; Holm-adjusted p = 0.017 for the difference).",
+      "verdict": "better"
+    },
+    "generation.A6L_v2_vs_D41m.acceptable": {
+      "a_cfg": "A-6L",
+      "b_cfg": "D-4.1m",
+      "exploratory": true,
+      "short": "A-6L (v2) is better than D-4.1m on acceptable (usable) replies (+30.7 pp, 95% CI +24.5 pp to +36.8 pp; exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: A-6L (v2) is better than D-4.1m (+30.7 pp, 95% CI +24.5 pp to +36.8 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.A6L_v2_vs_D41m.defect_free": {
+      "a_cfg": "A-6L",
+      "b_cfg": "D-4.1m",
+      "exploratory": true,
+      "short": "A-6L (v2) is not worse than D-4.1m on defect-free replies (+4.6 pp, 95% CI +1.9 pp to +7.7 pp; exploratory)",
+      "text": "Exploratory analysis, defect-free replies: A-6L (v2) is not worse than D-4.1m (+4.6 pp, 95% CI +1.9 pp to +7.7 pp; Holm-adjusted p = 0.117 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "not_worse"
+    },
+    "generation.A6L_v2_vs_D41m.jis": {
+      "a_cfg": "A-6L",
+      "b_cfg": "D-4.1m",
+      "exploratory": true,
+      "short": "A-6L (v2) is better than D-4.1m on judge-independent score (JIS) (+15.0 pp, 95% CI +12.4 pp to +17.7 pp; exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): A-6L (v2) is better than D-4.1m (+15.0 pp, 95% CI +12.4 pp to +17.7 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.A6L_v2_vs_D41m.qi": {
+      "a_cfg": "A-6L",
+      "b_cfg": "D-4.1m",
+      "exploratory": true,
+      "short": "A-6L (v2) is better than D-4.1m on quality index (QI) (+0.29, 95% CI +0.24 to +0.33; exploratory)",
+      "text": "Exploratory analysis, quality index (QI): A-6L (v2) is better than D-4.1m (+0.29, 95% CI +0.24 to +0.33; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −0.15).",
+      "verdict": "better"
+    },
+    "generation.A6L_v2_vs_D41m.total_cost": {
+      "a_cfg": "A-6L",
+      "b_cfg": "D-4.1m",
+      "exploratory": true,
+      "short": "A-6L (v2) has a lower total cost per email than D-4.1m (CHF −1.023, 95% CI CHF −1.227 to CHF −0.819; exploratory)",
+      "text": "Exploratory analysis, total cost per email: A-6L (v2) has a lower total cost per email than D-4.1m (CHF −1.023, 95% CI CHF −1.227 to CHF −0.819; Holm-adjusted p = 0.017 for the difference).",
+      "verdict": "better"
+    },
+    "generation.A6L_v2_vs_D54m.acceptable": {
+      "a_cfg": "A-6L",
+      "b_cfg": "D-5.4m",
+      "exploratory": true,
+      "short": "A-6L (v2) is better than D-5.4m on acceptable (usable) replies (+19.2 pp, 95% CI +13.4 pp to +24.9 pp; exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: A-6L (v2) is better than D-5.4m (+19.2 pp, 95% CI +13.4 pp to +24.9 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.A6L_v2_vs_D54m.defect_free": {
+      "a_cfg": "A-6L",
+      "b_cfg": "D-5.4m",
+      "exploratory": true,
+      "short": "A-6L (v2) is better than D-5.4m on defect-free replies (+5.0 pp, 95% CI +2.3 pp to +8.0 pp; exploratory)",
+      "text": "Exploratory analysis, defect-free replies: A-6L (v2) is better than D-5.4m (+5.0 pp, 95% CI +2.3 pp to +8.0 pp; Holm-adjusted p = 0.031 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.A6L_v2_vs_D54m.jis": {
+      "a_cfg": "A-6L",
+      "b_cfg": "D-5.4m",
+      "exploratory": true,
+      "short": "A-6L (v2) is better than D-5.4m on judge-independent score (JIS) (+13.7 pp, 95% CI +11.2 pp to +16.2 pp; exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): A-6L (v2) is better than D-5.4m (+13.7 pp, 95% CI +11.2 pp to +16.2 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.A6L_v2_vs_D54m.qi": {
+      "a_cfg": "A-6L",
+      "b_cfg": "D-5.4m",
+      "exploratory": true,
+      "short": "A-6L (v2) is better than D-5.4m on quality index (QI) (+0.19, 95% CI +0.14 to +0.23; exploratory)",
+      "text": "Exploratory analysis, quality index (QI): A-6L (v2) is better than D-5.4m (+0.19, 95% CI +0.14 to +0.23; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −0.15).",
+      "verdict": "better"
+    },
+    "generation.A6L_v2_vs_D54m.total_cost": {
+      "a_cfg": "A-6L",
+      "b_cfg": "D-5.4m",
+      "exploratory": true,
+      "short": "A-6L (v2) has a lower total cost per email than D-5.4m (CHF −0.640, 95% CI CHF −0.832 to CHF −0.449; exploratory)",
+      "text": "Exploratory analysis, total cost per email: A-6L (v2) has a lower total cost per email than D-5.4m (CHF −0.640, 95% CI CHF −0.832 to CHF −0.449; Holm-adjusted p = 0.017 for the difference).",
+      "verdict": "better"
+    },
+    "generation.D6L_vs_A41m_v1.acceptable": {
+      "a_cfg": "D-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "D-6L is better than A-4.1m (v1) on acceptable (usable) replies (+21.1 pp, 95% CI +14.6 pp to +27.6 pp; exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: D-6L is better than A-4.1m (v1) (+21.1 pp, 95% CI +14.6 pp to +27.6 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.D6L_vs_A41m_v1.defect_free": {
+      "a_cfg": "D-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "D-6L is better than A-4.1m (v1) on defect-free replies (+4.6 pp, 95% CI +2.3 pp to +7.3 pp; exploratory)",
+      "text": "Exploratory analysis, defect-free replies: D-6L is better than A-4.1m (v1) (+4.6 pp, 95% CI +2.3 pp to +7.3 pp; Holm-adjusted p = 0.017 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.D6L_vs_A41m_v1.jis": {
+      "a_cfg": "D-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "D-6L is worse than A-4.1m (v1) on judge-independent score (JIS) (−2.8 pp, 95% CI −3.7 pp to −2.0 pp; exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): D-6L is worse than A-4.1m (v1) (−2.8 pp, 95% CI −3.7 pp to −2.0 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "worse"
+    },
+    "generation.D6L_vs_A41m_v1.qi": {
+      "a_cfg": "D-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "D-6L is better than A-4.1m (v1) on quality index (QI) (+0.28, 95% CI +0.23 to +0.33; exploratory)",
+      "text": "Exploratory analysis, quality index (QI): D-6L is better than A-4.1m (v1) (+0.28, 95% CI +0.23 to +0.33; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −0.15).",
+      "verdict": "better"
+    },
+    "generation.D6L_vs_A41m_v1.total_cost": {
+      "a_cfg": "D-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "D-6L has a lower total cost per email than A-4.1m (v1) (CHF −0.705, 95% CI CHF −0.922 to CHF −0.500; exploratory)",
+      "text": "Exploratory analysis, total cost per email: D-6L has a lower total cost per email than A-4.1m (v1) (CHF −0.705, 95% CI CHF −0.922 to CHF −0.500; Holm-adjusted p = 0.017 for the difference).",
+      "verdict": "better"
+    },
+    "generation.D6L_vs_A41m_v2.acceptable": {
+      "a_cfg": "D-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "D-6L is better than A-4.1m (v2) on acceptable (usable) replies (+11.9 pp, 95% CI +5.7 pp to +18.0 pp; exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: D-6L is better than A-4.1m (v2) (+11.9 pp, 95% CI +5.7 pp to +18.0 pp; Holm-adjusted p = 0.017 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.D6L_vs_A41m_v2.defect_free": {
+      "a_cfg": "D-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "D-6L is not worse than A-4.1m (v2) on defect-free replies (+1.9 pp, 95% CI −1.1 pp to +5.4 pp; exploratory)",
+      "text": "Exploratory analysis, defect-free replies: D-6L is not worse than A-4.1m (v2) (+1.9 pp, 95% CI −1.1 pp to +5.4 pp; Holm-adjusted p = 1.000 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "not_worse"
+    },
+    "generation.D6L_vs_A41m_v2.jis": {
+      "a_cfg": "D-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "D-6L is worse than A-4.1m (v2) on judge-independent score (JIS) (−3.8 pp, 95% CI −5.0 pp to −2.6 pp; exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): D-6L is worse than A-4.1m (v2) (−3.8 pp, 95% CI −5.0 pp to −2.6 pp; Holm-adjusted p < 0.001 for the difference, p = 0.469 for non-inferiority at −5 pp).",
+      "verdict": "worse"
+    },
+    "generation.D6L_vs_A41m_v2.qi": {
+      "a_cfg": "D-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "D-6L is better than A-4.1m (v2) on quality index (QI) (+0.23, 95% CI +0.18 to +0.29; exploratory)",
+      "text": "Exploratory analysis, quality index (QI): D-6L is better than A-4.1m (v2) (+0.23, 95% CI +0.18 to +0.29; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −0.15).",
+      "verdict": "better"
+    },
+    "generation.D6L_vs_A41m_v2.total_cost": {
+      "a_cfg": "D-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "D-6L has a lower total cost per email than A-4.1m (v2) (CHF −0.398, 95% CI CHF −0.602 to CHF −0.194; exploratory)",
+      "text": "Exploratory analysis, total cost per email: D-6L has a lower total cost per email than A-4.1m (v2) (CHF −0.398, 95% CI CHF −0.602 to CHF −0.194; Holm-adjusted p = 0.017 for the difference).",
+      "verdict": "better"
+    },
+    "generation.D6L_vs_A54m_v1.acceptable": {
+      "a_cfg": "D-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "D-6L is better than A-5.4m (v1) on acceptable (usable) replies (+23.4 pp, 95% CI +17.6 pp to +29.5 pp; exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: D-6L is better than A-5.4m (v1) (+23.4 pp, 95% CI +17.6 pp to +29.5 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.D6L_vs_A54m_v1.defect_free": {
+      "a_cfg": "D-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "D-6L is not worse than A-5.4m (v1) on defect-free replies (+4.2 pp, 95% CI +1.5 pp to +6.9 pp; exploratory)",
+      "text": "Exploratory analysis, defect-free replies: D-6L is not worse than A-5.4m (v1) (+4.2 pp, 95% CI +1.5 pp to +6.9 pp; Holm-adjusted p = 0.103 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "not_worse"
+    },
+    "generation.D6L_vs_A54m_v1.jis": {
+      "a_cfg": "D-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "D-6L is worse than A-5.4m (v1) on judge-independent score (JIS) (−5.2 pp, 95% CI −6.4 pp to −4.0 pp; exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): D-6L is worse than A-5.4m (v1) (−5.2 pp, 95% CI −6.4 pp to −4.0 pp; Holm-adjusted p < 0.001 for the difference, p = 1.000 for non-inferiority at −5 pp).",
+      "verdict": "worse"
+    },
+    "generation.D6L_vs_A54m_v1.qi": {
+      "a_cfg": "D-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "D-6L is better than A-5.4m (v1) on quality index (QI) (+0.35, 95% CI +0.30 to +0.40; exploratory)",
+      "text": "Exploratory analysis, quality index (QI): D-6L is better than A-5.4m (v1) (+0.35, 95% CI +0.30 to +0.40; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −0.15).",
+      "verdict": "better"
+    },
+    "generation.D6L_vs_A54m_v1.total_cost": {
+      "a_cfg": "D-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "D-6L has a lower total cost per email than A-5.4m (v1) (CHF −0.782, 95% CI CHF −0.999 to CHF −0.578; exploratory)",
+      "text": "Exploratory analysis, total cost per email: D-6L has a lower total cost per email than A-5.4m (v1) (CHF −0.782, 95% CI CHF −0.999 to CHF −0.578; Holm-adjusted p = 0.017 for the difference).",
+      "verdict": "better"
+    },
+    "generation.D6L_vs_A54m_v2.acceptable": {
+      "a_cfg": "D-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "D-6L is better than A-5.4m (v2) on acceptable (usable) replies (+15.7 pp, 95% CI +9.6 pp to +21.8 pp; exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: D-6L is better than A-5.4m (v2) (+15.7 pp, 95% CI +9.6 pp to +21.8 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.D6L_vs_A54m_v2.defect_free": {
+      "a_cfg": "D-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "D-6L is not worse than A-5.4m (v2) on defect-free replies (+3.1 pp, 95% CI +0.4 pp to +6.1 pp; exploratory)",
+      "text": "Exploratory analysis, defect-free replies: D-6L is not worse than A-5.4m (v2) (+3.1 pp, 95% CI +0.4 pp to +6.1 pp; Holm-adjusted p = 1.000 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "not_worse"
+    },
+    "generation.D6L_vs_A54m_v2.jis": {
+      "a_cfg": "D-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "D-6L is worse than A-5.4m (v2) on judge-independent score (JIS) (−3.6 pp, 95% CI −4.8 pp to −2.3 pp; exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): D-6L is worse than A-5.4m (v2) (−3.6 pp, 95% CI −4.8 pp to −2.3 pp; Holm-adjusted p < 0.001 for the difference, p = 0.379 for non-inferiority at −5 pp).",
+      "verdict": "worse"
+    },
+    "generation.D6L_vs_A54m_v2.qi": {
+      "a_cfg": "D-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "D-6L is better than A-5.4m (v2) on quality index (QI) (+0.24, 95% CI +0.20 to +0.30; exploratory)",
+      "text": "Exploratory analysis, quality index (QI): D-6L is better than A-5.4m (v2) (+0.24, 95% CI +0.20 to +0.30; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −0.15).",
+      "verdict": "better"
+    },
+    "generation.D6L_vs_A54m_v2.total_cost": {
+      "a_cfg": "D-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "D-6L has a lower total cost per email than A-5.4m (v2) (CHF −0.527, 95% CI CHF −0.731 to CHF −0.322; exploratory)",
+      "text": "Exploratory analysis, total cost per email: D-6L has a lower total cost per email than A-5.4m (v2) (CHF −0.527, 95% CI CHF −0.731 to CHF −0.322; Holm-adjusted p = 0.017 for the difference).",
+      "verdict": "better"
+    },
+    "generation.D6L_vs_D41m.acceptable": {
+      "a_cfg": "D-6L",
+      "b_cfg": "D-4.1m",
+      "exploratory": true,
+      "short": "D-6L is better than D-4.1m on acceptable (usable) replies (+26.4 pp, 95% CI +19.9 pp to +33.0 pp; exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: D-6L is better than D-4.1m (+26.4 pp, 95% CI +19.9 pp to +33.0 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.D6L_vs_D41m.defect_free": {
+      "a_cfg": "D-6L",
+      "b_cfg": "D-4.1m",
+      "exploratory": true,
+      "short": "D-6L is not worse than D-4.1m on defect-free replies (+3.8 pp, 95% CI +1.1 pp to +6.5 pp; exploratory)",
+      "text": "Exploratory analysis, defect-free replies: D-6L is not worse than D-4.1m (+3.8 pp, 95% CI +1.1 pp to +6.5 pp; Holm-adjusted p = 0.336 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "not_worse"
+    },
+    "generation.D6L_vs_D41m.jis": {
+      "a_cfg": "D-6L",
+      "b_cfg": "D-4.1m",
+      "exploratory": true,
+      "short": "D-6L is better than D-4.1m on judge-independent score (JIS) (+6.5 pp, 95% CI +5.2 pp to +7.9 pp; exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): D-6L is better than D-4.1m (+6.5 pp, 95% CI +5.2 pp to +7.9 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.D6L_vs_D41m.qi": {
+      "a_cfg": "D-6L",
+      "b_cfg": "D-4.1m",
+      "exploratory": true,
+      "short": "D-6L is better than D-4.1m on quality index (QI) (+0.30, 95% CI +0.26 to +0.34; exploratory)",
+      "text": "Exploratory analysis, quality index (QI): D-6L is better than D-4.1m (+0.30, 95% CI +0.26 to +0.34; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −0.15).",
+      "verdict": "better"
+    },
+    "generation.D6L_vs_D41m.total_cost": {
+      "a_cfg": "D-6L",
+      "b_cfg": "D-4.1m",
+      "exploratory": true,
+      "short": "D-6L has a lower total cost per email than D-4.1m (CHF −0.883, 95% CI CHF −1.087 to CHF −0.665; exploratory)",
+      "text": "Exploratory analysis, total cost per email: D-6L has a lower total cost per email than D-4.1m (CHF −0.883, 95% CI CHF −1.087 to CHF −0.665; Holm-adjusted p = 0.017 for the difference).",
+      "verdict": "better"
+    },
+    "generation.D6L_vs_D54m.acceptable": {
+      "a_cfg": "D-6L",
+      "b_cfg": "D-5.4m",
+      "exploratory": true,
+      "short": "D-6L is better than D-5.4m on acceptable (usable) replies (+14.9 pp, 95% CI +9.2 pp to +20.7 pp; exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: D-6L is better than D-5.4m (+14.9 pp, 95% CI +9.2 pp to +20.7 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.D6L_vs_D54m.defect_free": {
+      "a_cfg": "D-6L",
+      "b_cfg": "D-5.4m",
+      "exploratory": true,
+      "short": "D-6L is not worse than D-5.4m on defect-free replies (+4.2 pp, 95% CI +1.5 pp to +6.9 pp; exploratory)",
+      "text": "Exploratory analysis, defect-free replies: D-6L is not worse than D-5.4m (+4.2 pp, 95% CI +1.5 pp to +6.9 pp; Holm-adjusted p = 0.103 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "not_worse"
+    },
+    "generation.D6L_vs_D54m.jis": {
+      "a_cfg": "D-6L",
+      "b_cfg": "D-5.4m",
+      "exploratory": true,
+      "short": "D-6L is better than D-5.4m on judge-independent score (JIS) (+5.2 pp, 95% CI +3.9 pp to +6.5 pp; exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): D-6L is better than D-5.4m (+5.2 pp, 95% CI +3.9 pp to +6.5 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.D6L_vs_D54m.qi": {
+      "a_cfg": "D-6L",
+      "b_cfg": "D-5.4m",
+      "exploratory": true,
+      "short": "D-6L is better than D-5.4m on quality index (QI) (+0.20, 95% CI +0.16 to +0.24; exploratory)",
+      "text": "Exploratory analysis, quality index (QI): D-6L is better than D-5.4m (+0.20, 95% CI +0.16 to +0.24; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −0.15).",
+      "verdict": "better"
+    },
+    "generation.D6L_vs_D54m.total_cost": {
+      "a_cfg": "D-6L",
+      "b_cfg": "D-5.4m",
+      "exploratory": true,
+      "short": "D-6L has a lower total cost per email than D-5.4m (CHF −0.500, 95% CI CHF −0.692 to CHF −0.308; exploratory)",
+      "text": "Exploratory analysis, total cost per email: D-6L has a lower total cost per email than D-5.4m (CHF −0.500, 95% CI CHF −0.692 to CHF −0.308; Holm-adjusted p = 0.017 for the difference).",
+      "verdict": "better"
+    },
+    "generation.F6L_v2_vs_A41m_v1.acceptable": {
+      "a_cfg": "F-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "F-6L is better than A-4.1m (v1) on acceptable (usable) replies (+29.1 pp, 95% CI +23.4 pp to +34.9 pp; exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: F-6L is better than A-4.1m (v1) (+29.1 pp, 95% CI +23.4 pp to +34.9 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.F6L_v2_vs_A41m_v1.defect_free": {
+      "a_cfg": "F-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "F-6L is better than A-4.1m (v1) on defect-free replies (+16.1 pp, 95% CI +11.9 pp to +20.7 pp; exploratory)",
+      "text": "Exploratory analysis, defect-free replies: F-6L is better than A-4.1m (v1) (+16.1 pp, 95% CI +11.9 pp to +20.7 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.F6L_v2_vs_A41m_v1.jis": {
+      "a_cfg": "F-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "F-6L is better than A-4.1m (v1) on judge-independent score (JIS) (+3.5 pp, 95% CI +2.6 pp to +4.4 pp; exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): F-6L is better than A-4.1m (v1) (+3.5 pp, 95% CI +2.6 pp to +4.4 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.F6L_v2_vs_A41m_v1.qi": {
+      "a_cfg": "F-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "F-6L is better than A-4.1m (v1) on quality index (QI) (+0.38, 95% CI +0.33 to +0.42; exploratory)",
+      "text": "Exploratory analysis, quality index (QI): F-6L is better than A-4.1m (v1) (+0.38, 95% CI +0.33 to +0.42; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −0.15).",
+      "verdict": "better"
+    },
+    "generation.F6L_v2_vs_A41m_v1.total_cost": {
+      "a_cfg": "F-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "F-6L has a lower total cost per email than A-4.1m (v1) (CHF −0.973, 95% CI CHF −1.164 to CHF −0.781; exploratory)",
+      "text": "Exploratory analysis, total cost per email: F-6L has a lower total cost per email than A-4.1m (v1) (CHF −0.973, 95% CI CHF −1.164 to CHF −0.781; Holm-adjusted p = 0.017 for the difference).",
+      "verdict": "better"
+    },
+    "generation.F6L_v2_vs_A41m_v2.acceptable": {
+      "a_cfg": "F-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "F-6L is better than A-4.1m (v2) on acceptable (usable) replies (+19.9 pp, 95% CI +14.9 pp to +25.3 pp; exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: F-6L is better than A-4.1m (v2) (+19.9 pp, 95% CI +14.9 pp to +25.3 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.F6L_v2_vs_A41m_v2.defect_free": {
+      "a_cfg": "F-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "F-6L is better than A-4.1m (v2) on defect-free replies (+13.4 pp, 95% CI +9.2 pp to +17.6 pp; exploratory)",
+      "text": "Exploratory analysis, defect-free replies: F-6L is better than A-4.1m (v2) (+13.4 pp, 95% CI +9.2 pp to +17.6 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.F6L_v2_vs_A41m_v2.jis": {
+      "a_cfg": "F-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "F-6L is better than A-4.1m (v2) on judge-independent score (JIS) (+2.8 pp, 95% CI +1.8 pp to +3.7 pp; exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): F-6L is better than A-4.1m (v2) (+2.8 pp, 95% CI +1.8 pp to +3.7 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.F6L_v2_vs_A41m_v2.qi": {
+      "a_cfg": "F-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "F-6L is better than A-4.1m (v2) on quality index (QI) (+0.33, 95% CI +0.28 to +0.38; exploratory)",
+      "text": "Exploratory analysis, quality index (QI): F-6L is better than A-4.1m (v2) (+0.33, 95% CI +0.28 to +0.38; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −0.15).",
+      "verdict": "better"
+    },
+    "generation.F6L_v2_vs_A41m_v2.total_cost": {
+      "a_cfg": "F-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "F-6L has a lower total cost per email than A-4.1m (v2) (CHF −0.666, 95% CI CHF −0.845 to CHF −0.487; exploratory)",
+      "text": "Exploratory analysis, total cost per email: F-6L has a lower total cost per email than A-4.1m (v2) (CHF −0.666, 95% CI CHF −0.845 to CHF −0.487; Holm-adjusted p = 0.017 for the difference).",
+      "verdict": "better"
+    },
+    "generation.F6L_v2_vs_A54m_v1.acceptable": {
+      "a_cfg": "F-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "F-6L is better than A-5.4m (v1) on acceptable (usable) replies (+31.4 pp, 95% CI +25.3 pp to +37.5 pp; exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: F-6L is better than A-5.4m (v1) (+31.4 pp, 95% CI +25.3 pp to +37.5 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.F6L_v2_vs_A54m_v1.defect_free": {
+      "a_cfg": "F-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "F-6L is better than A-5.4m (v1) on defect-free replies (+15.7 pp, 95% CI +11.5 pp to +20.3 pp; exploratory)",
+      "text": "Exploratory analysis, defect-free replies: F-6L is better than A-5.4m (v1) (+15.7 pp, 95% CI +11.5 pp to +20.3 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.F6L_v2_vs_A54m_v1.jis": {
+      "a_cfg": "F-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "F-6L is not worse than A-5.4m (v1) on judge-independent score (JIS) (+1.1 pp, 95% CI +0.3 pp to +2.0 pp; exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): F-6L is not worse than A-5.4m (v1) (+1.1 pp, 95% CI +0.3 pp to +2.0 pp; Holm-adjusted p = 0.177 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "not_worse"
+    },
+    "generation.F6L_v2_vs_A54m_v1.qi": {
+      "a_cfg": "F-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "F-6L is better than A-5.4m (v1) on quality index (QI) (+0.44, 95% CI +0.39 to +0.50; exploratory)",
+      "text": "Exploratory analysis, quality index (QI): F-6L is better than A-5.4m (v1) (+0.44, 95% CI +0.39 to +0.50; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −0.15).",
+      "verdict": "better"
+    },
+    "generation.F6L_v2_vs_A54m_v1.total_cost": {
+      "a_cfg": "F-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "F-6L has a lower total cost per email than A-5.4m (v1) (CHF −1.050, 95% CI CHF −1.254 to CHF −0.846; exploratory)",
+      "text": "Exploratory analysis, total cost per email: F-6L has a lower total cost per email than A-5.4m (v1) (CHF −1.050, 95% CI CHF −1.254 to CHF −0.846; Holm-adjusted p = 0.017 for the difference).",
+      "verdict": "better"
+    },
+    "generation.F6L_v2_vs_A54m_v2.acceptable": {
+      "a_cfg": "F-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "F-6L is better than A-5.4m (v2) on acceptable (usable) replies (+23.8 pp, 95% CI +18.4 pp to +29.1 pp; exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: F-6L is better than A-5.4m (v2) (+23.8 pp, 95% CI +18.4 pp to +29.1 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.F6L_v2_vs_A54m_v2.defect_free": {
+      "a_cfg": "F-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "F-6L is better than A-5.4m (v2) on defect-free replies (+14.6 pp, 95% CI +10.0 pp to +19.2 pp; exploratory)",
+      "text": "Exploratory analysis, defect-free replies: F-6L is better than A-5.4m (v2) (+14.6 pp, 95% CI +10.0 pp to +19.2 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.F6L_v2_vs_A54m_v2.jis": {
+      "a_cfg": "F-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "F-6L is better than A-5.4m (v2) on judge-independent score (JIS) (+2.7 pp, 95% CI +1.6 pp to +4.0 pp; exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): F-6L is better than A-5.4m (v2) (+2.7 pp, 95% CI +1.6 pp to +4.0 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.F6L_v2_vs_A54m_v2.qi": {
+      "a_cfg": "F-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "F-6L is better than A-5.4m (v2) on quality index (QI) (+0.34, 95% CI +0.29 to +0.39; exploratory)",
+      "text": "Exploratory analysis, quality index (QI): F-6L is better than A-5.4m (v2) (+0.34, 95% CI +0.29 to +0.39; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −0.15).",
+      "verdict": "better"
+    },
+    "generation.F6L_v2_vs_A54m_v2.total_cost": {
+      "a_cfg": "F-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "F-6L has a lower total cost per email than A-5.4m (v2) (CHF −0.795, 95% CI CHF −0.986 to CHF −0.616; exploratory)",
+      "text": "Exploratory analysis, total cost per email: F-6L has a lower total cost per email than A-5.4m (v2) (CHF −0.795, 95% CI CHF −0.986 to CHF −0.616; Holm-adjusted p = 0.017 for the difference).",
+      "verdict": "better"
+    },
+    "generation.F6L_v2_vs_D41m.acceptable": {
+      "a_cfg": "F-6L",
+      "b_cfg": "D-4.1m",
+      "exploratory": true,
+      "short": "F-6L is better than D-4.1m on acceptable (usable) replies (+34.5 pp, 95% CI +28.4 pp to +40.6 pp; exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: F-6L is better than D-4.1m (+34.5 pp, 95% CI +28.4 pp to +40.6 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.F6L_v2_vs_D41m.defect_free": {
+      "a_cfg": "F-6L",
+      "b_cfg": "D-4.1m",
+      "exploratory": true,
+      "short": "F-6L is better than D-4.1m on defect-free replies (+15.3 pp, 95% CI +10.7 pp to +20.3 pp; exploratory)",
+      "text": "Exploratory analysis, defect-free replies: F-6L is better than D-4.1m (+15.3 pp, 95% CI +10.7 pp to +20.3 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.F6L_v2_vs_D41m.jis": {
+      "a_cfg": "F-6L",
+      "b_cfg": "D-4.1m",
+      "exploratory": true,
+      "short": "F-6L is better than D-4.1m on judge-independent score (JIS) (+13.0 pp, 95% CI +10.6 pp to +15.4 pp; exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): F-6L is better than D-4.1m (+13.0 pp, 95% CI +10.6 pp to +15.4 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.F6L_v2_vs_D41m.qi": {
+      "a_cfg": "F-6L",
+      "b_cfg": "D-4.1m",
+      "exploratory": true,
+      "short": "F-6L is better than D-4.1m on quality index (QI) (+0.39, 95% CI +0.34 to +0.45; exploratory)",
+      "text": "Exploratory analysis, quality index (QI): F-6L is better than D-4.1m (+0.39, 95% CI +0.34 to +0.45; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −0.15).",
+      "verdict": "better"
+    },
+    "generation.F6L_v2_vs_D41m.total_cost": {
+      "a_cfg": "F-6L",
+      "b_cfg": "D-4.1m",
+      "exploratory": true,
+      "short": "F-6L has a lower total cost per email than D-4.1m (CHF −1.151, 95% CI CHF −1.355 to CHF −0.946; exploratory)",
+      "text": "Exploratory analysis, total cost per email: F-6L has a lower total cost per email than D-4.1m (CHF −1.151, 95% CI CHF −1.355 to CHF −0.946; Holm-adjusted p = 0.017 for the difference).",
+      "verdict": "better"
+    },
+    "generation.F6L_v2_vs_D54m.acceptable": {
+      "a_cfg": "F-6L",
+      "b_cfg": "D-5.4m",
+      "exploratory": true,
+      "short": "F-6L is better than D-5.4m on acceptable (usable) replies (+23.0 pp, 95% CI +17.6 pp to +28.7 pp; exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: F-6L is better than D-5.4m (+23.0 pp, 95% CI +17.6 pp to +28.7 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.F6L_v2_vs_D54m.defect_free": {
+      "a_cfg": "F-6L",
+      "b_cfg": "D-5.4m",
+      "exploratory": true,
+      "short": "F-6L is better than D-5.4m on defect-free replies (+15.7 pp, 95% CI +11.1 pp to +20.3 pp; exploratory)",
+      "text": "Exploratory analysis, defect-free replies: F-6L is better than D-5.4m (+15.7 pp, 95% CI +11.1 pp to +20.3 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.F6L_v2_vs_D54m.jis": {
+      "a_cfg": "F-6L",
+      "b_cfg": "D-5.4m",
+      "exploratory": true,
+      "short": "F-6L is better than D-5.4m on judge-independent score (JIS) (+11.6 pp, 95% CI +9.5 pp to +13.8 pp; exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): F-6L is better than D-5.4m (+11.6 pp, 95% CI +9.5 pp to +13.8 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.F6L_v2_vs_D54m.qi": {
+      "a_cfg": "F-6L",
+      "b_cfg": "D-5.4m",
+      "exploratory": true,
+      "short": "F-6L is better than D-5.4m on quality index (QI) (+0.30, 95% CI +0.25 to +0.34; exploratory)",
+      "text": "Exploratory analysis, quality index (QI): F-6L is better than D-5.4m (+0.30, 95% CI +0.25 to +0.34; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −0.15).",
+      "verdict": "better"
+    },
+    "generation.F6L_v2_vs_D54m.total_cost": {
+      "a_cfg": "F-6L",
+      "b_cfg": "D-5.4m",
+      "exploratory": true,
+      "short": "F-6L has a lower total cost per email than D-5.4m (CHF −0.768, 95% CI CHF −0.960 to CHF −0.576; exploratory)",
+      "text": "Exploratory analysis, total cost per email: F-6L has a lower total cost per email than D-5.4m (CHF −0.768, 95% CI CHF −0.960 to CHF −0.576; Holm-adjusted p = 0.017 for the difference).",
+      "verdict": "better"
+    },
+    "refined.support": {
+      "a_cfg": null,
+      "b_cfg": null,
+      "exploratory": true,
+      "short": "Support in this study, exploratory: F-6L is better than D-6S on acceptable (usable) replies (+8.4 pp, 95% CI +4.2 pp to +13.0 pp; exploratory); F-6L has a lower total cost per email than D-6S (CHF −0.287, 95% CI CHF −0.428 to CHF −0.147; exploratory)",
+      "text": "Support in this study, exploratory: F-6L is better than D-6S on acceptable (usable) replies (+8.4 pp, 95% CI +4.2 pp to +13.0 pp; exploratory); F-6L has a lower total cost per email than D-6S (CHF −0.287, 95% CI CHF −0.428 to CHF −0.147; exploratory).",
+      "verdict": "supported in this study (exploratory)"
+    },
+    "within.A6L_v2_vs_D6S.acceptable": {
+      "a_cfg": "A-6L",
+      "b_cfg": "D-6S",
+      "exploratory": true,
+      "short": "A-6L (v2) is not worse than D-6S on acceptable (usable) replies (+4.6 pp, 95% CI −0.4 pp to +9.6 pp; exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: A-6L (v2) is not worse than D-6S (+4.6 pp, 95% CI −0.4 pp to +9.6 pp; Holm-adjusted p = 1.000 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "not_worse"
+    },
+    "within.A6L_v2_vs_D6S.defect_free": {
+      "a_cfg": "A-6L",
+      "b_cfg": "D-6S",
+      "exploratory": true,
+      "short": "A-6L (v2) is worse than D-6S on defect-free replies (−16.1 pp, 95% CI −21.5 pp to −11.1 pp; exploratory)",
+      "text": "Exploratory analysis, defect-free replies: A-6L (v2) is worse than D-6S (−16.1 pp, 95% CI −21.5 pp to −11.1 pp; Holm-adjusted p < 0.001 for the difference, p = 1.000 for non-inferiority at −5 pp).",
+      "verdict": "worse"
+    },
+    "within.A6L_v2_vs_D6S.jis": {
+      "a_cfg": "A-6L",
+      "b_cfg": "D-6S",
+      "exploratory": true,
+      "short": "A-6L (v2) is better than D-6S on judge-independent score (JIS) (+9.6 pp, 95% CI +7.8 pp to +11.4 pp; exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): A-6L (v2) is better than D-6S (+9.6 pp, 95% CI +7.8 pp to +11.4 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "within.A6L_v2_vs_D6S.qi": {
+      "a_cfg": "A-6L",
+      "b_cfg": "D-6S",
+      "exploratory": true,
+      "short": "A-6L (v2) is worse than D-6S on quality index (QI) (−0.12, 95% CI −0.17 to −0.07; exploratory)",
+      "text": "Exploratory analysis, quality index (QI): A-6L (v2) is worse than D-6S (−0.12, 95% CI −0.17 to −0.07; Holm-adjusted p < 0.001 for the difference, p = 1.000 for non-inferiority at −0.15).",
+      "verdict": "worse"
+    },
+    "within.A6L_v2_vs_D6S.total_cost": {
+      "a_cfg": "A-6L",
+      "b_cfg": "D-6S",
+      "exploratory": true,
+      "short": "A-6L (v2) is not significantly different from D-6S in total cost per email (CHF −0.159, 95% CI CHF −0.325 to CHF +0.007; exploratory)",
+      "text": "Exploratory analysis, total cost per email: A-6L (v2) is not significantly different from D-6S in total cost per email (CHF −0.159, 95% CI CHF −0.325 to CHF +0.007; Holm-adjusted p = 1.000 for the difference).",
+      "verdict": "not_different"
+    },
+    "within.D6L_vs_D6S.acceptable": {
+      "a_cfg": "D-6L",
+      "b_cfg": "D-6S",
+      "exploratory": true,
+      "short": "D-6L is not significantly different from D-6S, non-inferiority not shown on acceptable (usable) replies (+0.4 pp, 95% CI −5.0 pp to +6.1 pp; exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: D-6L is not significantly different from D-6S, non-inferiority not shown (+0.4 pp, 95% CI −5.0 pp to +6.1 pp; Holm-adjusted p = 1.000 for the difference, p = 0.546 for non-inferiority at −5 pp).",
+      "verdict": "not_different"
+    },
+    "within.D6L_vs_D6S.defect_free": {
+      "a_cfg": "D-6L",
+      "b_cfg": "D-6S",
+      "exploratory": true,
+      "short": "D-6L is worse than D-6S on defect-free replies (−16.9 pp, 95% CI −22.6 pp to −11.1 pp; exploratory)",
+      "text": "Exploratory analysis, defect-free replies: D-6L is worse than D-6S (−16.9 pp, 95% CI −22.6 pp to −11.1 pp; Holm-adjusted p < 0.001 for the difference, p = 1.000 for non-inferiority at −5 pp).",
+      "verdict": "worse"
+    },
+    "within.D6L_vs_D6S.jis": {
+      "a_cfg": "D-6L",
+      "b_cfg": "D-6S",
+      "exploratory": true,
+      "short": "D-6L is better than D-6S on judge-independent score (JIS) (+1.2 pp, 95% CI +0.5 pp to +1.9 pp; exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): D-6L is better than D-6S (+1.2 pp, 95% CI +0.5 pp to +1.9 pp; Holm-adjusted p = 0.017 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "within.D6L_vs_D6S.qi": {
+      "a_cfg": "D-6L",
+      "b_cfg": "D-6S",
+      "exploratory": true,
+      "short": "D-6L is worse than D-6S on quality index (QI) (−0.11, 95% CI −0.16 to −0.05; exploratory)",
+      "text": "Exploratory analysis, quality index (QI): D-6L is worse than D-6S (−0.11, 95% CI −0.16 to −0.05; Holm-adjusted p = 0.001 for the difference, p = 0.836 for non-inferiority at −0.15).",
+      "verdict": "worse"
+    },
+    "within.D6L_vs_D6S.total_cost": {
+      "a_cfg": "D-6L",
+      "b_cfg": "D-6S",
+      "exploratory": true,
+      "short": "D-6L is not significantly different from D-6S in total cost per email (CHF −0.019, 95% CI CHF −0.211 to CHF +0.173; exploratory)",
+      "text": "Exploratory analysis, total cost per email: D-6L is not significantly different from D-6S in total cost per email (CHF −0.019, 95% CI CHF −0.211 to CHF +0.173; Holm-adjusted p = 1.000 for the difference).",
+      "verdict": "not_different"
+    },
+    "within.F6L_v2_vs_D6L.acceptable": {
+      "a_cfg": "F-6L",
+      "b_cfg": "D-6L",
+      "exploratory": true,
+      "short": "F-6L is better than D-6L on acceptable (usable) replies (+8.0 pp, 95% CI +3.8 pp to +12.3 pp; exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: F-6L is better than D-6L (+8.0 pp, 95% CI +3.8 pp to +12.3 pp; Holm-adjusted p = 0.017 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "within.F6L_v2_vs_D6L.defect_free": {
+      "a_cfg": "F-6L",
+      "b_cfg": "D-6L",
+      "exploratory": true,
+      "short": "F-6L is better than D-6L on defect-free replies (+11.5 pp, 95% CI +6.1 pp to +16.9 pp; exploratory)",
+      "text": "Exploratory analysis, defect-free replies: F-6L is better than D-6L (+11.5 pp, 95% CI +6.1 pp to +16.9 pp; Holm-adjusted p = 0.006 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "within.F6L_v2_vs_D6L.jis": {
+      "a_cfg": "F-6L",
+      "b_cfg": "D-6L",
+      "exploratory": true,
+      "short": "F-6L is better than D-6L on judge-independent score (JIS) (+6.4 pp, 95% CI +5.1 pp to +7.7 pp; exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): F-6L is better than D-6L (+6.4 pp, 95% CI +5.1 pp to +7.7 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "within.F6L_v2_vs_D6L.qi": {
+      "a_cfg": "F-6L",
+      "b_cfg": "D-6L",
+      "exploratory": true,
+      "short": "F-6L is better than D-6L on quality index (QI) (+0.10, 95% CI +0.06 to +0.14; exploratory)",
+      "text": "Exploratory analysis, quality index (QI): F-6L is better than D-6L (+0.10, 95% CI +0.06 to +0.14; Holm-adjusted p = 0.001 for the difference, p = 0.017 for non-inferiority at −0.15).",
+      "verdict": "better"
+    },
+    "within.F6L_v2_vs_D6L.total_cost": {
+      "a_cfg": "F-6L",
+      "b_cfg": "D-6L",
+      "exploratory": true,
+      "short": "F-6L has a lower total cost per email than D-6L (CHF −0.268, 95% CI CHF −0.409 to CHF −0.128; exploratory)",
+      "text": "Exploratory analysis, total cost per email: F-6L has a lower total cost per email than D-6L (CHF −0.268, 95% CI CHF −0.409 to CHF −0.128; Holm-adjusted p = 0.017 for the difference).",
+      "verdict": "better"
+    },
+    "within.F6L_v2_vs_D6S.acceptable": {
+      "a_cfg": "F-6L",
+      "b_cfg": "D-6S",
+      "exploratory": true,
+      "short": "F-6L is better than D-6S on acceptable (usable) replies (+8.4 pp, 95% CI +4.2 pp to +13.0 pp; exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: F-6L is better than D-6S (+8.4 pp, 95% CI +4.2 pp to +13.0 pp; Holm-adjusted p = 0.017 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "within.F6L_v2_vs_D6S.defect_free": {
+      "a_cfg": "F-6L",
+      "b_cfg": "D-6S",
+      "exploratory": true,
+      "short": "F-6L is not significantly different from D-6S, non-inferiority not shown on defect-free replies (−5.4 pp, 95% CI −11.9 pp to +1.1 pp; exploratory)",
+      "text": "Exploratory analysis, defect-free replies: F-6L is not significantly different from D-6S, non-inferiority not shown (−5.4 pp, 95% CI −11.9 pp to +1.1 pp; Holm-adjusted p = 1.000 for the difference, p = 1.000 for non-inferiority at −5 pp).",
+      "verdict": "not_different"
+    },
+    "within.F6L_v2_vs_D6S.jis": {
+      "a_cfg": "F-6L",
+      "b_cfg": "D-6S",
+      "exploratory": true,
+      "short": "F-6L is better than D-6S on judge-independent score (JIS) (+7.6 pp, 95% CI +6.1 pp to +9.1 pp; exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): F-6L is better than D-6S (+7.6 pp, 95% CI +6.1 pp to +9.1 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "within.F6L_v2_vs_D6S.qi": {
+      "a_cfg": "F-6L",
+      "b_cfg": "D-6S",
+      "exploratory": true,
+      "short": "F-6L is not worse than D-6S on quality index (QI) (−0.02, 95% CI −0.07 to +0.04; exploratory)",
+      "text": "Exploratory analysis, quality index (QI): F-6L is not worse than D-6S (−0.02, 95% CI −0.07 to +0.04; Holm-adjusted p = 1.000 for the difference, p = 0.017 for non-inferiority at −0.15).",
+      "verdict": "not_worse"
+    },
+    "within.F6L_v2_vs_D6S.total_cost": {
+      "a_cfg": "F-6L",
+      "b_cfg": "D-6S",
+      "exploratory": true,
+      "short": "F-6L has a lower total cost per email than D-6S (CHF −0.287, 95% CI CHF −0.428 to CHF −0.147; exploratory)",
+      "text": "Exploratory analysis, total cost per email: F-6L has a lower total cost per email than D-6S (CHF −0.287, 95% CI CHF −0.428 to CHF −0.147; Holm-adjusted p = 0.017 for the difference).",
+      "verdict": "better"
+    }
+  },
+  "context": [
+    "Dataset: Customer Support Tickets (Tobi-Bueck/customer-support-tickets on Hugging Face, CC BY-NC 4.0), English synthetic helpdesk emails; tags grouped into a taxonomy, situations urgent, other department and aggressive tone (the last only in rewritten stress emails).",
+    "Simulated company Quillmere Digital Solutions: a technical document given whole to every configuration with company knowledge, and a structured response layer (question-and-answer entries, guidelines, forms) that adds no facts.",
+    "Configurations: D0-6L GPT-6 Luna without company knowledge (reference); D-m model m with the technical document only; A-m model m with classification of topics and situations and the routed structured layer (layer v1 or the final layer); F-6L GPT-6 Luna with the whole layer and no classification; D-6S GPT-6 Sol (the stronger, more expensive model) with the document only. Small models: GPT-4.1 mini (4.1m), GPT-5.4 mini (5.4m), GPT-6 Luna (6L).",
+    "Reasoning effort was fixed per configuration before the test: minimum for the small models (GPT-4.1 mini at temperature 0), default for GPT-6 Sol.",
+    "Every reply was judged by an automated reviewer (Claude Sonnet 5.5, a program with a frozen rubric that judges facts only against the technical document and never sees the layer, tags or configuration) and by deterministic checks (judge-independent score, JIS).",
+    "Endpoints: acceptable = overall and factual accuracy at least 4 of 5 and no critical error (a usable reply); defect-free = acceptable with no error at all (a flawless reply); QI = mean of six dimension scores.",
+    "The primary endpoint (defect-free), the test size, the hypotheses H1-H7 and their tests were fixed on development data and pre-registered before the test set was opened; the layer was revised on development data only.",
+    "H1: a small model with the architecture is non-inferior to D-6S on the primary endpoint (margin -5 pp) at a lower cost per acceptable reply; H2: architecture vs document only; H3: layer revision; H4: routing (A-6L) vs whole layer (F-6L); H5: architecture reduces dependence on model power; H6: consistency; H7: by query type and situation.",
+    "Persistent errors on every configuration: wrong handling and imprecise content, attributed mostly to generation (the model had the right guidance in the prompt but still made the error).",
+    "Cost model of the analysis: API cost + review time of every reply (1 minute) + correction time of every non-acceptable reply (4 minutes) at CHF 50 per hour; API cost is a tiny share of the total.",
+    "The exploratory analysis was defined after the test results were known; it compares model generations, the GPT-6 configurations and tokens and cost, with Holm correction within its own family, and never changes a pre-registered verdict.",
+    "The methodological choices that differ from the proposal: an automated reviewer in place of manual human review, and the company's technical document given to the main baseline (D0-6L keeps the proposal's comparison without company knowledge as a reference)."
+  ],
+  "final_layer": "v2",
+  "references": [
+    {
+      "key": "bueck2026tickets",
+      "what": "the dataset of synthetic customer-support emails used in the study"
+    },
+    {
+      "key": "lewis2020rag",
+      "what": "retrieval-augmented generation: a generator conditioned on retrieved documents"
+    },
+    {
+      "key": "gao2023ragsurvey",
+      "what": "survey of retrieval-augmented generation for large language models"
+    },
+    {
+      "key": "chen2024ragbench",
+      "what": "benchmark of how language models use retrieved documents, including noise robustness and refusal"
+    },
+    {
+      "key": "brown2020fewshot",
+      "what": "large language models follow instructions and examples given in the prompt (in-context learning)"
+    },
+    {
+      "key": "ouyang2022instructgpt",
+      "what": "instruction-following assistant models, the basis of assistants that answer customer requests"
+    },
+    {
+      "key": "zheng2023judge",
+      "what": "a strong language model as a judge of answers: agreement with humans and biases (position, verbosity, self-enhancement)"
+    },
+    {
+      "key": "liu2023geval",
+      "what": "rubric-based evaluation of generated text by a language model"
+    },
+    {
+      "key": "wang2023fair",
+      "what": "position bias of language-model judges and ways to calibrate it"
+    },
+    {
+      "key": "panickssery2024selfpref",
+      "what": "self-preference bias of language-model judges, a reason to judge a model family with a judge of another family"
+    },
+    {
+      "key": "guo2017calibration",
+      "what": "calibration of predicted confidences and the expected calibration error"
+    },
+    {
+      "key": "pedregosa2011sklearn",
+      "what": "the library of the classical TF-IDF and logistic-regression baseline"
+    },
+    {
+      "key": "sechidis2011stratification",
+      "what": "iterative stratification used to split multi-label data"
+    },
+    {
+      "key": "efron1979bootstrap",
+      "what": "the bootstrap used for the paired confidence intervals"
+    },
+    {
+      "key": "mcnemar1947",
+      "what": "the test for paired binary outcomes"
+    },
+    {
+      "key": "wilcoxon1945",
+      "what": "the signed-rank test for paired scores"
+    },
+    {
+      "key": "holm1979",
+      "what": "the Holm correction for multiple tests"
+    },
+    {
+      "key": "wilson1927",
+      "what": "the Wilson score interval for a proportion"
+    },
+    {
+      "key": "liang1986gee",
+      "what": "generalized estimating equations (GEE) for clustered data"
+    },
+    {
+      "key": "cohen1968kappa",
+      "what": "weighted kappa, the agreement measure of the reviewer reliability study"
+    },
+    {
+      "key": "piaggio2012consort",
+      "what": "how non-inferiority comparisons with a margin are designed and reported"
+    },
+    {
+      "key": "nosek2018prereg",
+      "what": "pre-registration and the separation of confirmatory and exploratory analyses"
+    },
+    {
+      "key": "openai2026models",
+      "what": "the GPT models under test (GPT-4.1 mini, GPT-5.4 mini, GPT-6 Luna, GPT-6 Sol), reasoning effort"
+    },
+    {
+      "key": "openai2026deprecations",
+      "what": "model lifecycle: the shutdown of GPT-4.1 mini on 14 January 2027"
+    },
+    {
+      "key": "openai2026batch",
+      "what": "the processing modes and the caching discounts used to lower the API cost"
+    },
+    {
+      "key": "anthropic2026models",
+      "what": "the Claude models used as reviewer and utility model, and the Message Batches API"
+    }
+  ],
+  "statements": {
+    "gap.A6L_v2.defect_free": {
+      "a_cfg": null,
+      "b_cfg": null,
+      "exploratory": true,
+      "short": "A-6L (v2) closes 0.05 of the D-6L to D-6S gap on defect-free replies (exploratory)",
+      "text": "Exploratory analysis, defect-free replies: A-6L (v2) closes 0.05 of the gap between D-6L and D-6S (95% CI −0.23 to 0.25).",
+      "verdict": "gap"
+    },
+    "gap.A6L_v2.qi": {
+      "a_cfg": null,
+      "b_cfg": null,
+      "exploratory": true,
+      "short": "A-6L (v2) closes -0.14 of the D-6L to D-6S gap on quality index (QI) (exploratory)",
+      "text": "Exploratory analysis, quality index (QI): A-6L (v2) closes −0.14 of the gap between D-6L and D-6S (95% CI −0.77 to 0.20).",
+      "verdict": "gap"
+    },
+    "gap.F6L_v2.acceptable": {
+      "a_cfg": null,
+      "b_cfg": null,
+      "exploratory": true,
+      "short": "no D-6L to D-6S gap to close on acceptable (usable) replies (exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: there is no gap between D-6L and D-6S to close (D-6S minus D-6L −0.4 pp, 95% CI −6.1 pp to +5.0 pp).",
+      "verdict": "no_gap"
+    },
+    "gap.F6L_v2.defect_free": {
+      "a_cfg": null,
+      "b_cfg": null,
+      "exploratory": true,
+      "short": "F-6L closes 0.68 of the D-6L to D-6S gap on defect-free replies (exploratory)",
+      "text": "Exploratory analysis, defect-free replies: F-6L closes 0.68 of the gap between D-6L and D-6S (95% CI 0.38 to 1.09).",
+      "verdict": "gap"
+    },
+    "gap.F6L_v2.jis": {
+      "a_cfg": null,
+      "b_cfg": null,
+      "exploratory": true,
+      "short": "no D-6L to D-6S gap to close on judge-independent score (JIS) (exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): there is no gap between D-6L and D-6S to close (D-6S minus D-6L −1.2 pp, 95% CI −1.9 pp to −0.5 pp).",
+      "verdict": "no_gap"
+    },
+    "gap.F6L_v2.qi": {
+      "a_cfg": null,
+      "b_cfg": null,
+      "exploratory": true,
+      "short": "F-6L closes 0.87 of the D-6L to D-6S gap on quality index (QI) (exploratory)",
+      "text": "Exploratory analysis, quality index (QI): F-6L closes 0.87 of the gap between D-6L and D-6S (95% CI 0.52 to 1.56).",
+      "verdict": "gap"
+    },
+    "gap.F6L_v2.total_cost": {
+      "a_cfg": null,
+      "b_cfg": null,
+      "exploratory": true,
+      "short": "no D-6L to D-6S gap to close on total cost per email (exploratory)",
+      "text": "Exploratory analysis, total cost per email: there is no gap between D-6L and D-6S to close (D-6S minus D-6L CHF +0.019, 95% CI CHF −0.173 to CHF +0.211).",
+      "verdict": "no_gap"
+    },
+    "generation.D6L_vs_A41m_v2.acceptable": {
+      "a_cfg": "D-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "D-6L is better than A-4.1m (v2) on acceptable (usable) replies (+11.9 pp, 95% CI +5.7 pp to +18.0 pp; exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: D-6L is better than A-4.1m (v2) (+11.9 pp, 95% CI +5.7 pp to +18.0 pp; Holm-adjusted p = 0.017 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.D6L_vs_A41m_v2.defect_free": {
+      "a_cfg": "D-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "D-6L is not worse than A-4.1m (v2) on defect-free replies (+1.9 pp, 95% CI −1.1 pp to +5.4 pp; exploratory)",
+      "text": "Exploratory analysis, defect-free replies: D-6L is not worse than A-4.1m (v2) (+1.9 pp, 95% CI −1.1 pp to +5.4 pp; Holm-adjusted p = 1.000 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "not_worse"
+    },
+    "generation.D6L_vs_A41m_v2.jis": {
+      "a_cfg": "D-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "D-6L is worse than A-4.1m (v2) on judge-independent score (JIS) (−3.8 pp, 95% CI −5.0 pp to −2.6 pp; exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): D-6L is worse than A-4.1m (v2) (−3.8 pp, 95% CI −5.0 pp to −2.6 pp; Holm-adjusted p < 0.001 for the difference, p = 0.469 for non-inferiority at −5 pp).",
+      "verdict": "worse"
+    },
+    "generation.D6L_vs_A41m_v2.qi": {
+      "a_cfg": "D-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "D-6L is better than A-4.1m (v2) on quality index (QI) (+0.23, 95% CI +0.18 to +0.29; exploratory)",
+      "text": "Exploratory analysis, quality index (QI): D-6L is better than A-4.1m (v2) (+0.23, 95% CI +0.18 to +0.29; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −0.15).",
+      "verdict": "better"
+    },
+    "generation.D6L_vs_A41m_v2.total_cost": {
+      "a_cfg": "D-6L",
+      "b_cfg": "A-4.1m",
+      "exploratory": true,
+      "short": "D-6L has a lower total cost per email than A-4.1m (v2) (CHF −0.398, 95% CI CHF −0.602 to CHF −0.194; exploratory)",
+      "text": "Exploratory analysis, total cost per email: D-6L has a lower total cost per email than A-4.1m (v2) (CHF −0.398, 95% CI CHF −0.602 to CHF −0.194; Holm-adjusted p = 0.017 for the difference).",
+      "verdict": "better"
+    },
+    "generation.D6L_vs_A54m_v2.acceptable": {
+      "a_cfg": "D-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "D-6L is better than A-5.4m (v2) on acceptable (usable) replies (+15.7 pp, 95% CI +9.6 pp to +21.8 pp; exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: D-6L is better than A-5.4m (v2) (+15.7 pp, 95% CI +9.6 pp to +21.8 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "generation.D6L_vs_A54m_v2.defect_free": {
+      "a_cfg": "D-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "D-6L is not worse than A-5.4m (v2) on defect-free replies (+3.1 pp, 95% CI +0.4 pp to +6.1 pp; exploratory)",
+      "text": "Exploratory analysis, defect-free replies: D-6L is not worse than A-5.4m (v2) (+3.1 pp, 95% CI +0.4 pp to +6.1 pp; Holm-adjusted p = 1.000 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "not_worse"
+    },
+    "generation.D6L_vs_A54m_v2.jis": {
+      "a_cfg": "D-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "D-6L is worse than A-5.4m (v2) on judge-independent score (JIS) (−3.6 pp, 95% CI −4.8 pp to −2.3 pp; exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): D-6L is worse than A-5.4m (v2) (−3.6 pp, 95% CI −4.8 pp to −2.3 pp; Holm-adjusted p < 0.001 for the difference, p = 0.379 for non-inferiority at −5 pp).",
+      "verdict": "worse"
+    },
+    "generation.D6L_vs_A54m_v2.qi": {
+      "a_cfg": "D-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "D-6L is better than A-5.4m (v2) on quality index (QI) (+0.24, 95% CI +0.20 to +0.30; exploratory)",
+      "text": "Exploratory analysis, quality index (QI): D-6L is better than A-5.4m (v2) (+0.24, 95% CI +0.20 to +0.30; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −0.15).",
+      "verdict": "better"
+    },
+    "generation.D6L_vs_A54m_v2.total_cost": {
+      "a_cfg": "D-6L",
+      "b_cfg": "A-5.4m",
+      "exploratory": true,
+      "short": "D-6L has a lower total cost per email than A-5.4m (v2) (CHF −0.527, 95% CI CHF −0.731 to CHF −0.322; exploratory)",
+      "text": "Exploratory analysis, total cost per email: D-6L has a lower total cost per email than A-5.4m (v2) (CHF −0.527, 95% CI CHF −0.731 to CHF −0.322; Holm-adjusted p = 0.017 for the difference).",
+      "verdict": "better"
+    },
+    "refined.support": {
+      "a_cfg": null,
+      "b_cfg": null,
+      "exploratory": true,
+      "short": "Support in this study, exploratory: F-6L is better than D-6S on acceptable (usable) replies (+8.4 pp, 95% CI +4.2 pp to +13.0 pp; exploratory); F-6L has a lower total cost per email than D-6S (CHF −0.287, 95% CI CHF −0.428 to CHF −0.147; exploratory)",
+      "text": "Support in this study, exploratory: F-6L is better than D-6S on acceptable (usable) replies (+8.4 pp, 95% CI +4.2 pp to +13.0 pp; exploratory); F-6L has a lower total cost per email than D-6S (CHF −0.287, 95% CI CHF −0.428 to CHF −0.147; exploratory).",
+      "verdict": "supported in this study (exploratory)"
+    },
+    "within.A6L_v2_vs_D6S.acceptable": {
+      "a_cfg": "A-6L",
+      "b_cfg": "D-6S",
+      "exploratory": true,
+      "short": "A-6L (v2) is not worse than D-6S on acceptable (usable) replies (+4.6 pp, 95% CI −0.4 pp to +9.6 pp; exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: A-6L (v2) is not worse than D-6S (+4.6 pp, 95% CI −0.4 pp to +9.6 pp; Holm-adjusted p = 1.000 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "not_worse"
+    },
+    "within.A6L_v2_vs_D6S.defect_free": {
+      "a_cfg": "A-6L",
+      "b_cfg": "D-6S",
+      "exploratory": true,
+      "short": "A-6L (v2) is worse than D-6S on defect-free replies (−16.1 pp, 95% CI −21.5 pp to −11.1 pp; exploratory)",
+      "text": "Exploratory analysis, defect-free replies: A-6L (v2) is worse than D-6S (−16.1 pp, 95% CI −21.5 pp to −11.1 pp; Holm-adjusted p < 0.001 for the difference, p = 1.000 for non-inferiority at −5 pp).",
+      "verdict": "worse"
+    },
+    "within.A6L_v2_vs_D6S.jis": {
+      "a_cfg": "A-6L",
+      "b_cfg": "D-6S",
+      "exploratory": true,
+      "short": "A-6L (v2) is better than D-6S on judge-independent score (JIS) (+9.6 pp, 95% CI +7.8 pp to +11.4 pp; exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): A-6L (v2) is better than D-6S (+9.6 pp, 95% CI +7.8 pp to +11.4 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "within.A6L_v2_vs_D6S.qi": {
+      "a_cfg": "A-6L",
+      "b_cfg": "D-6S",
+      "exploratory": true,
+      "short": "A-6L (v2) is worse than D-6S on quality index (QI) (−0.12, 95% CI −0.17 to −0.07; exploratory)",
+      "text": "Exploratory analysis, quality index (QI): A-6L (v2) is worse than D-6S (−0.12, 95% CI −0.17 to −0.07; Holm-adjusted p < 0.001 for the difference, p = 1.000 for non-inferiority at −0.15).",
+      "verdict": "worse"
+    },
+    "within.A6L_v2_vs_D6S.total_cost": {
+      "a_cfg": "A-6L",
+      "b_cfg": "D-6S",
+      "exploratory": true,
+      "short": "A-6L (v2) is not significantly different from D-6S in total cost per email (CHF −0.159, 95% CI CHF −0.325 to CHF +0.007; exploratory)",
+      "text": "Exploratory analysis, total cost per email: A-6L (v2) is not significantly different from D-6S in total cost per email (CHF −0.159, 95% CI CHF −0.325 to CHF +0.007; Holm-adjusted p = 1.000 for the difference).",
+      "verdict": "not_different"
+    },
+    "within.D6L_vs_D6S.acceptable": {
+      "a_cfg": "D-6L",
+      "b_cfg": "D-6S",
+      "exploratory": true,
+      "short": "D-6L is not significantly different from D-6S, non-inferiority not shown on acceptable (usable) replies (+0.4 pp, 95% CI −5.0 pp to +6.1 pp; exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: D-6L is not significantly different from D-6S, non-inferiority not shown (+0.4 pp, 95% CI −5.0 pp to +6.1 pp; Holm-adjusted p = 1.000 for the difference, p = 0.546 for non-inferiority at −5 pp).",
+      "verdict": "not_different"
+    },
+    "within.D6L_vs_D6S.defect_free": {
+      "a_cfg": "D-6L",
+      "b_cfg": "D-6S",
+      "exploratory": true,
+      "short": "D-6L is worse than D-6S on defect-free replies (−16.9 pp, 95% CI −22.6 pp to −11.1 pp; exploratory)",
+      "text": "Exploratory analysis, defect-free replies: D-6L is worse than D-6S (−16.9 pp, 95% CI −22.6 pp to −11.1 pp; Holm-adjusted p < 0.001 for the difference, p = 1.000 for non-inferiority at −5 pp).",
+      "verdict": "worse"
+    },
+    "within.D6L_vs_D6S.jis": {
+      "a_cfg": "D-6L",
+      "b_cfg": "D-6S",
+      "exploratory": true,
+      "short": "D-6L is better than D-6S on judge-independent score (JIS) (+1.2 pp, 95% CI +0.5 pp to +1.9 pp; exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): D-6L is better than D-6S (+1.2 pp, 95% CI +0.5 pp to +1.9 pp; Holm-adjusted p = 0.017 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "within.D6L_vs_D6S.qi": {
+      "a_cfg": "D-6L",
+      "b_cfg": "D-6S",
+      "exploratory": true,
+      "short": "D-6L is worse than D-6S on quality index (QI) (−0.11, 95% CI −0.16 to −0.05; exploratory)",
+      "text": "Exploratory analysis, quality index (QI): D-6L is worse than D-6S (−0.11, 95% CI −0.16 to −0.05; Holm-adjusted p = 0.001 for the difference, p = 0.836 for non-inferiority at −0.15).",
+      "verdict": "worse"
+    },
+    "within.D6L_vs_D6S.total_cost": {
+      "a_cfg": "D-6L",
+      "b_cfg": "D-6S",
+      "exploratory": true,
+      "short": "D-6L is not significantly different from D-6S in total cost per email (CHF −0.019, 95% CI CHF −0.211 to CHF +0.173; exploratory)",
+      "text": "Exploratory analysis, total cost per email: D-6L is not significantly different from D-6S in total cost per email (CHF −0.019, 95% CI CHF −0.211 to CHF +0.173; Holm-adjusted p = 1.000 for the difference).",
+      "verdict": "not_different"
+    },
+    "within.F6L_v2_vs_D6L.acceptable": {
+      "a_cfg": "F-6L",
+      "b_cfg": "D-6L",
+      "exploratory": true,
+      "short": "F-6L is better than D-6L on acceptable (usable) replies (+8.0 pp, 95% CI +3.8 pp to +12.3 pp; exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: F-6L is better than D-6L (+8.0 pp, 95% CI +3.8 pp to +12.3 pp; Holm-adjusted p = 0.017 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "within.F6L_v2_vs_D6L.defect_free": {
+      "a_cfg": "F-6L",
+      "b_cfg": "D-6L",
+      "exploratory": true,
+      "short": "F-6L is better than D-6L on defect-free replies (+11.5 pp, 95% CI +6.1 pp to +16.9 pp; exploratory)",
+      "text": "Exploratory analysis, defect-free replies: F-6L is better than D-6L (+11.5 pp, 95% CI +6.1 pp to +16.9 pp; Holm-adjusted p = 0.006 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "within.F6L_v2_vs_D6L.jis": {
+      "a_cfg": "F-6L",
+      "b_cfg": "D-6L",
+      "exploratory": true,
+      "short": "F-6L is better than D-6L on judge-independent score (JIS) (+6.4 pp, 95% CI +5.1 pp to +7.7 pp; exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): F-6L is better than D-6L (+6.4 pp, 95% CI +5.1 pp to +7.7 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "within.F6L_v2_vs_D6L.qi": {
+      "a_cfg": "F-6L",
+      "b_cfg": "D-6L",
+      "exploratory": true,
+      "short": "F-6L is better than D-6L on quality index (QI) (+0.10, 95% CI +0.06 to +0.14; exploratory)",
+      "text": "Exploratory analysis, quality index (QI): F-6L is better than D-6L (+0.10, 95% CI +0.06 to +0.14; Holm-adjusted p = 0.001 for the difference, p = 0.017 for non-inferiority at −0.15).",
+      "verdict": "better"
+    },
+    "within.F6L_v2_vs_D6L.total_cost": {
+      "a_cfg": "F-6L",
+      "b_cfg": "D-6L",
+      "exploratory": true,
+      "short": "F-6L has a lower total cost per email than D-6L (CHF −0.268, 95% CI CHF −0.409 to CHF −0.128; exploratory)",
+      "text": "Exploratory analysis, total cost per email: F-6L has a lower total cost per email than D-6L (CHF −0.268, 95% CI CHF −0.409 to CHF −0.128; Holm-adjusted p = 0.017 for the difference).",
+      "verdict": "better"
+    },
+    "within.F6L_v2_vs_D6S.acceptable": {
+      "a_cfg": "F-6L",
+      "b_cfg": "D-6S",
+      "exploratory": true,
+      "short": "F-6L is better than D-6S on acceptable (usable) replies (+8.4 pp, 95% CI +4.2 pp to +13.0 pp; exploratory)",
+      "text": "Exploratory analysis, acceptable (usable) replies: F-6L is better than D-6S (+8.4 pp, 95% CI +4.2 pp to +13.0 pp; Holm-adjusted p = 0.017 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "within.F6L_v2_vs_D6S.defect_free": {
+      "a_cfg": "F-6L",
+      "b_cfg": "D-6S",
+      "exploratory": true,
+      "short": "F-6L is not significantly different from D-6S, non-inferiority not shown on defect-free replies (−5.4 pp, 95% CI −11.9 pp to +1.1 pp; exploratory)",
+      "text": "Exploratory analysis, defect-free replies: F-6L is not significantly different from D-6S, non-inferiority not shown (−5.4 pp, 95% CI −11.9 pp to +1.1 pp; Holm-adjusted p = 1.000 for the difference, p = 1.000 for non-inferiority at −5 pp).",
+      "verdict": "not_different"
+    },
+    "within.F6L_v2_vs_D6S.jis": {
+      "a_cfg": "F-6L",
+      "b_cfg": "D-6S",
+      "exploratory": true,
+      "short": "F-6L is better than D-6S on judge-independent score (JIS) (+7.6 pp, 95% CI +6.1 pp to +9.1 pp; exploratory)",
+      "text": "Exploratory analysis, judge-independent score (JIS): F-6L is better than D-6S (+7.6 pp, 95% CI +6.1 pp to +9.1 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).",
+      "verdict": "better"
+    },
+    "within.F6L_v2_vs_D6S.qi": {
+      "a_cfg": "F-6L",
+      "b_cfg": "D-6S",
+      "exploratory": true,
+      "short": "F-6L is not worse than D-6S on quality index (QI) (−0.02, 95% CI −0.07 to +0.04; exploratory)",
+      "text": "Exploratory analysis, quality index (QI): F-6L is not worse than D-6S (−0.02, 95% CI −0.07 to +0.04; Holm-adjusted p = 1.000 for the difference, p = 0.017 for non-inferiority at −0.15).",
+      "verdict": "not_worse"
+    },
+    "within.F6L_v2_vs_D6S.total_cost": {
+      "a_cfg": "F-6L",
+      "b_cfg": "D-6S",
+      "exploratory": true,
+      "short": "F-6L has a lower total cost per email than D-6S (CHF −0.287, 95% CI CHF −0.428 to CHF −0.147; exploratory)",
+      "text": "Exploratory analysis, total cost per email: F-6L has a lower total cost per email than D-6S (CHF −0.287, 95% CI CHF −0.428 to CHF −0.147; Holm-adjusted p = 0.017 for the difference).",
+      "verdict": "better"
+    }
+  },
+  "values": {
+    "A41m_v1.acceptable": {
+      "display": "67.4%",
+      "exploratory": false,
+      "meaning": "share of acceptable replies of A-4.1m (v1) (natural test emails)",
+      "value": 0.6743295019157088
+    },
+    "A41m_v1.defect_free": {
+      "display": "0.0%",
+      "exploratory": false,
+      "meaning": "share of defect-free replies of A-4.1m (v1)",
+      "value": 0.0
+    },
+    "A41m_v1.jis": {
+      "display": "94.1%",
+      "exploratory": false,
+      "meaning": "mean judge-independent score of A-4.1m (v1)",
+      "value": 0.9414842182083561
+    },
+    "A41m_v1.qi": {
+      "display": "4.11",
+      "exploratory": false,
+      "meaning": "mean quality index (1-5) of A-4.1m (v1)",
+      "value": 4.111749680715198
+    },
+    "A41m_v1.total_cost": {
+      "display": "CHF 1.921",
+      "exploratory": false,
+      "meaning": "total cost per email of A-4.1m (v1) under the base cost model (API + review + correction)",
+      "value": 1.9212582979872543
+    },
+    "A41m_v2.acceptable": {
+      "display": "76.6%",
+      "exploratory": false,
+      "meaning": "share of acceptable replies of A-4.1m (v2) (natural test emails)",
+      "value": 0.7662835249042146
+    },
+    "A41m_v2.defect_free": {
+      "display": "2.7%",
+      "exploratory": false,
+      "meaning": "share of defect-free replies of A-4.1m (v2)",
+      "value": 0.02681992337164751
+    },
+    "A41m_v2.jis": {
+      "display": "95.0%",
+      "exploratory": false,
+      "meaning": "mean judge-independent score of A-4.1m (v2)",
+      "value": 0.9498677248677249
+    },
+    "A41m_v2.qi": {
+      "display": "4.16",
+      "exploratory": false,
+      "meaning": "mean quality index (1-5) of A-4.1m (v2)",
+      "value": 4.158365261813538
+    },
+    "A41m_v2.total_cost": {
+      "display": "CHF 1.615",
+      "exploratory": false,
+      "meaning": "total cost per email of A-4.1m (v2) under the base cost model (API + review + correction)",
+      "value": 1.6147439966409707
+    },
+    "A54m_v1.acceptable": {
+      "display": "65.1%",
+      "exploratory": false,
+      "meaning": "share of acceptable replies of A-5.4m (v1) (natural test emails)",
+      "value": 0.6513409961685823
+    },
+    "A54m_v1.defect_free": {
+      "display": "0.4%",
+      "exploratory": false,
+      "meaning": "share of defect-free replies of A-5.4m (v1)",
+      "value": 0.0038314176245210726
+    },
+    "A54m_v1.jis": {
+      "display": "96.5%",
+      "exploratory": false,
+      "meaning": "mean judge-independent score of A-5.4m (v1)",
+      "value": 0.9650976099251961
+    },
+    "A54m_v1.qi": {
+      "display": "4.04",
+      "exploratory": false,
+      "meaning": "mean quality index (1-5) of A-5.4m (v1)",
+      "value": 4.042784163473819
+    },
+    "A54m_v1.total_cost": {
+      "display": "CHF 1.999",
+      "exploratory": false,
+      "meaning": "total cost per email of A-5.4m (v1) under the base cost model (API + review + correction)",
+      "value": 1.998749911070434
+    },
+    "A54m_v2.acceptable": {
+      "display": "72.8%",
+      "exploratory": false,
+      "meaning": "share of acceptable replies of A-5.4m (v2) (natural test emails)",
+      "value": 0.7279693486590039
+    },
+    "A54m_v2.defect_free": {
+      "display": "1.5%",
+      "exploratory": false,
+      "meaning": "share of defect-free replies of A-5.4m (v2)",
+      "value": 0.01532567049808429
+    },
+    "A54m_v2.jis": {
+      "display": "94.9%",
+      "exploratory": false,
+      "meaning": "mean judge-independent score of A-5.4m (v2)",
+      "value": 0.9487228607918262
+    },
+    "A54m_v2.qi": {
+      "display": "4.15",
+      "exploratory": false,
+      "meaning": "mean quality index (1-5) of A-5.4m (v2)",
+      "value": 4.148148148148148
+    },
+    "A54m_v2.total_cost": {
+      "display": "CHF 1.743",
+      "exploratory": false,
+      "meaning": "total cost per email of A-5.4m (v2) under the base cost model (API + review + correction)",
+      "value": 1.743288627672968
+    },
+    "A6L_v1.acceptable": {
+      "display": "87.4%",
+      "exploratory": false,
+      "meaning": "share of acceptable replies of A-6L (v1) (natural test emails)",
+      "value": 0.8735632183908046
+    },
+    "A6L_v1.defect_free": {
+      "display": "2.3%",
+      "exploratory": false,
+      "meaning": "share of defect-free replies of A-6L (v1)",
+      "value": 0.022988505747126436
+    },
+    "A6L_v1.jis": {
+      "display": "99.7%",
+      "exploratory": false,
+      "meaning": "mean judge-independent score of A-6L (v1)",
+      "value": 0.9969619567320716
+    },
+    "A6L_v1.qi": {
+      "display": "4.35",
+      "exploratory": false,
+      "meaning": "mean quality index (1-5) of A-6L (v1)",
+      "value": 4.3480204342273305
+    },
+    "A6L_v1.total_cost": {
+      "display": "CHF 1.255",
+      "exploratory": false,
+      "meaning": "total cost per email of A-6L (v1) under the base cost model (API + review + correction)",
+      "value": 1.25522136718941
+    },
+    "A6L_v2.acceptable": {
+      "display": "92.7%",
+      "exploratory": false,
+      "meaning": "share of acceptable replies of A-6L (v2) (natural test emails)",
+      "value": 0.9272030651340997
+    },
+    "A6L_v2.defect_free": {
+      "display": "5.4%",
+      "exploratory": false,
+      "meaning": "share of defect-free replies of A-6L (v2)",
+      "value": 0.05363984674329502
+    },
+    "A6L_v2.jis": {
+      "display": "99.6%",
+      "exploratory": false,
+      "meaning": "mean judge-independent score of A-6L (v2)",
+      "value": 0.995816405816406
+    },
+    "A6L_v2.qi": {
+      "display": "4.38",
+      "exploratory": false,
+      "meaning": "mean quality index (1-5) of A-6L (v2)",
+      "value": 4.380128205128206
+    },
+    "A6L_v2.total_cost": {
+      "display": "CHF 1.076",
+      "exploratory": false,
+      "meaning": "total cost per email of A-6L (v2) under the base cost model (API + review + correction)",
+      "value": 1.076424276091783
+    },
+    "D06L.acceptable": {
+      "display": "24.5%",
+      "exploratory": false,
+      "meaning": "share of acceptable replies of D0-6L (natural test emails)",
+      "value": 0.24521072796934865
+    },
+    "D06L.defect_free": {
+      "display": "0.0%",
+      "exploratory": false,
+      "meaning": "share of defect-free replies of D0-6L",
+      "value": 0.0
+    },
+    "D06L.jis": {
+      "display": "85.2%",
+      "exploratory": false,
+      "meaning": "mean judge-independent score of D0-6L",
+      "value": 0.8515325670498084
+    },
+    "D06L.qi": {
+      "display": "3.73",
+      "exploratory": false,
+      "meaning": "mean quality index (1-5) of D0-6L",
+      "value": 3.7279693486590038
+    },
+    "D06L.total_cost": {
+      "display": "CHF 3.349",
+      "exploratory": false,
+      "meaning": "total cost per email of D0-6L under the base cost model (API + review + correction)",
+      "value": 3.349366075070271
+    },
+    "D41m.acceptable": {
+      "display": "62.1%",
+      "exploratory": false,
+      "meaning": "share of acceptable replies of D-4.1m (natural test emails)",
+      "value": 0.6206896551724138
+    },
+    "D41m.defect_free": {
+      "display": "0.8%",
+      "exploratory": false,
+      "meaning": "share of defect-free replies of D-4.1m",
+      "value": 0.007662835249042145
+    },
+    "D41m.jis": {
+      "display": "84.6%",
+      "exploratory": false,
+      "meaning": "mean judge-independent score of D-4.1m",
+      "value": 0.8461047254150702
+    },
+    "D41m.qi": {
+      "display": "4.09",
+      "exploratory": false,
+      "meaning": "mean quality index (1-5) of D-4.1m",
+      "value": 4.092592592592592
+    },
+    "D41m.total_cost": {
+      "display": "CHF 2.099",
+      "exploratory": false,
+      "meaning": "total cost per email of D-4.1m under the base cost model (API + review + correction)",
+      "value": 2.099329394251724
+    },
+    "D54m.acceptable": {
+      "display": "73.6%",
+      "exploratory": false,
+      "meaning": "share of acceptable replies of D-5.4m (natural test emails)",
+      "value": 0.735632183908046
+    },
+    "D54m.defect_free": {
+      "display": "0.4%",
+      "exploratory": false,
+      "meaning": "share of defect-free replies of D-5.4m",
+      "value": 0.0038314176245210726
+    },
+    "D54m.jis": {
+      "display": "86.0%",
+      "exploratory": false,
+      "meaning": "mean judge-independent score of D-5.4m",
+      "value": 0.8595785440613026
+    },
+    "D54m.qi": {
+      "display": "4.19",
+      "exploratory": false,
+      "meaning": "mean quality index (1-5) of D-5.4m",
+      "value": 4.1902937420178805
+    },
+    "D54m.total_cost": {
+      "display": "CHF 1.717",
+      "exploratory": false,
+      "meaning": "total cost per email of D-5.4m under the base cost model (API + review + correction)",
+      "value": 1.716682626841318
+    },
+    "D6L.acceptable": {
+      "display": "88.5%",
+      "exploratory": false,
+      "meaning": "share of acceptable replies of D-6L (natural test emails)",
+      "value": 0.8850574712643678
+    },
+    "D6L.defect_free": {
+      "display": "4.6%",
+      "exploratory": false,
+      "meaning": "share of defect-free replies of D-6L",
+      "value": 0.04597701149425287
+    },
+    "D6L.jis": {
+      "display": "91.3%",
+      "exploratory": false,
+      "meaning": "mean judge-independent score of D-6L",
+      "value": 0.9129075091575092
+    },
+    "D6L.qi": {
+      "display": "4.39",
+      "exploratory": false,
+      "meaning": "mean quality index (1-5) of D-6L",
+      "value": 4.392948717948717
+    },
+    "D6L.total_cost": {
+      "display": "CHF 1.217",
+      "exploratory": false,
+      "meaning": "total cost per email of D-6L under the base cost model (API + review + correction)",
+      "value": 1.2167417011282529
+    },
+    "D6S.acceptable": {
+      "display": "88.1%",
+      "exploratory": false,
+      "meaning": "share of acceptable replies of D-6S (natural test emails)",
+      "value": 0.8812260536398467
+    },
+    "D6S.defect_free": {
+      "display": "21.5%",
+      "exploratory": false,
+      "meaning": "share of defect-free replies of D-6S",
+      "value": 0.21455938697318008
+    },
+    "D6S.jis": {
+      "display": "90.0%",
+      "exploratory": false,
+      "meaning": "mean judge-independent score of D-6S",
+      "value": 0.9004469987228607
+    },
+    "D6S.qi": {
+      "display": "4.50",
+      "exploratory": false,
+      "meaning": "mean quality index (1-5) of D-6S",
+      "value": 4.499361430395914
+    },
+    "D6S.total_cost": {
+      "display": "CHF 1.236",
+      "exploratory": false,
+      "meaning": "total cost per email of D-6S under the base cost model (API + review + correction)",
+      "value": 1.2357388555539208
+    },
+    "F6L_v2.acceptable": {
+      "display": "96.6%",
+      "exploratory": false,
+      "meaning": "share of acceptable replies of F-6L (natural test emails)",
+      "value": 0.9655172413793104
+    },
+    "F6L_v2.defect_free": {
+      "display": "16.1%",
+      "exploratory": false,
+      "meaning": "share of defect-free replies of F-6L",
+      "value": 0.16091954022988506
+    },
+    "F6L_v2.jis": {
+      "display": "97.7%",
+      "exploratory": false,
+      "meaning": "mean judge-independent score of F-6L",
+      "value": 0.9771764346764347
+    },
+    "F6L_v2.qi": {
+      "display": "4.49",
+      "exploratory": false,
+      "meaning": "mean quality index (1-5) of F-6L",
+      "value": 4.486538461538461
+    },
+    "F6L_v2.total_cost": {
+      "display": "CHF 0.949",
+      "exploratory": false,
+      "meaning": "total cost per email of F-6L under the base cost model (API + review + correction)",
+      "value": 0.9486320818561149
+    },
+    "auto.exploratory.technical.acceptable": {
+      "display": "98.8%",
+      "exploratory": true,
+      "meaning": "acceptable rate of those emails",
+      "value": 0.9876543209876544
+    },
+    "auto.exploratory.technical.coverage": {
+      "display": "55.1%",
+      "exploratory": true,
+      "meaning": "share of technical test emails sent automatically under the exploratory rule on acceptable (A-6L)",
+      "value": 0.5510204081632653
+    },
+    "company.name": {
+      "display": "Quillmere Digital Solutions",
+      "exploratory": false,
+      "meaning": "name of the simulated company",
+      "value": null
+    },
+    "cost.break_even_ratio": {
+      "display": "2.6",
+      "exploratory": false,
+      "meaning": "break-even size as a multiple of the final layer",
+      "value": 2.6312275510850456
+    },
+    "cost.break_even_tokens": {
+      "display": "19,693",
+      "exploratory": false,
+      "meaning": "layer size (tokens delivered) above which routing becomes cheaper than the whole layer, at the common cached share",
+      "value": 19692.832848196642
+    },
+    "cost.cached_share_layer_A": {
+      "display": "46.4%",
+      "exploratory": false,
+      "meaning": "measured cached share of the routed layer sections in A-6L prompts",
+      "value": 0.4640547679726157
+    },
+    "cost.cached_share_layer_F": {
+      "display": "99.6%",
+      "exploratory": false,
+      "meaning": "measured cached share of the whole layer in F-6L prompts",
+      "value": 0.9962060944119882
+    },
+    "date.gpt41_shutdown": {
+      "display": "14 January 2027",
+      "exploratory": false,
+      "meaning": "shutdown date of GPT-4.1 mini",
+      "value": null
+    },
+    "endpoint.d6l_dev_acceptable": {
+      "display": "90.8%",
+      "exploratory": false,
+      "meaning": "acceptable rate of D-6L on dev, which made defect-free the primary endpoint (rule: above 85%)",
+      "value": 0.9075
+    },
+    "errors.imprecise.max": {
+      "display": "82.0%",
+      "exploratory": false,
+      "meaning": "highest rate of the persistent error imprecise",
+      "value": 0.8199233716475096
+    },
+    "errors.imprecise.min": {
+      "display": "34.9%",
+      "exploratory": false,
+      "meaning": "lowest rate of the persistent error imprecise over the test runs with company knowledge",
+      "value": 0.3486590038314176
+    },
+    "errors.wrong_handling.max": {
+      "display": "87.0%",
+      "exploratory": false,
+      "meaning": "highest rate of the persistent error wrong_handling",
+      "value": 0.8697318007662835
+    },
+    "errors.wrong_handling.min": {
+      "display": "42.9%",
+      "exploratory": false,
+      "meaning": "lowest rate of the persistent error wrong_handling over the test runs with company knowledge",
+      "value": 0.4291187739463601
+    },
+    "estimate.H1-4.1m": {
+      "display": "−18.8 pp",
+      "exploratory": false,
+      "meaning": "estimate of the confirmatory test H1-4.1m on the primary endpoint",
+      "value": -0.18773946360153257
+    },
+    "estimate.H1-5.4m": {
+      "display": "−19.9 pp",
+      "exploratory": false,
+      "meaning": "estimate of the confirmatory test H1-5.4m on the primary endpoint",
+      "value": -0.19923371647509577
+    },
+    "estimate.H1-6L": {
+      "display": "−16.1 pp",
+      "exploratory": false,
+      "meaning": "estimate of the confirmatory test H1-6L on the primary endpoint",
+      "value": -0.16091954022988506
+    },
+    "estimate.H2-4.1m": {
+      "display": "+1.9 pp",
+      "exploratory": false,
+      "meaning": "estimate of the confirmatory test H2-4.1m on the primary endpoint",
+      "value": 0.019157088122605363
+    },
+    "estimate.H2-5.4m": {
+      "display": "+1.1 pp",
+      "exploratory": false,
+      "meaning": "estimate of the confirmatory test H2-5.4m on the primary endpoint",
+      "value": 0.011494252873563218
+    },
+    "estimate.H2-6L": {
+      "display": "+0.8 pp",
+      "exploratory": false,
+      "meaning": "estimate of the confirmatory test H2-6L on the primary endpoint",
+      "value": 0.007662835249042145
+    },
+    "estimate.H3": {
+      "display": "+3.1 pp",
+      "exploratory": false,
+      "meaning": "estimate of the confirmatory test H3 on the primary endpoint",
+      "value": 0.03065134099616858
+    },
+    "estimate.H4": {
+      "display": "−10.7 pp",
+      "exploratory": false,
+      "meaning": "estimate of the confirmatory test H4 on the primary endpoint",
+      "value": -0.10727969348659004
+    },
+    "estimate.H5": {
+      "display": "+0.4 pp",
+      "exploratory": false,
+      "meaning": "estimate of the confirmatory test H5 on the primary endpoint",
+      "value": 0.0038314176245210704
+    },
+    "estimate.H6": {
+      "display": "+0.07",
+      "exploratory": false,
+      "meaning": "estimate of the confirmatory test H6 on the primary endpoint",
+      "value": 0.07237604307034014
+    },
+    "layer.final.items": {
+      "display": "91",
+      "exploratory": false,
+      "meaning": "items of the final structured layer",
+      "value": 91
+    },
+    "layer.final.tokens": {
+      "display": "7,468",
+      "exploratory": false,
+      "meaning": "tokens of the final structured layer",
+      "value": 7468
+    },
+    "layer.final.version": {
+      "display": "v2",
+      "exploratory": false,
+      "meaning": "final layer version",
+      "value": null
+    },
+    "margin": {
+      "display": "−5 pp",
+      "exploratory": false,
+      "meaning": "non-inferiority margin of H1",
+      "value": -0.05
+    },
+    "n.clean_emails": {
+      "display": "15,726",
+      "exploratory": false,
+      "meaning": "clean English emails after filtering and deduplication",
+      "value": 15726
+    },
+    "n.configurations": {
+      "display": "12",
+      "exploratory": false,
+      "meaning": "configuration-layer runs on the test set",
+      "value": 12
+    },
+    "n.dev_emails": {
+      "display": "400",
+      "exploratory": false,
+      "meaning": "development emails (dev-A and dev-B)",
+      "value": 400
+    },
+    "n.stress_emails": {
+      "display": "55",
+      "exploratory": false,
+      "meaning": "aggressive-tone stress emails of the test set",
+      "value": 55
+    },
+    "n.tags": {
+      "display": "3",
+      "exploratory": false,
+      "meaning": "tags of the taxonomy",
+      "value": 3
+    },
+    "n.test_emails": {
+      "display": "261",
+      "exploratory": false,
+      "meaning": "natural test emails (block 1)",
+      "value": 261
+    },
+    "primary.endpoint": {
+      "display": "defect-free replies",
+      "exploratory": false,
+      "meaning": "the pre-registered primary endpoint",
+      "value": null
+    },
+    "reviewer.cross_kappa_test": {
+      "display": "0.72",
+      "exploratory": false,
+      "meaning": "agreement with the secondary reviewer Claude Opus 5.5 on the test set (weighted kappa)",
+      "value": 0.7241495453014484
+    },
+    "reviewer.kappa_dev": {
+      "display": "0.75",
+      "exploratory": false,
+      "meaning": "reviewer self-consistency on development data (weighted kappa on overall)",
+      "value": 0.7473684210526316
+    },
+    "reviewer.kappa_test": {
+      "display": "0.78",
+      "exploratory": false,
+      "meaning": "reviewer self-consistency on the test set (weighted kappa)",
+      "value": 0.7797844450917565
+    },
+    "reviewer.model": {
+      "display": "Claude Sonnet 5.5",
+      "exploratory": false,
+      "meaning": "the primary reviewer",
+      "value": null
+    },
+    "reviewer.status": {
+      "display": "pass",
+      "exploratory": false,
+      "meaning": "status of the reviewer in the reliability study",
+      "value": null
+    },
+    "spend.anthropic": {
+      "display": "USD 101.80",
+      "exploratory": false,
+      "meaning": "Anthropic API spend of the whole project",
+      "value": 101.79966608999983
+    },
+    "spend.openai": {
+      "display": "USD 14.72",
+      "exploratory": false,
+      "meaning": "OpenAI API spend of the whole project",
+      "value": 14.715964320000001
+    },
+    "td.tokens": {
+      "display": "14,742",
+      "exploratory": false,
+      "meaning": "tokens of the technical document",
+      "value": 14742
+    },
+    "text.main_message": {
+      "display": "Model generation matters more than any structure added to the prompt; within the same generation, a lower-cost model with complete structured company guidance gives at least as many usable replies as the stronger model, at a lower total cost.",
+      "exploratory": true,
+      "meaning": "the main message of the report and the talk (from the exploratory analysis)",
+      "value": null
+    },
+    "text.refined_hypothesis": {
+      "display": "Within the same model generation, a lower-cost model with complete structured company guidance gives at least as many usable replies as the stronger model, at a lower total cost.",
+      "exploratory": true,
+      "meaning": "the refined hypothesis, for a new pre-registered study",
+      "value": null
+    },
+    "text.verdict_line": {
+      "display": "Pre-registered verdict: not supported (robust) on the primary endpoint (defect-free replies); H1 is not supported for A-4.1m, A-5.4m, A-6L.",
+      "exploratory": false,
+      "meaning": "the pre-registered verdict line",
+      "value": null
+    },
+    "tokens.A41m_v1.api_usd": {
+      "display": "USD 0.00442",
+      "exploratory": true,
+      "meaning": "API cost per reply of A-4.1m (v1), as spent",
+      "value": 0.004421747892720307
+    },
+    "tokens.A41m_v1.input": {
+      "display": "17,052",
+      "exploratory": true,
+      "meaning": "mean input tokens per reply of A-4.1m (v1)",
+      "value": 17052
+    },
+    "tokens.A41m_v1.output": {
+      "display": "304",
+      "exploratory": true,
+      "meaning": "mean output tokens per reply of A-4.1m (v1)",
+      "value": 304
+    },
+    "tokens.A41m_v1.reasoning": {
+      "display": "0",
+      "exploratory": true,
+      "meaning": "mean reasoning tokens per reply of A-4.1m (v1)",
+      "value": 0
+    },
+    "tokens.A41m_v2.api_usd": {
+      "display": "USD 0.00445",
+      "exploratory": true,
+      "meaning": "API cost per reply of A-4.1m (v2), as spent",
+      "value": 0.004452301915708811
+    },
+    "tokens.A41m_v2.input": {
+      "display": "17,263",
+      "exploratory": true,
+      "meaning": "mean input tokens per reply of A-4.1m (v2)",
+      "value": 17263
+    },
+    "tokens.A41m_v2.output": {
+      "display": "289",
+      "exploratory": true,
+      "meaning": "mean output tokens per reply of A-4.1m (v2)",
+      "value": 289
+    },
+    "tokens.A41m_v2.reasoning": {
+      "display": "0",
+      "exploratory": true,
+      "meaning": "mean reasoning tokens per reply of A-4.1m (v2)",
+      "value": 0
+    },
+    "tokens.A54m_v1.api_usd": {
+      "display": "USD 0.00304",
+      "exploratory": true,
+      "meaning": "API cost per reply of A-5.4m (v1), as spent",
+      "value": 0.0030379334099616857
+    },
+    "tokens.A54m_v1.input": {
+      "display": "16,948",
+      "exploratory": true,
+      "meaning": "mean input tokens per reply of A-5.4m (v1)",
+      "value": 16948
+    },
+    "tokens.A54m_v1.output": {
+      "display": "333",
+      "exploratory": true,
+      "meaning": "mean output tokens per reply of A-5.4m (v1)",
+      "value": 333
+    },
+    "tokens.A54m_v1.reasoning": {
+      "display": "0",
+      "exploratory": true,
+      "meaning": "mean reasoning tokens per reply of A-5.4m (v1)",
+      "value": 0
+    },
+    "tokens.A54m_v2.api_usd": {
+      "display": "USD 0.00310",
+      "exploratory": true,
+      "meaning": "API cost per reply of A-5.4m (v2), as spent",
+      "value": 0.0031005782375478925
+    },
+    "tokens.A54m_v2.input": {
+      "display": "17,156",
+      "exploratory": true,
+      "meaning": "mean input tokens per reply of A-5.4m (v2)",
+      "value": 17156
+    },
+    "tokens.A54m_v2.output": {
+      "display": "320",
+      "exploratory": true,
+      "meaning": "mean output tokens per reply of A-5.4m (v2)",
+      "value": 320
+    },
+    "tokens.A54m_v2.reasoning": {
+      "display": "0",
+      "exploratory": true,
+      "meaning": "mean reasoning tokens per reply of A-5.4m (v2)",
+      "value": 0
+    },
+    "tokens.A6L_v1.api_usd": {
+      "display": "USD 0.00030",
+      "exploratory": true,
+      "meaning": "API cost per reply of A-6L (v1), as spent",
+      "value": 0.00029916892720306513
+    },
+    "tokens.A6L_v1.input": {
+      "display": "17,159",
+      "exploratory": true,
+      "meaning": "mean input tokens per reply of A-6L (v1)",
+      "value": 17159
+    },
+    "tokens.A6L_v1.output": {
+      "display": "410",
+      "exploratory": true,
+      "meaning": "mean output tokens per reply of A-6L (v1)",
+      "value": 410
+    },
+    "tokens.A6L_v1.reasoning": {
+      "display": "0",
+      "exploratory": true,
+      "meaning": "mean reasoning tokens per reply of A-6L (v1)",
+      "value": 0
+    },
+    "tokens.A6L_v2.api_usd": {
+      "display": "USD 0.00031",
+      "exploratory": true,
+      "meaning": "API cost per reply of A-6L (v2), as spent",
+      "value": 0.0003127006896551724
+    },
+    "tokens.A6L_v2.input": {
+      "display": "17,634",
+      "exploratory": true,
+      "meaning": "mean input tokens per reply of A-6L (v2)",
+      "value": 17634
+    },
+    "tokens.A6L_v2.output": {
+      "display": "405",
+      "exploratory": true,
+      "meaning": "mean output tokens per reply of A-6L (v2)",
+      "value": 405
+    },
+    "tokens.A6L_v2.reasoning": {
+      "display": "0",
+      "exploratory": true,
+      "meaning": "mean reasoning tokens per reply of A-6L (v2)",
+      "value": 0
+    },
+    "tokens.D06L.api_usd": {
+      "display": "USD 0.00007",
+      "exploratory": true,
+      "meaning": "API cost per reply of D0-6L, as spent",
+      "value": 6.744386973180076e-05
+    },
+    "tokens.D06L.input": {
+      "display": "603",
+      "exploratory": true,
+      "meaning": "mean input tokens per reply of D0-6L",
+      "value": 603
+    },
+    "tokens.D06L.output": {
+      "display": "149",
+      "exploratory": true,
+      "meaning": "mean output tokens per reply of D0-6L",
+      "value": 149
+    },
+    "tokens.D06L.reasoning": {
+      "display": "0",
+      "exploratory": true,
+      "meaning": "mean reasoning tokens per reply of D0-6L",
+      "value": 0
+    },
+    "tokens.D41m.api_usd": {
+      "display": "USD 0.00318",
+      "exploratory": true,
+      "meaning": "API cost per reply of D-4.1m, as spent",
+      "value": 0.003182813793103448
+    },
+    "tokens.D41m.input": {
+      "display": "15,023",
+      "exploratory": true,
+      "meaning": "mean input tokens per reply of D-4.1m",
+      "value": 15023
+    },
+    "tokens.D41m.output": {
+      "display": "223",
+      "exploratory": true,
+      "meaning": "mean output tokens per reply of D-4.1m",
+      "value": 223
+    },
+    "tokens.D41m.reasoning": {
+      "display": "0",
+      "exploratory": true,
+      "meaning": "mean reasoning tokens per reply of D-4.1m",
+      "value": 0
+    },
+    "tokens.D54m.api_usd": {
+      "display": "USD 0.00136",
+      "exploratory": true,
+      "meaning": "API cost per reply of D-5.4m, as spent",
+      "value": 0.001358294367816092
+    },
+    "tokens.D54m.input": {
+      "display": "15,021",
+      "exploratory": true,
+      "meaning": "mean input tokens per reply of D-5.4m",
+      "value": 15021
+    },
+    "tokens.D54m.output": {
+      "display": "272",
+      "exploratory": true,
+      "meaning": "mean output tokens per reply of D-5.4m",
+      "value": 272
+    },
+    "tokens.D54m.reasoning": {
+      "display": "0",
+      "exploratory": true,
+      "meaning": "mean reasoning tokens per reply of D-5.4m",
+      "value": 0
+    },
+    "tokens.D6L.api_usd": {
+      "display": "USD 0.00015",
+      "exploratory": true,
+      "meaning": "API cost per reply of D-6L, as spent",
+      "value": 0.00015320130268199234
+    },
+    "tokens.D6L.input": {
+      "display": "15,079",
+      "exploratory": true,
+      "meaning": "mean input tokens per reply of D-6L",
+      "value": 15079
+    },
+    "tokens.D6L.output": {
+      "display": "285",
+      "exploratory": true,
+      "meaning": "mean output tokens per reply of D-6L",
+      "value": 285
+    },
+    "tokens.D6L.reasoning": {
+      "display": "0",
+      "exploratory": true,
+      "meaning": "mean reasoning tokens per reply of D-6L",
+      "value": 0
+    },
+    "tokens.D6S.api_usd": {
+      "display": "USD 0.00417",
+      "exploratory": true,
+      "meaning": "API cost per reply of D-6S, as spent",
+      "value": 0.004166312260536398
+    },
+    "tokens.D6S.input": {
+      "display": "15,079",
+      "exploratory": true,
+      "meaning": "mean input tokens per reply of D-6S",
+      "value": 15079
+    },
+    "tokens.D6S.output": {
+      "display": "423",
+      "exploratory": true,
+      "meaning": "mean output tokens per reply of D-6S",
+      "value": 423
+    },
+    "tokens.D6S.reasoning": {
+      "display": "171",
+      "exploratory": true,
+      "meaning": "mean reasoning tokens per reply of D-6S",
+      "value": 171
+    },
+    "tokens.D6S.reasoning_max": {
+      "display": "457",
+      "exploratory": true,
+      "meaning": "largest number of reasoning tokens of a D-6S reply",
+      "value": 457.0
+    },
+    "tokens.F6L_v2.api_usd": {
+      "display": "USD 0.00020",
+      "exploratory": true,
+      "meaning": "API cost per reply of F-6L, as spent",
+      "value": 0.00020188766283524905
+    },
+    "tokens.F6L_v2.input": {
+      "display": "22,564",
+      "exploratory": true,
+      "meaning": "mean input tokens per reply of F-6L",
+      "value": 22564
+    },
+    "tokens.F6L_v2.output": {
+      "display": "325",
+      "exploratory": true,
+      "meaning": "mean output tokens per reply of F-6L",
+      "value": 325
+    },
+    "tokens.F6L_v2.reasoning": {
+      "display": "0",
+      "exploratory": true,
+      "meaning": "mean reasoning tokens per reply of F-6L",
+      "value": 0
+    },
+    "verdict.H1-4.1m": {
+      "display": "not supported (robust)",
+      "exploratory": false,
+      "meaning": "pre-registered verdict of H1-4.1m: H1",
+      "value": null
+    },
+    "verdict.H1-5.4m": {
+      "display": "not supported (robust)",
+      "exploratory": false,
+      "meaning": "pre-registered verdict of H1-5.4m: H1",
+      "value": null
+    },
+    "verdict.H1-6L": {
+      "display": "not supported (robust)",
+      "exploratory": false,
+      "meaning": "pre-registered verdict of H1-6L: H1",
+      "value": null
+    },
+    "verdict.H2-4.1m": {
+      "display": "not supported (robust)",
+      "exploratory": false,
+      "meaning": "pre-registered verdict of H2-4.1m: H2",
+      "value": null
+    },
+    "verdict.H2-5.4m": {
+      "display": "not supported (robust)",
+      "exploratory": false,
+      "meaning": "pre-registered verdict of H2-5.4m: H2",
+      "value": null
+    },
+    "verdict.H2-6L": {
+      "display": "not supported (robust)",
+      "exploratory": false,
+      "meaning": "pre-registered verdict of H2-6L: H2",
+      "value": null
+    },
+    "verdict.H3": {
+      "display": "not supported (robust)",
+      "exploratory": false,
+      "meaning": "pre-registered verdict of H3: H3",
+      "value": null
+    },
+    "verdict.H4": {
+      "display": "opposite (judge-dependent)",
+      "exploratory": false,
+      "meaning": "pre-registered verdict of H4: H4",
+      "value": null
+    },
+    "verdict.H5": {
+      "display": "not supported (robust)",
+      "exploratory": false,
+      "meaning": "pre-registered verdict of H5: H5",
+      "value": null
+    },
+    "verdict.H6": {
+      "display": "not supported (robust)",
+      "exploratory": false,
+      "meaning": "pre-registered verdict of H6: H6",
+      "value": null
+    },
+    "verdict.overall": {
+      "display": "not supported (robust)",
+      "exploratory": false,
+      "meaning": "overall pre-registered verdict on the hypothesis",
+      "value": null
+    },
+    "x.dominated": {
+      "display": "20",
+      "exploratory": true,
+      "meaning": "older-generation configurations dominated by a GPT-6 Luna configuration",
+      "value": 20
+    },
+    "x.family_size": {
+      "display": "252",
+      "exploratory": true,
+      "meaning": "tests in the exploratory family (Holm)",
+      "value": 252
+    },
+    "x.gap.A6L_v2.defect_free": {
+      "display": "0.05",
+      "exploratory": true,
+      "meaning": "share of the D-6L to D-6S gap on defect_free closed by A-6L (v2)",
+      "value": 0.04545454545454546
+    },
+    "x.gap.A6L_v2.qi": {
+      "display": "−0.14",
+      "exploratory": true,
+      "meaning": "share of the D-6L to D-6S gap on qi closed by A-6L (v2)",
+      "value": -0.13939393939392647
+    },
+    "x.gap.F6L_v2.defect_free": {
+      "display": "0.68",
+      "exploratory": true,
+      "meaning": "share of the D-6L to D-6S gap on defect_free closed by F-6L",
+      "value": 0.6818181818181818
+    },
+    "x.gap.F6L_v2.qi": {
+      "display": "0.87",
+      "exploratory": true,
+      "meaning": "share of the D-6L to D-6S gap on qi closed by F-6L",
+      "value": 0.8654970760233959
+    },
+    "x.pairs": {
+      "display": "24",
+      "exploratory": true,
+      "meaning": "GPT-6 Luna vs older-generation pairs compared",
+      "value": 24
+    },
+    "x.ratio_api": {
+      "display": "0.055",
+      "exploratory": true,
+      "meaning": "ratio of the API cost per email F-6L / D-6S",
+      "value": 0.054867469671624904
+    },
+    "x.ratio_total": {
+      "display": "0.77",
+      "exploratory": true,
+      "meaning": "ratio of the total cost per email F-6L / D-6S",
+      "value": 0.76766387784326
+    },
+    "x.ratio_total_ci": {
+      "display": "0.68 to 0.87",
+      "exploratory": true,
+      "meaning": "95% CI of that ratio",
+      "value": null
+    }
+  }
+}

@@ -1,0 +1,7 @@
+<!-- Conclusion. Drafted by claude-sonnet-5-5 with prompt report_draft_v1 (attempt 0); placeholders are filled by src/report/build_report.py. -->
+
+The pre-registered question was whether a lower-cost model with the support architecture is non-inferior to the stronger model on flawless replies at a lower cost per acceptable reply. The answer is negative. {{v:text.verdict_line}} The overall verdict is {{v:verdict.overall}}, and no later analysis changes it. The persistent errors, wrong handling and imprecise content, come mostly from generation and remained on every configuration, so extra structure in the prompt did not remove them.
+
+The exploratory analysis, defined after the test results were known, gives a different and more specific message. It is exploratory and not a confirmed result: {{v:text.main_message}} {{s:refined.support}} Routing by classification did not pay at the size of the final layer, so giving the whole layer was the better choice in this study. These findings concern one synthetic dataset and a simulated company, with an automated reviewer, and they should not be taken beyond them.
+
+The exploratory analysis leads to a refined hypothesis for a new pre-registered study: {{v:text.refined_hypothesis}} A new study should fix the endpoint, the margin and the test size before it opens its test data. It should also keep a human review of a sample of replies, and it should report the exploratory contrasts of this study only as the motivation for the new hypothesis.

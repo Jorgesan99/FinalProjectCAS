@@ -1,0 +1,301 @@
+{
+  "decisions": [
+    {
+      "id": "D-010-01",
+      "reason": "It keeps what the check is for (a third party verifies every result offline from the package, without keys and without any provider request) and is the verification path the project already uses in every run; it changes no result and no pre-registered element, costs nothing and fits the deadline, while (a) would change the frozen tables of every phase. The README now gives `validate --mode replay` as the verification command; `run-all --mode replay` remains a re-execution, not a verification.",
+      "step": "replay_run"
+    }
+  ],
+  "deliverables": [
+    {
+      "item": "Reproducible prototype",
+      "missing": [],
+      "paths": [
+        "src/cli.py",
+        "src/llm.py",
+        "src/runner.py",
+        "README.md",
+        "requirements.txt"
+      ],
+      "present": true
+    },
+    {
+      "item": "Prepared dataset",
+      "missing": [],
+      "paths": [
+        "data/processed/taxonomy.json",
+        "data/processed/dev.parquet",
+        "data/processed/test_pool.parquet",
+        "data/processed/splits_manifest.json"
+      ],
+      "present": true
+    },
+    {
+      "item": "Documented knowledge base",
+      "missing": [],
+      "paths": [
+        "knowledge/technical_doc.md",
+        "knowledge/technical_facts.json",
+        "knowledge/final.json",
+        "knowledge/CHANGELOG.md"
+      ],
+      "present": true
+    },
+    {
+      "item": "Evaluation dashboard",
+      "missing": [],
+      "paths": [
+        "dashboard/static_dashboard.html",
+        "dashboard/app.py"
+      ],
+      "present": true
+    },
+    {
+      "item": "Report",
+      "missing": [],
+      "paths": [
+        "report/final_report.docx",
+        "report/final_report.pdf",
+        "report/final_report.md",
+        "report/references.bib"
+      ],
+      "present": true
+    },
+    {
+      "item": "Project memoria",
+      "missing": [],
+      "paths": [
+        "report/memoria/built/CAS_project_memoria.docx",
+        "report/memoria/built/CAS_project_memoria.pdf"
+      ],
+      "present": true
+    },
+    {
+      "item": "Presentation",
+      "missing": [],
+      "paths": [
+        "presentation/deck.pptx",
+        "presentation/deck.pdf",
+        "presentation/deck.md",
+        "presentation/speaker_notes.md",
+        "presentation/question_bank.md",
+        "presentation/demo_script.md"
+      ],
+      "present": true
+    },
+    {
+      "item": "Exploratory analysis",
+      "missing": [],
+      "paths": [
+        "report/analysis/exploratory.json",
+        "report/analysis/exploratory_contrasts.csv",
+        "report/analysis/generation_dominance.csv",
+        "report/analysis/tokens_by_config.csv",
+        "report/analysis/exploratory_statements.json",
+        "report/figures/p10_generation.png",
+        "report/figures/p10_within_gpt6.png",
+        "report/figures/p10_tokens.png"
+      ],
+      "present": true
+    },
+    {
+      "item": "Reproducibility package",
+      "missing": [
+        "CAS-final-project.zip"
+      ],
+      "paths": [
+        "configs/analysis_plan.yaml",
+        "results/manifests",
+        "results/cache/cache.sqlite",
+        "vcs/repo.bundle",
+        "CAS-final-project.zip"
+      ],
+      "present": false
+    }
+  ],
+  "drafts": {
+    "attempts": {
+      "qbank": 1,
+      "report": [
+        0,
+        1
+      ]
+    },
+    "fallbacks": [],
+    "model": "claude-sonnet-5-5",
+    "questions": 38
+  },
+  "exploratory": {
+    "alpha": 0.05,
+    "contrasts": 140,
+    "difference_tests": 140,
+    "dominated": 20,
+    "family_size": 252,
+    "final_layer": "v2",
+    "headline": [
+      {
+        "a": "F-6L/v2",
+        "b": "D-6S/none",
+        "endpoint": "acceptable",
+        "id": "usable_whole_layer_vs_strong",
+        "statement": "within.F6L_v2_vs_D6S.acceptable",
+        "value_a": 0.9655172413793104,
+        "value_b": 0.8812260536398467
+      },
+      {
+        "a": "F-6L/v2",
+        "b": "D-6S/none",
+        "endpoint": "total_cost",
+        "id": "total_cost_whole_layer_vs_strong",
+        "statement": "within.F6L_v2_vs_D6S.total_cost",
+        "value_a": 0.9486320818561149,
+        "value_b": 1.2357388555539208
+      },
+      {
+        "a": "D-6L/none",
+        "b": "A-4.1m/v2",
+        "endpoint": "acceptable",
+        "id": "usable_luna_doc_vs_41_arch",
+        "statement": "generation.D6L_vs_A41m_v2.acceptable",
+        "value_a": 0.8850574712643678,
+        "value_b": 0.7662835249042146
+      }
+    ],
+    "label": "exploratory",
+    "main_message": "Model generation matters more than any structure added to the prompt; within the same generation, a lower-cost model with complete structured company guidance gives at least as many usable replies as the stronger model, at a lower total cost.",
+    "margins": {
+      "acceptable": -0.05,
+      "defect_free": -0.05,
+      "jis": -0.05,
+      "qi": -0.15
+    },
+    "non_inferiority_tests": 112,
+    "p_floor": 0.001,
+    "pairs": 24,
+    "refined_support": "supported in this study (exploratory)",
+    "resamples": 10000,
+    "seed_offset": 10,
+    "split": "test",
+    "verdict_counts": {
+      "better": 111,
+      "not_different": 4,
+      "not_worse": 17,
+      "worse": 8
+    },
+    "verdict_line": "Pre-registered verdict: not supported (robust) on the primary endpoint (defect-free replies); H1 is not supported for A-4.1m, A-5.4m, A-6L."
+  },
+  "presentation": {
+    "demo": [
+      {
+        "f_acceptable": "yes",
+        "f_defect_free": "no",
+        "key": "T012668",
+        "point": "the layer's guidance on handling (what to ask for, when to escalate) that D-6S misses; one email is an example, not evidence",
+        "query_type": "technical",
+        "rule": "GPT-6 Luna with the whole layer (F-6L) acceptable, GPT-6 Sol with the document only (D-6S) not",
+        "rule_id": "whole_layer_beats_strong",
+        "s_acceptable": "no",
+        "s_defect_free": "no",
+        "situation": "urgent",
+        "situations": [
+          "urgent"
+        ],
+        "split": "test",
+        "subject": "Concerns Regarding the Efficiency of the Data Analysis Software"
+      },
+      {
+        "f_acceptable": "yes",
+        "f_defect_free": "no",
+        "key": "T018030",
+        "point": "both replies are usable; compare their length and the reviewer's remaining minor findings",
+        "query_type": "procedure_policy",
+        "rule": "F-6L and D-6S both acceptable",
+        "rule_id": "both_acceptable",
+        "s_acceptable": "yes",
+        "s_defect_free": "no",
+        "situation": "none",
+        "situations": [],
+        "split": "test",
+        "subject": "Support for Data Security Solutions in Healthcare"
+      },
+      {
+        "f_acceptable": "yes",
+        "f_defect_free": "no",
+        "key": "ST017458",
+        "point": "the de-escalation guideline of the layer and the courtesy scores",
+        "query_type": "technical",
+        "rule": "an aggressive customer (rewrite of the test stress set)",
+        "rule_id": "aggressive_tone",
+        "s_acceptable": "yes",
+        "s_defect_free": "no",
+        "situation": "aggressive_tone",
+        "situations": [
+          "aggressive_tone"
+        ],
+        "split": "test_stress",
+        "subject": "Unacceptable Connection Problems with Your SaaS Platform"
+      }
+    ],
+    "exploratory_slides": [
+      2,
+      7,
+      8,
+      9
+    ],
+    "slides": 13
+  },
+  "references": {
+    "cited": 24,
+    "entries": 26,
+    "skipped": null,
+    "unresolved": []
+  },
+  "replay": {
+    "attempt": "a1",
+    "hashes": 300,
+    "minutes": 5.8,
+    "provider_requests": 0,
+    "reproduced": 300,
+    "share": 1.0
+  },
+  "report": {
+    "cited": [
+      "lewis2020rag",
+      "ouyang2022instructgpt",
+      "bueck2026tickets",
+      "openai2026models",
+      "nosek2018prereg",
+      "brown2020fewshot",
+      "gao2023ragsurvey",
+      "chen2024ragbench",
+      "zheng2023judge",
+      "liu2023geval",
+      "wang2023fair",
+      "panickssery2024selfpref",
+      "cohen1968kappa",
+      "mcnemar1947",
+      "wilcoxon1945",
+      "efron1979bootstrap",
+      "wilson1927",
+      "holm1979",
+      "piaggio2012consort",
+      "liang1986gee",
+      "sechidis2011stratification",
+      "pedregosa2011sklearn",
+      "openai2026deprecations",
+      "openai2026batch"
+    ],
+    "parts": 43,
+    "words": 52916
+  },
+  "spend_usd": {
+    "phase10": {
+      "anthropic": 0.8189439,
+      "openai": 0
+    },
+    "total": {
+      "anthropic": 102.61860998999983,
+      "openai": 14.715964320000001
+    }
+  }
+}
