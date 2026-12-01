@@ -246,6 +246,11 @@
       "mode": "live",
       "run_id": "p10-20261201T0727-0f03",
       "started": "2026-12-01T07:27:08Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p10-20261201T0728-d170",
+      "started": "2026-12-01T07:28:14Z"
     }
   ],
   "steps": {
@@ -519,7 +524,8 @@
       "status": "done"
     },
     "package": {
-      "attempts": 0,
+      "attempts": 1,
+      "error": "RuntimeError: git bundle failed: fatal: sha1 file '<stdout>' write error. Out of diskspace\nerror: pack-objects died\n",
       "started": "2026-12-01T07:27:08Z",
       "status": "running"
     },
