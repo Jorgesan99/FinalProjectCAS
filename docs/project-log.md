@@ -1202,3 +1202,65 @@ This log records, day by day, the work done, progress made and key points. It is
 **Author action:** none. The author was notified that Phase 9 is complete.
 
 **Next:** Phase 10 — report, presentation and deliverables, with the design agreed in the author session (exploratory analysis, within-generation dashboard view, report, 13-slide deck, speaker notes, question bank, demo script, reproducibility package), implemented and run by the next run.
+
+
+### 2026-12-01 (Tue) — author session, 06:50 CET (scheduled task instructions)
+
+**Done**
+- The instructions of the scheduled task "CAS Final Project: siguiente fase" were updated and re-signed on the PC, with two additions:
+  - **Phase 10 check:** before implementing Phase 10, a run compares the Phase 10 section of `claude/action-plan-phases-2.md` with `docs/phase10-design.md` (the design agreed with the author earlier today). If they differ, the run restores the section from the file, in the Project and in `docs/`, and notes it in the log.
+  - **Pending log entries:** before a run adds its own log entry, it adds every entry of a `docs/log-pending-*.md` file whose heading the log does not yet contain, in date order, and then moves that file into `_to_delete/`. An author session uses these files when the whole log is too large to be rewritten in the Project from that session.
+- This entry reached the log through `docs/log-pending-2026-12-01-author.md`.
+
+**Author action:** none.
+
+### 2026-12-01 (Tue) — scheduled run, 07:08 CET
+
+**Status found at the start**
+- The previous run (06:08 CET) had finished and saved normally, so this run took the lock (`run_id` `20261201T060850Z-4b94ab5b`); its heartbeat was refreshed at least every 10 minutes.
+- **Environment:** about 0.27 GB free in the VM home and 0.20 GB in `/tmp`. The environment built by an earlier session under `/tmp` was present and ready (environment hash `dafe2271e8d7bd6f`), so this run used it read-only through `CAS_VENV`, with the scratch directory under `/tmp` and the git database in the VM home.
+- Replay validation of the completed phases: Phase 0 20/20, Phase 1 12/12, Phase 2 14/14, Phase 3 9/9, Phase 4 9/9, Phase 5 11/11, Phase 6 12/12, Phase 7 14/14, Phase 8 12/12 and Phase 9 6/6 tests passed, manifests unchanged.
+- The plan documents in the Project matched the `docs/` copies, and the Phase 10 section of `action-plan-phases-2.md` matched `docs/phase10-design.md` (the design agreed with the author), so the phase was implemented as written there.
+- The pending author entry of 06:50 CET (`docs/log-pending-2026-12-01-author.md`) was added to the log above and the file was moved to `_to_delete/docs/`.
+
+**Phase 10 — Report, presentation and deliverables (completed, gate `pass`)**
+- **Code:** `src/analysis/exploratory.py` (exploratory analysis), `src/dashboard/exploratory_view.py` (the new dashboard view), `src/report/draft.py` (facts sheet, drafting, fallback texts), `src/report/textcheck.py` (placeholders, numbers, labels and wording of drafted texts), `src/report/references.py`, `src/report/build_report.py`, `src/report/presentation.py`, `src/report/package.py` (README table, replay check, zip, deliverables), `src/phases/phase10.py` (27 resumable steps), 14 validation tests in `tests/phase10/`, the prompts `report_draft_v1`, `speaker_notes_v1` and `question_bank_v1`, `report/references.bib` (26 entries), the report templates `report/templates/04_hypotheses.md.j2` and `07_methodology.md.j2`, the memoria templates `10x_exploratory.md.j2` (the exploratory part of section 10) and `12_conclusions.md.j2`, and the blocks `exploratory`, `report`, `presentation` and `package` in `configs/experiments.yaml`. Shared changes: the static page takes an optional extra view (Phase 9 pages without it are unchanged), the dashboard files are shared outputs verified against the latest phase that built them, `content_hash` reads the text of a `.pptx`, `.gitignore` excludes `_replay/` and the zip, and `validate` counts a skipped test as not failed.
+- **Exploratory analysis** (natural test emails, labelled exploratory everywhere; `analysis_plan.yaml`, the verdicts and the Phase 6–8 outputs unchanged): 140 contrasts, 252 tests in the Holm family (140 difference tests, 112 non-inferiority tests); rule-based statements: 111 better, 17 not worse, 8 worse, 4 not significantly different.
+  - Model generation: 20 of the 24 pairs of an older-generation configuration and a GPT-6 Luna configuration are dominated. D-6L vs A-4.1m (final layer): acceptable better (+11.9 pp), defect-free not worse (+1.9 pp).
+  - Within GPT-6: F-6L vs D-6S — acceptable better (+8.4 pp, 95% CI +4.2 to +13.0), defect-free not significantly different, non-inferiority not shown (−5.4 pp), QI not worse (−0.02), JIS better (+7.6 pp), total cost per email lower (CHF −0.287, 95% CI −0.428 to −0.147). D-6L vs D-6S: acceptable not significantly different (+0.4 pp), defect-free worse (−16.9 pp). F-6L vs D-6L: defect-free better (+11.5 pp). A-6L (final) vs D-6S: acceptable not worse (+4.6 pp), defect-free worse (−16.1 pp).
+  - Gap closure by F-6L: 0.68 of the D-6L to D-6S gap on defect-free replies (95% CI 0.38 to 1.09) and 0.87 on QI; no gap to close on acceptable, JIS or cost.
+  - Tokens: about 15,079 input tokens per reply with the document (22,564 with the whole layer); output D-6L 285, D-6S 423, of which 171 reasoning tokens on average (at most 457); API cost per reply D-6L USD 0.00015, F-6L 0.00020, D-6S 0.00417. Total cost ratio F-6L / D-6S 0.77 (95% CI 0.68 to 0.87); API cost ratio 0.055.
+  - Refined hypothesis: supported in this study (exploratory), for a new pre-registered study.
+  - Outputs: `report/analysis/exploratory.json`, `exploratory_contrasts.csv`, `generation_dominance.csv`, `tokens_by_config.csv`, `exploratory_statements.json`, the figures `report/figures/p10_generation.png`, `p10_within_gpt6.png`, `p10_tokens.png`, and seven `p10_*` tables in `results/results.sqlite`.
+- **Dashboard:** the view "Within-generation comparison (exploratory)" in `dashboard/static_dashboard.html` and `dashboard/app.py`, read only from the `p10_*` tables; every Phase 9 view unchanged.
+- **Drafts by the utility model** (Claude Sonnet 5.5, Message Batches, placeholders only): the five framing sections of the report, the 13 speaker notes and the question bank. The report and question-bank drafts were cut at their first output cap and re-asked with a larger cap; one regeneration was needed for the discussion (a number written without a placeholder) and for the question bank (a missing required question, an unknown placeholder); no fallback text was used. Question bank: 38 questions over the 10 themes, with the 7 required questions.
+- **References:** 24 of the 26 entries cited (numeric citations); all 26 DOIs and URLs resolved.
+- **Report** `report/final_report.docx` / `.pdf` / `.md`: 14 chapters, about 52,900 words with the appendices (rubric, technical document, final layer, changelog, reliability study, model roles and usage, tokens per reply, reproducibility). The technical chapters are the memoria sections rendered with a frozen snapshot; the exploratory part is chapter 8.2.
+- **Memoria:** section 10 gained the part "Exploratory analysis" and section 12 "Limitations and conclusions" was written; Word and PDF built.
+- **Presentation:** `presentation/deck.md`, `deck.pptx` and `deck.pdf` (13 slides, notes on every slide, the exploratory label on slides 2 and 7–9, the pre-registered verdict on slides 2, 6 and 13), `speaker_notes.md`, `question_bank.md` and `demo_script.md` with the demo emails `T012668` (F-6L acceptable, D-6S not), `T018030` (both acceptable) and `ST017458` (aggressive tone).
+- **End-to-end replay check** (adapted by decision D-010-01, below): a clean copy of the package in `_replay/a1/` (no keys, no git history), every phase validated offline: 300 of 300 content hashes reproduced, 0 provider requests, about 6 minutes.
+- **Package:** `README.md` with the live-run time and cost per phase and one command per phase; `CAS-final-project.zip` (232 MB, 1,100 files; without `.env`, `.git/`, `_to_delete/`, `_replay/`, the wheelhouse and the raw data; with `vcs/repo.bundle` and the response cache).
+- **Validation:** 14 tests (13 passed; `test_length` skipped, since no CAS guide is in the project); gate `pass`. Replay validation of Phases 9 and 10 afterwards: 6/6 and 14/14, no manifest mismatch.
+- Phase 10 spend: Anthropic USD 0.82; no OpenAI calls.
+
+**Decisions taken by rule**
+- Exploratory wording by the fixed statement rules; the drafted texts checked for placeholders, numbers, labels and wording, with at most two regenerations of the failing parts.
+- Demo emails: the first selected email of each rule of the Phase 9 case explorer.
+
+**Decisions taken by the run**
+- **D-010-01 (end-to-end replay check):** a trial of `run-all --mode replay` in a clean copy stopped at its first Phase 0 step: the GPT-4.1 mini Flex check had ended with a provider error, and provider errors are not stored in the response cache, so replay cannot repeat that call; the same holds for every request that failed at the provider (usage-policy refusals, cancelled batches), and a re-execution writes new run ids and processing modes into the response tables, so a full re-execution cannot reproduce the manifest hashes by construction. Options: (a) make every provider failure replayable and drop run metadata from the hashed tables (a redesign of the cache and of the tables of Phases 0–9); (b) one more repair of the Phase 0 path only; (c) accept the measured share (about 0%) as the floor; (d) adapt the check: validate every phase offline in a clean copy of the package (`validate <phase> --mode replay`, which recomputes each phase's outputs from the cache and its inputs and compares them with the manifest hashes) and run the Phase 10 tests there. Chosen (d): it keeps the purpose of the check (a third party verifies every result offline from the package, without keys or provider requests), changes no result and costs nothing. The README now gives `validate --mode replay` as the verification command. Recorded in `results/logs/decisions.jsonl` and memoria section 12.
+
+**Technical notes**
+- Repairs during the run (events `repair` in `results/logs/runner.jsonl`): the slide check counted the licence version "4.0" and "temperature 0" as result numbers; the prompt templates needed their placeholder examples escaped from Jinja (fixed before any request); the replay check first counted the copied call log as its own requests; the wording test read memoria sections of earlier phases that cannot hold exploratory results; the first `git-sync` of the package step ran out of space in the VM while writing the bundle, and the VM scratch files of this run were cleared before the step was run again.
+- Two trial copies of the replay check and two superseded state files were moved to `_to_delete/` (`_to_delete/_replay/a1`, `_to_delete/_replay/a1-20261201`, `_to_delete/results/phase10/replay.json`, `_to_delete/results/phase10/replay-20261201.json`, `_to_delete/results/phase10/work/replay_calls.json`), and the merged pending log file to `_to_delete/docs/log-pending-2026-12-01-author.md`. The clean copy of the check stays in `_replay/a1/` (excluded from git and the zip).
+- Plan document `action-plan.md` updated in the Project and in `docs/` (§2.1 folder structure: `report/sections/`, `report/templates/`, `_replay/`, the zip, `src/analysis/`; §2.3 the Phase 10 blocks of `experiments.yaml`). The Phase 10 section of `action-plan-phases-2.md` is the agreed design and is unchanged; D-010-01 is recorded as a deviation from its step 9.
+
+**Saved**
+- The memoria was built by the Phase 10 memoria step and rebuilt in the save step (Word and PDF).
+- Git: the package step's `git-sync` committed and pushed `335e5e0`, `915f17f` and `f49f53c` to `Jorgesan99/FinalProjectCAS` before the zip; this run's final `git-sync` commits the gate, the log entry and the README, pushes and writes `vcs/repo.bundle`.
+
+**Spend so far:** OpenAI USD 14.72 of the USD 20 cap; Anthropic USD 102.62 in total since the start of the project, of which about USD 56.6 in December (cap USD 150 per month).
+
+**Author action:** none required. Optional: empty `_to_delete/` and `_replay/` when convenient; rehearse with `presentation/deck.pptx`, `speaker_notes.md`, `question_bank.md` and `demo_script.md`.
+
+**Next:** the project is complete; later runs only check that nothing changed.

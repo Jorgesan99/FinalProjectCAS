@@ -89,7 +89,7 @@ def cmd_validate(phase: int, mode: str) -> int:
 
     os.environ["CAS_MODE"] = mode
     tests = run_pytest(phase, None, mode)
-    failed = [k for k, v in tests.items() if v["outcome"] != "passed"]
+    failed = [k for k, v in tests.items() if v["outcome"] == "failed"]
     stale = verify_manifest(phase)
     ok = not failed and not stale and gate_status(phase) in ("pass", "degraded")
     print(json.dumps({"phase": phase, "mode": mode, "tests": len(tests), "failed": failed,

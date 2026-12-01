@@ -14,8 +14,8 @@
     "unresolved references (listed in the log): none"
   ],
   "phase": 10,
-  "run_id": "p10-20261201T0729-61a9",
-  "status": "fail",
+  "run_id": "p10-20261201T0731-4101",
+  "status": "pass",
   "tests": {
     "test_dashboard_exploratory": {
       "file": "tests.phase10.test_phase10",
@@ -79,8 +79,8 @@
     },
     "test_statement_wording": {
       "file": "tests.phase10.test_phase10",
-      "message": "AssertionError: ['final_report.md: The rule: highest routing recall; a candidate within 2.0 points with fewer routed tokens is preferr...op were attributed to information missing from the technical document; the reviser agent named these gaps: - Ite', ...]\nassert ['final_repor...: - Ite', ...] == []\n  \n[+2 more lines; full report in element text]",
-      "outcome": "failed"
+      "message": "",
+      "outcome": "passed"
     },
     "test_test_lock": {
       "file": "tests.phase10.test_phase10",
@@ -91,5 +91,5 @@
   "thresholds": {
     "replay_hashes": 1.0
   },
-  "written": "2026-12-01T07:29:53Z"
+  "written": "2026-12-01T07:31:48Z"
 }

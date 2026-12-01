@@ -24,7 +24,7 @@
     "results/phase07/stats.json": "1a0c98553c667d874adf55388f7749d2faba08df31e4ce2f14222a19b8d61613",
     "results/results.sqlite": "5f116d3c38a5f94c3333e8c17bf0045ae442458d0261e3964194f8bd6139dcc8"
   },
-  "manifest": "p10-20261201T0729-61a9.json",
+  "manifest": "p10-20261201T0731-4101.json",
   "mode": "live",
   "outputs": {
     "dashboard/app.py": "a6affacf8abc7301e0b0159162d83f1b035f27b4355715db4923efe96bb2ab57",
@@ -55,7 +55,7 @@
     "report/sections/discussion.md": "ddad7a3deb210ffdb6ad7a4d53c958eafb74cdd218a13455da1abf7ec90ff8f6",
     "report/sections/introduction.md": "af7a1c6b11f8f9e3d787ace2efedac7e388918b0ba727e6de7698b5c91d39631",
     "report/sections/related_work.md": "aa27d39f51db8b29cd2e06fd27bacb74e2550b8257e1089f641ab0546fd347df",
-    "results/gates/phase10.json": "83ff5adafe299798746515f43e37ca71712ded22d5d8293734e1dd3ab6c5ba4f",
+    "results/gates/phase10.json": "f640cedf977d06e9578193b19b0265efb55b350f9a3eadcfa249e330b9c4a05a",
     "results/phase10/demo.json": "cdb4d332c0247d67b21ed110f7cde6cfb9cc64010ab54e9af3297d2a102c8a20",
     "results/phase10/drafts_final.json": "43463e8d46786883e323f203ac3d5edc9c400bc22fd647704cce83a6af1fca63",
     "results/phase10/figures.json": "994644b4ff30e97a572011d176cedd7be1800eebbcfeb5e1c960002adcece8ed",
@@ -66,5 +66,5 @@
     "src/dashboard/static.py": "ff69c19a46de5a585601cd091cf3174122dab9fb626e2b18e18b38a4b78fa97c"
   },
   "phase": 10,
-  "run_id": "p10-20261201T0729-61a9"
+  "run_id": "p10-20261201T0731-4101"
 }

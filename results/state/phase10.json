@@ -1,4 +1,5 @@
 {
+  "completed": "2026-12-01T07:31:49Z",
   "mode": "live",
   "phase": 10,
   "runs": [
@@ -261,6 +262,11 @@
       "mode": "live",
       "run_id": "p10-20261201T0730-c70f",
       "started": "2026-12-01T07:30:20Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p10-20261201T0731-4101",
+      "started": "2026-12-01T07:31:41Z"
     }
   ],
   "steps": {
@@ -515,7 +521,13 @@
     },
     "gate": {
       "attempts": 0,
-      "status": "pending"
+      "finished": "2026-12-01T07:31:49Z",
+      "result": {
+        "status": "pass",
+        "tests": 14
+      },
+      "started": "2026-12-01T07:31:41Z",
+      "status": "done"
     },
     "memoria": {
       "attempts": 0,
@@ -535,8 +547,29 @@
     },
     "package": {
       "attempts": 0,
+      "checkpoint": {
+        "next": 1100,
+        "sync": {
+          "committed": true,
+          "head": "f49f53c",
+          "pushed": true,
+          "reason": null
+        },
+        "synced": true
+      },
+      "finished": "2026-12-01T07:31:36Z",
+      "result": {
+        "bytes": 231724970,
+        "members": 1100,
+        "sync": {
+          "committed": true,
+          "head": "f49f53c",
+          "pushed": true,
+          "reason": null
+        }
+      },
       "started": "2026-12-01T07:30:20Z",
-      "status": "running"
+      "status": "done"
     },
     "presentation": {
       "attempts": 0,

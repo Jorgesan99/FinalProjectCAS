@@ -96,7 +96,7 @@ the wheelhouse by `bootstrap --refresh-wheels`.
 
 Files larger than 90 MB travel in the shareable zip and are listed here by `git-sync`:
 
-- (none)
+- `results/cache/cache.sqlite` (the response cache that replay needs; about 110 MB)
 
 ## Licence of the data
 
