@@ -1,0 +1,95 @@
+{
+  "measured": {
+    "dominated": 20,
+    "exploratory_tests": 252,
+    "fallbacks": [],
+    "questions": 38,
+    "refined_support": "supported in this study (exploratory)",
+    "replay_requests": 0,
+    "replay_share": 1.0,
+    "report_words": 52916,
+    "unresolved_references": []
+  },
+  "notes": [
+    "unresolved references (listed in the log): none"
+  ],
+  "phase": 10,
+  "run_id": "p10-20261201T0729-61a9",
+  "status": "fail",
+  "tests": {
+    "test_dashboard_exploratory": {
+      "file": "tests.phase10.test_phase10",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_deliverables": {
+      "file": "tests.phase10.test_phase10",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_exploratory": {
+      "file": "tests.phase10.test_phase10",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_exploratory_labels": {
+      "file": "tests.phase10.test_phase10",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_length": {
+      "file": "tests.phase10.test_phase10",
+      "message": "no CAS guide in the project: no length limit to check",
+      "outcome": "skipped"
+    },
+    "test_memoria": {
+      "file": "tests.phase10.test_phase10",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_package": {
+      "file": "tests.phase10.test_phase10",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_presentation": {
+      "file": "tests.phase10.test_phase10",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_references": {
+      "file": "tests.phase10.test_phase10",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_replay_end_to_end": {
+      "file": "tests.phase10.test_phase10",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_report_numbers": {
+      "file": "tests.phase10.test_phase10",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_report_sections": {
+      "file": "tests.phase10.test_phase10",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_statement_wording": {
+      "file": "tests.phase10.test_phase10",
+      "message": "AssertionError: ['final_report.md: The rule: highest routing recall; a candidate within 2.0 points with fewer routed tokens is preferr...op were attributed to information missing from the technical document; the reviser agent named these gaps: - Ite', ...]\nassert ['final_repor...: - Ite', ...] == []\n  \n[+2 more lines; full report in element text]",
+      "outcome": "failed"
+    },
+    "test_test_lock": {
+      "file": "tests.phase10.test_phase10",
+      "message": "",
+      "outcome": "passed"
+    }
+  },
+  "thresholds": {
+    "replay_hashes": 1.0
+  },
+  "written": "2026-12-01T07:29:53Z"
+}

@@ -1,0 +1,10 @@
+{
+  "bytes": 231696031,
+  "members": 1094,
+  "sync": {
+    "committed": true,
+    "head": "915f17f",
+    "pushed": true,
+    "reason": null
+  }
+}

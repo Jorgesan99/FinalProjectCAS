@@ -103,3 +103,10 @@ Decisions taken by the pipeline's pre-written rules, by phase. Generated from `r
 - static dashboard: 13 views, 41 Plotly figures, 48 test emails in the case explorer (seed 20261132); demo emails aggressive_tone ST017458, both_acceptable T018030, whole_layer_beats_strong T012668
 - report figures: 13 PNGs drawn from the dashboard's view data
 - Streamlit smoke test (reported): test_app_smoke passed
+
+## Phase 10
+
+- exploratory analysis: 252 tests with Holm within the family; 20 of 24 older-generation pairs dominated; refined hypothesis supported in this study (exploratory)
+- drafts by the utility model: fallbacks used for none
+- end-to-end replay: 300 of 300 content hashes reproduced, 0 provider requests
+- D-010-01 (taken by the run, replay_run): It keeps what the check is for (a third party verifies every result offline from the package, without keys and without any provider request) and is the verification path the project already uses in every run; it changes no result and no pre-registered element, costs nothing and fits the deadline, while (a) would change the frozen tables of every phase. The README now gives `validate --mode replay` as the verification command; `run-all --mode replay` remains a re-execution, not a verification.

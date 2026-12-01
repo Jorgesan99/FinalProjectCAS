@@ -127,17 +127,39 @@ def test_exploratory_labels():
     assert bad == [], bad
 
 
+def _region(text: str, start: str, ends: list[str]) -> str:
+    i = text.find(start)
+    if i < 0:
+        return ""
+    j = min([k for k in (text.find(e, i + len(start)) for e in ends) if k > 0] or [len(text)])
+    return text[i:j]
+
+
+def exploratory_text() -> dict[str, str]:
+    """The texts that can carry exploratory results: the drafted framing sections, the exploratory part and the
+    conclusions of the report and the memoria, the deck, the speaker notes and the question bank. The memoria sections of
+    Phases 0-9 were rendered before the exploratory analysis existed."""
+    rep = config.path("report", "final_report.md").read_text(encoding="utf-8")
+    mem = config.path("report", "memoria", "built", "memoria.md").read_text(encoding="utf-8")
+    out = {"report:" + c: _region(rep, f"# {c}.", ["\n# "]) for c in ("1", "2", "3", "9", "10", "12")}
+    out["report:8.2"] = _region(rep, "## 8.2 Exploratory analysis", ["\n# "])
+    out["memoria:exploratory"] = _region(mem, "## Exploratory analysis", ["\n# "])
+    out["memoria:12"] = _region(mem, "# 12. Limitations and conclusions", ["\n# "])
+    for p in ("deck.md", "speaker_notes.md", "question_bank.md"):
+        out[p] = config.path("presentation", p).read_text(encoding="utf-8")
+    return out
+
+
 def test_statement_wording():
     f = facts()
     st = list(f["all_statements"].values())
     allowed = [f["values"][k]["display"] for k in ("text.main_message", "text.refined_hypothesis", "text.verdict_line")]
-    files = [config.path("report", "final_report.md"), config.path("report", "memoria", "built", "memoria.md"),
-             config.path("presentation", "deck.md"), config.path("presentation", "speaker_notes.md"),
-             config.path("presentation", "question_bank.md")]
+    texts = exploratory_text()
+    assert all(texts.values()), [k for k, v in texts.items() if not v]
     bad = []
-    for p in files:
-        for s in TC.wording_problems(p.read_text(encoding="utf-8"), st, allowed):
-            bad.append(f"{p.name}: {s}")
+    for name, text in texts.items():
+        for s in TC.wording_problems(text, st, allowed):
+            bad.append(f"{name}: {s}")
     assert bad == [], bad[:10]
 
 
