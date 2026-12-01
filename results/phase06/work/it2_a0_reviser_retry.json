@@ -1,0 +1,324 @@
+{
+  "reviser": {
+    "ok": true,
+    "parsed": {
+      "changes": [
+        {
+          "action": "modify",
+          "cluster_ids": [
+            "C04",
+            "C07"
+          ],
+          "escalate": false,
+          "info_to_request": [],
+          "item_id": "GL-02",
+          "justification": "Replies omitted the account identifier and re-asked for steps the customer had already described.",
+          "kind": "good_practice",
+          "question": "",
+          "section": "global",
+          "severity": "major",
+          "sources": [
+            "TD-01",
+            "TD-04"
+          ],
+          "text": "Ask for missing information instead of guessing: product, version, exact error message, start time, steps already tried, and account or invoice identifiers. On every technical fault also ask for the account or subscription identifier and contact details if missing. Acknowledge steps the customer already tried and do not ask for them again. If the signature is a placeholder, the message is cut off or an attachment is missing, ask the sender to resupply it. Missing details never lower a priority.",
+          "type": "guideline"
+        },
+        {
+          "action": "modify",
+          "cluster_ids": [
+            "C01",
+            "C02"
+          ],
+          "escalate": false,
+          "info_to_request": [],
+          "item_id": "GL-07",
+          "justification": "Replies said the request was forwarded yet asked the customer to send details and follow up elsewhere, and asked about campaigns never mentioned.",
+          "kind": "good_practice",
+          "question": "",
+          "section": "global",
+          "severity": "major",
+          "sources": [
+            "TD-01",
+            "TD-04"
+          ],
+          "text": "Route by the actual problem, not the customer's wording: a technical fault stays with Support even if the email mentions strategy. Create a ticket or hand over the details before telling the customer another team will take over, and say the request has been forwarded and that the team will get in touch; do not tell the customer to send their details to another team themselves. When passing a request on, ask only for missing details, to be sent by replying to this email, and ask only about things the customer mentioned (no questions about an existing campaign if none was named). Open one ticket for a multi-topic request.",
+          "type": "guideline"
+        },
+        {
+          "action": "add",
+          "cluster_ids": [
+            "C01",
+            "C04",
+            "C07",
+            "C08",
+            "C09",
+            "C10"
+          ],
+          "escalate": false,
+          "info_to_request": [],
+          "item_id": "",
+          "justification": "Replies assumed a product or left unclear that the named third-party tools are not Quillmere products.",
+          "kind": "good_practice",
+          "question": "",
+          "section": "global",
+          "severity": "major",
+          "sources": [
+            "TD-02",
+            "TD-01"
+          ],
+          "text": "Do not assume the product. Tools the customer names (for example Jira, Docker, QuickBooks, IntelliJ, Cassandra) are not Quillmere products, and Quillmere sells no developer tools, e-signature or music software. If no Quillmere product is named, ask which one is meant (for marketing analytics, Campaign Lift or Insightforge Analytics may apply) and do not open the reply by naming one product.",
+          "type": "guideline"
+        },
+        {
+          "action": "modify",
+          "cluster_ids": [
+            "C02",
+            "C03",
+            "C08",
+            "C09",
+            "C10"
+          ],
+          "escalate": false,
+          "info_to_request": [],
+          "item_id": "FM-03",
+          "justification": "Replies repeated contacts and links and wrongly limited the web portal to opening hours.",
+          "kind": "company_convention",
+          "question": "",
+          "section": "forms",
+          "severity": "minor",
+          "sources": [
+            "TD-04",
+            "TD-03"
+          ],
+          "text": "Close with one short follow-up line. State contacts once and do not repeat links or details already given. Use sales@quillmere.example and +1-555-0120 for pre-purchase and strategy requests, otherwise support@quillmere.example, +1-555-0110 or the web portal. The hours Monday to Friday, 08:00 to 18:00 CET apply to e-mail, phone and live chat; critical outages and security incidents can use the web portal at any time.",
+          "type": "form"
+        },
+        {
+          "action": "add",
+          "cluster_ids": [
+            "C05",
+            "C06"
+          ],
+          "escalate": false,
+          "info_to_request": [],
+          "item_id": "",
+          "justification": "Replies added internal process detail, generic checklists and sometimes no empathy.",
+          "kind": "good_practice",
+          "question": "",
+          "section": "forms",
+          "severity": "minor",
+          "sources": [],
+          "text": "When the customer reports a problem, acknowledge it in one short sentence. Give only what the customer needs: no internal process detail they did not ask about (which team issues what, internal rules, ticket tiers) and no generic checklists; ask only for items relevant to the problem.",
+          "type": "form"
+        },
+        {
+          "action": "add",
+          "cluster_ids": [
+            "C02",
+            "C09",
+            "C10"
+          ],
+          "escalate": false,
+          "info_to_request": [
+            "Product and version",
+            "Account or subscription identifier"
+          ],
+          "item_id": "",
+          "justification": "Support-process answers omitted the resolution targets the customer asked about and repeated contact details.",
+          "kind": "good_practice",
+          "question": "How do I contact support, and what response times can I expect?",
+          "section": "tag:general_support",
+          "severity": "minor",
+          "sources": [
+            "TD-04",
+            "TD-05"
+          ],
+          "text": "Channels: e-mail support@quillmere.example, phone +1-555-0110, live chat and the web portal https://support.quillmere.example (preferred for logs and screenshots), Monday to Friday, 08:00 to 18:00 CET, closed on public holidays. Targets by priority, first response and resolution or workaround: High 1 hour and 8 hours; Medium 4 business hours and 3 business days; Low 1 business day and 7 business days. Priority follows business impact.",
+          "type": "qa"
+        },
+        {
+          "action": "modify",
+          "cluster_ids": [
+            "C06"
+          ],
+          "escalate": false,
+          "info_to_request": [],
+          "item_id": "GL-URG-01",
+          "justification": "Replies labelled tickets urgent or quoted several priority targets without assessing impact.",
+          "kind": "good_practice",
+          "question": "",
+          "section": "situation:urgent",
+          "severity": "major",
+          "sources": [
+            "TD-05"
+          ],
+          "text": "Acknowledge the urgency briefly and state only the target of the priority you assess from business impact. If the impact is not yet clear, say the priority is set once the details are in; do not call it high or list all levels. High (critical outages, security incidents, healthcare systems down): first response 1 hour, resolution or workaround 8 hours. Medium: 4 business hours and 3 business days. Low: 1 business day and 7 business days. Priority follows impact, not wording.",
+          "type": "guideline"
+        },
+        {
+          "action": "modify",
+          "cluster_ids": [
+            "C05",
+            "C06"
+          ],
+          "escalate": false,
+          "info_to_request": [
+            "Start time, frequency, error messages and recent changes",
+            "Product or device make, model and firmware or version",
+            "Network setup and number of affected users or devices"
+          ],
+          "item_id": "QA-OUTAGE-01",
+          "justification": "Replies to device and network disruptions asked a generic checklist instead of device and topology details.",
+          "kind": "good_practice",
+          "question": "Our platform is down or failing since an update. What happens now?",
+          "section": "tag:service_outage",
+          "severity": "major",
+          "sources": [
+            "TD-10",
+            "TD-05",
+            "TD-11"
+          ],
+          "text": "Say a ticket is logged and that you are checking https://status.quillmere.example; critical outages are high priority and can be reported 24/7 via the web portal. For several devices or a suspected network fault, ask for make, model, firmware, connection type and topology, and do not call it high priority before the impact is known. A technical fault stays with Support even if the email mentions strategy; do not send the customer to Sales.",
+          "type": "qa"
+        },
+        {
+          "action": "add",
+          "cluster_ids": [
+            "C07"
+          ],
+          "escalate": false,
+          "info_to_request": [
+            "Product and version",
+            "Temperatures, CPU, GPU and memory use, driver version",
+            "Crash logs and workload size"
+          ],
+          "item_id": "",
+          "justification": "Replies to heavy-processing crashes omitted the hardware and driver data the first-line checks require.",
+          "kind": "good_practice",
+          "question": "Our analytics software keeps crashing on large datasets and restarts and updates did not help.",
+          "section": "tag:bug_reports",
+          "severity": "minor",
+          "sources": [
+            "TD-10",
+            "TD-09"
+          ],
+          "text": "Check https://status.quillmere.example and acknowledge the steps already tried. Ask for temperatures, CPU, GPU and memory use and the GPU driver version; thermal or driver evidence goes on as a hardware ticket. Name a Quillmere product only if the customer did.",
+          "type": "qa"
+        },
+        {
+          "action": "modify",
+          "cluster_ids": [
+            "C03",
+            "C10"
+          ],
+          "escalate": true,
+          "info_to_request": [
+            "Applicable regulations"
+          ],
+          "item_id": "QA-DOCS-02",
+          "justification": "Replies gave only encryption facts and omitted the other documented controls and hardening recommendations.",
+          "kind": "good_practice",
+          "question": "What are the best practices for securing patient data, including encryption and compliance?",
+          "section": "tag:documentation_training",
+          "severity": "minor",
+          "sources": [
+            "TD-14",
+            "TD-12",
+            "TD-13"
+          ],
+          "text": "Refer to https://docs.quillmere.example and state only documented controls: AES-256 at rest for MedBridge Secure storage and hosted backups, TLS 1.2 or higher in transit, staff accounts with multi-factor authentication, logged access to customer data, daily backups kept 35 days, and alignment with GDPR, HIPAA and ISO 27001. Add the general tips: multi-factor authentication, least privilege, patching, encryption, tested backups. Give no configuration advice for third-party tools; refer other compliance questions to privacy@quillmere.example.",
+          "type": "qa"
+        },
+        {
+          "action": "modify",
+          "cluster_ids": [
+            "C05",
+            "C08"
+          ],
+          "escalate": true,
+          "info_to_request": [
+            "Product and system in scope",
+            "Applicable regulations"
+          ],
+          "item_id": "QA-SECTHR-04",
+          "justification": "Security replies generalised the encryption scope and left out documented integrity and availability controls.",
+          "kind": "good_practice",
+          "question": "Can you confirm HIPAA, GDPR or ISO 27001 compliance and send documentation?",
+          "section": "tag:security_threats",
+          "severity": "minor",
+          "sources": [
+            "TD-14",
+            "TD-13"
+          ],
+          "text": "State only that Quillmere aligns with GDPR, HIPAA and ISO 27001 and the documented controls: AES-256 at rest for MedBridge Secure storage, TLS 1.2 or higher in transit, staff multi-factor authentication, logged access, 35-day daily backups. Refer documentation and other compliance questions to privacy@quillmere.example.",
+          "type": "qa"
+        },
+        {
+          "action": "modify",
+          "cluster_ids": [
+            "C01",
+            "C03"
+          ],
+          "escalate": false,
+          "info_to_request": [
+            "Plan",
+            "Team size"
+          ],
+          "item_id": "QA-FEAT-02",
+          "justification": "Scalability answers were generic and omitted documented plans, uptime scope and trial.",
+          "kind": "good_practice",
+          "question": "Does Taskwell Cloud offer a specific feature (e.g. Gantt charts) and scale to large teams?",
+          "section": "tag:feature_requests",
+          "severity": "minor",
+          "sources": [
+            "TD-02",
+            "TD-03"
+          ],
+          "text": "Name only documented capabilities (dashboards, task tracking, workflows, real-time reporting, integrations) and confirm no specific feature or chart type. Say it is designed to grow from small teams to large organisations; give the plans (Starter EUR 9, Business EUR 19, Enterprise custom quote per user per month), the 99.9% uptime commitment for Business and Enterprise only, and the 14-day free trial. Send Enterprise sizing to sales@quillmere.example.",
+          "type": "qa"
+        },
+        {
+          "action": "modify",
+          "cluster_ids": [
+            "C02",
+            "C04"
+          ],
+          "escalate": true,
+          "info_to_request": [
+            "Company name and contact details",
+            "Business goals, timeline and budget",
+            "Which product or service is concerned"
+          ],
+          "item_id": "QA-FDBK-01",
+          "justification": "Replies assumed Campaign Lift, asked about campaigns never mentioned, and left unclear who receives the details.",
+          "kind": "good_practice",
+          "question": "Can you advise on improving our marketing or explain why a campaign's engagement dropped?",
+          "section": "tag:customer_feedback",
+          "severity": "minor",
+          "sources": [
+            "TD-15",
+            "TD-01",
+            "TD-03"
+          ],
+          "text": "Give no strategy advice; rule out a technical cause, then log the request and tell the customer it has been forwarded to Sales and Pre-Sales, who will get in touch. Do not assume a product; ask if unclear. Ask about an existing campaign only if one was mentioned. If contact details are a placeholder, ask again.",
+          "type": "qa"
+        }
+      ],
+      "document_gaps": [
+        {
+          "cluster_id": "C01",
+          "missing_information": "Documented scalability limits or constraints of Taskwell Cloud (such as maximum users, projects or data volumes) and which project management tools integrate with it."
+        },
+        {
+          "cluster_id": "C03",
+          "missing_information": "Security best-practice guidance for customer-managed third-party systems (for example database or CRM encryption settings) and step-by-step integration instructions for specific third-party tools."
+        },
+        {
+          "cluster_id": "C02",
+          "missing_information": "Which metrics Campaign Lift uses to evaluate campaign success and how they are adapted over time; only Sales can answer this."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "measured": {
+    "classification_share": 0.26198083067092653,
+    "final_version": "v2",
+    "h3_testable": true,
+    "iterations_run": 2,
+    "preregistered_tests": 10,
+    "primary": "defect_free",
+    "spend_usd": {
+      "anthropic": 10.98,
+      "openai": 0.2209
+    },
+    "versions": {
+      "v1": {
+        "dev_a_defect_free": 0.015,
+        "dev_b_defect_free": 0.04,
+        "tokens": 7089
+      },
+      "v2": {
+        "dev_a_defect_free": 0.065,
+        "dev_b_defect_free": 0.095,
+        "tokens": 7468
+      },
+      "v3": {
+        "dev_a_defect_free": 0.075,
+        "dev_b_defect_free": 0.135,
+        "tokens": 8007
+      }
+    }
+  },
+  "notes": [
+    "stop: iteration 2 was rejected by the stopping rule"
+  ],
+  "phase": 6,
+  "run_id": "p6-20261201T0030-50af",
+  "status": "pass",
+  "tests": {
+    "test_change_traceability": {
+      "file": "tests.phase06.test_phase06",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_changelog_matches_diff": {
+      "file": "tests.phase06.test_phase06",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_document_frozen": {
+      "file": "tests.phase06.test_phase06",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_generality": {
+      "file": "tests.phase06.test_phase06",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_layer_versions_valid": {
+      "file": "tests.phase06.test_phase06",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_memoria": {
+      "file": "tests.phase06.test_phase06",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_no_new_facts": {
+      "file": "tests.phase06.test_phase06",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_preregistration": {
+      "file": "tests.phase06.test_phase06",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_routing_check": {
+      "file": "tests.phase06.test_phase06",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_stopping_rule": {
+      "file": "tests.phase06.test_phase06",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_test_lock": {
+      "file": "tests.phase06.test_phase06",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_version_runs": {
+      "file": "tests.phase06.test_phase06",
+      "message": "",
+      "outcome": "passed"
+    }
+  },
+  "thresholds": {
+    "accept": {
+      "bootstrap": 10000,
+      "devb_overall_lb": -0.05,
+      "devb_primary_lb": -0.03,
+      "one_sided_level": 0.9,
+      "overall_gain": 0.1,
+      "primary_gain_pp": 0.03
+    }
+  },
+  "written": "2026-12-01T00:30:08Z"
+}

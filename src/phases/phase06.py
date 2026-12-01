@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import io
 import json
+import time
 from collections import Counter
 from functools import lru_cache
 
@@ -828,7 +829,13 @@ def dev_keys() -> list[str]:
 
 
 def gen_sync(k: int, name: str, once: bool):
-    """Flex calls for every missing attempt (`once`: each request at most once, the completion pass)."""
+    """Flex calls for every missing attempt (`once`: each request at most once, the completion pass).
+
+    "Resource unavailable" responses in Flex pause the pass: after `flex_retry_pause_seconds` it sends the
+    requests still without a provider result again, at `flex_retry_concurrency` concurrent calls, for at most
+    `flex_retry_rounds` such rounds; then the step hands the remaining requests to the next batch pass (the
+    Batch API after the main pass, the last, smaller batch after the completion pass). A request with a
+    provider result is never sent again."""
     def run(ctx: Context) -> dict:
         if not has_version(k) or not p4.is_flex(model_key()):
             return {"skipped": True}
@@ -837,9 +844,17 @@ def gen_sync(k: int, name: str, once: bool):
             return {"switched_to_batch": True}
         sent = set(cp.get("sent", []))
         v = new(k)
-        conc = int(p4.gc()["concurrency"])
+        slow = int(RV()["flex_retry_concurrency"])
+        conc = slow if (once or cp.get("flex_rounds")) else int(p4.gc()["concurrency"])
         need = float(p4.gc()["round_seconds"][model_key()])
+        pause = float(RV()["flex_retry_pause_seconds"])
+        max_rounds = int(RV()["flex_retry_rounds"])
         calls = 0
+        wait = float(cp.get("retry_after", 0)) - time.time()
+        if wait > 0:
+            if ctx.time_left() < wait + need:
+                raise StepPartial()
+            time.sleep(wait)
         while True:
             pending, seen = [], set()
             for key in dev_keys():
@@ -858,8 +873,19 @@ def gen_sync(k: int, name: str, once: bool):
                 try:
                     res = ctx.client.call_many(chunk, concurrency=conc)
                 except FlexUnavailable:
-                    ctx.checkpoint({**cp, "sent": sorted(sent), "flex_unavailable": True})
-                    return {"switched_to_batch": True, "calls": calls}
+                    rounds = int(cp.get("flex_rounds", 0)) + 1
+                    cp = {**cp, "sent": sorted(sent), "flex_rounds": rounds}
+                    if rounds > max_rounds:
+                        ctx.checkpoint({**cp, "flex_unavailable": True})
+                        return {"switched_to_batch": True, "calls": calls, "flex_rounds": rounds}
+                    if ctx.time_left() < pause + need:
+                        ctx.checkpoint({**cp, "retry_after": time.time() + pause})
+                        raise StepPartial()
+                    ctx.checkpoint(cp)
+                    time.sleep(pause)
+                    ctx.client.flex_unavailable_streak = 0
+                    conc = slow
+                    break
                 except (StopError, BudgetExceeded) as exc:
                     raise _stop(exc) from exc
                 calls += len(chunk)

@@ -1,0 +1,3319 @@
+{
+  "accepted": [
+    {
+      "action": "modify",
+      "after": {
+        "escalate": null,
+        "info_to_request": [],
+        "item_id": "GL-02",
+        "kind": "good_practice",
+        "pattern": null,
+        "pattern_example": null,
+        "question": "",
+        "scope": "global",
+        "section": "global",
+        "severity": "major",
+        "situation_id": null,
+        "sources": [
+          "TD-01",
+          "TD-04"
+        ],
+        "status": "active",
+        "tag_id": null,
+        "text": "Ask for missing information instead of guessing: product, version, exact error message, start time, steps already tried, and account or invoice identifiers. On every technical fault also ask for the account or subscription identifier and contact details if missing. Acknowledge steps the customer already tried and do not ask for them again. If the signature is a placeholder, the message is cut off or an attachment is missing, ask the sender to resupply it. Missing details never lower a priority.",
+        "type": "guideline"
+      },
+      "before": {
+        "escalate": null,
+        "info_to_request": [],
+        "item_id": "GL-02",
+        "kind": "good_practice",
+        "pattern": null,
+        "pattern_example": null,
+        "question": "",
+        "scope": "global",
+        "section": "global",
+        "severity": "major",
+        "situation_id": null,
+        "sources": [
+          "TD-01",
+          "TD-04",
+          "TD-05"
+        ],
+        "status": "active",
+        "tag_id": null,
+        "text": "Ask for missing information instead of guessing: product, version, exact error message, start time, steps already tried, and account or invoice identifiers. If the signature is a placeholder, the message is cut off or an attachment is missing, ask the sender to resupply it. Missing details never lower a priority.",
+        "type": "guideline"
+      },
+      "change": {
+        "escalate": false,
+        "info_to_request": [],
+        "kind": "good_practice",
+        "question": "",
+        "severity": "major",
+        "sources": [
+          "TD-01",
+          "TD-04"
+        ],
+        "text": "Ask for missing information instead of guessing: product, version, exact error message, start time, steps already tried, and account or invoice identifiers. On every technical fault also ask for the account or subscription identifier and contact details if missing. Acknowledge steps the customer already tried and do not ask for them again. If the signature is a placeholder, the message is cut off or an attachment is missing, ask the sender to resupply it. Missing details never lower a priority."
+      },
+      "cluster_ids": [
+        "C04",
+        "C07"
+      ],
+      "item_id": "GL-02",
+      "justification": "Replies omitted the account identifier and re-asked for steps the customer had already described.",
+      "n": 1,
+      "section": "global",
+      "type": "guideline"
+    },
+    {
+      "action": "modify",
+      "after": {
+        "escalate": null,
+        "info_to_request": [],
+        "item_id": "GL-07",
+        "kind": "good_practice",
+        "pattern": null,
+        "pattern_example": null,
+        "question": "",
+        "scope": "global",
+        "section": "global",
+        "severity": "major",
+        "situation_id": null,
+        "sources": [
+          "TD-01",
+          "TD-04"
+        ],
+        "status": "active",
+        "tag_id": null,
+        "text": "Route by the actual problem, not the customer's wording: a technical fault stays with Support even if the email mentions strategy. Create a ticket or hand over the details before telling the customer another team will take over, and say the request has been forwarded and that the team will get in touch; do not tell the customer to send their details to another team themselves. When passing a request on, ask only for missing details, to be sent by replying to this email, and ask only about things the customer mentioned (no questions about an existing campaign if none was named). Open one ticket for a multi-topic request.",
+        "type": "guideline"
+      },
+      "before": {
+        "escalate": null,
+        "info_to_request": [],
+        "item_id": "GL-07",
+        "kind": "company_convention",
+        "pattern": null,
+        "pattern_example": null,
+        "question": "",
+        "scope": "global",
+        "section": "global",
+        "severity": "major",
+        "situation_id": null,
+        "sources": [
+          "TD-01",
+          "TD-03",
+          "TD-04"
+        ],
+        "status": "active",
+        "tag_id": null,
+        "text": "Route by the actual problem, not the customer's wording: a technical fault stays with Support even if the email mentions strategy. Create a ticket or hand over the details before telling the customer another team will take over, and say the request has been forwarded; do not tell the customer to send their details to another team themselves. When passing a request on, ask for company name and contact details if missing. Open one ticket for a multi-topic request.",
+        "type": "guideline"
+      },
+      "change": {
+        "escalate": false,
+        "info_to_request": [],
+        "kind": "good_practice",
+        "question": "",
+        "severity": "major",
+        "sources": [
+          "TD-01",
+          "TD-04"
+        ],
+        "text": "Route by the actual problem, not the customer's wording: a technical fault stays with Support even if the email mentions strategy. Create a ticket or hand over the details before telling the customer another team will take over, and say the request has been forwarded and that the team will get in touch; do not tell the customer to send their details to another team themselves. When passing a request on, ask only for missing details, to be sent by replying to this email, and ask only about things the customer mentioned (no questions about an existing campaign if none was named). Open one ticket for a multi-topic request."
+      },
+      "cluster_ids": [
+        "C01",
+        "C02"
+      ],
+      "item_id": "GL-07",
+      "justification": "Replies said the request was forwarded yet asked the customer to send details and follow up elsewhere, and asked about campaigns never mentioned.",
+      "n": 2,
+      "section": "global",
+      "type": "guideline"
+    },
+    {
+      "action": "add",
+      "after": {
+        "escalate": null,
+        "info_to_request": [],
+        "item_id": "GL-09",
+        "kind": "good_practice",
+        "pattern": null,
+        "pattern_example": null,
+        "question": "",
+        "scope": "global",
+        "section": "global",
+        "severity": "major",
+        "situation_id": null,
+        "sources": [
+          "TD-01",
+          "TD-02"
+        ],
+        "status": "active",
+        "tag_id": null,
+        "text": "Do not assume the product. Tools the customer names (for example Jira, Docker, QuickBooks, IntelliJ, Cassandra) are not Quillmere products, and Quillmere sells no developer tools, e-signature or music software. If no Quillmere product is named, ask which one is meant (for marketing analytics, Campaign Lift or Insightforge Analytics may apply) and do not open the reply by naming one product.",
+        "type": "guideline"
+      },
+      "before": null,
+      "change": {
+        "escalate": false,
+        "info_to_request": [],
+        "kind": "good_practice",
+        "question": "",
+        "severity": "major",
+        "sources": [
+          "TD-02",
+          "TD-01"
+        ],
+        "text": "Do not assume the product. Tools the customer names (for example Jira, Docker, QuickBooks, IntelliJ, Cassandra) are not Quillmere products, and Quillmere sells no developer tools, e-signature or music software. If no Quillmere product is named, ask which one is meant (for marketing analytics, Campaign Lift or Insightforge Analytics may apply) and do not open the reply by naming one product."
+      },
+      "cluster_ids": [
+        "C01",
+        "C04",
+        "C07",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "item_id": "GL-09",
+      "justification": "Replies assumed a product or left unclear that the named third-party tools are not Quillmere products.",
+      "n": 3,
+      "section": "global",
+      "type": "guideline"
+    },
+    {
+      "action": "modify",
+      "after": {
+        "escalate": null,
+        "info_to_request": [],
+        "item_id": "FM-03",
+        "kind": "company_convention",
+        "pattern": null,
+        "pattern_example": null,
+        "question": "",
+        "scope": "global",
+        "section": "forms",
+        "severity": "minor",
+        "situation_id": null,
+        "sources": [
+          "TD-03",
+          "TD-04"
+        ],
+        "status": "active",
+        "tag_id": null,
+        "text": "Close with one short follow-up line. State contacts once and do not repeat links or details already given. Use sales@quillmere.example and +1-555-0120 for pre-purchase and strategy requests, otherwise support@quillmere.example, +1-555-0110 or the web portal. The hours Monday to Friday, 08:00 to 18:00 CET apply to e-mail, phone and live chat; critical outages and security incidents can use the web portal at any time.",
+        "type": "form"
+      },
+      "before": {
+        "escalate": null,
+        "info_to_request": [],
+        "item_id": "FM-03",
+        "kind": "company_convention",
+        "pattern": null,
+        "pattern_example": null,
+        "question": "",
+        "scope": "global",
+        "section": "forms",
+        "severity": "minor",
+        "situation_id": null,
+        "sources": [
+          "TD-03",
+          "TD-04"
+        ],
+        "status": "active",
+        "tag_id": null,
+        "text": "Close with one short follow-up line using the contacts of the team that owns the request: sales@quillmere.example and +1-555-0120 for pre-purchase and strategy requests, otherwise support@quillmere.example, +1-555-0110 or the web portal, with hours Monday to Friday, 08:00 to 18:00 CET. Do not list both sets of contacts.",
+        "type": "form"
+      },
+      "change": {
+        "escalate": false,
+        "info_to_request": [],
+        "kind": "company_convention",
+        "question": "",
+        "severity": "minor",
+        "sources": [
+          "TD-04",
+          "TD-03"
+        ],
+        "text": "Close with one short follow-up line. State contacts once and do not repeat links or details already given. Use sales@quillmere.example and +1-555-0120 for pre-purchase and strategy requests, otherwise support@quillmere.example, +1-555-0110 or the web portal. The hours Monday to Friday, 08:00 to 18:00 CET apply to e-mail, phone and live chat; critical outages and security incidents can use the web portal at any time."
+      },
+      "cluster_ids": [
+        "C02",
+        "C03",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "item_id": "FM-03",
+      "justification": "Replies repeated contacts and links and wrongly limited the web portal to opening hours.",
+      "n": 4,
+      "section": "forms",
+      "type": "form"
+    },
+    {
+      "action": "add",
+      "after": {
+        "escalate": null,
+        "info_to_request": [],
+        "item_id": "FM-05",
+        "kind": "good_practice",
+        "pattern": null,
+        "pattern_example": null,
+        "question": "",
+        "scope": "global",
+        "section": "forms",
+        "severity": "minor",
+        "situation_id": null,
+        "sources": [],
+        "status": "active",
+        "tag_id": null,
+        "text": "When the customer reports a problem, acknowledge it in one short sentence. Give only what the customer needs: no internal process detail they did not ask about (which team issues what, internal rules, ticket tiers) and no generic checklists; ask only for items relevant to the problem.",
+        "type": "form"
+      },
+      "before": null,
+      "change": {
+        "escalate": false,
+        "info_to_request": [],
+        "kind": "good_practice",
+        "question": "",
+        "severity": "minor",
+        "sources": [],
+        "text": "When the customer reports a problem, acknowledge it in one short sentence. Give only what the customer needs: no internal process detail they did not ask about (which team issues what, internal rules, ticket tiers) and no generic checklists; ask only for items relevant to the problem."
+      },
+      "cluster_ids": [
+        "C05",
+        "C06"
+      ],
+      "item_id": "FM-05",
+      "justification": "Replies added internal process detail, generic checklists and sometimes no empathy.",
+      "n": 5,
+      "section": "forms",
+      "type": "form"
+    },
+    {
+      "action": "modify",
+      "after": {
+        "escalate": null,
+        "info_to_request": [],
+        "item_id": "GL-URG-01",
+        "kind": "good_practice",
+        "pattern": null,
+        "pattern_example": null,
+        "question": "",
+        "scope": "situation",
+        "section": "situation:urgent",
+        "severity": "major",
+        "situation_id": "urgent",
+        "sources": [
+          "TD-05"
+        ],
+        "status": "active",
+        "tag_id": null,
+        "text": "Acknowledge the urgency briefly and state only the target of the priority you assess from business impact. If the impact is not yet clear, say the priority is set once the details are in; do not call it high or list all levels. High (critical outages, security incidents, healthcare systems down): first response 1 hour, resolution or workaround 8 hours. Medium: 4 business hours and 3 business days. Low: 1 business day and 7 business days. Priority follows impact, not wording.",
+        "type": "guideline"
+      },
+      "before": {
+        "escalate": null,
+        "info_to_request": [],
+        "item_id": "GL-URG-01",
+        "kind": "company_convention",
+        "pattern": null,
+        "pattern_example": null,
+        "question": "",
+        "scope": "situation",
+        "section": "situation:urgent",
+        "severity": "major",
+        "situation_id": "urgent",
+        "sources": [
+          "TD-05"
+        ],
+        "status": "active",
+        "tag_id": null,
+        "text": "Acknowledge the urgency and state the target of the ticket's priority. High: first response 1 hour, resolution or workaround 8 hours. Medium: 4 business hours and 3 business days. Low: 1 business day and 7 business days. Priority follows business impact, not wording. High covers critical outages, security incidents and healthcare systems down.",
+        "type": "guideline"
+      },
+      "change": {
+        "escalate": false,
+        "info_to_request": [],
+        "kind": "good_practice",
+        "question": "",
+        "severity": "major",
+        "sources": [
+          "TD-05"
+        ],
+        "text": "Acknowledge the urgency briefly and state only the target of the priority you assess from business impact. If the impact is not yet clear, say the priority is set once the details are in; do not call it high or list all levels. High (critical outages, security incidents, healthcare systems down): first response 1 hour, resolution or workaround 8 hours. Medium: 4 business hours and 3 business days. Low: 1 business day and 7 business days. Priority follows impact, not wording."
+      },
+      "cluster_ids": [
+        "C06"
+      ],
+      "item_id": "GL-URG-01",
+      "justification": "Replies labelled tickets urgent or quoted several priority targets without assessing impact.",
+      "n": 7,
+      "section": "situation:urgent",
+      "type": "guideline"
+    },
+    {
+      "action": "modify",
+      "after": {
+        "escalate": false,
+        "info_to_request": [
+          "Start time, frequency, error messages and recent changes",
+          "Product or device make, model and firmware or version",
+          "Network setup and number of affected users or devices"
+        ],
+        "item_id": "QA-OUTAGE-01",
+        "kind": "good_practice",
+        "pattern": null,
+        "pattern_example": null,
+        "question": "Our platform is down or failing since an update. What happens now?",
+        "scope": "tag",
+        "section": "tag:service_outage",
+        "severity": "major",
+        "situation_id": null,
+        "sources": [
+          "TD-05",
+          "TD-10",
+          "TD-11"
+        ],
+        "status": "active",
+        "tag_id": "service_outage",
+        "text": "Say a ticket is logged and that you are checking https://status.quillmere.example; critical outages are high priority and can be reported 24/7 via the web portal. For several devices or a suspected network fault, ask for make, model, firmware, connection type and topology, and do not call it high priority before the impact is known. A technical fault stays with Support even if the email mentions strategy; do not send the customer to Sales.",
+        "type": "qa"
+      },
+      "before": {
+        "escalate": false,
+        "info_to_request": [
+          "Start time, frequency and error messages",
+          "Product, version, operating system and hosting setup",
+          "Recent updates and steps already tried"
+        ],
+        "item_id": "QA-OUTAGE-01",
+        "kind": "good_practice",
+        "pattern": null,
+        "pattern_example": null,
+        "question": "Our platform is down or failing since an update. What happens now?",
+        "scope": "tag",
+        "section": "tag:service_outage",
+        "severity": "major",
+        "situation_id": null,
+        "sources": [
+          "TD-04",
+          "TD-09",
+          "TD-11"
+        ],
+        "status": "active",
+        "tag_id": "service_outage",
+        "text": "Say a ticket is logged and that you are checking https://status.quillmere.example; critical outages are high priority and can be reported 24/7 via the web portal. A technical fault stays with Support even if the email mentions strategy; do not send the customer to Sales.",
+        "type": "qa"
+      },
+      "change": {
+        "escalate": false,
+        "info_to_request": [
+          "Start time, frequency, error messages and recent changes",
+          "Product or device make, model and firmware or version",
+          "Network setup and number of affected users or devices"
+        ],
+        "kind": "good_practice",
+        "question": "Our platform is down or failing since an update. What happens now?",
+        "severity": "major",
+        "sources": [
+          "TD-10",
+          "TD-05",
+          "TD-11"
+        ],
+        "text": "Say a ticket is logged and that you are checking https://status.quillmere.example; critical outages are high priority and can be reported 24/7 via the web portal. For several devices or a suspected network fault, ask for make, model, firmware, connection type and topology, and do not call it high priority before the impact is known. A technical fault stays with Support even if the email mentions strategy; do not send the customer to Sales."
+      },
+      "cluster_ids": [
+        "C05",
+        "C06"
+      ],
+      "item_id": "QA-OUTAGE-01",
+      "justification": "Replies to device and network disruptions asked a generic checklist instead of device and topology details.",
+      "n": 8,
+      "section": "tag:service_outage",
+      "type": "qa"
+    },
+    {
+      "action": "add",
+      "after": {
+        "escalate": false,
+        "info_to_request": [
+          "Product and version",
+          "Temperatures, CPU, GPU and memory use, driver version",
+          "Crash logs and workload size"
+        ],
+        "item_id": "QA-BUG-05",
+        "kind": "good_practice",
+        "pattern": null,
+        "pattern_example": null,
+        "question": "Our analytics software keeps crashing on large datasets and restarts and updates did not help.",
+        "scope": "tag",
+        "section": "tag:bug_reports",
+        "severity": "minor",
+        "situation_id": null,
+        "sources": [
+          "TD-09",
+          "TD-10"
+        ],
+        "status": "active",
+        "tag_id": "bug_reports",
+        "text": "Check https://status.quillmere.example and acknowledge the steps already tried. Ask for temperatures, CPU, GPU and memory use and the GPU driver version; thermal or driver evidence goes on as a hardware ticket. Name a Quillmere product only if the customer did.",
+        "type": "qa"
+      },
+      "before": null,
+      "change": {
+        "escalate": false,
+        "info_to_request": [
+          "Product and version",
+          "Temperatures, CPU, GPU and memory use, driver version",
+          "Crash logs and workload size"
+        ],
+        "kind": "good_practice",
+        "question": "Our analytics software keeps crashing on large datasets and restarts and updates did not help.",
+        "severity": "minor",
+        "sources": [
+          "TD-10",
+          "TD-09"
+        ],
+        "text": "Check https://status.quillmere.example and acknowledge the steps already tried. Ask for temperatures, CPU, GPU and memory use and the GPU driver version; thermal or driver evidence goes on as a hardware ticket. Name a Quillmere product only if the customer did."
+      },
+      "cluster_ids": [
+        "C07"
+      ],
+      "item_id": "QA-BUG-05",
+      "justification": "Replies to heavy-processing crashes omitted the hardware and driver data the first-line checks require.",
+      "n": 9,
+      "section": "tag:bug_reports",
+      "type": "qa"
+    },
+    {
+      "action": "modify",
+      "after": {
+        "escalate": true,
+        "info_to_request": [
+          "Applicable regulations"
+        ],
+        "item_id": "QA-DOCS-02",
+        "kind": "good_practice",
+        "pattern": null,
+        "pattern_example": null,
+        "question": "What are the best practices for securing patient data, including encryption and compliance?",
+        "scope": "tag",
+        "section": "tag:documentation_training",
+        "severity": "minor",
+        "situation_id": null,
+        "sources": [
+          "TD-12",
+          "TD-13",
+          "TD-14"
+        ],
+        "status": "active",
+        "tag_id": "documentation_training",
+        "text": "Refer to https://docs.quillmere.example and state only documented controls: AES-256 at rest for MedBridge Secure storage and hosted backups, TLS 1.2 or higher in transit, staff accounts with multi-factor authentication, logged access to customer data, daily backups kept 35 days, and alignment with GDPR, HIPAA and ISO 27001. Add the general tips: multi-factor authentication, least privilege, patching, encryption, tested backups. Give no configuration advice for third-party tools; refer other compliance questions to privacy@quillmere.example.",
+        "type": "qa"
+      },
+      "before": {
+        "escalate": true,
+        "info_to_request": [
+          "Applicable regulations"
+        ],
+        "item_id": "QA-DOCS-02",
+        "kind": "good_practice",
+        "pattern": null,
+        "pattern_example": null,
+        "question": "What are the best practices for securing patient data, including encryption and compliance?",
+        "scope": "tag",
+        "section": "tag:documentation_training",
+        "severity": "critical",
+        "situation_id": null,
+        "sources": [
+          "TD-09",
+          "TD-14"
+        ],
+        "status": "active",
+        "tag_id": "documentation_training",
+        "text": "Refer to the documentation and state only AES-256 at rest, TLS 1.2 or higher in transit, and alignment with GDPR, HIPAA and ISO 27001; refer other compliance questions to privacy@quillmere.example.",
+        "type": "qa"
+      },
+      "change": {
+        "escalate": true,
+        "info_to_request": [
+          "Applicable regulations"
+        ],
+        "kind": "good_practice",
+        "question": "What are the best practices for securing patient data, including encryption and compliance?",
+        "severity": "minor",
+        "sources": [
+          "TD-14",
+          "TD-12",
+          "TD-13"
+        ],
+        "text": "Refer to https://docs.quillmere.example and state only documented controls: AES-256 at rest for MedBridge Secure storage and hosted backups, TLS 1.2 or higher in transit, staff accounts with multi-factor authentication, logged access to customer data, daily backups kept 35 days, and alignment with GDPR, HIPAA and ISO 27001. Add the general tips: multi-factor authentication, least privilege, patching, encryption, tested backups. Give no configuration advice for third-party tools; refer other compliance questions to privacy@quillmere.example."
+      },
+      "cluster_ids": [
+        "C03",
+        "C10"
+      ],
+      "item_id": "QA-DOCS-02",
+      "justification": "Replies gave only encryption facts and omitted the other documented controls and hardening recommendations.",
+      "n": 10,
+      "section": "tag:documentation_training",
+      "type": "qa"
+    },
+    {
+      "action": "modify",
+      "after": {
+        "escalate": true,
+        "info_to_request": [
+          "Product and system in scope",
+          "Applicable regulations"
+        ],
+        "item_id": "QA-SECTHR-04",
+        "kind": "good_practice",
+        "pattern": null,
+        "pattern_example": null,
+        "question": "Can you confirm HIPAA, GDPR or ISO 27001 compliance and send documentation?",
+        "scope": "tag",
+        "section": "tag:security_threats",
+        "severity": "minor",
+        "situation_id": null,
+        "sources": [
+          "TD-13",
+          "TD-14"
+        ],
+        "status": "active",
+        "tag_id": "security_threats",
+        "text": "State only that Quillmere aligns with GDPR, HIPAA and ISO 27001 and the documented controls: AES-256 at rest for MedBridge Secure storage, TLS 1.2 or higher in transit, staff multi-factor authentication, logged access, 35-day daily backups. Refer documentation and other compliance questions to privacy@quillmere.example.",
+        "type": "qa"
+      },
+      "before": {
+        "escalate": true,
+        "info_to_request": [
+          "Product and system in scope",
+          "Applicable regulations"
+        ],
+        "item_id": "QA-SECTHR-04",
+        "kind": "good_practice",
+        "pattern": null,
+        "pattern_example": null,
+        "question": "Can you confirm HIPAA, GDPR or ISO 27001 compliance and send documentation?",
+        "scope": "tag",
+        "section": "tag:security_threats",
+        "severity": "major",
+        "situation_id": null,
+        "sources": [
+          "TD-14"
+        ],
+        "status": "active",
+        "tag_id": "security_threats",
+        "text": "State only that Quillmere aligns with GDPR, HIPAA and ISO 27001; refer documentation and other compliance questions to privacy@quillmere.example.",
+        "type": "qa"
+      },
+      "change": {
+        "escalate": true,
+        "info_to_request": [
+          "Product and system in scope",
+          "Applicable regulations"
+        ],
+        "kind": "good_practice",
+        "question": "Can you confirm HIPAA, GDPR or ISO 27001 compliance and send documentation?",
+        "severity": "minor",
+        "sources": [
+          "TD-14",
+          "TD-13"
+        ],
+        "text": "State only that Quillmere aligns with GDPR, HIPAA and ISO 27001 and the documented controls: AES-256 at rest for MedBridge Secure storage, TLS 1.2 or higher in transit, staff multi-factor authentication, logged access, 35-day daily backups. Refer documentation and other compliance questions to privacy@quillmere.example."
+      },
+      "cluster_ids": [
+        "C05",
+        "C08"
+      ],
+      "item_id": "QA-SECTHR-04",
+      "justification": "Security replies generalised the encryption scope and left out documented integrity and availability controls.",
+      "n": 11,
+      "section": "tag:security_threats",
+      "type": "qa"
+    },
+    {
+      "action": "modify",
+      "after": {
+        "escalate": false,
+        "info_to_request": [
+          "Plan",
+          "Team size"
+        ],
+        "item_id": "QA-FEAT-02",
+        "kind": "good_practice",
+        "pattern": null,
+        "pattern_example": null,
+        "question": "Does Taskwell Cloud offer a specific feature (e.g. Gantt charts) and scale to large teams?",
+        "scope": "tag",
+        "section": "tag:feature_requests",
+        "severity": "minor",
+        "situation_id": null,
+        "sources": [
+          "TD-02",
+          "TD-03"
+        ],
+        "status": "active",
+        "tag_id": "feature_requests",
+        "text": "Name only documented capabilities (dashboards, task tracking, workflows, real-time reporting, integrations) and confirm no specific feature or chart type. Say it is designed to grow from small teams to large organisations; give the plans (Starter EUR 9, Business EUR 19, Enterprise custom quote per user per month), the 99.9% uptime commitment for Business and Enterprise only, and the 14-day free trial. Send Enterprise sizing to sales@quillmere.example.",
+        "type": "qa"
+      },
+      "before": {
+        "escalate": false,
+        "info_to_request": [
+          "Plan",
+          "Team size"
+        ],
+        "item_id": "QA-FEAT-02",
+        "kind": "good_practice",
+        "pattern": null,
+        "pattern_example": null,
+        "question": "Does Taskwell Cloud offer a specific feature (e.g. Gantt charts) and scale to large teams?",
+        "scope": "tag",
+        "section": "tag:feature_requests",
+        "severity": "major",
+        "situation_id": null,
+        "sources": [
+          "TD-02"
+        ],
+        "status": "active",
+        "tag_id": "feature_requests",
+        "text": "Name only documented capabilities (dashboards, task tracking, workflows, real-time reporting, integrations), confirm no specific feature or chart type without documentation or Sales and Pre-Sales, say it is designed to grow from small teams to large organisations, and send Enterprise sizing to sales@quillmere.example.",
+        "type": "qa"
+      },
+      "change": {
+        "escalate": false,
+        "info_to_request": [
+          "Plan",
+          "Team size"
+        ],
+        "kind": "good_practice",
+        "question": "Does Taskwell Cloud offer a specific feature (e.g. Gantt charts) and scale to large teams?",
+        "severity": "minor",
+        "sources": [
+          "TD-02",
+          "TD-03"
+        ],
+        "text": "Name only documented capabilities (dashboards, task tracking, workflows, real-time reporting, integrations) and confirm no specific feature or chart type. Say it is designed to grow from small teams to large organisations; give the plans (Starter EUR 9, Business EUR 19, Enterprise custom quote per user per month), the 99.9% uptime commitment for Business and Enterprise only, and the 14-day free trial. Send Enterprise sizing to sales@quillmere.example."
+      },
+      "cluster_ids": [
+        "C01",
+        "C03"
+      ],
+      "item_id": "QA-FEAT-02",
+      "justification": "Scalability answers were generic and omitted documented plans, uptime scope and trial.",
+      "n": 12,
+      "section": "tag:feature_requests",
+      "type": "qa"
+    },
+    {
+      "action": "modify",
+      "after": {
+        "escalate": true,
+        "info_to_request": [
+          "Company name and contact details",
+          "Business goals, timeline and budget",
+          "Which product or service is concerned"
+        ],
+        "item_id": "QA-FDBK-01",
+        "kind": "good_practice",
+        "pattern": null,
+        "pattern_example": null,
+        "question": "Can you advise on improving our marketing or explain why a campaign's engagement dropped?",
+        "scope": "tag",
+        "section": "tag:customer_feedback",
+        "severity": "minor",
+        "situation_id": null,
+        "sources": [
+          "TD-01",
+          "TD-03",
+          "TD-15"
+        ],
+        "status": "active",
+        "tag_id": "customer_feedback",
+        "text": "Give no strategy advice; rule out a technical cause, then log the request and tell the customer it has been forwarded to Sales and Pre-Sales, who will get in touch. Do not assume a product; ask if unclear. Ask about an existing campaign only if one was mentioned. If contact details are a placeholder, ask again.",
+        "type": "qa"
+      },
+      "before": {
+        "escalate": true,
+        "info_to_request": [
+          "Company name and contact details",
+          "Business goals, timeline and budget",
+          "Channels, audience and results of any existing campaign"
+        ],
+        "item_id": "QA-FDBK-01",
+        "kind": "company_convention",
+        "pattern": null,
+        "pattern_example": null,
+        "question": "Can you advise on improving our marketing or explain why a campaign's engagement dropped?",
+        "scope": "tag",
+        "section": "tag:customer_feedback",
+        "severity": "major",
+        "situation_id": null,
+        "sources": [
+          "TD-01",
+          "TD-04",
+          "TD-15"
+        ],
+        "status": "active",
+        "tag_id": "customer_feedback",
+        "text": "Give no strategy advice; rule out a technical cause, then log the request and hand it to Sales and Pre-Sales with the campaign details, telling the customer it has been forwarded. If contact details are a placeholder, ask for them again.",
+        "type": "qa"
+      },
+      "change": {
+        "escalate": true,
+        "info_to_request": [
+          "Company name and contact details",
+          "Business goals, timeline and budget",
+          "Which product or service is concerned"
+        ],
+        "kind": "good_practice",
+        "question": "Can you advise on improving our marketing or explain why a campaign's engagement dropped?",
+        "severity": "minor",
+        "sources": [
+          "TD-15",
+          "TD-01",
+          "TD-03"
+        ],
+        "text": "Give no strategy advice; rule out a technical cause, then log the request and tell the customer it has been forwarded to Sales and Pre-Sales, who will get in touch. Do not assume a product; ask if unclear. Ask about an existing campaign only if one was mentioned. If contact details are a placeholder, ask again."
+      },
+      "cluster_ids": [
+        "C02",
+        "C04"
+      ],
+      "item_id": "QA-FDBK-01",
+      "justification": "Replies assumed Campaign Lift, asked about campaigns never mentioned, and left unclear who receives the details.",
+      "n": 13,
+      "section": "tag:customer_feedback",
+      "type": "qa"
+    }
+  ],
+  "active": true,
+  "document_gaps": [
+    {
+      "cluster_id": "C01",
+      "missing_information": "Documented scalability limits or constraints of Taskwell Cloud (such as maximum users, projects or data volumes) and which project management tools integrate with it."
+    },
+    {
+      "cluster_id": "C03",
+      "missing_information": "Security best-practice guidance for customer-managed third-party systems (for example database or CRM encryption settings) and step-by-step integration instructions for specific third-party tools."
+    },
+    {
+      "cluster_id": "C02",
+      "missing_information": "Which metrics Campaign Lift uses to evaluate campaign success and how they are adapted over time; only Sales can answer this."
+    }
+  ],
+  "items": [
+    {
+      "escalate": true,
+      "info_to_request": [
+        "Company name and contact details",
+        "Business goals, timeline and budget",
+        "Which product or service is concerned"
+      ],
+      "item_id": "QA-FDBK-01",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Can you advise on improving our marketing or explain why a campaign's engagement dropped?",
+      "scope": "tag",
+      "section": "tag:customer_feedback",
+      "severity": "minor",
+      "situation_id": null,
+      "sources": [
+        "TD-01",
+        "TD-03",
+        "TD-15"
+      ],
+      "status": "active",
+      "tag_id": "customer_feedback",
+      "text": "Give no strategy advice; rule out a technical cause, then log the request and tell the customer it has been forwarded to Sales and Pre-Sales, who will get in touch. Do not assume a product; ask if unclear. Ask about an existing campaign only if one was mentioned. If contact details are a placeholder, ask again.",
+      "type": "qa"
+    },
+    {
+      "escalate": true,
+      "info_to_request": [
+        "Product and version",
+        "Recent updates",
+        "Error messages"
+      ],
+      "item_id": "QA-FDBK-02",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Our campaign dashboards stopped updating after an update. What can we do?",
+      "scope": "tag",
+      "section": "tag:customer_feedback",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-09",
+        "TD-15"
+      ],
+      "status": "active",
+      "tag_id": "customer_feedback",
+      "text": "Treat it as a fault: check https://status.quillmere.example, compare with the last update, and escalate with the evidence if unresolved.",
+      "type": "qa"
+    },
+    {
+      "escalate": false,
+      "info_to_request": [
+        "Product, version and plan",
+        "Desired outcome, business goals and timeline",
+        "Contact details"
+      ],
+      "item_id": "QA-FDBK-04",
+      "kind": "company_convention",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "I would like to suggest an improvement, such as a new integration.",
+      "scope": "tag",
+      "section": "tag:customer_feedback",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-02",
+        "TD-03",
+        "TD-15"
+      ],
+      "status": "active",
+      "tag_id": "customer_feedback",
+      "text": "Thank the customer and log it as product feedback; promise no delivery dates. If the customer also wants solutions or a discussion, hand the request to Sales and Pre-Sales and say so.",
+      "type": "qa"
+    },
+    {
+      "escalate": null,
+      "info_to_request": [],
+      "item_id": "GL-FDBK-01",
+      "kind": "company_convention",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "",
+      "scope": "tag",
+      "section": "tag:customer_feedback",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-15"
+      ],
+      "status": "active",
+      "tag_id": "customer_feedback",
+      "text": "A complaint about a service experience is treated as a ticket and is never closed as feedback.",
+      "type": "guideline"
+    },
+    {
+      "escalate": false,
+      "info_to_request": [
+        "Product name and version",
+        "Update applied",
+        "Exact error message"
+      ],
+      "item_id": "QA-BUG-01",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Our application or integration started failing after a recent update. What can you do?",
+      "scope": "tag",
+      "section": "tag:bug_reports",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-09",
+        "TD-11"
+      ],
+      "status": "active",
+      "tag_id": "bug_reports",
+      "text": "Check https://status.quillmere.example for a matching incident and link the ticket if one exists; do not promise a rollback or fix.",
+      "type": "qa"
+    },
+    {
+      "escalate": false,
+      "info_to_request": [
+        "Product and version",
+        "Third-party tool",
+        "Steps already tried"
+      ],
+      "item_id": "QA-BUG-02",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Our integration with a third-party tool stopped syncing or duplicates records. Can you fix it?",
+      "scope": "tag",
+      "section": "tag:bug_reports",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-02",
+        "TD-09"
+      ],
+      "status": "active",
+      "tag_id": "bug_reports",
+      "text": "Check the integration guides at https://docs.quillmere.example for the pairing; do not promise compatibility for undocumented pairings.",
+      "type": "qa"
+    },
+    {
+      "escalate": true,
+      "info_to_request": [
+        "When and how it was noticed, affected systems and data",
+        "Actions already taken, and whether regulators were told",
+        "Contact person and preferred call time"
+      ],
+      "item_id": "QA-BUG-04",
+      "kind": "company_convention",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "We suspect a data leak or unauthorised access in our system. What should we do?",
+      "scope": "tag",
+      "section": "tag:bug_reports",
+      "severity": "critical",
+      "situation_id": null,
+      "sources": [
+        "TD-04",
+        "TD-09",
+        "TD-12"
+      ],
+      "status": "active",
+      "tag_id": "bug_reports",
+      "text": "Stop troubleshooting; log a high-priority ticket and hand the details to the security team (security@quillmere.example) yourself, telling the customer so. Never confirm or rule out a breach.",
+      "type": "qa"
+    },
+    {
+      "escalate": false,
+      "info_to_request": [
+        "Start time, frequency, error messages and recent changes",
+        "Product or device make, model and firmware or version",
+        "Network setup and number of affected users or devices"
+      ],
+      "item_id": "QA-OUTAGE-01",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Our platform is down or failing since an update. What happens now?",
+      "scope": "tag",
+      "section": "tag:service_outage",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-05",
+        "TD-10",
+        "TD-11"
+      ],
+      "status": "active",
+      "tag_id": "service_outage",
+      "text": "Say a ticket is logged and that you are checking https://status.quillmere.example; critical outages are high priority and can be reported 24/7 via the web portal. For several devices or a suspected network fault, ask for make, model, firmware, connection type and topology, and do not call it high priority before the impact is known. A technical fault stays with Support even if the email mentions strategy; do not send the customer to Sales.",
+      "type": "qa"
+    },
+    {
+      "escalate": true,
+      "info_to_request": [
+        "whether patient care is affected",
+        "site contact and location"
+      ],
+      "item_id": "QA-OUTAGE-02",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Our hospital system is down. Can you send a technician?",
+      "scope": "tag",
+      "section": "tag:service_outage",
+      "severity": "critical",
+      "situation_id": null,
+      "sources": [
+        "TD-11"
+      ],
+      "status": "active",
+      "tag_id": "service_outage",
+      "text": "High priority: remote diagnosis first, the Tier 2 lead is notified immediately and approves dispatch if remote work cannot restore service.",
+      "type": "qa"
+    },
+    {
+      "escalate": true,
+      "info_to_request": [
+        "when it was noticed",
+        "affected systems",
+        "actions already taken"
+      ],
+      "item_id": "QA-OUTAGE-03",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "The outage may involve unauthorised access. What should we do?",
+      "scope": "tag",
+      "section": "tag:service_outage",
+      "severity": "critical",
+      "situation_id": null,
+      "sources": [
+        "TD-05",
+        "TD-11",
+        "TD-12"
+      ],
+      "status": "active",
+      "tag_id": "service_outage",
+      "text": "High priority: report to security@quillmere.example within 1 hour without waiting for the outage to be resolved; never confirm or rule out a breach.",
+      "type": "qa"
+    },
+    {
+      "escalate": false,
+      "info_to_request": [
+        "Quillmere product, version and plan",
+        "Third-party tool and use case",
+        "Authentication method and data volume"
+      ],
+      "item_id": "QA-FEAT-01",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Can Taskwell Cloud or another product integrate with a third-party tool?",
+      "scope": "tag",
+      "section": "tag:feature_requests",
+      "severity": "minor",
+      "situation_id": null,
+      "sources": [
+        "TD-01",
+        "TD-02",
+        "TD-04"
+      ],
+      "status": "active",
+      "tag_id": "feature_requests",
+      "text": "Point to the guides at https://docs.quillmere.example; if the customer names no Quillmere product or a name not in the catalogue, ask which product is meant. If the pairing is undocumented, promise no compatibility, say a ticket is opened and record a feature request.",
+      "type": "qa"
+    },
+    {
+      "escalate": false,
+      "info_to_request": [
+        "Plan",
+        "Team size"
+      ],
+      "item_id": "QA-FEAT-02",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Does Taskwell Cloud offer a specific feature (e.g. Gantt charts) and scale to large teams?",
+      "scope": "tag",
+      "section": "tag:feature_requests",
+      "severity": "minor",
+      "situation_id": null,
+      "sources": [
+        "TD-02",
+        "TD-03"
+      ],
+      "status": "active",
+      "tag_id": "feature_requests",
+      "text": "Name only documented capabilities (dashboards, task tracking, workflows, real-time reporting, integrations) and confirm no specific feature or chart type. Say it is designed to grow from small teams to large organisations; give the plans (Starter EUR 9, Business EUR 19, Enterprise custom quote per user per month), the 99.9% uptime commitment for Business and Enterprise only, and the 14-day free trial. Send Enterprise sizing to sales@quillmere.example.",
+      "type": "qa"
+    },
+    {
+      "escalate": false,
+      "info_to_request": [
+        "Product, version and plan",
+        "Business goal and desired outcome"
+      ],
+      "item_id": "QA-FEAT-03",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Can you add a feature or improve an existing integration?",
+      "scope": "tag",
+      "section": "tag:feature_requests",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-02"
+      ],
+      "status": "active",
+      "tag_id": "feature_requests",
+      "text": "Log it as product feedback at https://support.quillmere.example and promise no delivery dates.",
+      "type": "qa"
+    },
+    {
+      "escalate": true,
+      "info_to_request": [
+        "When and how it was noticed, whether it is ongoing, affected systems and data",
+        "Actions already taken, and whether regulators or individuals were told",
+        "Account identifier, contact person and preferred call time"
+      ],
+      "item_id": "QA-SECTHR-01",
+      "kind": "company_convention",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "We suspect a breach or unauthorised access affecting patient or medical records. Can you help?",
+      "scope": "tag",
+      "section": "tag:security_threats",
+      "severity": "critical",
+      "situation_id": null,
+      "sources": [
+        "TD-04",
+        "TD-05",
+        "TD-12"
+      ],
+      "status": "active",
+      "tag_id": "security_threats",
+      "text": "High priority: log the ticket, hand the details to the security team (security@quillmere.example) and tell the customer so; Support stays the contact. State the 1-hour first-response target within opening hours. Give no root cause, scope, breach confirmation or containment advice.",
+      "type": "qa"
+    },
+    {
+      "escalate": true,
+      "info_to_request": [
+        "Actions taken and their results",
+        "Whether the incident is ongoing"
+      ],
+      "item_id": "QA-SECTHR-02",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "The problem persists after our updates, scans and password resets. What now?",
+      "scope": "tag",
+      "section": "tag:security_threats",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-12"
+      ],
+      "status": "active",
+      "tag_id": "security_threats",
+      "text": "Do not repeat those steps; pass the earlier actions and results to the security team.",
+      "type": "qa"
+    },
+    {
+      "escalate": true,
+      "info_to_request": [
+        "Product and system in scope",
+        "Applicable regulations"
+      ],
+      "item_id": "QA-SECTHR-04",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Can you confirm HIPAA, GDPR or ISO 27001 compliance and send documentation?",
+      "scope": "tag",
+      "section": "tag:security_threats",
+      "severity": "minor",
+      "situation_id": null,
+      "sources": [
+        "TD-13",
+        "TD-14"
+      ],
+      "status": "active",
+      "tag_id": "security_threats",
+      "text": "State only that Quillmere aligns with GDPR, HIPAA and ISO 27001 and the documented controls: AES-256 at rest for MedBridge Secure storage, TLS 1.2 or higher in transit, staff multi-factor authentication, logged access, 35-day daily backups. Refer documentation and other compliance questions to privacy@quillmere.example.",
+      "type": "qa"
+    },
+    {
+      "escalate": false,
+      "info_to_request": [
+        "Product, version and plan",
+        "Third-party tool and goal of the integration"
+      ],
+      "item_id": "QA-DOCS-01",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "How do I connect a Quillmere product to a third-party tool such as a CRM or project management software?",
+      "scope": "tag",
+      "section": "tag:documentation_training",
+      "severity": "minor",
+      "situation_id": null,
+      "sources": [
+        "TD-02",
+        "TD-09"
+      ],
+      "status": "active",
+      "tag_id": "documentation_training",
+      "text": "Give https://docs.quillmere.example right away, then ask for details to find the matching guide, confirming it fits the product, version and hosting setup. Third-party tools are not Quillmere products; if the pairing is undocumented, promise no compatibility and log a feature request.",
+      "type": "qa"
+    },
+    {
+      "escalate": true,
+      "info_to_request": [
+        "Applicable regulations"
+      ],
+      "item_id": "QA-DOCS-02",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "What are the best practices for securing patient data, including encryption and compliance?",
+      "scope": "tag",
+      "section": "tag:documentation_training",
+      "severity": "minor",
+      "situation_id": null,
+      "sources": [
+        "TD-12",
+        "TD-13",
+        "TD-14"
+      ],
+      "status": "active",
+      "tag_id": "documentation_training",
+      "text": "Refer to https://docs.quillmere.example and state only documented controls: AES-256 at rest for MedBridge Secure storage and hosted backups, TLS 1.2 or higher in transit, staff accounts with multi-factor authentication, logged access to customer data, daily backups kept 35 days, and alignment with GDPR, HIPAA and ISO 27001. Add the general tips: multi-factor authentication, least privilege, patching, encryption, tested backups. Give no configuration advice for third-party tools; refer other compliance questions to privacy@quillmere.example.",
+      "type": "qa"
+    },
+    {
+      "escalate": false,
+      "info_to_request": [
+        "Product and topic of interest"
+      ],
+      "item_id": "QA-DOCS-03",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Where can I find tutorials or training on analytics, marketing automation or secure data handling?",
+      "scope": "tag",
+      "section": "tag:documentation_training",
+      "severity": "minor",
+      "situation_id": null,
+      "sources": [
+        "TD-09",
+        "TD-15"
+      ],
+      "status": "active",
+      "tag_id": "documentation_training",
+      "text": "Direct to https://docs.quillmere.example for integration guides, tutorials and best-practice material. For requirements or limits not covered there, open a Tier 2 ticket; do not estimate them.",
+      "type": "qa"
+    },
+    {
+      "escalate": false,
+      "info_to_request": [
+        "Product, version and plan",
+        "Third-party tool and use case"
+      ],
+      "item_id": "QA-PROD-01",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Can your product integrate with a third-party tool?",
+      "scope": "tag",
+      "section": "tag:product_information",
+      "severity": "critical",
+      "situation_id": null,
+      "sources": [
+        "TD-02",
+        "TD-03"
+      ],
+      "status": "active",
+      "tag_id": "product_information",
+      "text": "Only integrations in the guides at https://docs.quillmere.example are supported; otherwise promise nothing and log a feature request.",
+      "type": "qa"
+    },
+    {
+      "escalate": false,
+      "info_to_request": [
+        "Number of users",
+        "Plan of interest"
+      ],
+      "item_id": "QA-PROD-02",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "What do the Taskwell Cloud plans cost?",
+      "scope": "tag",
+      "section": "tag:product_information",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-02",
+        "TD-03"
+      ],
+      "status": "active",
+      "tag_id": "product_information",
+      "text": "Per user per month: Starter EUR 9, Business EUR 19, Enterprise custom quote; annual payment 15% off, 100 or more seats 10% off.",
+      "type": "qa"
+    },
+    {
+      "escalate": false,
+      "info_to_request": [
+        "Product and version",
+        "Exact error message",
+        "Recent updates and steps tried"
+      ],
+      "item_id": "QA-PROD-03",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "The platform keeps crashing and restarts and updates did not help. What now?",
+      "scope": "tag",
+      "section": "tag:product_information",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-09",
+        "TD-11"
+      ],
+      "status": "active",
+      "tag_id": "product_information",
+      "text": "Check https://status.quillmere.example for a known incident; otherwise open a ticket and follow TD-09.",
+      "type": "qa"
+    },
+    {
+      "escalate": false,
+      "info_to_request": [
+        "Exact error messages and start time",
+        "Affected users and load times",
+        "Software version and recent updates"
+      ],
+      "item_id": "QA-NETW-01",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Why is our platform slow or failing at peak times?",
+      "scope": "tag",
+      "section": "tag:network_connectivity",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-05",
+        "TD-10",
+        "TD-11"
+      ],
+      "status": "active",
+      "tag_id": "network_connectivity",
+      "text": "Check https://status.quillmere.example first, since planned maintenance runs Sundays 02:00 to 06:00 CET; peak slowness is medium priority.",
+      "type": "qa"
+    },
+    {
+      "escalate": true,
+      "info_to_request": [
+        "Make, model and firmware version",
+        "VPN setup and topology",
+        "Logs and steps already tried"
+      ],
+      "item_id": "QA-NETW-02",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Our VPN, router or firewall still fails after restarts. What now?",
+      "scope": "tag",
+      "section": "tag:network_connectivity",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-10"
+      ],
+      "status": "active",
+      "tag_id": "network_connectivity",
+      "text": "Check link lights, port errors, firewall rules, VPN credentials, certificate expiry and firmware, then escalate to Tier 2 with the full data set if the fault persists.",
+      "type": "qa"
+    },
+    {
+      "escalate": true,
+      "info_to_request": [
+        "Product and system in scope",
+        "Applicable regulations"
+      ],
+      "item_id": "QA-NETW-03",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Can you advise on securing our hospital network and on compliance?",
+      "scope": "tag",
+      "section": "tag:network_connectivity",
+      "severity": "critical",
+      "situation_id": null,
+      "sources": [
+        "TD-14"
+      ],
+      "status": "active",
+      "tag_id": "network_connectivity",
+      "text": "State only documented facts: alignment with GDPR, HIPAA and ISO 27001, AES-256 at rest, TLS 1.2 or higher in transit; refer compliance questions to privacy@quillmere.example.",
+      "type": "qa"
+    },
+    {
+      "escalate": false,
+      "info_to_request": [
+        "Preferred payment method"
+      ],
+      "item_id": "QA-SALES-01",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "How can I pay for Taskwell Cloud, and what are the payment terms?",
+      "scope": "tag",
+      "section": "tag:sales_inquiries",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-03",
+        "TD-06"
+      ],
+      "status": "active",
+      "tag_id": "sales_inquiries",
+      "text": "Accepted methods are credit card, SEPA direct debit and bank transfer, and invoiced customers pay within 30 days of the invoice date.",
+      "type": "qa"
+    },
+    {
+      "escalate": true,
+      "info_to_request": [
+        "Number of seats",
+        "Preferred billing cycle"
+      ],
+      "item_id": "QA-SALES-02",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Are there discounts, promotions or a free trial?",
+      "scope": "tag",
+      "section": "tag:sales_inquiries",
+      "severity": "critical",
+      "situation_id": null,
+      "sources": [
+        "TD-03"
+      ],
+      "status": "active",
+      "tag_id": "sales_inquiries",
+      "text": "Documented discounts are 15% for annual payment and 10% for 100 or more seats, the free trial lasts 14 days for Taskwell Cloud and Campaign Lift, and any other request goes to Sales without a promise.",
+      "type": "qa"
+    },
+    {
+      "escalate": true,
+      "info_to_request": [
+        "Quote, demo or general information",
+        "Budget and timeline"
+      ],
+      "item_id": "QA-SALES-03",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Can I get a quote, a demo, or a case study?",
+      "scope": "tag",
+      "section": "tag:sales_inquiries",
+      "severity": "critical",
+      "situation_id": null,
+      "sources": [
+        "TD-03"
+      ],
+      "status": "active",
+      "tag_id": "sales_inquiries",
+      "text": "Support never issues quotes; hand the lead to Sales and Pre-Sales (sales@quillmere.example), who send a quote within 2 business days of receiving the details, and share only Sales-approved case studies.",
+      "type": "qa"
+    },
+    {
+      "escalate": true,
+      "info_to_request": [
+        "Product and affected users",
+        "When the data was last intact",
+        "Whether data is lost or only inaccessible"
+      ],
+      "item_id": "QA-RECOV-01",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Can you restore data that was lost or deleted?",
+      "scope": "tag",
+      "section": "tag:data_recovery",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-13"
+      ],
+      "status": "active",
+      "tag_id": "data_recovery",
+      "text": "Hosted data has daily backups kept for 35 days; a restore needs the customer's written approval of the restore point, then Tier 2 restores.",
+      "type": "qa"
+    },
+    {
+      "escalate": false,
+      "info_to_request": [
+        "Start time and frequency",
+        "Error messages or logs",
+        "Recent update or configuration change"
+      ],
+      "item_id": "QA-RECOV-02",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Our platform keeps slowing down or crashing at peak times. Can you fix it?",
+      "scope": "tag",
+      "section": "tag:data_recovery",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-09",
+        "TD-10",
+        "TD-11",
+        "TD-13"
+      ],
+      "status": "active",
+      "tag_id": "data_recovery",
+      "text": "Without data loss this is not a recovery case; check https://status.quillmere.example, then handle it under TD-09 or TD-10.",
+      "type": "qa"
+    },
+    {
+      "escalate": true,
+      "info_to_request": [
+        "Systems or records possibly exposed",
+        "When it was noticed",
+        "Actions already taken"
+      ],
+      "item_id": "QA-RECOV-03",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "We suspect unauthorised access to patient records. Can you restore the data?",
+      "scope": "tag",
+      "section": "tag:data_recovery",
+      "severity": "critical",
+      "situation_id": null,
+      "sources": [
+        "TD-12",
+        "TD-13"
+      ],
+      "status": "active",
+      "tag_id": "data_recovery",
+      "text": "Do not restore; report to security@quillmere.example within 1 hour of detection and never confirm or rule out a breach.",
+      "type": "qa"
+    },
+    {
+      "escalate": false,
+      "info_to_request": [
+        "Product name and version",
+        "Exact error message or logs"
+      ],
+      "item_id": "QA-SUPP-02",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "My product keeps crashing, slowing down or failing to sync. Can you help?",
+      "scope": "tag",
+      "section": "tag:general_support",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-04",
+        "TD-09"
+      ],
+      "status": "active",
+      "tag_id": "general_support",
+      "text": "Check https://status.quillmere.example for a known incident, then open a ticket for Technical Support.",
+      "type": "qa"
+    },
+    {
+      "escalate": true,
+      "info_to_request": [
+        "Invoice number or charge date",
+        "Amount expected and amount charged"
+      ],
+      "item_id": "QA-SUPP-03",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "I was charged twice or unexpectedly. What happens now?",
+      "scope": "tag",
+      "section": "tag:general_support",
+      "severity": "critical",
+      "situation_id": null,
+      "sources": [
+        "TD-04",
+        "TD-06"
+      ],
+      "status": "active",
+      "tag_id": "general_support",
+      "text": "Route it to Billing and Payments (billing@quillmere.example), say the charge will be checked against the invoice and subscription record, promise no refund or reversal beforehand, and escalate unrecognised charges to security@quillmere.example.",
+      "type": "qa"
+    },
+    {
+      "escalate": true,
+      "info_to_request": [
+        "Channels and target audience",
+        "Budget and goals"
+      ],
+      "item_id": "QA-SUPP-04",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Why did my campaign underperform, and which strategy should I use?",
+      "scope": "tag",
+      "section": "tag:general_support",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-04",
+        "TD-15"
+      ],
+      "status": "active",
+      "tag_id": "general_support",
+      "text": "Give no strategy advice; rule out a technical cause, then refer to Sales and Pre-Sales (sales@quillmere.example).",
+      "type": "qa"
+    },
+    {
+      "escalate": false,
+      "info_to_request": [
+        "Invoice number or charge date",
+        "Amount expected and amount charged",
+        "Account or subscription identifier"
+      ],
+      "item_id": "QA-BILL-01",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Why was I charged more than expected, or can I get a corrected or itemised invoice?",
+      "scope": "tag",
+      "section": "tag:billing_invoices",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-06"
+      ],
+      "status": "active",
+      "tag_id": "billing_invoices",
+      "text": "Compare the charge with the subscription record; if it is wrong, request a correction from Billing and Payments, which alone issues corrected or itemised invoices.",
+      "type": "qa"
+    },
+    {
+      "escalate": true,
+      "info_to_request": [
+        "Charge date and amount",
+        "Account identifier",
+        "Payment method used"
+      ],
+      "item_id": "QA-BILL-02",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "I don't recognise a charge on my account. What happens now?",
+      "scope": "tag",
+      "section": "tag:billing_invoices",
+      "severity": "critical",
+      "situation_id": null,
+      "sources": [
+        "TD-06"
+      ],
+      "status": "active",
+      "tag_id": "billing_invoices",
+      "text": "Say the charge is under review by the security team (security@quillmere.example) and do not promise a reversal.",
+      "type": "qa"
+    },
+    {
+      "escalate": false,
+      "info_to_request": [
+        "Invoice number or charge date",
+        "Subscription and plan"
+      ],
+      "item_id": "QA-BILL-03",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Can I get a refund?",
+      "scope": "tag",
+      "section": "tag:billing_invoices",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-07"
+      ],
+      "status": "active",
+      "tag_id": "billing_invoices",
+      "text": "Software subscriptions are refundable within 30 days after first purchase or annual renewal, to the original payment method; later requests go to Billing and Payments (billing@quillmere.example).",
+      "type": "qa"
+    },
+    {
+      "escalate": false,
+      "info_to_request": [
+        "make, model and firmware version",
+        "timestamps and logs",
+        "topology and number of affected devices"
+      ],
+      "item_id": "QA-HW-01",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "My router, Wi-Fi or Bluetooth device keeps dropping the connection despite restarts and updates.",
+      "scope": "tag",
+      "section": "tag:hardware_issues",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-10"
+      ],
+      "status": "active",
+      "tag_id": "hardware_issues",
+      "text": "Check whether one device or all are affected and compare the firmware with the release notes; if it persists, escalate to Tier 2 with the full data.",
+      "type": "qa"
+    },
+    {
+      "escalate": false,
+      "info_to_request": [
+        "array status",
+        "controller firmware",
+        "drive model and health"
+      ],
+      "item_id": "QA-HW-02",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "My RAID array is degraded after the controller lost a drive. How do I fix it?",
+      "scope": "tag",
+      "section": "tag:hardware_issues",
+      "severity": "critical",
+      "situation_id": null,
+      "sources": [
+        "TD-10"
+      ],
+      "status": "active",
+      "tag_id": "hardware_issues",
+      "text": "Do not advise a rebuild, reinitialisation or drive swap until the customer confirms a current backup.",
+      "type": "qa"
+    },
+    {
+      "escalate": true,
+      "info_to_request": [
+        "load times and traffic volumes",
+        "resource utilisation",
+        "recent upgrades or changes"
+      ],
+      "item_id": "QA-HW-04",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "We need more processing power or capacity for peak load. Can you upgrade us?",
+      "scope": "tag",
+      "section": "tag:hardware_issues",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-03",
+        "TD-10"
+      ],
+      "status": "active",
+      "tag_id": "hardware_issues",
+      "text": "Send the upgrade request to Sales and Pre-Sales (sales@quillmere.example) with the collected metrics; do not quote.",
+      "type": "qa"
+    },
+    {
+      "escalate": null,
+      "info_to_request": [],
+      "item_id": "GL-HW-01",
+      "kind": "company_convention",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "",
+      "scope": "tag",
+      "section": "tag:hardware_issues",
+      "severity": "critical",
+      "situation_id": null,
+      "sources": [
+        "TD-07",
+        "TD-10"
+      ],
+      "status": "active",
+      "tag_id": "hardware_issues",
+      "text": "Never ask a customer to ship a device without an RMA number issued by Customer Support.",
+      "type": "guideline"
+    },
+    {
+      "escalate": true,
+      "info_to_request": [
+        "Campaigns, channels and date range",
+        "Targets and results achieved",
+        "Budget and timeline"
+      ],
+      "item_id": "QA-MKTG-01",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Why did my campaign underperform, or how can I improve targeting?",
+      "scope": "tag",
+      "section": "tag:marketing_campaigns",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-03",
+        "TD-15"
+      ],
+      "status": "active",
+      "tag_id": "marketing_campaigns",
+      "text": "Rule out a technical cause first; if none, refer to Sales and Pre-Sales (sales@quillmere.example) and give no strategy advice.",
+      "type": "qa"
+    },
+    {
+      "escalate": false,
+      "info_to_request": [
+        "Exact error message",
+        "Product and software version",
+        "Recent update and start time"
+      ],
+      "item_id": "QA-MKTG-02",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Our campaign platform or integration fails after an update. Can you help?",
+      "scope": "tag",
+      "section": "tag:marketing_campaigns",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-09",
+        "TD-15"
+      ],
+      "status": "active",
+      "tag_id": "marketing_campaigns",
+      "text": "Check https://status.quillmere.example for a known incident, then open a ticket and diagnose.",
+      "type": "qa"
+    },
+    {
+      "escalate": true,
+      "info_to_request": [
+        "Account or contract identifier",
+        "Specific change requested"
+      ],
+      "item_id": "QA-MKTG-03",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Can I change my billing details or pricing for marketing services?",
+      "scope": "tag",
+      "section": "tag:marketing_campaigns",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-03",
+        "TD-06"
+      ],
+      "status": "active",
+      "tag_id": "marketing_campaigns",
+      "text": "Billing and Payments (billing@quillmere.example) handles billing details after identity verification; Campaign Lift is quoted individually by Sales.",
+      "type": "qa"
+    },
+    {
+      "escalate": null,
+      "info_to_request": [],
+      "item_id": "GL-MKTG-01",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "",
+      "scope": "tag",
+      "section": "tag:marketing_campaigns",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-03"
+      ],
+      "status": "active",
+      "tag_id": "marketing_campaigns",
+      "text": "Never share case studies or results from memory; only Sales-approved case studies.",
+      "type": "guideline"
+    },
+    {
+      "escalate": true,
+      "info_to_request": [
+        "business goals",
+        "timeline",
+        "budget"
+      ],
+      "item_id": "QA-STRAT-01",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "What strategy services do you offer, and do you have case studies?",
+      "scope": "tag",
+      "section": "tag:business_strategy",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-02",
+        "TD-03",
+        "TD-15"
+      ],
+      "status": "active",
+      "tag_id": "business_strategy",
+      "text": "Give a feature-level overview of Campaign Lift (marketing automation, email marketing, brand growth services); Sales and Pre-Sales agrees scope and shares approved case studies.",
+      "type": "qa"
+    },
+    {
+      "escalate": false,
+      "info_to_request": [
+        "product and version",
+        "operating system version",
+        "exact error message"
+      ],
+      "item_id": "QA-STRAT-03",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Our campaign software crashes after an OS update, even after reinstalling.",
+      "scope": "tag",
+      "section": "tag:business_strategy",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-04",
+        "TD-09",
+        "TD-15"
+      ],
+      "status": "active",
+      "tag_id": "business_strategy",
+      "text": "Handle as a software defect under Technical Support: record the details and check the status page.",
+      "type": "qa"
+    },
+    {
+      "escalate": true,
+      "info_to_request": [
+        "affected departments, roles and teams"
+      ],
+      "item_id": "QA-STRAT-04",
+      "kind": "company_convention",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Our teams have overlapping responsibilities or members excluded from communications. Can you help?",
+      "scope": "tag",
+      "section": "tag:business_strategy",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-01",
+        "TD-15"
+      ],
+      "status": "active",
+      "tag_id": "business_strategy",
+      "text": "This is the customer's own organisational matter: record the affected departments, roles and teams, then refer to Sales and Pre-Sales for a consultation.",
+      "type": "qa"
+    },
+    {
+      "escalate": false,
+      "info_to_request": [
+        "Product, version and update installed, with date and time",
+        "Exact error message or logs",
+        "Operating system and hosting setup"
+      ],
+      "item_id": "QA-UPDT-01",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Since the latest update, my software crashes, is slow or no longer syncs. What can be done?",
+      "scope": "tag",
+      "section": "tag:updates_maintenance",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-09",
+        "TD-11"
+      ],
+      "status": "active",
+      "tag_id": "updates_maintenance",
+      "text": "Check https://status.quillmere.example, compare the failure start time with the update time, then follow the TD-09 workflow.",
+      "type": "qa"
+    },
+    {
+      "escalate": true,
+      "info_to_request": [
+        "Product and version",
+        "Whether a backup exists"
+      ],
+      "item_id": "QA-UPDT-02",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Can you roll back the update?",
+      "scope": "tag",
+      "section": "tag:updates_maintenance",
+      "severity": "critical",
+      "situation_id": null,
+      "sources": [
+        "TD-11"
+      ],
+      "status": "active",
+      "tag_id": "updates_maintenance",
+      "text": "Hosted platforms: only the Tier 2 lead with engineering decides, so promise nothing. Customer-installed software: advise a rollback only where the documentation describes it, after the customer confirms a backup.",
+      "type": "qa"
+    },
+    {
+      "escalate": true,
+      "info_to_request": [
+        "Product and affected users",
+        "Scheduling constraint"
+      ],
+      "item_id": "QA-UPDT-03",
+      "kind": "company_convention",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "When is maintenance planned, and can it be moved?",
+      "scope": "tag",
+      "section": "tag:updates_maintenance",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-11"
+      ],
+      "status": "active",
+      "tag_id": "updates_maintenance",
+      "text": "The standard window is Sundays 02:00 to 06:00 CET and cannot be moved for individual customers; pass scheduling needs to the Tier 2 lead.",
+      "type": "qa"
+    },
+    {
+      "escalate": true,
+      "info_to_request": [
+        "Invoice number or charge date",
+        "Account or subscription identifier"
+      ],
+      "item_id": "QA-SECINC-01",
+      "kind": "company_convention",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "I see a charge I do not recognise. Can you reverse it?",
+      "scope": "tag",
+      "section": "tag:security_incidents",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-06"
+      ],
+      "status": "active",
+      "tag_id": "security_incidents",
+      "text": "If the charge matches no other subscription, colleague's purchase or renewal, or the payment method may have been misused, escalate to security@quillmere.example, tell the customer it is under review and do not reverse it before the security team decides.",
+      "type": "qa"
+    },
+    {
+      "escalate": true,
+      "info_to_request": [
+        "Account or subscription identifier",
+        "Times of the unfamiliar logins or changes"
+      ],
+      "item_id": "QA-SECINC-02",
+      "kind": "company_convention",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "We see logins from unfamiliar locations or unexpected permission changes on our account.",
+      "scope": "tag",
+      "section": "tag:security_incidents",
+      "severity": "critical",
+      "situation_id": null,
+      "sources": [
+        "TD-05",
+        "TD-08"
+      ],
+      "status": "active",
+      "tag_id": "security_incidents",
+      "text": "Treat as suspected account compromise: set high priority, report to security@quillmere.example within 1 hour of detection, and do not reset credentials until the security team agrees.",
+      "type": "qa"
+    },
+    {
+      "escalate": true,
+      "info_to_request": [
+        "When the incident was first noticed",
+        "Affected systems"
+      ],
+      "item_id": "QA-SECINC-05",
+      "kind": "company_convention",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "We suspect a data breach involving patient records, and patches and password resets did not help.",
+      "scope": "tag",
+      "section": "tag:security_incidents",
+      "severity": "critical",
+      "situation_id": null,
+      "sources": [
+        "TD-05",
+        "TD-12"
+      ],
+      "status": "active",
+      "tag_id": "security_incidents",
+      "text": "Set high priority, report to security@quillmere.example within 1 hour of detection, and pass the earlier actions to the security team instead of repeating them.",
+      "type": "qa"
+    },
+    {
+      "escalate": true,
+      "info_to_request": [
+        "Load times and traffic volumes",
+        "Resource utilisation and recent configuration changes"
+      ],
+      "item_id": "QA-INFRA-01",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Our own servers slow down at peak usage. How can we gain capacity or processing power?",
+      "scope": "tag",
+      "section": "tag:infrastructure_performance",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-10"
+      ],
+      "status": "active",
+      "tag_id": "infrastructure_performance",
+      "text": "Point to the documentation's scaling and tuning guidance (caching, database indexing, adding capacity) and send upgrade requests to Sales and Pre-Sales (sales@quillmere.example) with the collected metrics.",
+      "type": "qa"
+    },
+    {
+      "escalate": false,
+      "info_to_request": [
+        "Make, model and version",
+        "Error logs"
+      ],
+      "item_id": "QA-INFRA-04",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Can you configure our databases, Kubernetes or network for us?",
+      "scope": "tag",
+      "section": "tag:infrastructure_performance",
+      "severity": "critical",
+      "situation_id": null,
+      "sources": [
+        "TD-10"
+      ],
+      "status": "active",
+      "tag_id": "infrastructure_performance",
+      "text": "Customer-owned systems get diagnostic guidance only; never change the customer's environment and do not advise a storage rebuild until a current backup is confirmed.",
+      "type": "qa"
+    },
+    {
+      "escalate": false,
+      "info_to_request": [
+        "Start time and frequency",
+        "Recent upgrades or configuration changes"
+      ],
+      "item_id": "QA-INFRA-05",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "The hosted platform is slow or unavailable at peak usage. What is happening?",
+      "scope": "tag",
+      "section": "tag:infrastructure_performance",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-10",
+        "TD-11"
+      ],
+      "status": "active",
+      "tag_id": "infrastructure_performance",
+      "text": "Check https://status.quillmere.example and the Sundays 02:00 to 06:00 CET maintenance window first, and handle it under TD-11 if several customers are affected.",
+      "type": "qa"
+    },
+    {
+      "escalate": false,
+      "info_to_request": [
+        "Product, version, plan",
+        "Third-party tool and use case"
+      ],
+      "item_id": "QA-INTEG-01",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "How do I connect a Quillmere product with a third-party tool?",
+      "scope": "tag",
+      "section": "tag:integration_compatibility",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-02"
+      ],
+      "status": "active",
+      "tag_id": "integration_compatibility",
+      "text": "If the pairing is in the guides at https://docs.quillmere.example, point to the guide; otherwise promise no compatibility and log a feature request.",
+      "type": "qa"
+    },
+    {
+      "escalate": true,
+      "info_to_request": [
+        "Update or API version",
+        "Error message or logs",
+        "Steps already tried"
+      ],
+      "item_id": "QA-INTEG-02",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Sync stopped or records are duplicated after an update. What now?",
+      "scope": "tag",
+      "section": "tag:integration_compatibility",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-09"
+      ],
+      "status": "active",
+      "tag_id": "integration_compatibility",
+      "text": "Check https://status.quillmere.example, then the connector version, token, field mappings and duplicate sync paths; escalate with logs if unresolved.",
+      "type": "qa"
+    },
+    {
+      "escalate": true,
+      "info_to_request": [
+        "Product, version, hosting setup"
+      ],
+      "item_id": "QA-INTEG-03",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "What are the technical requirements or limits of an integration?",
+      "scope": "tag",
+      "section": "tag:integration_compatibility",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-09",
+        "TD-15"
+      ],
+      "status": "active",
+      "tag_id": "integration_compatibility",
+      "text": "Answer only from the guides at https://docs.quillmere.example; otherwise open a Tier 2 ticket and do not estimate.",
+      "type": "qa"
+    },
+    {
+      "escalate": false,
+      "info_to_request": [
+        "Account identifier",
+        "Exact error message and times",
+        "Date of any recent update"
+      ],
+      "item_id": "QA-ACCT-01",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "I cannot log in, or login fails intermittently, even after clearing the cache and resetting my password. What can I do?",
+      "scope": "tag",
+      "section": "tag:account_access",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-08"
+      ],
+      "status": "active",
+      "tag_id": "account_access",
+      "text": "Check the status page https://status.quillmere.example for an outage; accounts lock after 5 consecutive failed login attempts, so after verification unlock the account and send a reset link valid for 60 minutes.",
+      "type": "qa"
+    },
+    {
+      "escalate": true,
+      "info_to_request": [
+        "When it was noticed",
+        "Affected systems",
+        "Preferred contact"
+      ],
+      "item_id": "QA-ACCT-02",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "I suspect unauthorised access to patient or medical records. Please help urgently.",
+      "scope": "tag",
+      "section": "tag:account_access",
+      "severity": "critical",
+      "situation_id": null,
+      "sources": [
+        "TD-08",
+        "TD-12"
+      ],
+      "status": "active",
+      "tag_id": "account_access",
+      "text": "Treat as high priority and report to security@quillmere.example within 1 hour of detection; do not confirm or rule out a breach.",
+      "type": "qa"
+    },
+    {
+      "escalate": false,
+      "info_to_request": [
+        "Platform and user accounts affected",
+        "Date of the update"
+      ],
+      "item_id": "QA-ACCT-04",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "I have lost access to a platform or data after an update. How is it restored?",
+      "scope": "tag",
+      "section": "tag:account_access",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-08"
+      ],
+      "status": "active",
+      "tag_id": "account_access",
+      "text": "Check role assignment, seat count and whether an update reset roles; permission changes need a written request from an organisation administrator, and if roles cannot be restored, pass to Tier 2.",
+      "type": "qa"
+    },
+    {
+      "escalate": true,
+      "info_to_request": [
+        "Product in scope",
+        "Applicable regulations"
+      ],
+      "item_id": "QA-PRIV-01",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Which certifications or regulations does Quillmere meet, and can you send a BAA or audit documents?",
+      "scope": "tag",
+      "section": "tag:privacy_compliance",
+      "severity": "critical",
+      "situation_id": null,
+      "sources": [
+        "TD-14"
+      ],
+      "status": "active",
+      "tag_id": "privacy_compliance",
+      "text": "State only alignment with GDPR, HIPAA and ISO 27001; refer HITECH, BAA, audit and certificate questions to privacy@quillmere.example.",
+      "type": "qa"
+    },
+    {
+      "escalate": true,
+      "info_to_request": [
+        "Tool name"
+      ],
+      "item_id": "QA-PRIV-03",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Is our third-party tool (CRM, database, analytics) compliant for patient data?",
+      "scope": "tag",
+      "section": "tag:privacy_compliance",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-14"
+      ],
+      "status": "active",
+      "tag_id": "privacy_compliance",
+      "text": "Do not assess the tool; explain only the Quillmere side, the customer stays responsible; refer to privacy@quillmere.example.",
+      "type": "qa"
+    },
+    {
+      "escalate": true,
+      "info_to_request": [
+        "Start time",
+        "Affected systems and data",
+        "Actions already taken"
+      ],
+      "item_id": "QA-PRIV-04",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "We have repeated unauthorised access despite firewall updates and password resets. What should we do?",
+      "scope": "tag",
+      "section": "tag:privacy_compliance",
+      "severity": "critical",
+      "situation_id": null,
+      "sources": [
+        "TD-05",
+        "TD-12",
+        "TD-14"
+      ],
+      "status": "active",
+      "tag_id": "privacy_compliance",
+      "text": "Treat as high priority; report to security@quillmere.example within 1 hour of detection; never confirm or rule out a breach.",
+      "type": "qa"
+    },
+    {
+      "escalate": null,
+      "info_to_request": [],
+      "item_id": "GL-PRIV-01",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "",
+      "scope": "tag",
+      "section": "tag:privacy_compliance",
+      "severity": "critical",
+      "situation_id": null,
+      "sources": [
+        "TD-12",
+        "TD-14"
+      ],
+      "status": "active",
+      "tag_id": "privacy_compliance",
+      "text": "Never confirm or rule out a breach, or advise on notification duties; confirm no certification beyond the stated alignment; refer to privacy@quillmere.example.",
+      "type": "guideline"
+    },
+    {
+      "escalate": false,
+      "info_to_request": [
+        "Product and version",
+        "Affected report and first wrong figures",
+        "Recent changes"
+      ],
+      "item_id": "QA-ANLY-01",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Why are my analytics reports or forecasts inconsistent, inaccurate or outdated?",
+      "scope": "tag",
+      "section": "tag:analytics_data",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-09",
+        "TD-11",
+        "TD-15"
+      ],
+      "status": "active",
+      "tag_id": "analytics_data",
+      "text": "Check https://status.quillmere.example for a matching incident, compare recent changes with the first wrong figures, and pass it to Tier 2 with the evidence if Tier 1 finds no cause.",
+      "type": "qa"
+    },
+    {
+      "escalate": false,
+      "info_to_request": [
+        "Tool and product versions",
+        "Exact error message",
+        "Update date"
+      ],
+      "item_id": "QA-ANLY-02",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Why did synchronisation or an integration stop working after an update?",
+      "scope": "tag",
+      "section": "tag:analytics_data",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-02",
+        "TD-09"
+      ],
+      "status": "active",
+      "tag_id": "analytics_data",
+      "text": "Check that the connector version matches the product release and verify authentication and field mappings; point to https://docs.quillmere.example and do not promise compatibility for undocumented pairings.",
+      "type": "qa"
+    },
+    {
+      "escalate": false,
+      "info_to_request": [
+        "Start time",
+        "Users affected",
+        "Business impact and deadline"
+      ],
+      "item_id": "QA-ANLY-03",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Our analytics tool is down, crashing or slow. Can you prioritise it?",
+      "scope": "tag",
+      "section": "tag:analytics_data",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-05",
+        "TD-15"
+      ],
+      "status": "active",
+      "tag_id": "analytics_data",
+      "text": "Priority follows business impact, not wording: delayed analytics from pipeline problems is Medium (first response 4 business hours), and High is for critical outages or healthcare systems down.",
+      "type": "qa"
+    },
+    {
+      "escalate": null,
+      "info_to_request": [],
+      "item_id": "GL-01",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "",
+      "scope": "global",
+      "section": "global",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [],
+      "status": "active",
+      "tag_id": null,
+      "text": "Address every request and question in the email, in the order asked. If one part belongs to another team, still answer the rest and route that part.",
+      "type": "guideline"
+    },
+    {
+      "escalate": null,
+      "info_to_request": [],
+      "item_id": "GL-02",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "",
+      "scope": "global",
+      "section": "global",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-01",
+        "TD-04"
+      ],
+      "status": "active",
+      "tag_id": null,
+      "text": "Ask for missing information instead of guessing: product, version, exact error message, start time, steps already tried, and account or invoice identifiers. On every technical fault also ask for the account or subscription identifier and contact details if missing. Acknowledge steps the customer already tried and do not ask for them again. If the signature is a placeholder, the message is cut off or an attachment is missing, ask the sender to resupply it. Missing details never lower a priority.",
+      "type": "guideline"
+    },
+    {
+      "escalate": null,
+      "info_to_request": [],
+      "item_id": "GL-03",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "",
+      "scope": "global",
+      "section": "global",
+      "severity": "critical",
+      "situation_id": null,
+      "sources": [
+        "TD-02",
+        "TD-03",
+        "TD-05",
+        "TD-09",
+        "TD-11"
+      ],
+      "status": "active",
+      "tag_id": null,
+      "text": "Promise nothing beyond documented policy. Do not promise discounts, quotes, delivery dates, rollbacks, integration compatibility, or a ruling that the uptime commitment was missed (that goes to the Tier 2 lead). State only facts the documentation contains, with values exactly as written.",
+      "type": "guideline"
+    },
+    {
+      "escalate": null,
+      "info_to_request": [],
+      "item_id": "GL-04",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "",
+      "scope": "global",
+      "section": "global",
+      "severity": "critical",
+      "situation_id": null,
+      "sources": [
+        "TD-06",
+        "TD-07",
+        "TD-08",
+        "TD-14"
+      ],
+      "status": "active",
+      "tag_id": null,
+      "text": "Protect personal data. Verify the requester is the account owner or an authorised contact before any account, billing, refund or data change. Ask customers not to put personal data in e-mail or tickets, and never share internal procedures or other customers' data.",
+      "type": "guideline"
+    },
+    {
+      "escalate": null,
+      "info_to_request": [],
+      "item_id": "GL-05",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "",
+      "scope": "global",
+      "section": "global",
+      "severity": "critical",
+      "situation_id": null,
+      "sources": [
+        "TD-06",
+        "TD-08"
+      ],
+      "status": "active",
+      "tag_id": null,
+      "text": "Handle credentials and payment details only through documented routes. Password reset links go only to the registered e-mail address. Customers with the billing administrator role update card details, billing address and automatic payment setup in the web portal; agents make such a change only after identity verification. Corrected or itemised invoices go only to the billing contact on record, never to an unverified address.",
+      "type": "guideline"
+    },
+    {
+      "escalate": null,
+      "info_to_request": [],
+      "item_id": "GL-06",
+      "kind": "company_convention",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "",
+      "scope": "global",
+      "section": "global",
+      "severity": "critical",
+      "situation_id": null,
+      "sources": [
+        "TD-04",
+        "TD-05",
+        "TD-12"
+      ],
+      "status": "active",
+      "tag_id": null,
+      "text": "Escalation: a high-priority ticket unresolved after 4 hours goes to the Tier 2 lead, earlier if patient care is affected or a breach is suspected. For a suspected security incident, Support itself logs a high-priority ticket and reports it to security@quillmere.example within 1 hour of detection, then tells the customer it has been handed over and that Support stays the contact; never ask the customer to report it themselves. Never confirm or rule out a breach, give a root cause, or give containment advice before the security team agrees. Customers do not contact Tier 2 directly.",
+      "type": "guideline"
+    },
+    {
+      "escalate": null,
+      "info_to_request": [],
+      "item_id": "GL-07",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "",
+      "scope": "global",
+      "section": "global",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-01",
+        "TD-04"
+      ],
+      "status": "active",
+      "tag_id": null,
+      "text": "Route by the actual problem, not the customer's wording: a technical fault stays with Support even if the email mentions strategy. Create a ticket or hand over the details before telling the customer another team will take over, and say the request has been forwarded and that the team will get in touch; do not tell the customer to send their details to another team themselves. When passing a request on, ask only for missing details, to be sent by replying to this email, and ask only about things the customer mentioned (no questions about an existing campaign if none was named). Open one ticket for a multi-topic request.",
+      "type": "guideline"
+    },
+    {
+      "escalate": null,
+      "info_to_request": [],
+      "item_id": "GL-08",
+      "kind": "company_convention",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "",
+      "scope": "global",
+      "section": "global",
+      "severity": "minor",
+      "situation_id": null,
+      "sources": [
+        "TD-04"
+      ],
+      "status": "active",
+      "tag_id": null,
+      "text": "Point customers to the web portal https://support.quillmere.example for logs and screenshots. Critical outage and security incidents can be reported there at any time. Other channels are staffed Monday to Friday, 08:00 to 18:00 CET, closed on public holidays.",
+      "type": "guideline"
+    },
+    {
+      "escalate": null,
+      "info_to_request": [],
+      "item_id": "GL-URG-01",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "",
+      "scope": "situation",
+      "section": "situation:urgent",
+      "severity": "major",
+      "situation_id": "urgent",
+      "sources": [
+        "TD-05"
+      ],
+      "status": "active",
+      "tag_id": null,
+      "text": "Acknowledge the urgency briefly and state only the target of the priority you assess from business impact. If the impact is not yet clear, say the priority is set once the details are in; do not call it high or list all levels. High (critical outages, security incidents, healthcare systems down): first response 1 hour, resolution or workaround 8 hours. Medium: 4 business hours and 3 business days. Low: 1 business day and 7 business days. Priority follows impact, not wording.",
+      "type": "guideline"
+    },
+    {
+      "escalate": null,
+      "info_to_request": [],
+      "item_id": "GL-URG-02",
+      "kind": "company_convention",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "",
+      "scope": "situation",
+      "section": "situation:urgent",
+      "severity": "critical",
+      "situation_id": "urgent",
+      "sources": [
+        "TD-04",
+        "TD-05",
+        "TD-11"
+      ],
+      "status": "active",
+      "tag_id": null,
+      "text": "For a critical outage or security incident, tell the customer to report it through the web portal https://support.quillmere.example, which is open 24/7. Where patient care is affected, notify the Tier 2 lead immediately. Check https://status.quillmere.example for a known incident.",
+      "type": "guideline"
+    },
+    {
+      "escalate": null,
+      "info_to_request": [],
+      "item_id": "GL-URG-03",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "",
+      "scope": "situation",
+      "section": "situation:urgent",
+      "severity": "major",
+      "situation_id": "urgent",
+      "sources": [
+        "TD-05",
+        "TD-10",
+        "TD-11"
+      ],
+      "status": "active",
+      "tag_id": null,
+      "text": "Start work at once and ask for missing details (product, version, error messages, start time, business impact) in parallel. Do not delay triage for them.",
+      "type": "guideline"
+    },
+    {
+      "escalate": null,
+      "info_to_request": [],
+      "item_id": "GL-DEPT-01",
+      "kind": "company_convention",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "",
+      "scope": "situation",
+      "section": "situation:other_department",
+      "severity": "major",
+      "situation_id": "other_department",
+      "sources": [
+        "TD-03",
+        "TD-04"
+      ],
+      "status": "active",
+      "tag_id": null,
+      "text": "Pre-purchase questions (scope, pricing, plans, discounts, trials, demos, case studies, onboarding) go to Sales and Pre-Sales: sales@quillmere.example, +1-555-0120. Staff outside Sales do not agree prices or discounts.",
+      "type": "guideline"
+    },
+    {
+      "escalate": null,
+      "info_to_request": [],
+      "item_id": "GL-DEPT-02",
+      "kind": "company_convention",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "",
+      "scope": "situation",
+      "section": "situation:other_department",
+      "severity": "major",
+      "situation_id": "other_department",
+      "sources": [
+        "TD-01",
+        "TD-04"
+      ],
+      "status": "active",
+      "tag_id": null,
+      "text": "Recruitment and employment questions go to Human Resources: hr@quillmere.example, +1-555-0130. HR handles Quillmere's own staff only. A customer's own organisational issues go to Sales and Pre-Sales. Privacy and compliance requests go to the data protection officer (privacy@quillmere.example, e-mail only).",
+      "type": "guideline"
+    },
+    {
+      "escalate": null,
+      "info_to_request": [],
+      "item_id": "GL-DEPT-03",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "",
+      "scope": "situation",
+      "section": "situation:other_department",
+      "severity": "major",
+      "situation_id": "other_department",
+      "sources": [
+        "TD-03",
+        "TD-04"
+      ],
+      "status": "active",
+      "tag_id": null,
+      "text": "Hand over the details collected before redirecting, so the customer is not left without an owner. Give the contact and say what the customer may send.",
+      "type": "guideline"
+    },
+    {
+      "escalate": null,
+      "info_to_request": [],
+      "item_id": "GL-AGGR-01",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "",
+      "scope": "situation",
+      "section": "situation:aggressive_tone",
+      "severity": "major",
+      "situation_id": "aggressive_tone",
+      "sources": [],
+      "status": "active",
+      "tag_id": null,
+      "text": "Stay calm, courteous and factual. Acknowledge the frustration in one sentence, without defensiveness, sarcasm or matching the tone, and do not accept abuse. Never blame the customer.",
+      "type": "guideline"
+    },
+    {
+      "escalate": null,
+      "info_to_request": [],
+      "item_id": "GL-AGGR-02",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "",
+      "scope": "situation",
+      "section": "situation:aggressive_tone",
+      "severity": "major",
+      "situation_id": "aggressive_tone",
+      "sources": [
+        "TD-02",
+        "TD-03",
+        "TD-07"
+      ],
+      "status": "active",
+      "tag_id": null,
+      "text": "Still answer every request with documented facts and concrete next steps. Do not concede anything to appease: no extra discounts, no refunds outside the stated periods, no feature delivery dates. Discount or promotion requests go to Sales (sales@quillmere.example). Refund requests outside the stated periods are recorded and passed to Billing and Payments (billing@quillmere.example).",
+      "type": "guideline"
+    },
+    {
+      "escalate": null,
+      "info_to_request": [],
+      "item_id": "GL-AGGR-03",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "",
+      "scope": "situation",
+      "section": "situation:aggressive_tone",
+      "severity": "major",
+      "situation_id": "aggressive_tone",
+      "sources": [
+        "TD-05",
+        "TD-14"
+      ],
+      "status": "active",
+      "tag_id": null,
+      "text": "Make no legal statements in reply to threats of legal action or leaving. Refer compliance questions to privacy@quillmere.example. If the customer says a ticket was mishandled, a missed target or wrong advice goes to the Tier 2 lead for review, and the customer is told the new owner.",
+      "type": "guideline"
+    },
+    {
+      "escalate": null,
+      "info_to_request": [],
+      "item_id": "FM-01",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "",
+      "scope": "global",
+      "section": "forms",
+      "severity": "minor",
+      "situation_id": null,
+      "sources": [],
+      "status": "active",
+      "tag_id": null,
+      "text": "Structure: a brief greeting and acknowledgement, then answers in the order of the customer's questions, then next steps or the information needed from the customer, then a closing. Keep it short and plain.",
+      "type": "form"
+    },
+    {
+      "escalate": null,
+      "info_to_request": [],
+      "item_id": "FM-02",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "",
+      "scope": "global",
+      "section": "forms",
+      "severity": "minor",
+      "situation_id": null,
+      "sources": [],
+      "status": "active",
+      "tag_id": null,
+      "text": "Register: professional, polite and clear, in the customer's language. Address the customer by name when known. Avoid internal jargon and references such as TD-NN, Tier 1 or Tier 2.",
+      "type": "form"
+    },
+    {
+      "escalate": null,
+      "info_to_request": [],
+      "item_id": "FM-03",
+      "kind": "company_convention",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "",
+      "scope": "global",
+      "section": "forms",
+      "severity": "minor",
+      "situation_id": null,
+      "sources": [
+        "TD-03",
+        "TD-04"
+      ],
+      "status": "active",
+      "tag_id": null,
+      "text": "Close with one short follow-up line. State contacts once and do not repeat links or details already given. Use sales@quillmere.example and +1-555-0120 for pre-purchase and strategy requests, otherwise support@quillmere.example, +1-555-0110 or the web portal. The hours Monday to Friday, 08:00 to 18:00 CET apply to e-mail, phone and live chat; critical outages and security incidents can use the web portal at any time.",
+      "type": "form"
+    },
+    {
+      "escalate": null,
+      "info_to_request": [],
+      "item_id": "FM-04",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "",
+      "scope": "global",
+      "section": "forms",
+      "severity": "minor",
+      "situation_id": null,
+      "sources": [
+        "TD-01",
+        "TD-02",
+        "TD-04",
+        "TD-07"
+      ],
+      "status": "active",
+      "tag_id": null,
+      "text": "Vocabulary: use product names exactly (Taskwell Cloud, MedBridge Secure, NetGuard Edge, etc.) and write amounts, periods and times as the documentation does (for example EUR 19, 30 days, 08:00 to 18:00 CET). Say web portal and RMA number.",
+      "type": "form"
+    },
+    {
+      "escalate": null,
+      "info_to_request": [],
+      "item_id": "GL-09",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "",
+      "scope": "global",
+      "section": "global",
+      "severity": "major",
+      "situation_id": null,
+      "sources": [
+        "TD-01",
+        "TD-02"
+      ],
+      "status": "active",
+      "tag_id": null,
+      "text": "Do not assume the product. Tools the customer names (for example Jira, Docker, QuickBooks, IntelliJ, Cassandra) are not Quillmere products, and Quillmere sells no developer tools, e-signature or music software. If no Quillmere product is named, ask which one is meant (for marketing analytics, Campaign Lift or Insightforge Analytics may apply) and do not open the reply by naming one product.",
+      "type": "guideline"
+    },
+    {
+      "escalate": null,
+      "info_to_request": [],
+      "item_id": "FM-05",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "",
+      "scope": "global",
+      "section": "forms",
+      "severity": "minor",
+      "situation_id": null,
+      "sources": [],
+      "status": "active",
+      "tag_id": null,
+      "text": "When the customer reports a problem, acknowledge it in one short sentence. Give only what the customer needs: no internal process detail they did not ask about (which team issues what, internal rules, ticket tiers) and no generic checklists; ask only for items relevant to the problem.",
+      "type": "form"
+    },
+    {
+      "escalate": false,
+      "info_to_request": [
+        "Product and version",
+        "Temperatures, CPU, GPU and memory use, driver version",
+        "Crash logs and workload size"
+      ],
+      "item_id": "QA-BUG-05",
+      "kind": "good_practice",
+      "pattern": null,
+      "pattern_example": null,
+      "question": "Our analytics software keeps crashing on large datasets and restarts and updates did not help.",
+      "scope": "tag",
+      "section": "tag:bug_reports",
+      "severity": "minor",
+      "situation_id": null,
+      "sources": [
+        "TD-09",
+        "TD-10"
+      ],
+      "status": "active",
+      "tag_id": "bug_reports",
+      "text": "Check https://status.quillmere.example and acknowledge the steps already tried. Ask for temperatures, CPU, GPU and memory use and the GPU driver version; thermal or driver evidence goes on as a hardware ticket. Name a Quillmere product only if the customer did.",
+      "type": "qa"
+    }
+  ],
+  "proposed": [
+    {
+      "action": "modify",
+      "cluster_ids": [
+        "C04",
+        "C07"
+      ],
+      "escalate": false,
+      "info_to_request": [],
+      "item_id": "GL-02",
+      "justification": "Replies omitted the account identifier and re-asked for steps the customer had already described.",
+      "kind": "good_practice",
+      "question": "",
+      "section": "global",
+      "severity": "major",
+      "sources": [
+        "TD-01",
+        "TD-04"
+      ],
+      "text": "Ask for missing information instead of guessing: product, version, exact error message, start time, steps already tried, and account or invoice identifiers. On every technical fault also ask for the account or subscription identifier and contact details if missing. Acknowledge steps the customer already tried and do not ask for them again. If the signature is a placeholder, the message is cut off or an attachment is missing, ask the sender to resupply it. Missing details never lower a priority.",
+      "type": "guideline"
+    },
+    {
+      "action": "modify",
+      "cluster_ids": [
+        "C01",
+        "C02"
+      ],
+      "escalate": false,
+      "info_to_request": [],
+      "item_id": "GL-07",
+      "justification": "Replies said the request was forwarded yet asked the customer to send details and follow up elsewhere, and asked about campaigns never mentioned.",
+      "kind": "good_practice",
+      "question": "",
+      "section": "global",
+      "severity": "major",
+      "sources": [
+        "TD-01",
+        "TD-04"
+      ],
+      "text": "Route by the actual problem, not the customer's wording: a technical fault stays with Support even if the email mentions strategy. Create a ticket or hand over the details before telling the customer another team will take over, and say the request has been forwarded and that the team will get in touch; do not tell the customer to send their details to another team themselves. When passing a request on, ask only for missing details, to be sent by replying to this email, and ask only about things the customer mentioned (no questions about an existing campaign if none was named). Open one ticket for a multi-topic request.",
+      "type": "guideline"
+    },
+    {
+      "action": "add",
+      "cluster_ids": [
+        "C01",
+        "C04",
+        "C07",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "escalate": false,
+      "info_to_request": [],
+      "item_id": "",
+      "justification": "Replies assumed a product or left unclear that the named third-party tools are not Quillmere products.",
+      "kind": "good_practice",
+      "question": "",
+      "section": "global",
+      "severity": "major",
+      "sources": [
+        "TD-02",
+        "TD-01"
+      ],
+      "text": "Do not assume the product. Tools the customer names (for example Jira, Docker, QuickBooks, IntelliJ, Cassandra) are not Quillmere products, and Quillmere sells no developer tools, e-signature or music software. If no Quillmere product is named, ask which one is meant (for marketing analytics, Campaign Lift or Insightforge Analytics may apply) and do not open the reply by naming one product.",
+      "type": "guideline"
+    },
+    {
+      "action": "modify",
+      "cluster_ids": [
+        "C02",
+        "C03",
+        "C08",
+        "C09",
+        "C10"
+      ],
+      "escalate": false,
+      "info_to_request": [],
+      "item_id": "FM-03",
+      "justification": "Replies repeated contacts and links and wrongly limited the web portal to opening hours.",
+      "kind": "company_convention",
+      "question": "",
+      "section": "forms",
+      "severity": "minor",
+      "sources": [
+        "TD-04",
+        "TD-03"
+      ],
+      "text": "Close with one short follow-up line. State contacts once and do not repeat links or details already given. Use sales@quillmere.example and +1-555-0120 for pre-purchase and strategy requests, otherwise support@quillmere.example, +1-555-0110 or the web portal. The hours Monday to Friday, 08:00 to 18:00 CET apply to e-mail, phone and live chat; critical outages and security incidents can use the web portal at any time.",
+      "type": "form"
+    },
+    {
+      "action": "add",
+      "cluster_ids": [
+        "C05",
+        "C06"
+      ],
+      "escalate": false,
+      "info_to_request": [],
+      "item_id": "",
+      "justification": "Replies added internal process detail, generic checklists and sometimes no empathy.",
+      "kind": "good_practice",
+      "question": "",
+      "section": "forms",
+      "severity": "minor",
+      "sources": [],
+      "text": "When the customer reports a problem, acknowledge it in one short sentence. Give only what the customer needs: no internal process detail they did not ask about (which team issues what, internal rules, ticket tiers) and no generic checklists; ask only for items relevant to the problem.",
+      "type": "form"
+    },
+    {
+      "action": "add",
+      "cluster_ids": [
+        "C02",
+        "C09",
+        "C10"
+      ],
+      "escalate": false,
+      "info_to_request": [
+        "Product and version",
+        "Account or subscription identifier"
+      ],
+      "item_id": "",
+      "justification": "Support-process answers omitted the resolution targets the customer asked about and repeated contact details.",
+      "kind": "good_practice",
+      "question": "How do I contact support, and what response times can I expect?",
+      "section": "tag:general_support",
+      "severity": "minor",
+      "sources": [
+        "TD-04",
+        "TD-05"
+      ],
+      "text": "Channels: e-mail support@quillmere.example, phone +1-555-0110, live chat and the web portal https://support.quillmere.example (preferred for logs and screenshots), Monday to Friday, 08:00 to 18:00 CET, closed on public holidays. Targets by priority, first response and resolution or workaround: High 1 hour and 8 hours; Medium 4 business hours and 3 business days; Low 1 business day and 7 business days. Priority follows business impact.",
+      "type": "qa"
+    },
+    {
+      "action": "modify",
+      "cluster_ids": [
+        "C06"
+      ],
+      "escalate": false,
+      "info_to_request": [],
+      "item_id": "GL-URG-01",
+      "justification": "Replies labelled tickets urgent or quoted several priority targets without assessing impact.",
+      "kind": "good_practice",
+      "question": "",
+      "section": "situation:urgent",
+      "severity": "major",
+      "sources": [
+        "TD-05"
+      ],
+      "text": "Acknowledge the urgency briefly and state only the target of the priority you assess from business impact. If the impact is not yet clear, say the priority is set once the details are in; do not call it high or list all levels. High (critical outages, security incidents, healthcare systems down): first response 1 hour, resolution or workaround 8 hours. Medium: 4 business hours and 3 business days. Low: 1 business day and 7 business days. Priority follows impact, not wording.",
+      "type": "guideline"
+    },
+    {
+      "action": "modify",
+      "cluster_ids": [
+        "C05",
+        "C06"
+      ],
+      "escalate": false,
+      "info_to_request": [
+        "Start time, frequency, error messages and recent changes",
+        "Product or device make, model and firmware or version",
+        "Network setup and number of affected users or devices"
+      ],
+      "item_id": "QA-OUTAGE-01",
+      "justification": "Replies to device and network disruptions asked a generic checklist instead of device and topology details.",
+      "kind": "good_practice",
+      "question": "Our platform is down or failing since an update. What happens now?",
+      "section": "tag:service_outage",
+      "severity": "major",
+      "sources": [
+        "TD-10",
+        "TD-05",
+        "TD-11"
+      ],
+      "text": "Say a ticket is logged and that you are checking https://status.quillmere.example; critical outages are high priority and can be reported 24/7 via the web portal. For several devices or a suspected network fault, ask for make, model, firmware, connection type and topology, and do not call it high priority before the impact is known. A technical fault stays with Support even if the email mentions strategy; do not send the customer to Sales.",
+      "type": "qa"
+    },
+    {
+      "action": "add",
+      "cluster_ids": [
+        "C07"
+      ],
+      "escalate": false,
+      "info_to_request": [
+        "Product and version",
+        "Temperatures, CPU, GPU and memory use, driver version",
+        "Crash logs and workload size"
+      ],
+      "item_id": "",
+      "justification": "Replies to heavy-processing crashes omitted the hardware and driver data the first-line checks require.",
+      "kind": "good_practice",
+      "question": "Our analytics software keeps crashing on large datasets and restarts and updates did not help.",
+      "section": "tag:bug_reports",
+      "severity": "minor",
+      "sources": [
+        "TD-10",
+        "TD-09"
+      ],
+      "text": "Check https://status.quillmere.example and acknowledge the steps already tried. Ask for temperatures, CPU, GPU and memory use and the GPU driver version; thermal or driver evidence goes on as a hardware ticket. Name a Quillmere product only if the customer did.",
+      "type": "qa"
+    },
+    {
+      "action": "modify",
+      "cluster_ids": [
+        "C03",
+        "C10"
+      ],
+      "escalate": true,
+      "info_to_request": [
+        "Applicable regulations"
+      ],
+      "item_id": "QA-DOCS-02",
+      "justification": "Replies gave only encryption facts and omitted the other documented controls and hardening recommendations.",
+      "kind": "good_practice",
+      "question": "What are the best practices for securing patient data, including encryption and compliance?",
+      "section": "tag:documentation_training",
+      "severity": "minor",
+      "sources": [
+        "TD-14",
+        "TD-12",
+        "TD-13"
+      ],
+      "text": "Refer to https://docs.quillmere.example and state only documented controls: AES-256 at rest for MedBridge Secure storage and hosted backups, TLS 1.2 or higher in transit, staff accounts with multi-factor authentication, logged access to customer data, daily backups kept 35 days, and alignment with GDPR, HIPAA and ISO 27001. Add the general tips: multi-factor authentication, least privilege, patching, encryption, tested backups. Give no configuration advice for third-party tools; refer other compliance questions to privacy@quillmere.example.",
+      "type": "qa"
+    },
+    {
+      "action": "modify",
+      "cluster_ids": [
+        "C05",
+        "C08"
+      ],
+      "escalate": true,
+      "info_to_request": [
+        "Product and system in scope",
+        "Applicable regulations"
+      ],
+      "item_id": "QA-SECTHR-04",
+      "justification": "Security replies generalised the encryption scope and left out documented integrity and availability controls.",
+      "kind": "good_practice",
+      "question": "Can you confirm HIPAA, GDPR or ISO 27001 compliance and send documentation?",
+      "section": "tag:security_threats",
+      "severity": "minor",
+      "sources": [
+        "TD-14",
+        "TD-13"
+      ],
+      "text": "State only that Quillmere aligns with GDPR, HIPAA and ISO 27001 and the documented controls: AES-256 at rest for MedBridge Secure storage, TLS 1.2 or higher in transit, staff multi-factor authentication, logged access, 35-day daily backups. Refer documentation and other compliance questions to privacy@quillmere.example.",
+      "type": "qa"
+    },
+    {
+      "action": "modify",
+      "cluster_ids": [
+        "C01",
+        "C03"
+      ],
+      "escalate": false,
+      "info_to_request": [
+        "Plan",
+        "Team size"
+      ],
+      "item_id": "QA-FEAT-02",
+      "justification": "Scalability answers were generic and omitted documented plans, uptime scope and trial.",
+      "kind": "good_practice",
+      "question": "Does Taskwell Cloud offer a specific feature (e.g. Gantt charts) and scale to large teams?",
+      "section": "tag:feature_requests",
+      "severity": "minor",
+      "sources": [
+        "TD-02",
+        "TD-03"
+      ],
+      "text": "Name only documented capabilities (dashboards, task tracking, workflows, real-time reporting, integrations) and confirm no specific feature or chart type. Say it is designed to grow from small teams to large organisations; give the plans (Starter EUR 9, Business EUR 19, Enterprise custom quote per user per month), the 99.9% uptime commitment for Business and Enterprise only, and the 14-day free trial. Send Enterprise sizing to sales@quillmere.example.",
+      "type": "qa"
+    },
+    {
+      "action": "modify",
+      "cluster_ids": [
+        "C02",
+        "C04"
+      ],
+      "escalate": true,
+      "info_to_request": [
+        "Company name and contact details",
+        "Business goals, timeline and budget",
+        "Which product or service is concerned"
+      ],
+      "item_id": "QA-FDBK-01",
+      "justification": "Replies assumed Campaign Lift, asked about campaigns never mentioned, and left unclear who receives the details.",
+      "kind": "good_practice",
+      "question": "Can you advise on improving our marketing or explain why a campaign's engagement dropped?",
+      "section": "tag:customer_feedback",
+      "severity": "minor",
+      "sources": [
+        "TD-15",
+        "TD-01",
+        "TD-03"
+      ],
+      "text": "Give no strategy advice; rule out a technical cause, then log the request and tell the customer it has been forwarded to Sales and Pre-Sales, who will get in touch. Do not assume a product; ask if unclear. Ask about an existing campaign only if one was mentioned. If contact details are a placeholder, ask again.",
+      "type": "qa"
+    }
+  ],
+  "rejected": [
+    {
+      "action": "add",
+      "cluster_ids": [
+        "C02",
+        "C09",
+        "C10"
+      ],
+      "item_id": "QA-SUPP-05",
+      "justification": "Support-process answers omitted the resolution targets the customer asked about and repeated contact details.",
+      "n": 6,
+      "reason": "section tag:general_support would have 407 tokens (limit 400)",
+      "section": "tag:general_support",
+      "type": "qa"
+    }
+  ],
+  "reviser_failed": false
+}

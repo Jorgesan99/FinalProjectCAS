@@ -35,6 +35,12 @@
       "phase": 5,
       "status": "pass",
       "tests": 11
+    },
+    {
+      "passed": 11,
+      "phase": 6,
+      "status": "pass",
+      "tests": 11
     }
   ],
   "prompts": [
@@ -61,6 +67,7 @@
     "reviewer_correct_v1.md",
     "reviewer_v1.md",
     "reviewer_v2.md",
+    "reviser_v1.md",
     "situation_labels_v1.md",
     "stress_check_v1.md",
     "stress_check_v2.md",
@@ -77,10 +84,10 @@
     "td_style_check_v1.md",
     "topic_profile_v1.md"
   ],
-  "rendered_by_phase": 5,
+  "rendered_by_phase": 6,
   "spend": {
-    "anthropic": 35.02604584,
-    "openai": 6.816454249999998
+    "anthropic": 46.00600679000001,
+    "openai": 7.037309749999998
   },
   "usage": [
     {
@@ -102,13 +109,13 @@
       "tokens_out": 1221856
     },
     {
-      "calls": 2216,
-      "cost_usd": 19.894001400000022,
+      "calls": 3092,
+      "cost_usd": 27.600150800000037,
       "model": "claude-sonnet-5-5",
       "provider": "anthropic",
       "role": "reviewer",
-      "tokens_in": 62466161,
-      "tokens_out": 3138024
+      "tokens_in": 87164064,
+      "tokens_out": 4337927
     },
     {
       "calls": 100,
@@ -129,13 +136,13 @@
       "tokens_out": 18
     },
     {
-      "calls": 2023,
-      "cost_usd": 12.451459749999978,
+      "calls": 2924,
+      "cost_usd": 15.725271299999973,
       "model": "claude-sonnet-5-5",
       "provider": "anthropic",
       "role": "utility",
-      "tokens_in": 14699586,
-      "tokens_out": 1066768
+      "tokens_in": 16895657,
+      "tokens_out": 1358165
     },
     {
       "calls": 1098,
@@ -210,13 +217,13 @@
       "tokens_out": 11561
     },
     {
-      "calls": 1347,
-      "cost_usd": 0.27899501999999954,
+      "calls": 2245,
+      "cost_usd": 0.4998505199999988,
       "model": "gpt-6-luna",
       "provider": "openai",
       "role": "gen_small_gpt6",
-      "tokens_in": 23863340,
-      "tokens_out": 449054
+      "tokens_in": 39410364,
+      "tokens_out": 777017
     },
     {
       "calls": 263,

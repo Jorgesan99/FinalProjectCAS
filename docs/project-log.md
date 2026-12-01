@@ -968,3 +968,55 @@ This log records, day by day, the work done, progress made and key points. It is
 **Author action:** none.
 
 **Next:** cancel the A-6L v2 batch at its stall limit (or collect it if it finishes), send its requests through the completion pass in Flex, review the v2 replies, apply the stopping rule and continue the loop (at most 3 iterations); then the routing check, the final version, the analysis plan, memoria section 8 and the gate.
+
+### 2026-11-30 (Mon) — scheduled run, 23:09 CET
+
+**Status found at the start**
+- The previous run (22:09 CET) had finished and saved normally, so this run took the lock (`run_id` `20261130T220906Z-ae668291`); its heartbeat was refreshed at least every 10 minutes. The run kept the lock until about 01:40 CET; scheduled runs due in that time exit at once when they find an active lock.
+- **Environment:** the VM session was new, so `bootstrap` rebuilt the virtual environment in the per-user directory under `/tmp` from the wheelhouse (88 packages, 34 s; about 0.27 GB free in the VM home and 2.3 GB in `/tmp`).
+- Replay validation of the completed phases: Phase 0 19/19, Phase 1 12/12, Phase 2 14/14, Phase 3 9/9, Phase 4 9/9 and Phase 5 11/11 tests passed, manifests unchanged; gates 0–2 and 5 `pass`, gates 3 and 4 `degraded`; no test access recorded. The `docs/` copies of the plan documents matched the Project versions.
+
+**Phase 6 — Structured layer revision loop (completed, gate `pass`)**
+- **Iteration 1, generation of A-6L with layer v2:** the batch `it1_gen_b0` (405 requests, submitted at 20:47 CET) had finished none of its requests when the stall rule cancelled it at 23:47 CET, 3.0 hours after submission (it ended at 23:58 CET). Under D-006-01 its requests went to the completion pass in Flex: 25 valid replies arrived, then 5 consecutive "resource unavailable" responses at 40 concurrent calls ended the pass, and the first upload of the last batch pass (`it1_gen_b2`) failed with a connection error (no batch was created). Under decision D-006-02 (below), the completion pass was run again with paced Flex rounds: 389 requests (first answers and regenerations) were sent at 12 concurrent calls between 00:03 and 00:18 CET, without a single "resource unavailable" round, and the last batch pass had nothing left to send. 439/439 valid v2 replies.
+- **Reviews:** Claude Sonnet 5.5 with `reviewer_v1`, one Message Batch per version (439 requests for v2, 437 for v3, about 9 minutes each); every non-acceptable review came with its corrected response.
+- **Stopping rule for v2** (primary endpoint `defect_free`, natural dev emails): dev-A 1.5% → 6.5% (+5.0 pp; mean `overall` +0.08); dev-B 4.0% → 9.5% (change +5.5 pp, one-sided 90% bootstrap lower bound +2.5 pp; mean `overall` +0.115, lower bound +0.07); dev-B unsupported-claim rate 2.0% → 0.0%. **v2 accepted.** Also on dev-B: acceptable 87.0% → 93.5%, mean `overall` 3.91 → 4.02; convention compliance 99.3% → 88.0% (conventions are reported separately and are not part of the endpoints).
+- **Iteration 2:** 313 error units on dev-A for A-6L at v2 (724 in iteration 1, from A-6L and F-6L at v1), attributed to generation 67.4%, classification 26.2%, layer 4.2% and document gaps 2.2%; 90 clusters. Ten changes passed every check (rule checks, traceability, consistency, at least 3 applicable dev-A emails) → **layer v3**: 3 items added (FM-05, GL-09, QA-BUG-05) and 7 modified (FM-03, GL-02, GL-URG-01, QA-DOCS-02, QA-FEAT-02, QA-OUTAGE-01, QA-SECTHR-04); 8,007 tokens (v2 7,468; v1 7,089; budget 10,900).
+- **Generation of v3:** under decision D-006-03 (below), the main Flex pass started at 40 concurrent calls, met one "resource unavailable" round, paused 60 s and continued at 12 concurrent calls (00:59–01:16 CET); no batch was needed. 437 valid replies and 2 system errors on dev-A emails (one of them a usage-policy refusal).
+- **Stopping rule for v3:** dev-A 6.5% → 7.5% (+1.0 pp; mean `overall` +0.02), below both acceptance thresholds (+3 pp or +0.10); dev-B 9.5% → 13.5% (lower bound +0.5 pp); dev-B unsupported-claim rate 0.0% → 0.5%, an increase. **v3 rejected**, so the loop stopped after 2 of at most 3 iterations.
+- **Final version: v2** (`knowledge/final.json`), the only accepted version; H3 is testable, so the confirmatory family has 10 tests.
+- **Routing check:** classification-caused errors are 26.2% of the dev-A errors of A-6L at the final version, below the 40% trigger, so the thresholds were not re-tuned and the Phase 3 routers stay.
+- **Pre-registration:** `configs/analysis_plan.yaml` was written before any test access (the access log is empty): test block 1 (261 emails and 55 stress emails; n* = 481 is not affordable); configurations D0-6L, D-4.1m, D-5.4m, D-6L, D-6S, A-4.1m, A-5.4m and A-6L with layers v1 and v2, F-6L with v2; primary endpoint `defect_free` with a −5 pp margin; 10 confirmatory tests with Holm correction; the verdict rules, the GEE specifications, the definitions, the value classes, the cost model, the automatic-sending rule and the reviewer (Claude Sonnet 5.5, status `pass`).
+- Evolution data `results/phase06/evolution_dev.parquet` and figure `report/figures/phase06_evolution.png`; layers v2 and v3 with their indexes, rendered Markdown and applicability labels; `knowledge/CHANGELOG.md` with every change and its error clusters.
+- **Gate `pass`:** 12/12 tests (layer versions valid, no new facts, document frozen, changelog matches diff, change traceability, generality, version runs, stopping rule, routing check, pre-registration, test lock, memoria). Replay validation after the gate: Phase 6 12/12 and Phases 0–5 again, no manifest mismatch.
+- **Memoria:** sections 2, 4 (layer versions), 8 (layer revision loop, with the decisions of the run under the limitations) and the appendices rendered by the Phase 6 memoria step; Word and PDF built.
+- Phase 6 spend: OpenAI USD 0.22; Anthropic USD 10.98.
+
+**Code changes**
+- `gen_sync` in `src/phases/phase06.py` (D-006-02 and D-006-03): in both Flex passes of the revision loop's generation, "resource unavailable" responses pause the pass for `revision.flex_retry_pause_seconds` (60); the requests still without a provider result are then sent again at `revision.flex_retry_concurrency` (12) concurrent calls, for at most `revision.flex_retry_rounds` (8) such rounds, before a batch takes what is still missing. A request with a provider result is never sent again. The settings are in `configs/experiments.yaml`.
+- Memoria section 2: a sentence on the paced Flex rounds, rendered from the Phase 6 memoria step on, so the stored Phase 5 rendering stays valid.
+- **Defect fixed:** the Phase 6 memoria step failed twice because the status column of the layer-versions table in section 4 read the version of every iteration, including iteration 3, which did not run. The template (`04_knowledge.md.j2`) now reads only the iterations that ran; the memoria step was reset (event `repair` in `results/logs/runner.jsonl`) and then built.
+- Plan document `action-plan.md` (§2.9, account limits) updated in the Project and in `docs/`.
+
+**Decisions taken by rule**
+- Stall rule: `it1_gen_b0` cancelled 3.0 hours after submission with no request finished; under D-006-01 its requests went to the completion pass in Flex.
+- Stopping rule: v2 accepted, v3 rejected; final version v2 (best dev-B primary endpoint among accepted versions); no routing adjustment (26.2% < 40%).
+
+**Decisions taken by the run**
+- **D-006-02 (Flex at reduced concurrency in the completion pass):** Flex answered, but not at 40 concurrent calls: 25 requests of the completion pass returned valid replies before 5 consecutive "resource unavailable" responses ended it, while the GPT-6 Luna batch queue had not finished a request in about 13 hours. Options: (b) pause 60 s and send the requests still without a result again at 12 concurrent calls, for at most 8 rounds, before the last batch pass; (c) hand the 380 remaining requests to the last batch pass at once and wait up to 3 hours for the stall rule. Chosen (b): the same requests (same cache keys, model, parameters and price) reach the model, so the comparison between layer versions is unaffected, and the batch remains the fallback. Result: 389 requests answered in 15 minutes. The completion pass and the last batch pass were reset to pending.
+- **D-006-03 (the same pacing in the main Flex pass):** in iteration 1 the main Flex pass switched to the Batch API after 34 replies and the batch then waited 3 hours without finishing a request. Options: (b) apply the paced rounds of D-006-02 to the main Flex pass too, before its switch to the Batch API; (c) keep the immediate switch. Chosen (b), for the same reasons; the settings of D-006-02 were renamed `revision.flex_retry_*` because they now cover both passes. Result: the v3 generation finished through Flex in 17 minutes. No step was reset.
+- Both are recorded in `results/logs/decisions.jsonl`, `docs/decisions.md` and memoria section 8.
+
+**Key points**
+- Early view on dev data: with the final layer v2, GPT-6 Luna with the architecture reaches 9.5% defect-free and 93.5% acceptable on dev-B (v1: 4.0% and 87.0%), against 17.0% and 89.5% for GPT-6 Sol with the document only (D-6S, Phase 5). The confirmatory comparison is made on the test set in Phase 7.
+- v3 had the higher dev-B defect-free rate (13.5%) but missed the dev-A acceptance threshold and raised the unsupported-claim rate; under the pre-written rule, dev-B is a hold-out that can only veto a version, so v2 stays final.
+- The GPT-6 Luna batch queue has finished no request since about 11:00 CET, while Flex at 12 concurrent calls worked throughout the run. Phase 7 runs every configuration in Flex or Batch, so its generation needs the same pacing.
+
+**Saved**
+- The memoria was built by the Phase 6 memoria step (Word and PDF).
+- Git: this run's `git-sync` restores the database from `vcs/repo.bundle`, commits the completed Phase 6, the code changes, the decisions, the plan document and this log entry, pushes to `Jorgesan99/FinalProjectCAS` and writes the bundle back.
+
+**Spend so far:** OpenAI USD 7.04 of the USD 20 cap; Anthropic USD 46.01 in total since the start of the project (cap USD 150 per month). This run: OpenAI USD 0.21 (864 Flex calls), Anthropic USD 9.44 (1,328 batch requests).
+
+**Author action:** none. The author was notified that Phase 6 is complete.
+
+**Next:** Phase 7 — final evaluation on the test set (block 1, run once; GPT-4.1 mini first), implemented and run by the next run.

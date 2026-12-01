@@ -1,0 +1,36 @@
+{
+  "accepted": true,
+  "base": "v1",
+  "dev_a": {
+    "met": true,
+    "overall_gain": 0.08,
+    "primary_cur": 0.015,
+    "primary_gain": 0.05,
+    "primary_new": 0.065
+  },
+  "dev_b": {
+    "met": true,
+    "overall_change": 0.115,
+    "overall_lb": 0.07,
+    "primary_change": 0.055,
+    "primary_cur": 0.04,
+    "primary_lb": 0.025,
+    "primary_new": 0.095
+  },
+  "iteration": 1,
+  "primary": "defect_free",
+  "rule": {
+    "bootstrap": 10000,
+    "devb_overall_lb": -0.05,
+    "devb_primary_lb": -0.03,
+    "one_sided_level": 0.9,
+    "overall_gain": 0.1,
+    "primary_gain_pp": 0.03
+  },
+  "unsupported": {
+    "cur": 0.02,
+    "met": true,
+    "new": 0.0
+  },
+  "version": "v2"
+}

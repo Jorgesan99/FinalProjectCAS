@@ -1,0 +1,32 @@
+{
+  "applicability_dev": "knowledge/applicability_dev_v2.parquet",
+  "file": "knowledge/response_layer_v2.json",
+  "final_version": "v2",
+  "frozen": "knowledge/frozen.json",
+  "h3_testable": true,
+  "index": "knowledge/layer_index_v2.json",
+  "routing": {
+    "adjusted": false,
+    "routers": "results/phase03/routers.json",
+    "version": "phase03"
+  },
+  "rule": "the accepted version with the best dev-B primary endpoint (ties: the shorter layer); v1 if no version is accepted",
+  "sha256": "031bf33d377d489c0599567bd97b8dee1b5d3eec4624227b877209795b976a69",
+  "technical_doc_sha256": "9c3e8c6867c9e016d9e8899ccd05b71d204a1b8b9f38a9482e4a73739e0d9ca4",
+  "versions": [
+    {
+      "accepted": true,
+      "iteration": 1,
+      "parent": "v1",
+      "tokens": 7468,
+      "version": "v2"
+    },
+    {
+      "accepted": false,
+      "iteration": 2,
+      "parent": "v2",
+      "tokens": 8007,
+      "version": "v3"
+    }
+  ]
+}

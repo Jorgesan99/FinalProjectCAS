@@ -1,0 +1,3099 @@
+{
+  "active": true,
+  "attribution": {
+    "by_config": {
+      "A-6L": {
+        "classification": 82,
+        "document": 7,
+        "generation": 211,
+        "layer": 13
+      }
+    },
+    "n": 313,
+    "shares": {
+      "classification": 0.26198083067092653,
+      "document": 0.022364217252396165,
+      "generation": 0.6741214057507987,
+      "layer": 0.04153354632587859
+    },
+    "total": {
+      "classification": 82,
+      "document": 7,
+      "generation": 211,
+      "layer": 13
+    }
+  },
+  "base_version": "v2",
+  "categories": {
+    "discourtesy": 1,
+    "imprecise": 171,
+    "missing_request": 13,
+    "unprofessional": 28,
+    "wrong_handling": 100
+  },
+  "clusters": [
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 6,
+        "generation": 28
+      },
+      "cluster_id": "C01",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T000559",
+        "T000893",
+        "T001066",
+        "T004060",
+        "T004721",
+        "T005017",
+        "T007655",
+        "T008400",
+        "T008674",
+        "T010072",
+        "T010183",
+        "T011478",
+        "T011831",
+        "T012664",
+        "T012810",
+        "T014015",
+        "T014289",
+        "T015142",
+        "T015363",
+        "T016491",
+        "T016614",
+        "T018132",
+        "T020739",
+        "T020771",
+        "T021346",
+        "T021372",
+        "T021857",
+        "T022153",
+        "T022667",
+        "T025193",
+        "T025364",
+        "T025469",
+        "T026231",
+        "T026802"
+      ],
+      "level": "tag",
+      "n_emails": 34,
+      "n_errors": 34,
+      "query_type": "general_info",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 34
+      },
+      "situation": "none",
+      "tag": "feature_requests",
+      "weight": 34
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 4,
+        "generation": 25,
+        "layer": 2
+      },
+      "cluster_id": "C02",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T000074",
+        "T001799",
+        "T002090",
+        "T004060",
+        "T010072",
+        "T010183",
+        "T011370",
+        "T011478",
+        "T012111",
+        "T012664",
+        "T012810",
+        "T013640",
+        "T014717",
+        "T015142",
+        "T015363",
+        "T016491",
+        "T018837",
+        "T020764",
+        "T020771",
+        "T021346",
+        "T021372",
+        "T022153",
+        "T022568",
+        "T022667",
+        "T023051",
+        "T024399",
+        "T025069",
+        "T025193",
+        "T025469",
+        "T027821",
+        "T028017"
+      ],
+      "level": "tag",
+      "n_emails": 31,
+      "n_errors": 31,
+      "query_type": "general_info",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 31
+      },
+      "situation": "none",
+      "tag": "customer_feedback",
+      "weight": 31
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 8,
+        "generation": 16
+      },
+      "cluster_id": "C03",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T000893",
+        "T001231",
+        "T003898",
+        "T004158",
+        "T004721",
+        "T005017",
+        "T005964",
+        "T006505",
+        "T008797",
+        "T010072",
+        "T011831",
+        "T014289",
+        "T014717",
+        "T015142",
+        "T015363",
+        "T015458",
+        "T017749",
+        "T018132",
+        "T020771",
+        "T021346",
+        "T022568",
+        "T022667",
+        "T023960",
+        "T025364"
+      ],
+      "level": "tag",
+      "n_emails": 24,
+      "n_errors": 24,
+      "query_type": "general_info",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 24
+      },
+      "situation": "none",
+      "tag": "documentation_training",
+      "weight": 24
+    },
+    {
+      "category": "wrong_handling",
+      "causes": {
+        "classification": 8,
+        "generation": 13,
+        "layer": 1
+      },
+      "cluster_id": "C04",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T000277",
+        "T003258",
+        "T003743",
+        "T004963",
+        "T005813",
+        "T006183",
+        "T007482",
+        "T007647",
+        "T008187",
+        "T008799",
+        "T008843",
+        "T010183",
+        "T010970",
+        "T012751",
+        "T013873",
+        "T014088",
+        "T014259",
+        "T014613",
+        "T016231",
+        "T017338",
+        "T025848",
+        "T026231"
+      ],
+      "level": "tag",
+      "n_emails": 22,
+      "n_errors": 22,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 22
+      },
+      "situation": "none",
+      "tag": "bug_reports",
+      "weight": 22
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 4,
+        "generation": 15,
+        "layer": 2
+      },
+      "cluster_id": "C05",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T000505",
+        "T001096",
+        "T003161",
+        "T003703",
+        "T003723",
+        "T004724",
+        "T005518",
+        "T005574",
+        "T005801",
+        "T005804",
+        "T006128",
+        "T006183",
+        "T006295",
+        "T007382",
+        "T007482",
+        "T007647",
+        "T007655",
+        "T012111",
+        "T019628",
+        "T024399",
+        "T025322"
+      ],
+      "level": "tag",
+      "n_emails": 21,
+      "n_errors": 21,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 21
+      },
+      "situation": "none",
+      "tag": "service_outage",
+      "weight": 21
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 8,
+        "generation": 15
+      },
+      "cluster_id": "C06",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T000419",
+        "T000492",
+        "T001462",
+        "T001507",
+        "T001723",
+        "T002353",
+        "T002415",
+        "T003885",
+        "T004254",
+        "T005731",
+        "T006082",
+        "T007002",
+        "T007684",
+        "T008928",
+        "T013527",
+        "T013974",
+        "T014666",
+        "T015251",
+        "T022307",
+        "T022817",
+        "T022941"
+      ],
+      "level": "tag",
+      "n_emails": 21,
+      "n_errors": 23,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 23
+      },
+      "situation": "urgent",
+      "tag": "service_outage",
+      "weight": 21
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 4,
+        "document": 1,
+        "generation": 13,
+        "layer": 2
+      },
+      "cluster_id": "C07",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T001459",
+        "T002279",
+        "T003703",
+        "T006042",
+        "T006183",
+        "T007482",
+        "T007647",
+        "T008799",
+        "T010183",
+        "T012751",
+        "T016231",
+        "T017338",
+        "T018563",
+        "T018865",
+        "T020739",
+        "T021248",
+        "T021621",
+        "T021857",
+        "T025364",
+        "T026231"
+      ],
+      "level": "tag",
+      "n_emails": 20,
+      "n_errors": 20,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 20
+      },
+      "situation": "none",
+      "tag": "bug_reports",
+      "weight": 20
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 4,
+        "generation": 11,
+        "layer": 4
+      },
+      "cluster_id": "C08",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T001607",
+        "T002360",
+        "T003161",
+        "T004079",
+        "T004158",
+        "T004801",
+        "T005518",
+        "T007647",
+        "T008176",
+        "T012297",
+        "T015054",
+        "T017338",
+        "T017749",
+        "T018132",
+        "T021248",
+        "T021874",
+        "T023960",
+        "T027821",
+        "T028017"
+      ],
+      "level": "tag",
+      "n_emails": 19,
+      "n_errors": 19,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 19
+      },
+      "situation": "none",
+      "tag": "security_threats",
+      "weight": 19
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 2,
+        "generation": 15,
+        "layer": 1
+      },
+      "cluster_id": "C09",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T000074",
+        "T000559",
+        "T001066",
+        "T001231",
+        "T002279",
+        "T002904",
+        "T003594",
+        "T003723",
+        "T003898",
+        "T005964",
+        "T006505",
+        "T007482",
+        "T007943",
+        "T008176",
+        "T008674",
+        "T008797",
+        "T012111",
+        "T025322"
+      ],
+      "level": "tag",
+      "n_emails": 18,
+      "n_errors": 18,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 18
+      },
+      "situation": "none",
+      "tag": "general_support",
+      "weight": 18
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 6,
+        "generation": 11,
+        "layer": 1
+      },
+      "cluster_id": "C10",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T000074",
+        "T001066",
+        "T001231",
+        "T002904",
+        "T003594",
+        "T004060",
+        "T004158",
+        "T004721",
+        "T006505",
+        "T007647",
+        "T007655",
+        "T008400",
+        "T008674",
+        "T008799",
+        "T012664",
+        "T012810",
+        "T017338",
+        "T018132"
+      ],
+      "level": "tag",
+      "n_emails": 18,
+      "n_errors": 18,
+      "query_type": "general_info",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 18
+      },
+      "situation": "none",
+      "tag": "product_information",
+      "weight": 18
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 12,
+        "generation": 9
+      },
+      "cluster_id": "C11",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T002353",
+        "T002415",
+        "T003885",
+        "T005276",
+        "T005731",
+        "T007490",
+        "T011844",
+        "T012068",
+        "T013974",
+        "T014666",
+        "T016644",
+        "T020653",
+        "T021192",
+        "T021310",
+        "T022307",
+        "T024524",
+        "T027133",
+        "T027134"
+      ],
+      "level": "tag",
+      "n_emails": 18,
+      "n_errors": 21,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 21
+      },
+      "situation": "urgent",
+      "tag": "bug_reports",
+      "weight": 18
+    },
+    {
+      "category": "wrong_handling",
+      "causes": {
+        "classification": 2,
+        "generation": 13,
+        "layer": 2
+      },
+      "cluster_id": "C12",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T004060",
+        "T008452",
+        "T010183",
+        "T012664",
+        "T013640",
+        "T013758",
+        "T013873",
+        "T014717",
+        "T018163",
+        "T018837",
+        "T021346",
+        "T021372",
+        "T023051",
+        "T024399",
+        "T027704",
+        "T027821",
+        "T028017"
+      ],
+      "level": "tag",
+      "n_emails": 17,
+      "n_errors": 17,
+      "query_type": "general_info",
+      "severities": {
+        "critical": 0,
+        "major": 1,
+        "minor": 16
+      },
+      "situation": "none",
+      "tag": "customer_feedback",
+      "weight": 18
+    },
+    {
+      "category": "wrong_handling",
+      "causes": {
+        "classification": 5,
+        "generation": 11,
+        "layer": 1
+      },
+      "cluster_id": "C13",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T000277",
+        "T000505",
+        "T001096",
+        "T003161",
+        "T003723",
+        "T003743",
+        "T004621",
+        "T004963",
+        "T006128",
+        "T006183",
+        "T007482",
+        "T007647",
+        "T008187",
+        "T014382",
+        "T019628",
+        "T024399",
+        "T025322"
+      ],
+      "level": "tag",
+      "n_emails": 17,
+      "n_errors": 17,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 17
+      },
+      "situation": "none",
+      "tag": "service_outage",
+      "weight": 17
+    },
+    {
+      "category": "wrong_handling",
+      "causes": {
+        "classification": 3,
+        "generation": 11,
+        "layer": 2
+      },
+      "cluster_id": "C14",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T003156",
+        "T003161",
+        "T004079",
+        "T004621",
+        "T007602",
+        "T007647",
+        "T008176",
+        "T008843",
+        "T012297",
+        "T014088",
+        "T017338",
+        "T017749",
+        "T023960",
+        "T027821",
+        "T028017"
+      ],
+      "level": "tag",
+      "n_emails": 15,
+      "n_errors": 16,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 2,
+        "minor": 14
+      },
+      "situation": "none",
+      "tag": "security_threats",
+      "weight": 17
+    },
+    {
+      "category": "wrong_handling",
+      "causes": {
+        "classification": 4,
+        "document": 1,
+        "generation": 10
+      },
+      "cluster_id": "C15",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T000419",
+        "T000492",
+        "T001507",
+        "T001723",
+        "T002415",
+        "T003885",
+        "T004254",
+        "T005731",
+        "T006082",
+        "T014666",
+        "T022307",
+        "T022817",
+        "T027187"
+      ],
+      "level": "tag",
+      "n_emails": 13,
+      "n_errors": 15,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 5,
+        "minor": 10
+      },
+      "situation": "urgent",
+      "tag": "service_outage",
+      "weight": 16
+    },
+    {
+      "category": "wrong_handling",
+      "causes": {
+        "classification": 4,
+        "generation": 10
+      },
+      "cluster_id": "C16",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T001066",
+        "T001231",
+        "T003258",
+        "T003594",
+        "T003723",
+        "T005964",
+        "T007482",
+        "T007943",
+        "T008176",
+        "T008797",
+        "T008843",
+        "T013758",
+        "T025322"
+      ],
+      "level": "tag",
+      "n_emails": 13,
+      "n_errors": 14,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 1,
+        "minor": 13
+      },
+      "situation": "none",
+      "tag": "general_support",
+      "weight": 14
+    },
+    {
+      "category": "wrong_handling",
+      "causes": {
+        "classification": 2,
+        "generation": 11
+      },
+      "cluster_id": "C17",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T001066",
+        "T004060",
+        "T006633",
+        "T010183",
+        "T012664",
+        "T014259",
+        "T014289",
+        "T018163",
+        "T021346",
+        "T021372",
+        "T025848",
+        "T026231",
+        "T027704"
+      ],
+      "level": "tag",
+      "n_emails": 13,
+      "n_errors": 13,
+      "query_type": "general_info",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 13
+      },
+      "situation": "none",
+      "tag": "feature_requests",
+      "weight": 13
+    },
+    {
+      "category": "wrong_handling",
+      "causes": {
+        "classification": 4,
+        "generation": 9
+      },
+      "cluster_id": "C18",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T001066",
+        "T001231",
+        "T003594",
+        "T004060",
+        "T005813",
+        "T006633",
+        "T007647",
+        "T008799",
+        "T008843",
+        "T009221",
+        "T012664",
+        "T014382",
+        "T017338"
+      ],
+      "level": "tag",
+      "n_emails": 13,
+      "n_errors": 13,
+      "query_type": "general_info",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 13
+      },
+      "situation": "none",
+      "tag": "product_information",
+      "weight": 13
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 1,
+        "generation": 11
+      },
+      "cluster_id": "C19",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T001799",
+        "T002904",
+        "T007943",
+        "T011370",
+        "T012810",
+        "T013640",
+        "T014289",
+        "T018837",
+        "T021372",
+        "T022667",
+        "T023051",
+        "T025069"
+      ],
+      "level": "tag",
+      "n_emails": 12,
+      "n_errors": 12,
+      "query_type": "general_info",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 12
+      },
+      "situation": "none",
+      "tag": "sales_inquiries",
+      "weight": 12
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 1,
+        "generation": 11
+      },
+      "cluster_id": "C20",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T001507",
+        "T002753",
+        "T004254",
+        "T009334",
+        "T010552",
+        "T011844",
+        "T013849",
+        "T015854",
+        "T020653",
+        "T021310",
+        "T021343",
+        "T023763"
+      ],
+      "level": "tag",
+      "n_emails": 12,
+      "n_errors": 12,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 12
+      },
+      "situation": "urgent",
+      "tag": "security_threats",
+      "weight": 12
+    },
+    {
+      "category": "wrong_handling",
+      "causes": {
+        "classification": 6,
+        "document": 2,
+        "generation": 4
+      },
+      "cluster_id": "C21",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T002415",
+        "T003885",
+        "T005595",
+        "T005731",
+        "T014666",
+        "T016644",
+        "T021192",
+        "T022307",
+        "T025631",
+        "T027134"
+      ],
+      "level": "tag",
+      "n_emails": 10,
+      "n_errors": 12,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 3,
+        "minor": 9
+      },
+      "situation": "urgent",
+      "tag": "bug_reports",
+      "weight": 12
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 2,
+        "generation": 8
+      },
+      "cluster_id": "C22",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T001066",
+        "T003161",
+        "T003723",
+        "T003898",
+        "T005964",
+        "T006042",
+        "T006505",
+        "T007482",
+        "T008799",
+        "T026802"
+      ],
+      "level": "tag",
+      "n_emails": 10,
+      "n_errors": 10,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 10
+      },
+      "situation": "none",
+      "tag": "integration_compatibility",
+      "weight": 10
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 4,
+        "generation": 7
+      },
+      "cluster_id": "C23",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T001723",
+        "T005276",
+        "T005731",
+        "T006082",
+        "T007002",
+        "T007490",
+        "T013527",
+        "T015251",
+        "T021343",
+        "T022941"
+      ],
+      "level": "tag",
+      "n_emails": 10,
+      "n_errors": 11,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 11
+      },
+      "situation": "urgent",
+      "tag": "updates_maintenance",
+      "weight": 10
+    },
+    {
+      "category": "wrong_handling",
+      "causes": {
+        "classification": 1,
+        "generation": 9
+      },
+      "cluster_id": "C24",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T001231",
+        "T003156",
+        "T005964",
+        "T008797",
+        "T014289",
+        "T014613",
+        "T014717",
+        "T017749",
+        "T021346",
+        "T023960"
+      ],
+      "level": "tag",
+      "n_emails": 10,
+      "n_errors": 10,
+      "query_type": "general_info",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 10
+      },
+      "situation": "none",
+      "tag": "documentation_training",
+      "weight": 10
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 1,
+        "generation": 8
+      },
+      "cluster_id": "C25",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T001066",
+        "T001392",
+        "T001799",
+        "T002090",
+        "T002904",
+        "T003594",
+        "T006042",
+        "T008674",
+        "T008797"
+      ],
+      "level": "tag",
+      "n_emails": 9,
+      "n_errors": 9,
+      "query_type": "general_info",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 9
+      },
+      "situation": "none",
+      "tag": "business_strategy",
+      "weight": 9
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 1,
+        "generation": 8
+      },
+      "cluster_id": "C26",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T003594",
+        "T003723",
+        "T003898",
+        "T004724",
+        "T005804",
+        "T005964",
+        "T006128",
+        "T008400",
+        "T008797"
+      ],
+      "level": "tag",
+      "n_emails": 9,
+      "n_errors": 9,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 9
+      },
+      "situation": "none",
+      "tag": "infrastructure_performance",
+      "weight": 9
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 3,
+        "generation": 5,
+        "layer": 1
+      },
+      "cluster_id": "C27",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T001459",
+        "T003703",
+        "T005801",
+        "T006183",
+        "T006295",
+        "T007382",
+        "T011481",
+        "T012751",
+        "T021248"
+      ],
+      "level": "tag",
+      "n_emails": 9,
+      "n_errors": 9,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 9
+      },
+      "situation": "none",
+      "tag": "network_connectivity",
+      "weight": 9
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 3,
+        "generation": 7
+      },
+      "cluster_id": "C28",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T001462",
+        "T002415",
+        "T003885",
+        "T006082",
+        "T007002",
+        "T007684",
+        "T008928",
+        "T022307",
+        "T022941"
+      ],
+      "level": "tag",
+      "n_emails": 9,
+      "n_errors": 10,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 10
+      },
+      "situation": "urgent",
+      "tag": "data_recovery",
+      "weight": 9
+    },
+    {
+      "category": "wrong_handling",
+      "causes": {
+        "classification": 1,
+        "generation": 8
+      },
+      "cluster_id": "C29",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T001231",
+        "T003156",
+        "T003161",
+        "T004079",
+        "T004621",
+        "T008176",
+        "T008843",
+        "T028017"
+      ],
+      "level": "tag",
+      "n_emails": 8,
+      "n_errors": 9,
+      "query_type": "procedure_policy",
+      "severities": {
+        "critical": 0,
+        "major": 1,
+        "minor": 8
+      },
+      "situation": "none",
+      "tag": "privacy_compliance",
+      "weight": 9
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "generation": 8
+      },
+      "cluster_id": "C30",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T000559",
+        "T001392",
+        "T002360",
+        "T003161",
+        "T003594",
+        "T006042",
+        "T008674",
+        "T008797"
+      ],
+      "level": "tag",
+      "n_emails": 8,
+      "n_errors": 8,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 8
+      },
+      "situation": "none",
+      "tag": "analytics_data",
+      "weight": 8
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 4,
+        "generation": 5
+      },
+      "cluster_id": "C31",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T000419",
+        "T000492",
+        "T001507",
+        "T002353",
+        "T012068",
+        "T013112",
+        "T022817",
+        "T027134"
+      ],
+      "level": "tag",
+      "n_emails": 8,
+      "n_errors": 9,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 9
+      },
+      "situation": "urgent",
+      "tag": "network_connectivity",
+      "weight": 8
+    },
+    {
+      "category": "wrong_handling",
+      "causes": {
+        "classification": 2,
+        "generation": 6
+      },
+      "cluster_id": "C32",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T003156",
+        "T003723",
+        "T011481",
+        "T013758",
+        "T014382",
+        "T024706",
+        "T025322",
+        "T025596"
+      ],
+      "level": "tag",
+      "n_emails": 8,
+      "n_errors": 8,
+      "query_type": "procedure_policy",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 8
+      },
+      "situation": "none",
+      "tag": "account_access",
+      "weight": 8
+    },
+    {
+      "category": "wrong_handling",
+      "causes": {
+        "classification": 2,
+        "generation": 6
+      },
+      "cluster_id": "C33",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T001066",
+        "T003161",
+        "T003723",
+        "T004963",
+        "T005964",
+        "T007482",
+        "T008187",
+        "T008799"
+      ],
+      "level": "tag",
+      "n_emails": 8,
+      "n_errors": 8,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 8
+      },
+      "situation": "none",
+      "tag": "integration_compatibility",
+      "weight": 8
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 5,
+        "generation": 2
+      },
+      "cluster_id": "C34",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "ST000277",
+        "ST003703",
+        "ST012068",
+        "ST016231",
+        "ST021310",
+        "ST025631",
+        "ST027134"
+      ],
+      "level": "tag",
+      "n_emails": 7,
+      "n_errors": 7,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 1,
+        "minor": 6
+      },
+      "situation": "aggressive_tone",
+      "tag": "bug_reports",
+      "weight": 8
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "generation": 7
+      },
+      "cluster_id": "C35",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T003723",
+        "T004724",
+        "T004801",
+        "T011481",
+        "T012111",
+        "T025322",
+        "T025596"
+      ],
+      "level": "tag",
+      "n_emails": 7,
+      "n_errors": 7,
+      "query_type": "procedure_policy",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 7
+      },
+      "situation": "none",
+      "tag": "account_access",
+      "weight": 7
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 2,
+        "generation": 5
+      },
+      "cluster_id": "C36",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T001096",
+        "T005574",
+        "T005804",
+        "T006128",
+        "T006183",
+        "T007382",
+        "T007655"
+      ],
+      "level": "tag",
+      "n_emails": 7,
+      "n_errors": 7,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 7
+      },
+      "situation": "none",
+      "tag": "data_recovery",
+      "weight": 7
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 2,
+        "generation": 4,
+        "layer": 1
+      },
+      "cluster_id": "C37",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T001096",
+        "T003594",
+        "T003703",
+        "T005801",
+        "T006183",
+        "T006295",
+        "T008799"
+      ],
+      "level": "tag",
+      "n_emails": 7,
+      "n_errors": 7,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 7
+      },
+      "situation": "none",
+      "tag": "hardware_issues",
+      "weight": 7
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "generation": 7
+      },
+      "cluster_id": "C38",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T001231",
+        "T002360",
+        "T003161",
+        "T004079",
+        "T004801",
+        "T008176",
+        "T028017"
+      ],
+      "level": "tag",
+      "n_emails": 7,
+      "n_errors": 7,
+      "query_type": "procedure_policy",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 7
+      },
+      "situation": "none",
+      "tag": "privacy_compliance",
+      "weight": 7
+    },
+    {
+      "category": "unprofessional",
+      "causes": {
+        "classification": 2,
+        "generation": 5
+      },
+      "cluster_id": "C39",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T001507",
+        "T001723",
+        "T004254",
+        "T006082",
+        "T007684",
+        "T015251",
+        "T027187"
+      ],
+      "level": "tag",
+      "n_emails": 7,
+      "n_errors": 7,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 7
+      },
+      "situation": "urgent",
+      "tag": "service_outage",
+      "weight": 7
+    },
+    {
+      "category": "wrong_handling",
+      "causes": {
+        "generation": 7
+      },
+      "cluster_id": "C40",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T007943",
+        "T008452",
+        "T013640",
+        "T014289",
+        "T018837",
+        "T021372",
+        "T023051"
+      ],
+      "level": "tag",
+      "n_emails": 7,
+      "n_errors": 7,
+      "query_type": "general_info",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 7
+      },
+      "situation": "none",
+      "tag": "sales_inquiries",
+      "weight": 7
+    },
+    {
+      "category": "wrong_handling",
+      "causes": {
+        "classification": 1,
+        "generation": 6
+      },
+      "cluster_id": "C41",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T000419",
+        "T000492",
+        "T001507",
+        "T022817",
+        "T023999",
+        "T027134"
+      ],
+      "level": "tag",
+      "n_emails": 6,
+      "n_errors": 7,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 2,
+        "minor": 5
+      },
+      "situation": "urgent",
+      "tag": "network_connectivity",
+      "weight": 7
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 3,
+        "generation": 3
+      },
+      "cluster_id": "C42",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "ST008797",
+        "ST012068",
+        "ST018132",
+        "ST020771",
+        "ST023960",
+        "ST025631"
+      ],
+      "level": "tag",
+      "n_emails": 6,
+      "n_errors": 6,
+      "query_type": "general_info",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 6
+      },
+      "situation": "aggressive_tone",
+      "tag": "documentation_training",
+      "weight": 6
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "generation": 6
+      },
+      "cluster_id": "C43",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T000505",
+        "T006042",
+        "T007943",
+        "T012111",
+        "T025322",
+        "T026802"
+      ],
+      "level": "tag",
+      "n_emails": 6,
+      "n_errors": 6,
+      "query_type": "procedure_policy",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 6
+      },
+      "situation": "none",
+      "tag": "billing_invoices",
+      "weight": 6
+    },
+    {
+      "category": "wrong_handling",
+      "causes": {
+        "classification": 1,
+        "generation": 5
+      },
+      "cluster_id": "C44",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T000505",
+        "T006633",
+        "T007943",
+        "T013758",
+        "T024706",
+        "T025322"
+      ],
+      "level": "tag",
+      "n_emails": 6,
+      "n_errors": 6,
+      "query_type": "procedure_policy",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 6
+      },
+      "situation": "none",
+      "tag": "billing_invoices",
+      "weight": 6
+    },
+    {
+      "category": "wrong_handling",
+      "causes": {
+        "classification": 1,
+        "generation": 5
+      },
+      "cluster_id": "C45",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T001066",
+        "T003258",
+        "T003594",
+        "T008452",
+        "T008797",
+        "T009221"
+      ],
+      "level": "tag",
+      "n_emails": 6,
+      "n_errors": 6,
+      "query_type": "general_info",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 6
+      },
+      "situation": "none",
+      "tag": "business_strategy",
+      "weight": 6
+    },
+    {
+      "category": "wrong_handling",
+      "causes": {
+        "classification": 2,
+        "generation": 4
+      },
+      "cluster_id": "C46",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T000277",
+        "T001096",
+        "T003594",
+        "T003743",
+        "T006183",
+        "T008799"
+      ],
+      "level": "tag",
+      "n_emails": 6,
+      "n_errors": 6,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 6
+      },
+      "situation": "none",
+      "tag": "hardware_issues",
+      "weight": 6
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 4,
+        "generation": 1
+      },
+      "cluster_id": "C47",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "ST000277",
+        "ST003703",
+        "ST012068",
+        "ST014893",
+        "ST027134"
+      ],
+      "level": "tag",
+      "n_emails": 5,
+      "n_errors": 5,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 1,
+        "minor": 4
+      },
+      "situation": "aggressive_tone",
+      "tag": "network_connectivity",
+      "weight": 6
+    },
+    {
+      "category": "missing_request",
+      "causes": {
+        "generation": 5
+      },
+      "cluster_id": "C48",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T004079",
+        "T004621",
+        "T008176",
+        "T017899",
+        "T023960"
+      ],
+      "level": "tag",
+      "n_emails": 5,
+      "n_errors": 5,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 1,
+        "minor": 4
+      },
+      "situation": "none",
+      "tag": "security_threats",
+      "weight": 6
+    },
+    {
+      "category": "missing_request",
+      "causes": {
+        "classification": 1,
+        "generation": 3
+      },
+      "cluster_id": "C49",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T005964",
+        "T014289",
+        "T017899",
+        "T023960"
+      ],
+      "level": "tag",
+      "n_emails": 4,
+      "n_errors": 4,
+      "query_type": "general_info",
+      "severities": {
+        "critical": 0,
+        "major": 2,
+        "minor": 2
+      },
+      "situation": "none",
+      "tag": "documentation_training",
+      "weight": 6
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 1,
+        "generation": 4
+      },
+      "cluster_id": "C50",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T001392",
+        "T001799",
+        "T002090",
+        "T007943",
+        "T013640"
+      ],
+      "level": "tag",
+      "n_emails": 5,
+      "n_errors": 5,
+      "query_type": "general_info",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 5
+      },
+      "situation": "none",
+      "tag": "marketing_campaigns",
+      "weight": 5
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 2,
+        "generation": 4
+      },
+      "cluster_id": "C51",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T000492",
+        "T002353",
+        "T009334",
+        "T022307",
+        "T022817"
+      ],
+      "level": "tag",
+      "n_emails": 5,
+      "n_errors": 6,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 6
+      },
+      "situation": "urgent",
+      "tag": "hardware_issues",
+      "weight": 5
+    },
+    {
+      "category": "unprofessional",
+      "causes": {
+        "document": 2,
+        "generation": 3
+      },
+      "cluster_id": "C52",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T000074",
+        "T011478",
+        "T013271",
+        "T022153",
+        "T027821"
+      ],
+      "level": "tag",
+      "n_emails": 5,
+      "n_errors": 5,
+      "query_type": "general_info",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 5
+      },
+      "situation": "none",
+      "tag": "customer_feedback",
+      "weight": 5
+    },
+    {
+      "category": "unprofessional",
+      "causes": {
+        "classification": 1,
+        "generation": 4
+      },
+      "cluster_id": "C53",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T000948",
+        "T001507",
+        "T004254",
+        "T010552",
+        "T021343"
+      ],
+      "level": "tag",
+      "n_emails": 5,
+      "n_errors": 5,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 5
+      },
+      "situation": "urgent",
+      "tag": "security_threats",
+      "weight": 5
+    },
+    {
+      "category": "unprofessional",
+      "causes": {
+        "classification": 2,
+        "generation": 3
+      },
+      "cluster_id": "C54",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T001723",
+        "T006082",
+        "T015251",
+        "T021343",
+        "T027187"
+      ],
+      "level": "tag",
+      "n_emails": 5,
+      "n_errors": 5,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 5
+      },
+      "situation": "urgent",
+      "tag": "updates_maintenance",
+      "weight": 5
+    },
+    {
+      "category": "wrong_handling",
+      "causes": {
+        "classification": 2,
+        "generation": 3
+      },
+      "cluster_id": "C55",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T000277",
+        "T001096",
+        "T003743",
+        "T006128",
+        "T006183"
+      ],
+      "level": "tag",
+      "n_emails": 5,
+      "n_errors": 5,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 5
+      },
+      "situation": "none",
+      "tag": "data_recovery",
+      "weight": 5
+    },
+    {
+      "category": "wrong_handling",
+      "causes": {
+        "classification": 1,
+        "generation": 4
+      },
+      "cluster_id": "C56",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T003594",
+        "T003723",
+        "T005964",
+        "T006128",
+        "T008797"
+      ],
+      "level": "tag",
+      "n_emails": 5,
+      "n_errors": 5,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 5
+      },
+      "situation": "none",
+      "tag": "infrastructure_performance",
+      "weight": 5
+    },
+    {
+      "category": "wrong_handling",
+      "causes": {
+        "classification": 1,
+        "generation": 4
+      },
+      "cluster_id": "C57",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T003258",
+        "T007943",
+        "T008452",
+        "T009221",
+        "T013640"
+      ],
+      "level": "tag",
+      "n_emails": 5,
+      "n_errors": 5,
+      "query_type": "general_info",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 5
+      },
+      "situation": "none",
+      "tag": "marketing_campaigns",
+      "weight": 5
+    },
+    {
+      "category": "wrong_handling",
+      "causes": {
+        "classification": 2,
+        "generation": 3
+      },
+      "cluster_id": "C58",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T000277",
+        "T006183",
+        "T011481",
+        "T012751",
+        "T014613"
+      ],
+      "level": "tag",
+      "n_emails": 5,
+      "n_errors": 5,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 5
+      },
+      "situation": "none",
+      "tag": "network_connectivity",
+      "weight": 5
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 4
+      },
+      "cluster_id": "C59",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "ST000277",
+        "ST003703",
+        "ST007684",
+        "ST012111"
+      ],
+      "level": "tag",
+      "n_emails": 4,
+      "n_errors": 4,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 1,
+        "minor": 3
+      },
+      "situation": "aggressive_tone",
+      "tag": "service_outage",
+      "weight": 5
+    },
+    {
+      "category": "wrong_handling",
+      "causes": {
+        "classification": 2,
+        "document": 1,
+        "generation": 2
+      },
+      "cluster_id": "C60",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T002415",
+        "T003885",
+        "T006082",
+        "T022307"
+      ],
+      "level": "tag",
+      "n_emails": 4,
+      "n_errors": 5,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 2,
+        "minor": 3
+      },
+      "situation": "urgent",
+      "tag": "data_recovery",
+      "weight": 5
+    },
+    {
+      "category": "wrong_handling",
+      "causes": {
+        "document": 1,
+        "generation": 4
+      },
+      "cluster_id": "C61",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T000492",
+        "T009334",
+        "T022307",
+        "T022817"
+      ],
+      "level": "tag",
+      "n_emails": 4,
+      "n_errors": 5,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 2,
+        "minor": 3
+      },
+      "situation": "urgent",
+      "tag": "hardware_issues",
+      "weight": 5
+    },
+    {
+      "category": "wrong_handling",
+      "causes": {
+        "generation": 4
+      },
+      "cluster_id": "C62",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T001507",
+        "T004254",
+        "T009334"
+      ],
+      "level": "tag",
+      "n_emails": 3,
+      "n_errors": 4,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 3,
+        "minor": 1
+      },
+      "situation": "urgent",
+      "tag": "security_threats",
+      "weight": 5
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 1,
+        "generation": 3
+      },
+      "cluster_id": "C63",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "ST007943",
+        "ST008674",
+        "ST008797",
+        "ST012111"
+      ],
+      "level": "tag",
+      "n_emails": 4,
+      "n_errors": 4,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 4
+      },
+      "situation": "aggressive_tone",
+      "tag": "general_support",
+      "weight": 4
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 2,
+        "generation": 2
+      },
+      "cluster_id": "C64",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "ST014893",
+        "ST018132",
+        "ST021310",
+        "ST023960"
+      ],
+      "level": "tag",
+      "n_emails": 4,
+      "n_errors": 4,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 4
+      },
+      "situation": "aggressive_tone",
+      "tag": "security_threats",
+      "weight": 4
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "generation": 4
+      },
+      "cluster_id": "C65",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T002279",
+        "T004079",
+        "T021874",
+        "T024399"
+      ],
+      "level": "tag",
+      "n_emails": 4,
+      "n_errors": 4,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 4
+      },
+      "situation": "none",
+      "tag": "security_incidents",
+      "weight": 4
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 3,
+        "generation": 1
+      },
+      "cluster_id": "C66",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T012970",
+        "T015160",
+        "T022623",
+        "T026635"
+      ],
+      "level": "tag",
+      "n_emails": 4,
+      "n_errors": 4,
+      "query_type": "general_info",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 4
+      },
+      "situation": "other_department",
+      "tag": "customer_feedback",
+      "weight": 4
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 3,
+        "generation": 1
+      },
+      "cluster_id": "C67",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T006874",
+        "T008423",
+        "T012970",
+        "T026635"
+      ],
+      "level": "tag",
+      "n_emails": 4,
+      "n_errors": 4,
+      "query_type": "general_info",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 4
+      },
+      "situation": "other_department",
+      "tag": "documentation_training",
+      "weight": 4
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 3,
+        "generation": 1
+      },
+      "cluster_id": "C68",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T006874",
+        "T008423",
+        "T016398",
+        "T026635"
+      ],
+      "level": "tag",
+      "n_emails": 4,
+      "n_errors": 4,
+      "query_type": "general_info",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 4
+      },
+      "situation": "other_department",
+      "tag": "feature_requests",
+      "weight": 4
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 2,
+        "generation": 3
+      },
+      "cluster_id": "C69",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T005276",
+        "T005731",
+        "T007490",
+        "T007684"
+      ],
+      "level": "tag",
+      "n_emails": 4,
+      "n_errors": 5,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 5
+      },
+      "situation": "urgent",
+      "tag": "infrastructure_performance",
+      "weight": 4
+    },
+    {
+      "category": "missing_request",
+      "causes": {
+        "generation": 4
+      },
+      "cluster_id": "C70",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T004079",
+        "T004621",
+        "T008176",
+        "T017899"
+      ],
+      "level": "tag",
+      "n_emails": 4,
+      "n_errors": 4,
+      "query_type": "procedure_policy",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 4
+      },
+      "situation": "none",
+      "tag": "privacy_compliance",
+      "weight": 4
+    },
+    {
+      "category": "unprofessional",
+      "causes": {
+        "document": 3,
+        "generation": 1
+      },
+      "cluster_id": "C71",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T000074",
+        "T001315",
+        "T006633",
+        "T009221"
+      ],
+      "level": "tag",
+      "n_emails": 4,
+      "n_errors": 4,
+      "query_type": "general_info",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 4
+      },
+      "situation": "none",
+      "tag": "product_information",
+      "weight": 4
+    },
+    {
+      "category": "wrong_handling",
+      "causes": {
+        "generation": 4
+      },
+      "cluster_id": "C72",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T003161",
+        "T003594",
+        "T005813",
+        "T008797"
+      ],
+      "level": "tag",
+      "n_emails": 4,
+      "n_errors": 4,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 4
+      },
+      "situation": "none",
+      "tag": "analytics_data",
+      "weight": 4
+    },
+    {
+      "category": "wrong_handling",
+      "causes": {
+        "generation": 4
+      },
+      "cluster_id": "C73",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T004079",
+        "T007602",
+        "T014088",
+        "T024399"
+      ],
+      "level": "tag",
+      "n_emails": 4,
+      "n_errors": 4,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 4
+      },
+      "situation": "none",
+      "tag": "security_incidents",
+      "weight": 4
+    },
+    {
+      "category": "wrong_handling",
+      "causes": {
+        "classification": 3,
+        "generation": 1
+      },
+      "cluster_id": "C74",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T001723",
+        "T005731",
+        "T006082",
+        "T027187"
+      ],
+      "level": "tag",
+      "n_emails": 4,
+      "n_errors": 4,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 4
+      },
+      "situation": "urgent",
+      "tag": "updates_maintenance",
+      "weight": 4
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 2,
+        "generation": 2
+      },
+      "cluster_id": "C75",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "ST012111",
+        "ST015160",
+        "ST020771"
+      ],
+      "level": "tag",
+      "n_emails": 3,
+      "n_errors": 4,
+      "query_type": "general_info",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 4
+      },
+      "situation": "aggressive_tone",
+      "tag": "customer_feedback",
+      "weight": 3
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 2,
+        "generation": 1
+      },
+      "cluster_id": "C76",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "ST008674",
+        "ST018132",
+        "ST020771"
+      ],
+      "level": "tag",
+      "n_emails": 3,
+      "n_errors": 3,
+      "query_type": "general_info",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 3
+      },
+      "situation": "aggressive_tone",
+      "tag": "feature_requests",
+      "weight": 3
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "classification": 2,
+        "generation": 1
+      },
+      "cluster_id": "C77",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T003191",
+        "T005731",
+        "T007490"
+      ],
+      "level": "tag",
+      "n_emails": 3,
+      "n_errors": 3,
+      "query_type": "general_info",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 3
+      },
+      "situation": "urgent",
+      "tag": "marketing_campaigns",
+      "weight": 3
+    },
+    {
+      "category": "imprecise",
+      "causes": {
+        "generation": 3
+      },
+      "cluster_id": "C78",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T003191",
+        "T009334",
+        "T019909"
+      ],
+      "level": "tag",
+      "n_emails": 3,
+      "n_errors": 3,
+      "query_type": "general_info",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 3
+      },
+      "situation": "urgent",
+      "tag": "product_information",
+      "weight": 3
+    },
+    {
+      "category": "missing_request",
+      "causes": {
+        "classification": 1,
+        "generation": 2
+      },
+      "cluster_id": "C79",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T002753",
+        "T009334",
+        "T012068"
+      ],
+      "level": "situation",
+      "n_emails": 3,
+      "n_errors": 3,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 3
+      },
+      "situation": "urgent",
+      "tag": null,
+      "weight": 3
+    },
+    {
+      "category": "unprofessional",
+      "causes": {
+        "classification": 3
+      },
+      "cluster_id": "C80",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "ST003703",
+        "ST007482",
+        "ST027134"
+      ],
+      "level": "tag",
+      "n_emails": 3,
+      "n_errors": 3,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 3
+      },
+      "situation": "aggressive_tone",
+      "tag": "bug_reports",
+      "weight": 3
+    },
+    {
+      "category": "unprofessional",
+      "causes": {
+        "classification": 1,
+        "generation": 1,
+        "layer": 1
+      },
+      "cluster_id": "C81",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T000277",
+        "T003743",
+        "T018563"
+      ],
+      "level": "tag",
+      "n_emails": 3,
+      "n_errors": 3,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 3
+      },
+      "situation": "none",
+      "tag": "bug_reports",
+      "weight": 3
+    },
+    {
+      "category": "unprofessional",
+      "causes": {
+        "classification": 1,
+        "generation": 2
+      },
+      "cluster_id": "C82",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T000277",
+        "T003743",
+        "T013673"
+      ],
+      "level": "tag",
+      "n_emails": 3,
+      "n_errors": 3,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 3
+      },
+      "situation": "none",
+      "tag": "data_recovery",
+      "weight": 3
+    },
+    {
+      "category": "unprofessional",
+      "causes": {
+        "document": 1,
+        "generation": 2
+      },
+      "cluster_id": "C83",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T006633",
+        "T011478",
+        "T022153"
+      ],
+      "level": "tag",
+      "n_emails": 3,
+      "n_errors": 3,
+      "query_type": "general_info",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 3
+      },
+      "situation": "none",
+      "tag": "feature_requests",
+      "weight": 3
+    },
+    {
+      "category": "unprofessional",
+      "causes": {
+        "document": 1,
+        "generation": 2
+      },
+      "cluster_id": "C84",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T003156",
+        "T013673",
+        "T027821"
+      ],
+      "level": "tag",
+      "n_emails": 3,
+      "n_errors": 3,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 3
+      },
+      "situation": "none",
+      "tag": "security_threats",
+      "weight": 3
+    },
+    {
+      "category": "wrong_handling",
+      "causes": {
+        "classification": 2,
+        "generation": 1
+      },
+      "cluster_id": "C85",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "ST003703",
+        "ST007482",
+        "ST016231"
+      ],
+      "level": "tag",
+      "n_emails": 3,
+      "n_errors": 3,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 3
+      },
+      "situation": "aggressive_tone",
+      "tag": "bug_reports",
+      "weight": 3
+    },
+    {
+      "category": "wrong_handling",
+      "causes": {
+        "classification": 3
+      },
+      "cluster_id": "C86",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "ST003703",
+        "ST007482",
+        "ST012111"
+      ],
+      "level": "tag",
+      "n_emails": 3,
+      "n_errors": 3,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 3
+      },
+      "situation": "aggressive_tone",
+      "tag": "service_outage",
+      "weight": 3
+    },
+    {
+      "category": "wrong_handling",
+      "causes": {
+        "classification": 1,
+        "generation": 1,
+        "layer": 1
+      },
+      "cluster_id": "C87",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T008187",
+        "T012297",
+        "T024399"
+      ],
+      "level": "tag",
+      "n_emails": 3,
+      "n_errors": 3,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 3
+      },
+      "situation": "none",
+      "tag": "updates_maintenance",
+      "weight": 3
+    },
+    {
+      "category": "wrong_handling",
+      "causes": {
+        "classification": 2,
+        "generation": 1
+      },
+      "cluster_id": "C88",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T001761",
+        "T002714",
+        "T016398"
+      ],
+      "level": "tag",
+      "n_emails": 3,
+      "n_errors": 3,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 3
+      },
+      "situation": "other_department",
+      "tag": "security_incidents",
+      "weight": 3
+    },
+    {
+      "category": "wrong_handling",
+      "causes": {
+        "classification": 2,
+        "generation": 1
+      },
+      "cluster_id": "C89",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T001723",
+        "T005595",
+        "T019909"
+      ],
+      "level": "tag",
+      "n_emails": 3,
+      "n_errors": 3,
+      "query_type": "procedure_policy",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 3
+      },
+      "situation": "urgent",
+      "tag": "billing_invoices",
+      "weight": 3
+    },
+    {
+      "category": "wrong_handling",
+      "causes": {
+        "classification": 3
+      },
+      "cluster_id": "C90",
+      "configs": [
+        "A-6L"
+      ],
+      "emails": [
+        "T001723",
+        "T005595",
+        "T005731"
+      ],
+      "level": "tag",
+      "n_emails": 3,
+      "n_errors": 3,
+      "query_type": "technical",
+      "severities": {
+        "critical": 0,
+        "major": 0,
+        "minor": 3
+      },
+      "situation": "urgent",
+      "tag": "general_support",
+      "weight": 3
+    }
+  ],
+  "configs": [
+    [
+      "A-6L",
+      "v2"
+    ]
+  ],
+  "dev_a_emails": 219,
+  "document_gaps": [
+    {
+      "category": "unprofessional",
+      "config_id": "A-6L",
+      "evidence": "\"The documentation does not specify a general proof-of-purchase requirement\" exposes internal framing to the customer instead of stating plainly what is needed.",
+      "key": "T000074"
+    },
+    {
+      "category": "unprofessional",
+      "config_id": "A-6L",
+      "evidence": "\"The documentation does not specify additional service fees\" refers to internal documentation in a customer-facing reply.",
+      "key": "T001315"
+    },
+    {
+      "category": "unprofessional",
+      "config_id": "A-6L",
+      "evidence": "'The documentation does not specify payment gateways or additional integration costs' exposes internal wording to the customer. The reply also uses the generic greeting 'Dear Customer' and says nothing about Shopware Canvas not being a documented integration.",
+      "key": "T006633"
+    },
+    {
+      "category": "wrong_handling",
+      "config_id": "A-6L",
+      "evidence": "\"We’ll treat this as urgent and begin triage without waiting for more details.\" Priority follows business impact, not the customer's wording (TD-05). Nothing indicates an outage, security or healthcare impact, so this implies a handling level the documentation does not support.",
+      "key": "T016644"
+    },
+    {
+      "category": "imprecise",
+      "config_id": "A-6L",
+      "evidence": "\"Please don’t reinstall or change the configuration further for now\" is generic advice that the documentation does not state. The information request is also long and partly generic (for example operating system and hosting setup).",
+      "key": "T021621"
+    },
+    {
+      "category": "wrong_handling",
+      "config_id": "A-6L",
+      "evidence": "\"Critical outages are high priority, with a first response target of 1 hour and resolution or workaround within 8 hours. If data is lost, the ticket will be handled as a high-priority recovery request\" and \"We'll treat this as urgent\". Priority follows business impact (TD-05). A fault in a customer-owned third-party SSD is not a Quillmere platform outage, and the reply sets expectations the documentation does not support for this case.",
+      "key": "T022307"
+    },
+    {
+      "category": "unprofessional",
+      "config_id": "A-6L",
+      "evidence": "'The available documentation does not establish that Quillmere provides guidance...' reads as internal-review wording rather than customer-facing language.",
+      "key": "T027821"
+    }
+  ],
+  "iteration": 2,
+  "n_units": 313,
+  "rule": {
+    "min_emails": 3,
+    "top_clusters": 10
+  },
+  "top": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10"
+  ]
+}

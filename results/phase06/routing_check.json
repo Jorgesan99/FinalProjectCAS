@@ -1,0 +1,29 @@
+{
+  "attribution": {
+    "by_config": {
+      "A-6L": {
+        "classification": 82,
+        "document": 7,
+        "generation": 211,
+        "layer": 13
+      }
+    },
+    "n": 313,
+    "shares": {
+      "classification": 0.26198083067092653,
+      "document": 0.022364217252396165,
+      "generation": 0.6741214057507987,
+      "layer": 0.04153354632587859
+    },
+    "total": {
+      "classification": 82,
+      "document": 7,
+      "generation": 211,
+      "layer": 13
+    }
+  },
+  "classification_share": 0.26198083067092653,
+  "final_version": "v2",
+  "threshold": 0.4,
+  "triggered": false
+}

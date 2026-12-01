@@ -38,6 +38,7 @@
 - `reviewer_correct_v1.md`
 - `reviewer_v1.md`
 - `reviewer_v2.md`
+- `reviser_v1.md`
 - `situation_labels_v1.md`
 - `stress_check_v1.md`
 - `stress_check_v2.md`
@@ -64,6 +65,7 @@
 | 3 | degraded |
 | 4 | degraded |
 | 5 | pass |
+| 6 | pass |
 
 ## A.4 Model roles and usage
 
@@ -71,10 +73,10 @@
 |---|---|---|---|---|---|---|
 | anthropic | bulk_label | claude-haiku-5-5 | 20527 | 16,798,619 | 1,386,785 | 0.5539 |
 | anthropic | reviewer | claude-haiku-5-5 | 620 | 17,527,905 | 1,221,856 | 0.4134 |
-| anthropic | reviewer | claude-sonnet-5-5 | 2216 | 62,466,161 | 3,138,024 | 19.8940 |
+| anthropic | reviewer | claude-sonnet-5-5 | 3092 | 87,164,064 | 4,337,927 | 27.6002 |
 | anthropic | reviewer_secondary | claude-opus-5-5 | 100 | 2,814,079 | 128,150 | 1.7118 |
 | anthropic | utility | claude-opus-5-5 | 1 | 284 | 18 | 0.0015 |
-| anthropic | utility | claude-sonnet-5-5 | 2023 | 14,699,586 | 1,066,768 | 12.4515 |
+| anthropic | utility | claude-sonnet-5-5 | 2924 | 16,895,657 | 1,358,165 | 15.7253 |
 | openai | classification | gpt-4.1-mini-2025-04-14 | 1098 | 3,399,788 | 110,927 | 0.7687 |
 | openai | classification | gpt-5.4-mini-2026-03-17 | 1098 | 3,610,749 | 122,588 | 1.0591 |
 | openai | classification | gpt-6-luna | 1098 | 3,610,749 | 132,407 | 0.0568 |
@@ -83,7 +85,7 @@
 | openai | gen_small_gpt4 | gpt-4.1-mini-2025-04-14 | 443 | 7,054,489 | 113,223 | 1.5189 |
 | openai | gen_small_gpt5 | gpt-5.4-mini | 1 | 83 | 16 | 0.0001 |
 | openai | gen_small_gpt5 | gpt-5.4-mini-2026-03-17 | 42 | 639,758 | 11,561 | 0.1169 |
-| openai | gen_small_gpt6 | gpt-6-luna | 1347 | 23,863,340 | 449,054 | 0.2790 |
+| openai | gen_small_gpt6 | gpt-6-luna | 2245 | 39,410,364 | 777,017 | 0.4999 |
 | openai | gen_strong | gpt-6-sol | 263 | 3,957,280 | 107,310 | 1.2775 |
 
 ## A.5 Glossary

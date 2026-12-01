@@ -1,0 +1,9 @@
+{
+  "1da6882ef89b8b8c8e5e9e4814b5426f5d1d09acdb0e44b893fea8d2ad17aa11": {
+    "attempt": 0,
+    "config": "A-6L",
+    "error": "Error code: 400 - Invalid prompt: your prompt was flagged as potentially violating our usage policy. Please try again with a different prompt: https://platform.openai.com/docs/guides/reasoning#advice-on-prompting",
+    "key": "T015142",
+    "layer": "v3"
+  }
+}

@@ -69,7 +69,7 @@ Each shell call lasts at most 180 seconds and a process started in the backgroun
 
 ## Execution model
 
-Each phase is an ordered list of named steps with declared inputs, outputs and dependencies. A step is `local` (pure code), `sync_llm` (Flex or standard calls, concurrent with a limit of 4, checkpointed) or `batch_llm` (OpenAI Batch API or Anthropic Message Batches, as submit, poll and collect). The state of every step is stored in `results/state/phaseNN.json`; a completed step is skipped, a partial step resumes from its checkpoint, and a submitted batch is never re-submitted, only polled and collected. A batch rejected for queue size is halved and re-submitted (at most 4 times); after 5 consecutive "resource unavailable" responses in Flex, a step switches to the Batch API. A stalled batch (still in progress 3 hours after submission, with at least 95% of its requests finished or none finished) is cancelled: its completed requests are collected, and the requests without a result go to the step's next pass with the same request.
+Each phase is an ordered list of named steps with declared inputs, outputs and dependencies. A step is `local` (pure code), `sync_llm` (Flex or standard calls, concurrent with a limit of 4, checkpointed) or `batch_llm` (OpenAI Batch API or Anthropic Message Batches, as submit, poll and collect). The state of every step is stored in `results/state/phaseNN.json`; a completed step is skipped, a partial step resumes from its checkpoint, and a submitted batch is never re-submitted, only polled and collected. A batch rejected for queue size is halved and re-submitted (at most 4 times); after 5 consecutive "resource unavailable" responses in Flex, a step switches to the Batch API. A stalled batch (still in progress 3 hours after submission, with at least 95% of its requests finished or none finished) is cancelled: its completed requests are collected, and the requests without a result go to the step's next pass with the same request. When none of its requests had finished, the model's batch queue is not processing, so for a model with Flex support the next pass is the completion pass in Flex rather than another batch. In the generation of the revision loop, "resource unavailable" responses in Flex pause the pass for 60 seconds; the requests still without a provider result are then sent again at 12 concurrent calls, for at most 8 such rounds, before a batch takes whatever is still missing.
 
 ## File handling
 
@@ -136,7 +136,7 @@ Costs are computed from the documented prices in `configs/prices.yaml` (USD per 
 | claude-sonnet-5-5 | 2.000 | 0.100 | 10.00 | 0.5 | 2026-11-28 |
 | claude-opus-5-5 | 4.000 | 0.200 | 20.00 | 0.5 | 2026-11-28 |
 
-A budget guard refuses any call whose projected cost would push spend over its cap: USD 20 for OpenAI (generation and classification) and USD 150 per month for Anthropic (reviews and utility tasks). Spend so far: OpenAI USD 6.8165, Anthropic USD 35.0260.
+A budget guard refuses any call whose projected cost would push spend over its cap: USD 20 for OpenAI (generation and classification) and USD 150 per month for Anthropic (reviews and utility tasks). Spend so far: OpenAI USD 7.0373, Anthropic USD 46.0060.
 
 ## Run modes and response cache
 
@@ -502,6 +502,18 @@ The applicability labeller (`src/knowledge/applicability.py`, prompt `applicabil
 | Mean Jaccard of the repeated item sets | 0.959 (target 0.75, floor 0.6) |
 | Reliability status | pass |
 
+
+## Layer versions
+
+The revision loop of Phase 6 (section 8) changes only the structured layer; the technical document, its fact catalogue and the company profile stay frozen. Item identifiers are stable: a changed item keeps its identifier, a new item gets the next number of its section, and a removed item is marked `deprecated`. Every version passes the layer tests of this section (schema, counts, token budget, values of the catalogue, traceability, consistency).
+
+| Version | Active items | Question-and-answer entries | Guidelines | Forms | Tokens (budget 10,900) | Status |
+|---|---|---|---|---|---|---|
+| v1 | 91 | 66 | 21 | 4 | 7,089 (65.0%) | Phase 2 |
+| v2 | 91 | 66 | 21 | 4 | 7,468 (68.5%) | final |
+| v3 | 94 | 67 | 22 | 5 | 8,007 (73.5%) | rejected |
+
+The final layer version is v2 (`knowledge/final.json`); `knowledge/CHANGELOG.md` lists every change with the error clusters it addresses.
 
 ## Validation
 
@@ -1059,7 +1071,197 @@ The required size is n* = 481 emails. The projection uses the measured cost per 
 
 # 8. Layer revision loop
 
-*Planned (Phase 6).* Error attribution, the reviser agent, iterations and stopping rule, layer evolution and the pre-registered analysis plan.
+## Objective
+
+The structured response layer is the only artifact that the revision loop changes. Starting from layer v1, each iteration learns from the errors that the automated reviewer found in the replies of GPT-6 Luna with the architecture (A-6L) on dev-A, writes a new layer version, measures it on every development email, and keeps it only if a pre-written stopping rule accepts it. The technical document never changes, the reviewer never sees the layer, and the test set is never read. The phase ends with the pre-registered analysis plan of the final evaluation.
+
+## Method
+
+### Error analysis and attribution
+
+Every error that the reviewer logged for a dev-A reply is one error unit, with its category, severity and evidence, and the email's situations, gold tags and query types. In the first iteration the units come from A-6L and F-6L (whole layer) at v1; later iterations use A-6L at the current version. Each unit is attributed to one cause with the applicability labels of the layer version the configuration received:
+
+- **document:** the reviewer's evidence states that the documentation lacks the information (a document gap; the layer may only tell the assistant to escalate or say that the team will confirm);
+- **classification:** an applicable topic or situation item was not routed to the prompt (A only);
+- **generation:** every applicable topic or situation item was in the prompt, and the reply still has the error;
+- **layer:** no topic or situation item applies to the email.
+
+The global guidelines and the forms are in every prompt and do not decide the attribution. Errors are clustered first by error category × situation (the email's first situation in the order aggressive tone, other department, urgent, or none), then by tag; a cluster needs at least 3 distinct dev-A emails, and a category × situation cluster is kept on its own only when none of its tag sub-clusters qualifies. Clusters are ranked by the summed severity weight of their emails (critical 3, major 2, minor 1); the top 10 go to the reviser.
+
+### Reviser agent
+
+The reviser (`reviser_v1`, the utility model claude-sonnet-5-5 in Message Batches) receives the technical document, the current layer with its item identifiers, the tokens used and left in each section, and the top clusters, each with up to three dev-A examples: the email, the reply, the reviewer's findings and the reviewer's corrected reply. It returns at most 15 changes (add, modify or deprecate an item), each linked to the clusters it addresses and justified, and the clusters it considers document gaps.
+
+### Validation of the changes
+
+The changes are applied one at a time, and each one is atomic: a change that breaks a rule is rejected with its reason and the layer stays as it was. The rules are:
+
+- a known action, section and item, consistent with the section (question-and-answer entries only in topic sections), one change per item;
+- the count limits of the sections (3–6 question-and-answer entries per topic, at least 2 guidelines per situation, 8 global guidelines and 3 forms) and the token budget (each section within its limit, the whole layer within 10,900 tokens; v1 used at most 75%, which left room for the revisions);
+- every typed value written exactly as in the fact catalogue, and every source a section of the document;
+- no 8-word sequence shared with a development email (no item specific to one email) or with the reviewer's rubric (the rubric stays independent of the layer);
+- the traceability check of Phase 2 (`layer_trace_v1`) on every new or changed item: no unsupported factual claim;
+- the consistency review (`layer_consistency_v1`) of the whole candidate layer: no high-confidence contradiction or duplicate involving a changed item;
+- generality: the applicability labeller (the Phase 2 prompt, on every development email whose sections hold the item) finds each new or changed item applicable to at least 3 dev-A emails.
+
+When no change survives, the reviser is asked once more with the rejection reasons; if again no change survives, the iteration counts as rejected. Unchanged items keep their applicability labels; new and changed items get the labels of this iteration.
+
+### Evaluation of a version and stopping rule
+
+A-6L answers every development email (natural and stress) with the new version through the Phase 4 pipeline: the same base prompt, document, routing (the Phase 3 router) and output schema; a request whose prompt is identical to the previous version's is served from the response cache. The Phase 5 reviewer, rubric and deterministic checks score every reply, and every non-acceptable reply gets a corrected response. The reviewer judges every version against the same frozen document without seeing the layer, so the scores of all versions are directly comparable.
+
+The **stopping rule** works on the primary endpoint (`defect_free`) of the natural development emails; a system error counts as not acceptable. Version v_k+1 is **accepted** when:
+
+- on dev-A, the primary endpoint improves by at least 3.0 percentage points, or mean `overall` by at least 0.1 (on the emails with a valid reply in both versions); and
+- on dev-B, the one-sided 90% lower bound of the paired bootstrap (10,000 resamples by email) of the change is above -3.0 percentage points for the primary endpoint and above -0.05 for mean `overall`; and
+- the dev-B share of replies with an unsupported claim does not increase.
+
+The loop stops at the first rejected version or after 3 iterations (the budget decision). The **final version** is the accepted version with the best dev-B primary endpoint (ties: the shorter layer); if no version is accepted, the final version is v1, H3 is not testable, and the final evaluation runs each architecture configuration once with v1.
+
+## Iterations
+
+2 of at most 3 iterations ran. Stop: iteration 2 was rejected by the stopping rule.
+
+### Iteration 1 (v1 → v2)
+
+**Errors.** 724 error units on dev-A (discourtesy 5, factual_error 23, format 1, imprecise 325, missing_request 14, unprofessional 40, unsafe_promise 1, wrong_handling 315), 119 clusters. Attribution: classification 11.7%, document 1.1%, generation 82.9%, layer 4.3%; 8 errors point to a document gap.
+
+| Cluster | Error category, situation and topic | Emails | Errors | Weight | Causes |
+|---|---|---|---|---|---|
+| C01 | wrong_handling errors, situation: no special situation, topic: Security Threats and Protection (SECTHR, technical) | 26 | 50 | 37 | classification 5, generation 42, layer 3 |
+| C02 | wrong_handling errors, situation: no special situation, topic: Customer Feedback (FDBK, general_info) | 31 | 49 | 36 | classification 3, generation 39, layer 7 |
+| C03 | imprecise errors, situation: no special situation, topic: Feature Requests and Improvements (FEAT, general_info) | 35 | 60 | 35 | classification 3, document 1, generation 56 |
+| C04 | wrong_handling errors, situation: no special situation, topic: Bugs and Crashes (BUG, technical) | 32 | 54 | 34 | classification 8, generation 43, layer 3 |
+| C05 | wrong_handling errors, situation: no special situation, topic: Feature Requests and Improvements (FEAT, general_info) | 32 | 51 | 34 | classification 3, generation 48 |
+| C06 | imprecise errors, situation: no special situation, topic: Customer Feedback (FDBK, general_info) | 32 | 49 | 32 | classification 3, document 2, generation 40, layer 4 |
+| C07 | imprecise errors, situation: no special situation, topic: Bugs and Crashes (BUG, technical) | 31 | 45 | 31 | classification 4, generation 37, layer 4 |
+| C08 | imprecise errors, situation: no special situation, topic: Service Outages and Disruptions (OUTAGE, technical) | 27 | 46 | 27 | classification 4, generation 38, layer 4 |
+| C09 | imprecise errors, situation: no special situation, topic: Documentation and Training (DOCS, general_info) | 26 | 44 | 26 | classification 6, document 1, generation 37 |
+| C10 | wrong_handling errors, situation: no special situation, topic: Service Outages and Disruptions (OUTAGE, technical) | 23 | 34 | 26 | classification 4, generation 29, layer 1 |
+
+**Change lists.** Reviser attempt 1: 14 changes proposed, 10 kept and 4 rejected (unsupported claim: 4); 3 clusters reported as document gaps.
+
+| Change | Item | Section | Clusters | dev-A emails where it applies | Justification |
+|---|---|---|---|---|---|
+| modify | `GL-06` | global | C01, C04, C10 | 44 | Replies repeatedly told customers to report incidents to the security team themselves instead of Support logging and handing over the report as TD-04 and TD-12 require. |
+| modify | `GL-07` | global | C02, C05, C10 | 208 | Replies sent customers to Sales or other teams to send their own details instead of logging and forwarding the request, and omitted contact details. |
+| modify | `FM-03` | forms | C03, C06, C09 | 219 | Replies to pre-purchase and handed-over requests added generic Customer Support contacts that were superfluous. |
+| modify | `QA-SECTHR-01` | tag:security_threats | C01, C04, C10 | 21 | Security replies must state that Support hands over the incident and must collect the full intake, including contact person and notifications. |
+| modify | `QA-BUG-04` | tag:bug_reports | C04 | 6 | Replies made the customer report to the security team and omitted contact person and notification intake. |
+| modify | `QA-OUTAGE-01` | tag:service_outage | C10, C08 | 34 | Technical fault emails were redirected to Sales and the operating system and hosting setup were not requested. |
+| modify | `QA-FDBK-01` | tag:customer_feedback | C02, C06 | 21 | Strategy replies told customers to write to Sales and missed the placeholder contact number and identification. |
+| modify | `QA-FDBK-04` | tag:customer_feedback | C02 | 12 | A suggestion that also asked for solutions and discussion was treated only as feedback with no referral to Sales. |
+| modify | `QA-FEAT-01` | tag:feature_requests | C03, C05 | 28 | Replies assumed a product the customer did not name and omitted authentication method and data volume. |
+| modify | `QA-DOCS-01` | tag:documentation_training | C09 | 22 | The documentation link was withheld until the customer replied although the general guides could be shared at once. |
+
+v2 has 7,468 tokens (0 items added, 10 modified, 0 deprecated).
+
+**Stopping rule.** dev-A defect_free: 1.5% → 6.5% (gain 5.0 pp); mean overall gain +0.08. dev-B defect_free: 4.0% → 9.5%, lower bound of the change 2.5 pp; mean overall change +0.12, lower bound +0.07. Unsupported-claim rate on dev-B: 2.0% → 0.0%. **v2 is accepted.**
+
+### Iteration 2 (v2 → v3)
+
+**Errors.** 313 error units on dev-A (discourtesy 1, imprecise 171, missing_request 13, unprofessional 28, wrong_handling 100), 90 clusters. Attribution: classification 26.2%, document 2.2%, generation 67.4%, layer 4.2%; 7 errors point to a document gap.
+
+| Cluster | Error category, situation and topic | Emails | Errors | Weight | Causes |
+|---|---|---|---|---|---|
+| C01 | imprecise errors, situation: no special situation, topic: Feature Requests and Improvements (FEAT, general_info) | 34 | 34 | 34 | classification 6, generation 28 |
+| C02 | imprecise errors, situation: no special situation, topic: Customer Feedback (FDBK, general_info) | 31 | 31 | 31 | classification 4, generation 25, layer 2 |
+| C03 | imprecise errors, situation: no special situation, topic: Documentation and Training (DOCS, general_info) | 24 | 24 | 24 | classification 8, generation 16 |
+| C04 | wrong_handling errors, situation: no special situation, topic: Bugs and Crashes (BUG, technical) | 22 | 22 | 22 | classification 8, generation 13, layer 1 |
+| C05 | imprecise errors, situation: no special situation, topic: Service Outages and Disruptions (OUTAGE, technical) | 21 | 21 | 21 | classification 4, generation 15, layer 2 |
+| C06 | imprecise errors, situation: Urgent request, topic: Service Outages and Disruptions (OUTAGE, technical) | 21 | 23 | 21 | classification 8, generation 15 |
+| C07 | imprecise errors, situation: no special situation, topic: Bugs and Crashes (BUG, technical) | 20 | 20 | 20 | classification 4, document 1, generation 13, layer 2 |
+| C08 | imprecise errors, situation: no special situation, topic: Security Threats and Protection (SECTHR, technical) | 19 | 19 | 19 | classification 4, generation 11, layer 4 |
+| C09 | imprecise errors, situation: no special situation, topic: General Support and Troubleshooting (SUPP, technical) | 18 | 18 | 18 | classification 2, generation 15, layer 1 |
+| C10 | imprecise errors, situation: no special situation, topic: Product and Software Information (PROD, general_info) | 18 | 18 | 18 | classification 6, generation 11, layer 1 |
+
+**Change lists.** Reviser attempt 1: 13 changes proposed, 10 kept and 3 rejected (high-confidence duplicate: 1; section tag: 1; unsupported claim: 1); 3 clusters reported as document gaps.
+
+| Change | Item | Section | Clusters | dev-A emails where it applies | Justification |
+|---|---|---|---|---|---|
+| modify | `GL-02` | global | C04, C07 | 192 | Replies omitted the account identifier and re-asked for steps the customer had already described. |
+| add | `GL-09` | global | C01, C04, C07, C08, C09, C10 | 216 | Replies assumed a product or left unclear that the named third-party tools are not Quillmere products. |
+| modify | `FM-03` | forms | C02, C03, C08, C09, C10 | 219 | Replies repeated contacts and links and wrongly limited the web portal to opening hours. |
+| add | `FM-05` | forms | C05, C06 | 141 | Replies added internal process detail, generic checklists and sometimes no empathy. |
+| modify | `GL-URG-01` | situation:urgent | C06 | 53 | Replies labelled tickets urgent or quoted several priority targets without assessing impact. |
+| modify | `QA-OUTAGE-01` | tag:service_outage | C05, C06 | 37 | Replies to device and network disruptions asked a generic checklist instead of device and topology details. |
+| add | `QA-BUG-05` | tag:bug_reports | C07 | 7 | Replies to heavy-processing crashes omitted the hardware and driver data the first-line checks require. |
+| modify | `QA-DOCS-02` | tag:documentation_training | C03, C10 | 8 | Replies gave only encryption facts and omitted the other documented controls and hardening recommendations. |
+| modify | `QA-SECTHR-04` | tag:security_threats | C05, C08 | 11 | Security replies generalised the encryption scope and left out documented integrity and availability controls. |
+| modify | `QA-FEAT-02` | tag:feature_requests | C01, C03 | 6 | Scalability answers were generic and omitted documented plans, uptime scope and trial. |
+
+v3 has 8,007 tokens (3 items added, 7 modified, 0 deprecated).
+
+**Stopping rule.** dev-A defect_free: 6.5% → 7.5% (gain 1.0 pp); mean overall gain +0.02. dev-B defect_free: 9.5% → 13.5%, lower bound of the change 0.5 pp; mean overall change +0.04, lower bound +0.00. Unsupported-claim rate on dev-B: 0.0% → 0.5%. **v3 is rejected.**
+
+## Evolution of the development metrics
+
+![Primary endpoint and acceptable rate of A-6L per layer version on dev-A and dev-B](report/figures/phase06_evolution.png)
+
+| Version | Tokens | dev-A defect_free | dev-A acceptable | dev-A overall | dev-B defect_free | dev-B acceptable | dev-B overall | dev-B JIS | Stress acceptable |
+|---|---|---|---|---|---|---|---|---|---|
+| v1 | 7,089 | 1.5% | 91.5% | 3.93 | 4.0% | 87.0% | 3.90 | 99.8% | 84.6% |
+| v2 (final) | 7,468 | 6.5% | 95.0% | 4.01 | 9.5% | 93.5% | 4.02 | 99.7% | 97.4% |
+| v3 | 8,007 | 7.5% | 94.0% | 4.03 | 13.5% | 92.5% | 4.06 | 96.6% | 92.3% |
+
+The stress emails (aggressive rewrites) are reported separately and play no part in the stopping rule.
+
+## Routing adjustment
+
+Routing is re-tuned only when classification-caused errors exceed 40% of the dev-A errors of the final version. They are 26.2% (82 of 313 errors), so the Phase 3 routers are kept.
+
+## Final version and pre-registration
+
+The final layer version is **v2**; H3 compares it with v1 on the test set. `knowledge/final.json` records its hash, the routing and the frozen technical document, and `knowledge/CHANGELOG.md` lists every change with its clusters.
+
+The analysis plan (`configs/analysis_plan.yaml`) was written before any access to the test set. It fixes:
+
+- the test block 1 (261 emails and 55 stress emails) and the configurations with their layer versions: D0-6L (none), D-4.1m (none), D-5.4m (none), D-6L (none), D-6S (none), A-4.1m (v1, v2), A-5.4m (v1, v2), A-6L (v1, v2), F-6L (v2);
+- the primary endpoint `defect_free` with a non-inferiority margin of -5 percentage points, and the secondary endpoints acceptable, qi;
+- the confirmatory family of 10 tests (α = 0.05, Holm correction):
+
+| Test | Contrast | Method |
+|---|---|---|
+| H1-4.1m | A-4.1m (v2) vs D-6S | non-inferiority; paired bootstrap p-value (10,000 resamples by ticket), one-sided |
+| H1-5.4m | A-5.4m (v2) vs D-6S | non-inferiority; paired bootstrap p-value (10,000 resamples by ticket), one-sided |
+| H1-6L | A-6L (v2) vs D-6S | non-inferiority; paired bootstrap p-value (10,000 resamples by ticket), one-sided |
+| H2-4.1m | A-4.1m (v2) vs D-4.1m | superiority; exact McNemar, two-sided |
+| H2-5.4m | A-5.4m (v2) vs D-5.4m | superiority; exact McNemar, two-sided |
+| H2-6L | A-6L (v2) vs D-6L | superiority; exact McNemar, two-sided |
+| H3 | A-6L v2 vs A-6L v1 | superiority; exact McNemar, two-sided |
+| H4 | A-6L (v2) vs F-6L (v2) | difference; exact McNemar, two-sided |
+| H5 | model x configuration interaction (D-m and A-m, m in the three small models) | Wald test (2 df); GEE logistic model clustered by ticket, two-sided |
+| H6 | A-6L (v2) vs D-6L | consistency; Wilcoxon signed-rank on the per-email standard deviation of overall over three generations, two-sided |
+
+- the H1 verdict rule with the model-power-gap condition, the gap-closure ratio, the overall verdict rule and the robustness label; the GEE specifications for H5 and H7; the definitions of query types, situations and covered emails; the value classes, the cost model and the automatic-sending rule of the analysis; the reviewer (claude-sonnet-5-5, `reviewer_v1`, status pass).
+
+## Validation
+
+| Test | Outcome |
+|---|---|
+| `test_change_traceability` | passed |
+| `test_changelog_matches_diff` | passed |
+| `test_document_frozen` | passed |
+| `test_generality` | passed |
+| `test_layer_versions_valid` | passed |
+| `test_no_new_facts` | passed |
+| `test_preregistration` | passed |
+| `test_routing_check` | passed |
+| `test_stopping_rule` | passed |
+| `test_test_lock` | passed |
+| `test_version_runs` | passed |
+
+The gate also includes `test_memoria`. Phase 6 spend: OpenAI USD 0.22, Anthropic USD 10.98.
+
+## Limitations
+
+- The reviser learns from the same reviewer that scores the versions. The rubric is general and independent of the layer, the deterministic checks give a judge-independent signal for every version, and dev-B, never used by the reviser, guards against overfitting to dev-A.
+- With 200 dev-B emails the confidence interval of a paired difference is about ±6 percentage points, so the stopping rule tolerates small losses and cannot detect small gains; this is why it uses a one-sided bootstrap bound.
+- The attribution of errors to causes is a rule on model-made applicability labels and on the reviewer's evidence; a documentation gap is recognised only when the reviewer says so.
+- The loop revises the layer for GPT-6 Luna only; whether the revisions transfer to the other small models is measured on the test set.
+- Decision D-006-01 (it1_gen_b1 (GPT-6 Luna generation batch pass after it1_gen_b0)): The same requests (same cache keys, model and parameters) reach the model through Flex at the same price, so the comparison between layer versions is unaffected; keeping the rule would add about 3 hours to every revision iteration while the GPT-6 Luna batch queue is not processing, and a second batch remains the fallback when Flex is unavailable. The stall limit itself (3 hours) is unchanged.
+- Decision D-006-02 (it1_gen_complete (GPT-6 Luna completion pass in Flex)): Flex is answering, but not at 40 concurrent calls: 25 of the first requests of the completion pass returned valid replies before 5 consecutive 'resource unavailable' responses ended the pass, while the batch queue of the same model has not processed a request in about 13 hours (Phase 4 retry batch and it1_gen_b0, both cancelled by the stall rule with 0 requests finished). The same requests (same cache keys, model, parameters and price) reach the model through Flex, so the comparison between layer versions is unaffected; handing them to another batch would most likely add 3 hours to this iteration and to every later one. A request with a provider result is never sent again, and the last batch pass remains the fallback.
+- Decision D-006-03 (it2_gen_flex (GPT-6 Luna main Flex pass of iteration 2)): In iteration 1 the main Flex pass switched to the Batch API after 34 replies, and the batch then sat for 3 hours without finishing a request before the stall rule cancelled it; the completion pass of D-006-02 then sent all 389 remaining requests through Flex at 12 concurrent calls in about 14 minutes without a single 'resource unavailable' round. Applying the same pacing to the main pass of iterations 2 and 3 avoids an expected 3-hour wait per iteration while the GPT-6 Luna batch queue is not processing. The requests, cache keys, model, parameters and price are the same, so the comparison between layer versions is unaffected; the Batch API remains the fallback.
 
 
 # 9. Final evaluation
@@ -1122,6 +1324,7 @@ The required size is n* = 481 emails. The projection uses the measured cost per 
 - `reviewer_correct_v1.md`
 - `reviewer_v1.md`
 - `reviewer_v2.md`
+- `reviser_v1.md`
 - `situation_labels_v1.md`
 - `stress_check_v1.md`
 - `stress_check_v2.md`
@@ -1148,6 +1351,7 @@ The required size is n* = 481 emails. The projection uses the measured cost per 
 | 3 | degraded |
 | 4 | degraded |
 | 5 | pass |
+| 6 | pass |
 
 ## A.4 Model roles and usage
 
@@ -1155,10 +1359,10 @@ The required size is n* = 481 emails. The projection uses the measured cost per 
 |---|---|---|---|---|---|---|
 | anthropic | bulk_label | claude-haiku-5-5 | 20527 | 16,798,619 | 1,386,785 | 0.5539 |
 | anthropic | reviewer | claude-haiku-5-5 | 620 | 17,527,905 | 1,221,856 | 0.4134 |
-| anthropic | reviewer | claude-sonnet-5-5 | 2216 | 62,466,161 | 3,138,024 | 19.8940 |
+| anthropic | reviewer | claude-sonnet-5-5 | 3092 | 87,164,064 | 4,337,927 | 27.6002 |
 | anthropic | reviewer_secondary | claude-opus-5-5 | 100 | 2,814,079 | 128,150 | 1.7118 |
 | anthropic | utility | claude-opus-5-5 | 1 | 284 | 18 | 0.0015 |
-| anthropic | utility | claude-sonnet-5-5 | 2023 | 14,699,586 | 1,066,768 | 12.4515 |
+| anthropic | utility | claude-sonnet-5-5 | 2924 | 16,895,657 | 1,358,165 | 15.7253 |
 | openai | classification | gpt-4.1-mini-2025-04-14 | 1098 | 3,399,788 | 110,927 | 0.7687 |
 | openai | classification | gpt-5.4-mini-2026-03-17 | 1098 | 3,610,749 | 122,588 | 1.0591 |
 | openai | classification | gpt-6-luna | 1098 | 3,610,749 | 132,407 | 0.0568 |
@@ -1167,7 +1371,7 @@ The required size is n* = 481 emails. The projection uses the measured cost per 
 | openai | gen_small_gpt4 | gpt-4.1-mini-2025-04-14 | 443 | 7,054,489 | 113,223 | 1.5189 |
 | openai | gen_small_gpt5 | gpt-5.4-mini | 1 | 83 | 16 | 0.0001 |
 | openai | gen_small_gpt5 | gpt-5.4-mini-2026-03-17 | 42 | 639,758 | 11,561 | 0.1169 |
-| openai | gen_small_gpt6 | gpt-6-luna | 1347 | 23,863,340 | 449,054 | 0.2790 |
+| openai | gen_small_gpt6 | gpt-6-luna | 2245 | 39,410,364 | 777,017 | 0.4999 |
 | openai | gen_strong | gpt-6-sol | 263 | 3,957,280 | 107,310 | 1.2775 |
 
 ## A.5 Glossary

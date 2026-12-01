@@ -1,0 +1,81 @@
+{
+  "iteration": 2,
+  "versions": {
+    "v2": {
+      "dev_a": {
+        "acceptable": 0.95,
+        "convention_compliance": 0.8916666666666666,
+        "defect_free": 0.065,
+        "errors_per_response": 1.415,
+        "jis": 0.9955853174603174,
+        "n": 200,
+        "overall": 4.01,
+        "qi": 4.423333333333333,
+        "system_errors": 0,
+        "unsupported_rate": 0.0
+      },
+      "dev_b": {
+        "acceptable": 0.935,
+        "convention_compliance": 0.8799999999999999,
+        "defect_free": 0.095,
+        "errors_per_response": 1.39,
+        "jis": 0.9974801587301587,
+        "n": 200,
+        "overall": 4.02,
+        "qi": 4.4325,
+        "system_errors": 0,
+        "unsupported_rate": 0.0
+      },
+      "stress": {
+        "acceptable": 0.9743589743589743,
+        "convention_compliance": 0.7863247863247864,
+        "defect_free": 0.05128205128205128,
+        "errors_per_response": 1.358974358974359,
+        "jis": 1.0,
+        "n": 39,
+        "overall": 4.0,
+        "qi": 4.358974358974359,
+        "system_errors": 0,
+        "unsupported_rate": 0.0
+      }
+    },
+    "v3": {
+      "dev_a": {
+        "acceptable": 0.94,
+        "convention_compliance": 0.9309764309764309,
+        "defect_free": 0.075,
+        "errors_per_response": 1.3535353535353536,
+        "jis": 0.9697009780343113,
+        "n": 200,
+        "overall": 4.025252525252525,
+        "qi": 4.46043771043771,
+        "system_errors": 2,
+        "unsupported_rate": 0.005050505050505051
+      },
+      "dev_b": {
+        "acceptable": 0.925,
+        "convention_compliance": 0.915,
+        "defect_free": 0.135,
+        "errors_per_response": 1.29,
+        "jis": 0.9662242063492065,
+        "n": 200,
+        "overall": 4.06,
+        "qi": 4.463333333333333,
+        "system_errors": 0,
+        "unsupported_rate": 0.005
+      },
+      "stress": {
+        "acceptable": 0.9230769230769231,
+        "convention_compliance": 0.9230769230769229,
+        "defect_free": 0.07692307692307693,
+        "errors_per_response": 1.4102564102564104,
+        "jis": 0.976923076923077,
+        "n": 39,
+        "overall": 3.9743589743589745,
+        "qi": 4.363247863247863,
+        "system_errors": 0,
+        "unsupported_rate": 0.0
+      }
+    }
+  }
+}

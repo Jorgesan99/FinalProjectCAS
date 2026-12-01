@@ -1,0 +1,81 @@
+{
+  "iteration": 1,
+  "versions": {
+    "v1": {
+      "dev_a": {
+        "acceptable": 0.915,
+        "convention_compliance": 0.9966666666666666,
+        "defect_free": 0.015,
+        "errors_per_response": 1.625,
+        "jis": 0.9957301587301588,
+        "n": 200,
+        "overall": 3.93,
+        "qi": 4.369166666666667,
+        "system_errors": 0,
+        "unsupported_rate": 0.01
+      },
+      "dev_b": {
+        "acceptable": 0.87,
+        "convention_compliance": 0.9933333333333333,
+        "defect_free": 0.04,
+        "errors_per_response": 1.67,
+        "jis": 0.9977777777777778,
+        "n": 200,
+        "overall": 3.905,
+        "qi": 4.355,
+        "system_errors": 0,
+        "unsupported_rate": 0.02
+      },
+      "stress": {
+        "acceptable": 0.8461538461538461,
+        "convention_compliance": 1.0,
+        "defect_free": 0.0,
+        "errors_per_response": 1.8205128205128205,
+        "jis": 1.0,
+        "n": 39,
+        "overall": 3.8461538461538463,
+        "qi": 4.264957264957266,
+        "system_errors": 0,
+        "unsupported_rate": 0.05128205128205128
+      }
+    },
+    "v2": {
+      "dev_a": {
+        "acceptable": 0.95,
+        "convention_compliance": 0.8916666666666666,
+        "defect_free": 0.065,
+        "errors_per_response": 1.415,
+        "jis": 0.9955853174603174,
+        "n": 200,
+        "overall": 4.01,
+        "qi": 4.423333333333333,
+        "system_errors": 0,
+        "unsupported_rate": 0.0
+      },
+      "dev_b": {
+        "acceptable": 0.935,
+        "convention_compliance": 0.8799999999999999,
+        "defect_free": 0.095,
+        "errors_per_response": 1.39,
+        "jis": 0.9974801587301587,
+        "n": 200,
+        "overall": 4.02,
+        "qi": 4.4325,
+        "system_errors": 0,
+        "unsupported_rate": 0.0
+      },
+      "stress": {
+        "acceptable": 0.9743589743589743,
+        "convention_compliance": 0.7863247863247864,
+        "defect_free": 0.05128205128205128,
+        "errors_per_response": 1.358974358974359,
+        "jis": 1.0,
+        "n": 39,
+        "overall": 4.0,
+        "qi": 4.358974358974359,
+        "system_errors": 0,
+        "unsupported_rate": 0.0
+      }
+    }
+  }
+}

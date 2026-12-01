@@ -1,0 +1,115 @@
+{
+  "layer": {
+    "ok": true,
+    "parsed": {
+      "issues": [
+        {
+          "confidence": "high",
+          "description": "All three cover an underperforming campaign or strategy advice. Each says to rule out a technical cause, give no strategy advice and refer to Sales and Pre-Sales. The later items are redundant.",
+          "item_ids": [
+            "QA-FDBK-01",
+            "QA-MKTG-01",
+            "QA-SUPP-04"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "medium",
+          "description": "Several items cover connecting a Quillmere product to a third-party tool, and all give the same rule. Point to the integration guides, promise no compatibility for undocumented pairings and log a feature request. QA-FEAT-01, QA-DOCS-01 and QA-PROD-01 add little beyond QA-INTEG-01.",
+          "item_ids": [
+            "QA-INTEG-01",
+            "QA-PROD-01",
+            "QA-FEAT-01",
+            "QA-DOCS-01"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "medium",
+          "description": "Both cover an unrecognised charge, with the same handling: security team review and no reversal. QA-SECINC-01 is redundant.",
+          "item_ids": [
+            "QA-BILL-02",
+            "QA-SECINC-01"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "low",
+          "description": "QA-BILL-02 tells the assistant to say the charge is under review by the security team straight away. The documentation (and QA-SECINC-01) first check whether the charge belongs to another subscription, a colleague's purchase or a renewal, and treat it as suspected unauthorised activity only if none match.",
+          "item_ids": [
+            "QA-BILL-02",
+            "QA-SECINC-01"
+          ],
+          "type": "contradiction"
+        },
+        {
+          "confidence": "medium",
+          "description": "All three cover a suspected incident that persists after patches, scans or password resets. They give the same handling: do not repeat the steps, report to security and pass on the earlier actions. QA-PRIV-04 and QA-SECINC-05 are redundant.",
+          "item_ids": [
+            "QA-SECTHR-02",
+            "QA-SECINC-05",
+            "QA-PRIV-04"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "low",
+          "description": "Four items cover suspected unauthorised access or a breach, mostly involving patient records. All say to log a high-priority ticket, report to security within 1 hour and never confirm or rule out a breach.",
+          "item_ids": [
+            "QA-BUG-04",
+            "QA-SECTHR-01",
+            "QA-ACCT-02",
+            "QA-RECOV-03"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "medium",
+          "description": "Both cover failures after an update. Both say to check the status page and compare with the update, and they ask for the same details. QA-UPDT-01 is redundant.",
+          "item_ids": [
+            "QA-BUG-01",
+            "QA-UPDT-01"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "low",
+          "description": "All cover a product that keeps crashing or slowing down. Each says to check the status page and then open a ticket for TD-09 or TD-10 handling.",
+          "item_ids": [
+            "QA-PROD-03",
+            "QA-SUPP-02",
+            "QA-RECOV-02"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "low",
+          "description": "Both cover improvement or integration requests. Both say to log the request as product feedback and promise no delivery dates.",
+          "item_ids": [
+            "QA-FDBK-04",
+            "QA-FEAT-03"
+          ],
+          "type": "duplicate"
+        },
+        {
+          "confidence": "medium",
+          "description": "GL-07 says not to tell the customer to send their details to another team, and to have them reply to this email. GL-DEPT-03 says to give the other team's contact and say what the customer may send.",
+          "item_ids": [
+            "GL-07",
+            "GL-DEPT-03"
+          ],
+          "type": "contradiction"
+        },
+        {
+          "confidence": "low",
+          "description": "GL-02 asks for the account or subscription identifier and contact details on every technical fault. FM-05 says to ask only for items relevant to the problem.",
+          "item_ids": [
+            "GL-02",
+            "FM-05"
+          ],
+          "type": "contradiction"
+        }
+      ]
+    }
+  }
+}

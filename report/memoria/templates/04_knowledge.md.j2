@@ -134,7 +134,7 @@ The revision loop of Phase 6 (section 8) changes only the structured layer; the 
 | Version | Active items | Question-and-answer entries | Guidelines | Forms | Tokens (budget {{ revision.budget.total | num }}) | Status |
 |---|---|---|---|---|---|---|
 {% for v in revision.versions %}
-| {{ v.version }} | {{ v["items"].values() | sum }} | {{ v["items"].qa | default(0) }} | {{ v["items"].guideline | default(0) }} | {{ v["items"].form | default(0) }} | {{ v.tokens | num }} ({{ (v.tokens / revision.budget.total) | pct }}) | {% if v.version == "v1" %}Phase 2{% elif v.version == revision.final_version %}final{% else %}{% for it in revision.iterations if it.version == v.version %}{{ "accepted" if it.decision.accepted else "rejected" }}{% endfor %}{% endif %} |
+| {{ v.version }} | {{ v["items"].values() | sum }} | {{ v["items"].qa | default(0) }} | {{ v["items"].guideline | default(0) }} | {{ v["items"].form | default(0) }} | {{ v.tokens | num }} ({{ (v.tokens / revision.budget.total) | pct }}) | {% if v.version == "v1" %}Phase 2{% elif v.version == revision.final_version %}final{% else %}{% for it in revision.iterations if it.active and it.version == v.version %}{{ "accepted" if it.decision.accepted else "rejected" }}{% endfor %}{% endif %} |
 {% endfor %}
 
 The final layer version is {{ revision.final_version }} (`knowledge/final.json`); `knowledge/CHANGELOG.md` lists every change with the error clusters it addresses.

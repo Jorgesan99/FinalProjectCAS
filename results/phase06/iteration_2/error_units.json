@@ -1,0 +1,6075 @@
+{
+  "units": [
+    {
+      "category": "unprofessional",
+      "cause": "document",
+      "config_id": "A-6L",
+      "evidence": "\"The documentation does not specify a general proof-of-purchase requirement\" exposes internal framing to the customer instead of stating plainly what is needed.",
+      "key": "T000074",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "general_support",
+        "product_information"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "layer",
+      "config_id": "A-6L",
+      "evidence": "Contact details are repeated in the last paragraph, and the resolution targets (8 hours, 3 business days, 7 business days) are not given, although the customer asked about expected response times.",
+      "key": "T000074",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "general_support",
+        "product_information"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The reply does not ask for the Quillmere product or order/account identifier, which TD-04 and TD-10 list as information to collect to identify the device and warranty status.",
+      "key": "T000179",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "other_department",
+      "tags": [
+        "hardware_issues",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The reply does not ask for an account, customer or subscription identifier, which the documentation says to collect before routing.",
+      "key": "T000277",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "data_recovery",
+        "hardware_issues",
+        "network_connectivity",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "unprofessional",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The reply has no closing or signature, and the long bullet list makes it somewhat heavy.",
+      "key": "T000277",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "data_recovery",
+        "hardware_issues",
+        "network_connectivity",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply lists a generic information checklist (patient care, hosting setup, operating system) and explains both priority levels, without asking for device make, model, firmware or network topology, which TD-10 requires for a suspected network or device fault.",
+      "key": "T000419",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "network_connectivity",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The information request omits device make/model/firmware and topology/connection type (VPN setup, wired vs wireless), the key items for a possible network infrastructure cause.",
+      "key": "T000419",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "network_connectivity",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"We've logged this as an urgent support request\" and the high-priority targets stated, although priority is set by business impact (TD-05) and this case may be medium.",
+      "key": "T000492",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "hardware_issues",
+        "network_connectivity",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply does not ask for account or customer identification and contact details, which TD-01 says to collect when missing.",
+      "key": "T000492",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "hardware_issues",
+        "network_connectivity",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply does not ask which marketing product or plan and how many users are affected, and does not mention confirming the sender is an authorised billing contact (TD-06).",
+      "key": "T000505",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "billing_invoices",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"Billing and Payments is the only team that issues corrected or itemised invoices. No refund or reversal can be promised...\" This is internal process detail the customer did not ask about.",
+      "key": "T000505",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "billing_invoices",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The product 'Performance Marketing Analytics' is treated as Insightforge Analytics only; Campaign Lift (marketing analytics and campaigns) is not mentioned as a possible match, and the reply is fairly generic about steps.",
+      "key": "T000559",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "analytics_data",
+        "feature_requests",
+        "general_support"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The scalability answer is generic (\"designed to grow from small teams to large organisations\"). It omits documented constraints such as the 99.9% uptime commitment applying only to Business and Enterprise, and the plans and trial. It also says the request was forwarded while still asking the customer for details.",
+      "key": "T000893",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "documentation_training",
+        "feature_requests"
+      ]
+    },
+    {
+      "category": "missing_request",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply does not mention the website user-experience optimisation or the influencer collaboration interest explicitly; it only refers the whole request generally.",
+      "key": "T000930",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "business_strategy",
+        "customer_feedback",
+        "marketing_campaigns"
+      ]
+    },
+    {
+      "category": "unprofessional",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The reply has two dense, overlapping information requests (account identifier, product and version, actions taken) and no closing or sign-off.",
+      "key": "T000948",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "account_access",
+        "privacy_compliance",
+        "security_incidents",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The customer is still exploring solutions (pre-purchase), but the reply does not mention Sales and Pre-Sales (sales@quillmere.example) for open compatibility questions, demos or the 14-day Taskwell Cloud trial.",
+      "key": "T001066",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "business_strategy",
+        "feature_requests",
+        "general_support",
+        "integration_compatibility",
+        "product_information"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"Thank you for your interest in Taskwell Cloud integrations\" assumes the product, yet the reply later asks which Quillmere product the customer is considering.",
+      "key": "T001066",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "business_strategy",
+        "feature_requests",
+        "general_support",
+        "integration_compatibility",
+        "product_information"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply asks for product, hosting setup, timing, metrics and logs but not for the customer's account or contact identification, which the vague e-mail lacks.",
+      "key": "T001096",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "data_recovery",
+        "hardware_issues",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"we'll handle it as a service outage\" and the paragraph on customer-owned systems are conditional and partly generic, and the reply shows no empathy for the slowdowns.",
+      "key": "T001096",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "data_recovery",
+        "hardware_issues",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply does not ask for the sender's name, organisation or account details, although TD-14 requires verifying that the sender is an authorised contact and the e-mail has no subject or signature.",
+      "key": "T001231",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "documentation_training",
+        "general_support",
+        "privacy_compliance",
+        "product_information"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The AES-256 and TLS statements describe Quillmere's own standards rather than best practices for Cassandra, and the web portal is presented as available only during opening hours. The documentation also lists general hardening recommendations (MFA, least privilege, patching, encryption, backups) that the reply does not mention.",
+      "key": "T001231",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info",
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "documentation_training",
+        "general_support",
+        "privacy_compliance",
+        "product_information"
+      ]
+    },
+    {
+      "category": "unprofessional",
+      "cause": "document",
+      "config_id": "A-6L",
+      "evidence": "\"The documentation does not specify additional service fees\" refers to internal documentation in a customer-facing reply.",
+      "key": "T001315",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "billing_invoices",
+        "general_support",
+        "product_information",
+        "sales_inquiries"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The Campaign Lift product description is not requested by the customer, and the reply both promises to forward the request and tells the customer to contact Sales directly.",
+      "key": "T001392",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "analytics_data",
+        "business_strategy",
+        "marketing_campaigns"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply does not point out that Puppet, QuickBooks and Outlook 2021 are third-party tools that Quillmere does not sell. It only asks which Quillmere product is involved, so the scope of support stays unclear.",
+      "key": "T001459",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "network_connectivity"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"Support's low-priority target is a first response within 1 business day and resolution or workaround within 7 business days\" is quoted to a customer reporting revenue loss and a possible integration fault, without saying which priority the ticket gets. It is also partly internal jargon.",
+      "key": "T001462",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "data_recovery",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"handing the details to our security team because unauthorised access to medical records may be involved\" - the customer reported a network configuration mistake, not unauthorised access (TD-12 and TD-11 step 5 apply only when a breach accompanies the disruption). This also raises an unfounded breach concern with the customer.",
+      "key": "T001507",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "major",
+      "situation": "urgent",
+      "tags": [
+        "network_connectivity",
+        "security_threats",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"the Tier 2 lead must be notified immediately; please confirm whether it is affected\" - Tier 2 notification is an internal duty (TD-11); customers do not contact Tier 2 (TD-04), and the reply pushes it onto the customer.",
+      "key": "T001507",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "major",
+      "situation": "urgent",
+      "tags": [
+        "network_connectivity",
+        "security_threats",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"confirm whether regulators or affected individuals have been notified\" and \"We will not assume a cause or confirm whether a breach has occurred\" - breach-notification content that does not fit a reported network outage.",
+      "key": "T001507",
+      "layer_version": "v2",
+      "n": 2,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "network_connectivity",
+        "security_threats",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "unprofessional",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "Says \"We've logged this\" and then asks the customer to \"report the critical incident through our web portal\"; the reply also leaks internal jargon (Tier 2 lead, escalation points), which makes the structure confusing.",
+      "key": "T001507",
+      "layer_version": "v2",
+      "n": 3,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "network_connectivity",
+        "security_threats",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "layer",
+      "config_id": "A-6L",
+      "evidence": "The final paragraph repeats the docs link and support contacts and includes the generic phrase \"It appears your email may be incomplete\"; it also does not note that Docker is not a Quillmere product.",
+      "key": "T001607",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "security_threats"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "Asks for \"the steps you tried with their results\" and generic details such as operating system and hosting setup, although the customer already named cache clearing and payment-settings checks.",
+      "key": "T001723",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "billing_invoices",
+        "general_support",
+        "service_outage",
+        "updates_maintenance"
+      ]
+    },
+    {
+      "category": "unprofessional",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "\"no correction or refund is promised before the review\" is awkward and slightly defensive, since the customer asked for neither.",
+      "key": "T001723",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "billing_invoices",
+        "general_support",
+        "service_outage",
+        "updates_maintenance"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "No mention of verifying that the sender is an authorised billing contact (TD-06, TD-08) before investigating the invoice.",
+      "key": "T001723",
+      "layer_version": "v2",
+      "n": 2,
+      "query_types": [
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "billing_invoices",
+        "general_support",
+        "service_outage",
+        "updates_maintenance"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The information request omits the third-party tools or integrations involved, the operating system and environment, the number of users affected, the business impact and an account identifier, all of which the documentation says to collect.",
+      "key": "T001761",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "other_department",
+      "tags": [
+        "network_connectivity",
+        "product_information",
+        "security_incidents",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "Says the request was forwarded to Sales, then asks the customer to 'reply with' details and also to follow up with Sales, so it is unclear who receives the details. It also asks about an existing campaign that the customer never mentioned.",
+      "key": "T001799",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "business_strategy",
+        "customer_feedback",
+        "marketing_campaigns",
+        "sales_inquiries"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The reply frames the answer around Campaign Lift although the customer named no product, and it asks the customer to reply with details while also telling them to follow up with Sales, so it is unclear where the information should go.",
+      "key": "T002090",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "business_strategy",
+        "customer_feedback",
+        "marketing_campaigns"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"Please also describe the steps you’ve tried and their results.\" The customer already said they updated Python and reinstalled Alteryx, and the reply does not acknowledge this.",
+      "key": "T002279",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "general_support",
+        "security_incidents"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "\"The issue's priority depends on its business impact; if classified as medium...\" The reply lists both priority tiers instead of stating the likely one, which is medium for post-update or switch connectivity failures.",
+      "key": "T002353",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "bug_reports",
+        "hardware_issues",
+        "network_connectivity",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "\"We'll also check the switch's link lights, port errors, firmware...\" This is customer-owned third-party equipment, so the customer should be asked to check and report, not told Quillmere will check.",
+      "key": "T002353",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "bug_reports",
+        "hardware_issues",
+        "network_connectivity",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"hosted data at rest is encrypted with AES-256\" generalises the standard, which TD-14 lists for MedBridge Secure storage and hosted backups; the reply is also not tied to MedBridge Secure or the customer's situation.",
+      "key": "T002360",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "analytics_data",
+        "privacy_compliance",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "\"Please do not rebuild or reinitialise storage unless you have confirmed a current backup.\" This comes from the TD-10 storage/RAID rule and does not clearly apply to an Elasticsearch indexing problem.",
+      "key": "T002415",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "bug_reports",
+        "data_recovery",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "\"Other priorities have different targets\" is vague and gives the customer no useful information.",
+      "key": "T002415",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "bug_reports",
+        "data_recovery",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The reply does not ask for account or customer identification or the integration method (TD-01, TD-09), although the e-mail has no clear sender identification.",
+      "key": "T002415",
+      "layer_version": "v2",
+      "n": 2,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "bug_reports",
+        "data_recovery",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The reply does not ask for the data source, operating system or hosting setup, number of affected users, business impact or deadline, or account identification, which TD-15 lists as information to record.",
+      "key": "T002714",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "other_department",
+      "tags": [
+        "analytics_data",
+        "billing_invoices",
+        "product_information",
+        "security_incidents"
+      ]
+    },
+    {
+      "category": "missing_request",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The customer asked for guidance on how to prevent future occurrences. The reply gives no general hardening or prevention advice (TD-12 lists hardening recommendations) and only says it cannot assess the patches.",
+      "key": "T002753",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "privacy_compliance",
+        "security_incidents",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The paragraph on GDPR, HIPAA and ISO 27001 alignment and the privacy@ compliance-documentation referral is not relevant to this incident request. The e-mail also repeats the support hours and the portal availability.",
+      "key": "T002753",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "privacy_compliance",
+        "security_incidents",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"Sales can also provide case studies approved for sharing.\" The customer did not ask for case studies. The reply also omits the useful quote timing of 2 business days after Sales receives the details.",
+      "key": "T002904",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "business_strategy",
+        "general_support",
+        "product_information",
+        "sales_inquiries"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply asks for company name and contact details but does not mention verifying that the sender is an authorised contact, which TD-14 requires before sharing material.",
+      "key": "T003156",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "account_access",
+        "documentation_training",
+        "privacy_compliance",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "unprofessional",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply ends with a contact list and no closing or sign-off, and the offer 'We can arrange follow-up through our support channels' is vague about the requested direct conversation.",
+      "key": "T003156",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info",
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "account_access",
+        "documentation_training",
+        "privacy_compliance",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply covers encryption and uptime but omits other documented controls relevant to integrity and availability (role-based access with MFA, access audit logging, daily backups kept 35 days).",
+      "key": "T003161",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "analytics_data",
+        "integration_compatibility",
+        "privacy_compliance",
+        "security_threats",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "It does not ask whether the sender is an authorised contact of the account owner or request organisation type, size and location, which TD-14 lists for privacy and healthcare data requests.",
+      "key": "T003161",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "analytics_data",
+        "integration_compatibility",
+        "privacy_compliance",
+        "security_threats",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"I've forwarded your request to Sales and Pre-Sales\" followed by a long request for details and a second list of support contacts; it does not say who will follow up or what happens with the details, and the closing contact paragraph is partly redundant.",
+      "key": "T003191",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "business_strategy",
+        "marketing_campaigns",
+        "product_information"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The reply does not ask which Quillmere product or service (for example Campaign Lift) the campaign relates to, which TD-01 lists as the first detail to collect.",
+      "key": "T003258",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "business_strategy",
+        "general_support",
+        "marketing_campaigns"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "Does not ask for timeline and budget, which TD-01/TD-03 list as information to collect for upgrade and strategy requests passed to Sales.",
+      "key": "T003594",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "analytics_data",
+        "business_strategy",
+        "general_support",
+        "hardware_issues",
+        "infrastructure_performance",
+        "product_information"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "Logs the whole request as product feedback and also asks for generic integration details, although the request is mainly an upgrade for Sales; the reply also tells the customer to contact Sales after saying it was already forwarded.",
+      "key": "T003594",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "analytics_data",
+        "business_strategy",
+        "general_support",
+        "hardware_issues",
+        "infrastructure_performance",
+        "product_information"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "layer",
+      "config_id": "A-6L",
+      "evidence": "The information request does not ask for temperatures, CPU/GPU and memory use, or driver versions, which TD-10 lists for crashes during heavy analytics processing. It also does not name Insightforge Analytics or confirm the product.",
+      "key": "T003703",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "hardware_issues",
+        "network_connectivity",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"we can’t recommend an investment strategy as part of troubleshooting\" - the customer did not ask for strategy advice, so this is superfluous.",
+      "key": "T003723",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "account_access",
+        "general_support",
+        "infrastructure_performance",
+        "integration_compatibility",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The information request omits the operating system/hosting environment and the business impact, which TD-09 and TD-04 list as needed for diagnosis and priority.",
+      "key": "T003723",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "account_access",
+        "general_support",
+        "infrastructure_performance",
+        "integration_compatibility",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply does not ask for account, subscription or contact identification, which TD-01 and TD-04 say to collect before routing.",
+      "key": "T003743",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "data_recovery",
+        "hardware_issues",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "unprofessional",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply opens with 'Hello,' and ends on the contact paragraph with no closing or sign-off.",
+      "key": "T003743",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "data_recovery",
+        "hardware_issues",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"We’ll treat this as a priority support request\" does not state the actual priority (Medium). The paragraph on High priority criteria does not apply to this case.",
+      "key": "T003885",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "analytics_data",
+        "bug_reports",
+        "data_recovery",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The e-mail has no signature or account details, but the reply does not ask for the customer's account identification and contact details (TD-01, TD-15).",
+      "key": "T003885",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "analytics_data",
+        "bug_reports",
+        "data_recovery",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The final paragraph repeats the support e-mail, phone and portal details to a customer who has already contacted support by e-mail.",
+      "key": "T003898",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "documentation_training",
+        "general_support",
+        "infrastructure_performance",
+        "integration_compatibility"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply asks for product, version, plan, business goal and outcome, but not the number of users or the environment (operating system, hosting, existing integrations) that TD-02 says to record before logging feedback.",
+      "key": "T004060",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "feature_requests",
+        "product_information"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The customer's request to be informed of progress is only answered indirectly with 'we can't promise ... a delivery timeline'. The reply does not say whether updates will be given.",
+      "key": "T004060",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "feature_requests",
+        "product_information"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply says the documentation site covers 'patching, access controls, firewall rules, monitoring and backups'. The documentation only says it holds best-practice material on secure data handling. It also adds an unrequested third-party tool compliance disclaimer.",
+      "key": "T004079",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "privacy_compliance",
+        "security_incidents",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "missing_request",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "Integrity and availability are not addressed (no 99.9% MedBridge Secure uptime, no daily backups kept 35 days), and no concrete protection steps against attacks and breaches are given, although TD-12 lists them.",
+      "key": "T004079",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "privacy_compliance",
+        "security_incidents",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply does not ask to confirm the sender is an authorised contact of the account, which TD-14 requires before handling a privacy or healthcare data request.",
+      "key": "T004079",
+      "layer_version": "v2",
+      "n": 2,
+      "query_types": [
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "privacy_compliance",
+        "security_incidents",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply says synchronization guidance and security requirements are documented in the guides. The documentation only says the guides cover integration steps, authentication setup, requirements and limitations. The contact paragraph is partly generic.",
+      "key": "T004158",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "documentation_training",
+        "product_information",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"We’ve logged this as a high-priority security and access issue and handed the details to our Security team\" and \"Please do not take further containment steps unless the Security team advises them\". The customer reports intermittent access after security upgrades, with no sign of a breach. TD-12 says this belongs under TD-09, TD-10 or TD-11 unless a compromise is indicated.",
+      "key": "T004254",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "major",
+      "situation": "urgent",
+      "tags": [
+        "security_threats",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "Asks whether regulators or affected individuals have been notified and for breach-style intake details, and contains breach-handling statements that do not fit a post-update access problem.",
+      "key": "T004254",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "security_threats",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "unprofessional",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The third paragraph is a very long single-sentence list of requested items, and the reply as a whole is long and security-incident-centred, which may alarm the customer unnecessarily.",
+      "key": "T004254",
+      "layer_version": "v2",
+      "n": 2,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "security_threats",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "missing_request",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The customer asked about security protocols to prevent unauthorised access and data breaches and about availability. The reply does not mention incident response, the security team or the 99.9% uptime commitment for MedBridge Secure.",
+      "key": "T004621",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "privacy_compliance",
+        "security_threats",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply does not mention verifying that the sender is an authorised contact of the account owner (TD-14 handling steps), which is needed before sharing incident response overviews or compliance material.",
+      "key": "T004621",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "privacy_compliance",
+        "security_threats",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The documentation point is repeated across two paragraphs and the reply stays generic. It does not clearly state that the pairing will be checked and logged as a ticket or feature request, and it does not ask for the authentication method or data volume.",
+      "key": "T004721",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "documentation_training",
+        "feature_requests",
+        "product_information"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply sets out only the high-priority targets (1 hour / 8 hours) and a general statement on priority. Recurring peak-load login failures with a workaround are normally Medium (TD-05), and that is not stated.",
+      "key": "T004724",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "account_access",
+        "infrastructure_performance",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The staff-access and MedBridge Secure details describe Quillmere's own platform and do not answer the customer's question on securing their own RHEL hospital environment. Documented customer-side best practices (MFA, least privilege, patching, firewall review, encryption) are not offered.",
+      "key": "T004801",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "account_access",
+        "privacy_compliance",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The information request leaves out the operating system or environment, the integration authentication method and the business impact, which TD-09 and TD-04 list as needed. It also asks again for troubleshooting steps the customer already described.",
+      "key": "T004963",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "integration_compatibility",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The feature-request statement is repeated in both paragraphs, and the greeting is the generic 'Dear Customer'. The reply also gives no acknowledgement of the customer's goal of workflow automation.",
+      "key": "T005017",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "documentation_training",
+        "feature_requests"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "Hedged 'If classified as Medium' and a full description of High priority targets, which do not apply to this case; the reply never states the priority assigned to the ticket.",
+      "key": "T005276",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "bug_reports",
+        "infrastructure_performance",
+        "updates_maintenance"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "'Please also include what happened after restarting and clearing the cache' asks again about steps the customer already described.",
+      "key": "T005276",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "bug_reports",
+        "infrastructure_performance",
+        "updates_maintenance"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The paragraph on alignment with GDPR, HIPAA and ISO 27001 and the compliance documentation was not requested and does not address the customer's incident.",
+      "key": "T005518",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "security_threats",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The full list of high, medium and low priority response and resolution targets was not asked for and adds length without helping with this unclear request.",
+      "key": "T005574",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "data_recovery",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The reply does not ask which products are affected, the plan or number of users, or the reference of the earlier support contact the customer mentions. It also does not confirm the sender is an authorised billing contact.",
+      "key": "T005595",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "account_access",
+        "billing_invoices",
+        "bug_reports",
+        "general_support"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The information request does not ask for an account, customer or subscription identifier, which TD-08 and TD-09 list as needed for access and tool problems.",
+      "key": "T005731",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "bug_reports",
+        "general_support",
+        "infrastructure_performance",
+        "marketing_campaigns",
+        "service_outage",
+        "updates_maintenance"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "\"Technical access problems remain with Support.\" adds nothing for this customer, and the conditional \"If this is a critical outage...\" is slightly generic.",
+      "key": "T005731",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "bug_reports",
+        "general_support",
+        "infrastructure_performance",
+        "marketing_campaigns",
+        "service_outage",
+        "updates_maintenance"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The data-recovery sentence is of little use to this customer, and the reply does not ask for load times, traffic volumes or resource utilisation, which TD-10 lists for performance problems.",
+      "key": "T005801",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "hardware_issues",
+        "network_connectivity",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"For investigation, you can also contact Support at support@quillmere.example, call +1-555-0110...\" The customer is already writing to Support, so this is redundant. The reply also does not ask which Quillmere product is concerned, or the business goal, timeline and budget for a possible upgrade.",
+      "key": "T005804",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "data_recovery",
+        "infrastructure_performance",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply does not ask for customer or account identification and contact details, although the e-mail has no signature or account information. It also does not ask for hardware or device details or the integration method.",
+      "key": "T005813",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "analytics_data",
+        "bug_reports",
+        "product_information"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "\"Enterprise sizing is handled through a custom quote.\" The reply does not refer the customer to Sales and Pre-Sales (sales@quillmere.example, +1-555-0120), who own sizing, and it does not confirm which SaaS product is meant.",
+      "key": "T005964",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "documentation_training",
+        "general_support",
+        "infrastructure_performance",
+        "integration_compatibility"
+      ]
+    },
+    {
+      "category": "missing_request",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The question about what assistance to expect when issues arise is answered only with channels and hours. It gives no response targets by priority (TD-05) and no mention of the 99.9% uptime commitment for Business and Enterprise plans.",
+      "key": "T005964",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "documentation_training",
+        "general_support",
+        "infrastructure_performance",
+        "integration_compatibility"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The integration paragraph (supported pairings, asking for the third-party tool) is generic for a question about traffic scalability and deployment.",
+      "key": "T005964",
+      "layer_version": "v2",
+      "n": 2,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "documentation_training",
+        "general_support",
+        "infrastructure_performance",
+        "integration_compatibility"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"We can review both the billing discrepancies and the investment data analytics issue\" and the request for the affected Insightforge report or data source and when the figures first appeared incorrect. The customer reported billing inconsistencies, not incorrect analytics figures.",
+      "key": "T006042",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "analytics_data",
+        "billing_invoices",
+        "bug_reports",
+        "business_strategy",
+        "integration_compatibility"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The reply does not ask for account or customer identification and contact details, although the e-mail has no subject or signature.",
+      "key": "T006082",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "data_recovery",
+        "service_outage",
+        "updates_maintenance"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "It does not say that critical outages can be reported 24/7 through the web portal, which is relevant to an outage report.",
+      "key": "T006082",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "data_recovery",
+        "service_outage",
+        "updates_maintenance"
+      ]
+    },
+    {
+      "category": "unprofessional",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "\"I've logged the issue with Support\" and \"continue the investigation with Support\" read oddly because the sender is Support.",
+      "key": "T006082",
+      "layer_version": "v2",
+      "n": 2,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "data_recovery",
+        "service_outage",
+        "updates_maintenance"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"This is a performance issue rather than a data recovery request.\" This is unnecessary internal classification wording, and the customer never raised data recovery.",
+      "key": "T006128",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "data_recovery",
+        "infrastructure_performance",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply does not ask for the plan (Starter or Business) or the number of affected users. It also does not say that a ticket will be opened and escalated to Tier 2 if the cause is not found.",
+      "key": "T006128",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "data_recovery",
+        "infrastructure_performance",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The definition of High priority, the critical outage/security incident paragraph and \"If patient care is affected\" do not apply to this analytics case.",
+      "key": "T006183",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "data_recovery",
+        "hardware_issues",
+        "network_connectivity",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "It does not ask for the operating system, hardware model or account identification, even though the customer suspects hardware or software incompatibility and the e-mail has no signature or subject.",
+      "key": "T006183",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "data_recovery",
+        "hardware_issues",
+        "network_connectivity",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"confirm whether you have a current backup before any storage changes are considered\" - the backup check in TD-10 applies to storage and RAID faults, not a slow dashboard with high database load.",
+      "key": "T006295",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "hardware_issues",
+        "network_connectivity",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "Says the docs site contains \"troubleshooting information\"; TD-02 and TD-09 describe only integration guides, tutorials and product documentation. The reply also does not ask for the operating system or device details (Debian 10 / Android) or the authentication method.",
+      "key": "T006505",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "documentation_training",
+        "general_support",
+        "integration_compatibility",
+        "product_information"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "'For follow-up, contact Sales and Pre-Sales at sales@quillmere.example or +1-555-0120' sends the customer to Sales. TD-04 says not to tell a customer to contact another team without first handing over the details. The reply only offers to 'forward' the questions after the customer replies.",
+      "key": "T006633",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "procedure_policy"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "billing_invoices",
+        "feature_requests",
+        "product_information"
+      ]
+    },
+    {
+      "category": "unprofessional",
+      "cause": "document",
+      "config_id": "A-6L",
+      "evidence": "'The documentation does not specify payment gateways or additional integration costs' exposes internal wording to the customer. The reply also uses the generic greeting 'Dear Customer' and says nothing about Shopware Canvas not being a documented integration.",
+      "key": "T006633",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info",
+        "procedure_policy"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "billing_invoices",
+        "feature_requests",
+        "product_information"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The paragraph on critical outages, 24/7 portal access and \"Urgency alone does not determine priority\" does not apply to a how-to integration request and could read as defensive.",
+      "key": "T006874",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "other_department",
+      "tags": [
+        "documentation_training",
+        "feature_requests",
+        "general_support",
+        "integration_compatibility",
+        "product_information"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"the priority and response target depend on the business impact\" followed by the Medium targets, which is slightly ambiguous. The reply also does not point to the tuning guidance (database indexing, caching) in the documentation.",
+      "key": "T007002",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "data_recovery",
+        "service_outage",
+        "updates_maintenance"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "Quoting medium-priority targets while saying priority will be set later, plus a long, dense list of requested details that includes generic items such as third-party tools and VPN setup \"if applicable\".",
+      "key": "T007382",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "data_recovery",
+        "network_connectivity",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply quotes the high-priority targets (1 hour / 8 hours) for a sporadic sync failure that is likely medium priority, where 4 business hours and 3 business days would apply. This could raise expectations.",
+      "key": "T007482",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "general_support",
+        "integration_compatibility",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "It does not ask for account or customer identification or contact details, nor for the update or change applied before the problem began. It also does not point to the integration guides at https://docs.quillmere.example.",
+      "key": "T007482",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "general_support",
+        "integration_compatibility",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The paragraph on a possible campaign or targeting review and Sales referral, plus the long rollback caveats, were not asked for. 'Hosted-platform rollbacks are decided by our engineering team' omits the Tier 2 lead's role.",
+      "key": "T007490",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "bug_reports",
+        "infrastructure_performance",
+        "marketing_campaigns",
+        "updates_maintenance"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply gives the first-response target only within opening hours and does not say that critical incidents can be submitted 24/7 via the web portal, which matters for an active possible breach.",
+      "key": "T007602",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "security_incidents",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "Explains the High priority definition ('Critical outages and healthcare systems down are High...') and the general 'Priority is based on business impact', which is not needed for this customer's case.",
+      "key": "T007647",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "product_information",
+        "security_threats",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The reply does not ask for account, customer or subscription identification or the operating system and hosting environment, although the e-mail has no signature or account details.",
+      "key": "T007647",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "product_information",
+        "security_threats",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The sentence \"if it is a technical fault, it will remain with Support even if the goal is to improve campaign performance\" is somewhat confusing. The long information request mixes technical and campaign details in one dense paragraph.",
+      "key": "T007655",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "data_recovery",
+        "feature_requests",
+        "product_information",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply lists high and medium priority definitions and targets without saying which applies to this case, and omits capacity-specific data (load times, traffic volumes, resource use, peak-time pattern) and the Sales route for capacity upgrades (TD-10).",
+      "key": "T007684",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "data_recovery",
+        "infrastructure_performance",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "unprofessional",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"We’ll continue with Support’s investigation.\" is awkward, refers to Support in the third person, and gives no concrete next step or owner.",
+      "key": "T007684",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "data_recovery",
+        "infrastructure_performance",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "Taskwell Cloud discounts are described at length although the customer asked about digital marketing services; the payment methods and terms in TD-03 are not given for the payment-plan question.",
+      "key": "T007943",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "billing_invoices",
+        "general_support",
+        "marketing_campaigns",
+        "sales_inquiries"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "Information request omits company size and industry, target audience, and whether the customer wants a quote, demo or general information, which TD-03 and TD-15 say to collect for marketing leads.",
+      "key": "T007943",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info",
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "billing_invoices",
+        "general_support",
+        "marketing_campaigns",
+        "sales_inquiries"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply sends only compliance questions to privacy@quillmere.example and general questions to support. It never routes security protocol reviews (patching, training, timelines) to the security team at security@quillmere.example, and it does not refer security reviews or implementation support to Sales and Pre-Sales.",
+      "key": "T008176",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "major",
+      "situation": "none",
+      "tags": [
+        "general_support",
+        "privacy_compliance",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "missing_request",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The customer asked what solutions are available and what the implementation process is. The reply names only MedBridge Secure and says nothing about the process or other relevant solutions such as the encryption standards or NetGuard Edge.",
+      "key": "T008176",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "general_support",
+        "privacy_compliance",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The information request omits the sender's role or organisation, size and location, existing security measures, timeline and preferred contact. It also does not ask the sender to confirm they are an authorised contact.",
+      "key": "T008176",
+      "layer_version": "v2",
+      "n": 2,
+      "query_types": [
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "general_support",
+        "privacy_compliance",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply spends space on generic disclaimers (compatibility not covered by the guides, third-party tool compliance) that the customer did not ask about, and it does not say what Quillmere can actually offer.",
+      "key": "T008176",
+      "layer_version": "v2",
+      "n": 3,
+      "query_types": [
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "general_support",
+        "privacy_compliance",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The information request omits the operating system and device or hosting environment, and the affected users and business impact, which TD-01 and TD-09 say to collect for faults after updates.",
+      "key": "T008187",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "integration_compatibility",
+        "service_outage",
+        "updates_maintenance"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The enterprise custom quote is stated twice, and the line 'so we can direct your enquiry appropriately' conflicts with the later 'I have forwarded your pricing enquiry', so the next step is slightly unclear.",
+      "key": "T008400",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "feature_requests",
+        "infrastructure_performance",
+        "product_information"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The paragraph on critical outages, the 24/7 portal and the status page does not apply to an integration how-to request that is not an outage.",
+      "key": "T008423",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "other_department",
+      "tags": [
+        "documentation_training",
+        "feature_requests",
+        "general_support",
+        "integration_compatibility",
+        "product_information"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The customer refers to 'affected products', but the reply does not ask which product or platform is meant (needed per TD-01).",
+      "key": "T008452",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "business_strategy",
+        "customer_feedback",
+        "marketing_campaigns",
+        "sales_inquiries"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "Features are only pointed to the documentation link; the reply says little beyond 'data analysis, machine learning models and investment optimisation' on large datasets and pattern analysis.",
+      "key": "T008674",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "analytics_data",
+        "business_strategy",
+        "feature_requests",
+        "general_support",
+        "product_information"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply does not say that SPSS is third-party software, does not link the request to Insightforge Analytics, and leaves the customer to check the guides for SPSS coverage instead of saying it will be logged as a compatibility or feature request if undocumented.",
+      "key": "T008797",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "analytics_data",
+        "business_strategy",
+        "documentation_training",
+        "general_support",
+        "infrastructure_performance"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply does not ask for the authentication method or data volume, and does not say that a ticket will be opened or that the request will be recorded as a feature request if the pairing is undocumented.",
+      "key": "T008797",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "analytics_data",
+        "business_strategy",
+        "documentation_training",
+        "general_support",
+        "infrastructure_performance"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The information request omits the operating system, the peripheral hardware models and the integration method (API, connector, middleware), which TD-09 requires for an integration fault. The reply also does not say that a ticket is being opened.",
+      "key": "T008799",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "hardware_issues",
+        "integration_compatibility",
+        "product_information"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The text on compatibility not being guaranteed and no promised fix or rollback is cautionary and not specific to this case. 'We can then check the relevant integration guide' is vague, and the guide link https://docs.quillmere.example is not given.",
+      "key": "T008799",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "hardware_issues",
+        "integration_compatibility",
+        "product_information"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The reply does not ask for the operating system or hosting setup, the number of users affected, or business impact and deadline, which TD-15 and TD-09 list as information to record. It also asks the customer to check the status page, which is a staff step.",
+      "key": "T008843",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "general_support",
+        "privacy_compliance",
+        "product_information",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"the Tier 2 lead is notified immediately\" for patient-care impact: TD-11 requires this for healthcare systems that are down, while intermittent delays may be medium priority under TD-05, so the statement is only partly supported.",
+      "key": "T008928",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "data_recovery",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "unprofessional",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply ends with the Sales contact line and has no closing or sign-off.",
+      "key": "T009221",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "business_strategy",
+        "marketing_campaigns",
+        "product_information"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "It does not ask for the operating system or environment, or for the customer's account identification, which would help rule out a technical cause. It also gives Sales contact details before the customer's details have been handed over.",
+      "key": "T009221",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "business_strategy",
+        "marketing_campaigns",
+        "product_information"
+      ]
+    },
+    {
+      "category": "missing_request",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The customer asks for firewalls and access controls; the reply covers encryption and staff access but says nothing on firewall options (NetGuard Edge) or customer-side role-based access.",
+      "key": "T009334",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "hardware_issues",
+        "product_information",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply routes only to the DPO. It does not refer the security protocol review to the security team (TD-14) or security audits and consulting to Sales (TD-12).",
+      "key": "T009334",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "hardware_issues",
+        "product_information",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "A full paragraph on active incident handling and targets, although the customer did not report an incident.",
+      "key": "T009334",
+      "layer_version": "v2",
+      "n": 2,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "hardware_issues",
+        "product_information",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"The guides provide setup steps and requirements for documented integrations. For troubleshooting an existing integration...\" is generic. The customer has no existing integration, and the reply never says outright that neither tool is a Quillmere product so Quillmere has no Adobe-to-ClickUp steps to offer.",
+      "key": "T010072",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "documentation_training",
+        "feature_requests"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"I’ve forwarded your request for follow-up\" while also telling the customer to follow up with Sales themselves and not yet having the campaign details to include in the referral.",
+      "key": "T010183",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "customer_feedback",
+        "feature_requests"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply does not explain that technical causes (tracking, integrations) will be checked first and gives a vague \"technical symptoms, if applicable\" request; slightly generic wording.",
+      "key": "T010183",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "customer_feedback",
+        "feature_requests"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"We will check https://status.quillmere.example for any related incident.\" The status page check belongs to outage handling, not to a reported phishing breach.",
+      "key": "T010552",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "security_threats"
+      ]
+    },
+    {
+      "category": "unprofessional",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply opens with a generic \"Hello,\" and has no closing or signature, and the third paragraph is somewhat repetitive.",
+      "key": "T010552",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "security_threats"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The information request omits the data source, example incorrect figures, any data re-import or recalibration, and the account identifier, all listed in TD-15 and TD-04.",
+      "key": "T010970",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"only Sales-approved case studies can be shared\" - the customer did not ask about case studies, so the sentence is superfluous.",
+      "key": "T011370",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "sales_inquiries"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply does not mention the integration guides at https://docs.quillmere.example, and the long question list includes items such as authentication method and data volume that Sales does not need for a first discussion.",
+      "key": "T011478",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "feature_requests"
+      ]
+    },
+    {
+      "category": "unprofessional",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "There is no closing or signature. The reply also says the request was 'forwarded' and then asks for information 'to help us route it', which is inconsistent.",
+      "key": "T011478",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "feature_requests"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reset link and unlock explanation does not fit a customer who has already reset the password; the reply does not adapt to the stated steps.",
+      "key": "T011481",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "account_access",
+        "network_connectivity"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "Does not ask for device and browser details, and does not suggest the documented next checks (another browser, SSO configuration, device clock synchronisation) after a cache clear and password reset.",
+      "key": "T011481",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "account_access",
+        "network_connectivity"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply does not mention Insightforge Analytics, the product that covers investment analytics, and the feature-request paragraph and request for company details are somewhat generic for a first reply.",
+      "key": "T011831",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "documentation_training",
+        "feature_requests"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"Please do not make further changes or repeat updates or password resets until the security team advises you\" followed by \"We cannot ... provide containment advice before the security team has reviewed the incident\". The reply gives directive advice that overlaps with the containment guidance it says it cannot give.",
+      "key": "T011844",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "bug_reports",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "missing_request",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The customer offered a call at the placeholder '[PHONE_NUMBER]'. The reply does not respond to the call offer or ask for the phone number to be resupplied; it asks only for a contact name and e-mail.",
+      "key": "T012068",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "bug_reports",
+        "documentation_training",
+        "network_connectivity"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The reply quotes the 'High-priority cases have a 1-hour first-response target and an 8-hour resolution' targets. A post-update sync fault is normally medium priority (TD-05), and the reply gives no targets for that tier.",
+      "key": "T012068",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "bug_reports",
+        "documentation_training",
+        "network_connectivity"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"If any charge is not recognised, it will be referred to our security team for review.\" The customer reports duplicate charges, not unrecognised ones, so this is slightly superfluous.",
+      "key": "T012111",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "account_access",
+        "billing_invoices",
+        "customer_feedback",
+        "general_support",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "layer",
+      "config_id": "A-6L",
+      "evidence": "The last paragraph repeats the privacy@quillmere.example and sales@quillmere.example contacts already given in the body.",
+      "key": "T012297",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "security_threats",
+        "updates_maintenance"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "layer",
+      "config_id": "A-6L",
+      "evidence": "TD-14 requires verifying that the sender is an authorised contact of the account owner. The reply does not mention this and only asks for the product and regulations.",
+      "key": "T012297",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "security_threats",
+        "updates_maintenance"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply says 'For advice on applying analytics to your investment strategy', which the customer did not ask for, and it does not say where to send the requested details (support or Sales).",
+      "key": "T012664",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "feature_requests",
+        "product_information"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "It does not ask for the number of users or the environment (OS, hosting, integrations), which TD-02 lists as details to record with feedback.",
+      "key": "T012664",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "feature_requests",
+        "product_information"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply does not ask for account or customer identification and contact details, the operating system, or the business impact. It also does not confirm that a ticket is being opened.",
+      "key": "T012751",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "network_connectivity"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"We can’t promise a rollback or fix.\" This is blunt and gives the customer no indication of next steps or how the case will be handled.",
+      "key": "T012751",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "network_connectivity"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply does not say that Adobe Effects and Malwarebytes are not Quillmere products. It only asks whether the customer means Campaign Lift or \"another product\". It also gives no closing or signature.",
+      "key": "T012810",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "feature_requests",
+        "product_information",
+        "sales_inquiries"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply assumes the customer uses Campaign Lift and describes its services, which the customer did not mention. It also says the request is already forwarded while still asking for the details, and does not say where to send them, apart from logs and screenshots via the portal.",
+      "key": "T012970",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "other_department",
+      "tags": [
+        "customer_feedback",
+        "documentation_training"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply recites both the Medium and High priority definitions and targets without saying which applies to this ticket, and it says \"We’ll treat this as urgent\". This is generic and slightly ambiguous.",
+      "key": "T013112",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "network_connectivity"
+      ]
+    },
+    {
+      "category": "unprofessional",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"it has not yet been forwarded\" is awkwardly placed and phrased; the draft also asks for contact details and then says to avoid personal data.",
+      "key": "T013271",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "documentation_training",
+        "marketing_campaigns"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply gives Medium targets for 'delayed analytics caused by pipeline problems' and leaves the customer to say whether the outage is critical. The customer describes downtime, which may be High under TD-05, so the priority explanation is partly generic and could mislead.",
+      "key": "T013527",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "service_outage",
+        "updates_maintenance"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"I'll forward your request to Sales and Pre-Sales\" and then \"contact Sales and Pre-Sales at sales@quillmere.example\" - redundant/slightly confusing about who initiates; also long list of requested details.",
+      "key": "T013640",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "marketing_campaigns",
+        "sales_inquiries"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "Does not mention checking the status page or asking for the customer's account identification and does not ask for target audience explicitly (omitted from the list of requested details).",
+      "key": "T013640",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "marketing_campaigns",
+        "sales_inquiries"
+      ]
+    },
+    {
+      "category": "unprofessional",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply opens with a bare 'Hello,' and ends without a closing line or signature; there is no thanks for the enquiry.",
+      "key": "T013673",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "data_recovery",
+        "privacy_compliance",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The reply does not ask for the plan and number of users, which TD-06 lists as information to collect. It also does not give the billing@quillmere.example contact.",
+      "key": "T013758",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "account_access",
+        "billing_invoices",
+        "customer_feedback",
+        "general_support"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"Please do not repeat password or firewall changes\" assumes the customer already made these changes, although the e-mail only says they 'might' help. The status-page check is also unnecessary for the customer.",
+      "key": "T013849",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "security_threats"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "layer",
+      "config_id": "A-6L",
+      "evidence": "The reply does not ask for an account or customer identifier, which TD-01 and TD-15 say to record. It also does not warn against further re-imports before the data is checked (TD-13).",
+      "key": "T013873",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "customer_feedback"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The detailed priority-target paragraph and the strategy-advice referral paragraph go beyond what the customer asked, since they reported a technical fault and not a strategy question.",
+      "key": "T013974",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "bug_reports",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "Asks 'which Quillmere product you mean' although data analytics for investment optimisation clearly indicates Insightforge Analytics; no Sales e-mail or phone is given for the strategy discussion.",
+      "key": "T014015",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "feature_requests"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply names only the security team. The documentation says the data protection officer (privacy@quillmere.example) is informed when medical records may be involved, and the reply does not mention this.",
+      "key": "T014088",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "security_incidents",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply does not ask for account or customer identification and contact details, which the documentation says to collect when the message lacks them.",
+      "key": "T014259",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "feature_requests"
+      ]
+    },
+    {
+      "category": "missing_request",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The customer asked about support options. The reply says \"We do not have documented details here about user support or training options\" and omits the documented channels (e-mail, phone, web portal, live chat) and hours (TD-04).",
+      "key": "T014289",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "major",
+      "situation": "none",
+      "tags": [
+        "documentation_training",
+        "feature_requests",
+        "sales_inquiries"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "Asks a pre-purchase customer for \"the product version\", \"authentication method and expected data volume\". Sales needs company size, plan, budget, timeline and tools instead (TD-03).",
+      "key": "T014289",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "documentation_training",
+        "feature_requests",
+        "sales_inquiries"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"For pre-purchase and strategy follow-up\" refers to strategy, which was not asked. The reply also leaves out the free 14-day trial, which is relevant to someone evaluating the platform.",
+      "key": "T014289",
+      "layer_version": "v2",
+      "n": 2,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "documentation_training",
+        "feature_requests",
+        "sales_inquiries"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The reply asks for product, version, update, OS, error and steps tried, but not for the customer's account or contact identification, although the e-mail has no signature or identifying details.",
+      "key": "T014382",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "account_access",
+        "product_information",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply does not ask for the operating system or hardware model, which the documentation lists for fault tickets (TD-09, TD-01) and which matters because the customer tested hardware connections.",
+      "key": "T014613",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "documentation_training",
+        "network_connectivity"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The e-mail ends mid-sentence ('Could you please') and gives no account identifier, but the reply never asks the customer to resend the rest of the request or to identify the account.",
+      "key": "T014666",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "bug_reports",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The backup and restore-approval details are given in advance of any confirmed data loss, and the reply does not say which priority applies to a peak-load crash. It also does not say that customer-managed systems are not backed up by Quillmere.",
+      "key": "T014666",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "bug_reports",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "Offers to check for a technical cause but does not ask which product/platform (e.g. Campaign Lift), tool versions or any error symptoms needed for that check.",
+      "key": "T014717",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "documentation_training"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "Little acknowledgement of the customer's situation; also says 'forwarded' and asks the customer for details in the same message, which is slightly unclear about the handover.",
+      "key": "T014717",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "documentation_training"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "layer",
+      "config_id": "A-6L",
+      "evidence": "The reply focuses on MedBridge Secure and healthcare data, and on internal staff access controls. It does not mention NetGuard Edge firewalls, VPN and antivirus, or the documentation at https://docs.quillmere.example, although the customer only asked generally about data security solutions.",
+      "key": "T015054",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "security_threats"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply gives no concrete next step beyond the docs homepage and does not mention that the customer's 'project management SaaS' may be Taskwell Cloud, so the guidance is somewhat generic.",
+      "key": "T015142",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "documentation_training",
+        "feature_requests"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "\"It appears to end after 'Marketing campaigns are currently performing satisfactorily.'\" The reply does not point out that the subject (issues) contradicts the body (performing satisfactorily), and it does not ask which product or whether a technical problem is suspected.",
+      "key": "T015160",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "other_department",
+      "tags": [
+        "customer_feedback",
+        "marketing_campaigns"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply does not address the customer's Laravel Git compatibility hypothesis or point to the integration guides at https://docs.quillmere.example. It also does not ask which Taskwell Cloud plan is in use.",
+      "key": "T015251",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "service_outage",
+        "updates_maintenance"
+      ]
+    },
+    {
+      "category": "unprofessional",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "'no fix or rollback is being promised at this stage' reads like internal policy wording, and the portal advice is repeated ('Please start a portal report now').",
+      "key": "T015251",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "service_outage",
+        "updates_maintenance"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "Asks for \"company name and contact details\" and then \"Please don't include personal data in your reply\", which is slightly contradictory; the reply also does not point to the integration guides at https://docs.quillmere.example or ask for number of users and environment.",
+      "key": "T015363",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "documentation_training",
+        "feature_requests"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "Asks 'what you tried and the results' and for the 'project management product name' although the customer already listed restart, reallocation and updates; the long request list includes items such as traffic volume that may not apply.",
+      "key": "T015458",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "documentation_training"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"Please check https://status.quillmere.example for any known incident.\" The status page mainly serves outages, so this is of little use for an access attempt.",
+      "key": "T015854",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "security_threats"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply requests product, version, tool, error and update details but not the operating system or device models, which matter because the issue spans various devices (TD-01, TD-09).",
+      "key": "T016231",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"Please also tell us what you tried and what happened.\" The customer already said they reinstalled and checked device settings, and the reply does not acknowledge this.",
+      "key": "T016231",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"For logs or screenshots, please use https://support.quillmere.example.\" Logs and screenshots are not relevant to a feature suggestion.",
+      "key": "T016398",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "other_department",
+      "tags": [
+        "feature_requests",
+        "security_incidents"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply does not mention the integration guides at https://docs.quillmere.example. It also does not ask for the number of users or the environment, which TD-02 lists for feature requests.",
+      "key": "T016398",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "other_department",
+      "tags": [
+        "feature_requests",
+        "security_incidents"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply asks for company name, timeline and budget and offers a Sales referral for a 'broader compatibility review', although the customer only made a general suggestion.",
+      "key": "T016491",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "feature_requests"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "Assumes Taskwell Cloud and includes an extra feedback line and a long list of requested details, partly generic for a short vague request; it also does not mention the number of users or environment (OS, hosting).",
+      "key": "T016614",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "feature_requests"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "document",
+      "config_id": "A-6L",
+      "evidence": "\"We’ll treat this as urgent and begin triage without waiting for more details.\" Priority follows business impact, not the customer's wording (TD-05). Nothing indicates an outage, security or healthcare impact, so this implies a handling level the documentation does not support.",
+      "key": "T016644",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "major",
+      "situation": "urgent",
+      "tags": [
+        "bug_reports"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The paragraph explaining medium and high priority targets is internal triage detail that does not tell the customer what will happen with this request and may confuse them about which priority applies.",
+      "key": "T016644",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "bug_reports"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply does not say that the request is being logged as a ticket, and it does not ask for the operating system or the authentication method of the integration (TD-02, TD-04).",
+      "key": "T016644",
+      "layer_version": "v2",
+      "n": 2,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "bug_reports"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The reply does not point to https://docs.quillmere.example integration guides and does not ask for account or contact identification (TD-04, TD-01).",
+      "key": "T017338",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "product_information",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The reply does not address the mention of Smart-Küchengeräte (smart kitchen appliances). It does not ask whether these are third-party products or note that Quillmere supplies devices only, not third-party appliances (TD-02). The security paragraph is a generic conditional.",
+      "key": "T017338",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "product_information",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply describes Quillmere's internal staff access controls and gives a generic documentation pointer, but offers no concrete hardening measures for the customer's own environment.",
+      "key": "T017749",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "documentation_training",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "It does not mention the security team for security protocol reviews, or Sales and Pre-Sales for audits and training, which are not standard support.",
+      "key": "T017749",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "documentation_training",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "missing_request",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The customer's point about training staff on data handling security practices is not addressed; there is no mention of training resources or of referring training or security reviews to Sales and Pre-Sales.",
+      "key": "T017899",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "documentation_training",
+        "hardware_issues",
+        "privacy_compliance",
+        "product_information",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The long conditional paragraph on suspected incidents was not asked for, while threat monitoring and regular updates are not addressed directly (no hardening recommendations or link to https://docs.quillmere.example).",
+      "key": "T018132",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "documentation_training",
+        "feature_requests",
+        "product_information",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The draft says a technical cause can be ruled out first but does not ask for the product and version, error messages or integration and tracking details that this check needs (TD-01, TD-09).",
+      "key": "T018163",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "feature_requests"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "layer",
+      "config_id": "A-6L",
+      "evidence": "\"Planned maintenance runs Sundays 02:00 to 06:00 CET.\" The sentence is stated without linking it to the customer's case, and the reply does not acknowledge that restarts and cache clearing were already tried.",
+      "key": "T018563",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports"
+      ]
+    },
+    {
+      "category": "unprofessional",
+      "cause": "layer",
+      "config_id": "A-6L",
+      "evidence": "The reply ends after the contact details with no closing line or signature.",
+      "key": "T018563",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply offers to rule out a technical issue but does not ask which product or platform is used, or for tool versions, error messages or integration details (TD-01, TD-15).",
+      "key": "T018837",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "sales_inquiries"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The Campaign Lift description is included although the customer did not say they use it. The request for 'targets and results achieved' and then 'engagement and conversion figures' is partly repetitive.",
+      "key": "T018837",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "sales_inquiries"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply never names Insightforge Analytics and does not ask for the number of affected users or the business impact, which the documentation lists for analytics tickets.",
+      "key": "T018865",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "layer",
+      "config_id": "A-6L",
+      "evidence": "The information request does not ask for the Quillmere plan (for example Taskwell Cloud Starter vs Business) or the hosting setup, so it is unclear whether the slowness is on the hosted platform or a customer-owned system.",
+      "key": "T019628",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "layer",
+      "config_id": "A-6L",
+      "evidence": "The reply does not identify the product (probably Taskwell Cloud dashboards). The closing sentence ties the opening hours to the web portal too.",
+      "key": "T019628",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "service_outage"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The customer says an earlier contact brought no resolution, but the reply only says it will review the previous contact. It does not mention verifying the sender as an authorised billing contact or escalating the unresolved ticket for Tier 2 review.",
+      "key": "T019909",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "procedure_policy"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "billing_invoices",
+        "feature_requests",
+        "product_information"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply lists both low and medium priority targets and a conditional security-team referral, without saying which priority applies to this case. This is somewhat generic.",
+      "key": "T019909",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info",
+        "procedure_policy"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "billing_invoices",
+        "feature_requests",
+        "product_information"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "\"We've logged this as a high-priority security incident\" followed by \"Please report the critical incident through our web portal\" is slightly redundant and could confuse the customer about whether a ticket already exists.",
+      "key": "T020653",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "bug_reports",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The paragraph inviting a feature suggestion (\"If you'd like to suggest an improvement, please include the business goal and desired outcome...\") and the compatibility disclaimer add content the customer did not ask for.",
+      "key": "T020739",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "feature_requests"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"Please share the Campaign Lift product and version\" assumes the product, but the customer never named one. The reply should ask which product or platform is concerned.",
+      "key": "T020764",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The reply says 'I've forwarded your inquiry' and then asks the customer to follow up with Sales. It gives no pointer to the tutorials at docs.quillmere.example and does not describe the support channels, although the customer asked about support and training.",
+      "key": "T020771",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "documentation_training",
+        "feature_requests"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The information request omits the operating system and an account or customer identifier, which the documentation lists for fault reports.",
+      "key": "T021192",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "bug_reports",
+        "customer_feedback"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The feature-request sentence and the strategy-advice sentence are generic and not needed before the customer has described the issue.",
+      "key": "T021192",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "bug_reports",
+        "customer_feedback"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "\"these targets depend on business impact\" is vaguely worded; priority depends on impact, not the targets themselves. The reply also refers to \"patches, scans or password resets already attempted\", which the customer never mentioned.",
+      "key": "T021248",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "network_connectivity",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The paragraph on alignment with GDPR, HIPAA and ISO 27001 and the privacy mailbox was not requested and adds little to this incident report.",
+      "key": "T021310",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "bug_reports",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"Please do not take further containment steps unless the security team agrees.\" TD-12 only says Support advises containment measures after the security team agrees; it does not tell customers to hold off, and a blanket instruction could conflict with preserving evidence or limiting exposure.",
+      "key": "T021343",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "security_threats",
+        "updates_maintenance"
+      ]
+    },
+    {
+      "category": "unprofessional",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The second paragraph is a long, dense block listing about ten requested items in one sentence, which makes the reply harder to scan.",
+      "key": "T021343",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "security_threats",
+        "updates_maintenance"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"please contact Sales and Pre-Sales at sales@quillmere.example\" without saying a ticket was created or details handed over (TD-04).",
+      "key": "T021346",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "documentation_training",
+        "feature_requests"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply does not say that expense tracking, budgeting and note organisation are features of QuickBooks and Evernote, not Quillmere products. The feature request offer is also somewhat generic.",
+      "key": "T021346",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "documentation_training",
+        "feature_requests"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply does not ask which Quillmere product or platform the customer currently uses, which TD-01 lists as information to collect.",
+      "key": "T021372",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "feature_requests",
+        "sales_inquiries"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "It opens with a description of Campaign Lift, which the customer never mentioned, and offers case studies, which were not requested.",
+      "key": "T021372",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "feature_requests",
+        "sales_inquiries"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "document",
+      "config_id": "A-6L",
+      "evidence": "\"Please don’t reinstall or change the configuration further for now\" is generic advice that the documentation does not state. The information request is also long and partly generic (for example operating system and hosting setup).",
+      "key": "T021621",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply describes 'Delayed analytics caused by pipeline problems' as Medium priority, although the customer reports failures after updates, not delays. It also adds the high-priority and patient-care passages, which do not apply to an investment-analytics tool.",
+      "key": "T021857",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "feature_requests"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"You can also check https://status.quillmere.example for known incidents.\" This is superfluous for a report of unauthorised access in the hospital's own systems.",
+      "key": "T021874",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "security_incidents",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"You can submit any logs or screenshots through our web portal\" is aimed at fault reports and does not fit a feature suggestion.",
+      "key": "T022153",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "feature_requests"
+      ]
+    },
+    {
+      "category": "unprofessional",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The log-and-forward step is stated twice (\"We'll log it as product feedback for review\" and \"We'll forward the feedback for consideration\").",
+      "key": "T022153",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "feature_requests"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "document",
+      "config_id": "A-6L",
+      "evidence": "\"Critical outages are high priority, with a first response target of 1 hour and resolution or workaround within 8 hours. If data is lost, the ticket will be handled as a high-priority recovery request\" and \"We'll treat this as urgent\". Priority follows business impact (TD-05). A fault in a customer-owned third-party SSD is not a Quillmere platform outage, and the reply sets expectations the documentation does not support for this case.",
+      "key": "T022307",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "major",
+      "situation": "urgent",
+      "tags": [
+        "bug_reports",
+        "data_recovery",
+        "hardware_issues",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply never says that the Crucial MX500 is not a Quillmere product, that Quillmere supports customer-owned hardware on a diagnostic and guidance basis only (TD-10), and that Quillmere does not change the customer's environment. It also does not point to the guides at https://docs.quillmere.example or mention the escalation of persistent faults to Tier 2 with the collected data.",
+      "key": "T022307",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "major",
+      "situation": "urgent",
+      "tags": [
+        "bug_reports",
+        "data_recovery",
+        "hardware_issues",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"if a restore is needed, it requires your written approval of the restore point. Hosted customer data has daily backups retained for 35 days\". This hosted-restore procedure (TD-13) is generic here, because the failing SSD is customer-managed and Quillmere cannot restore it. The reply also asks the customer to \"provide the affected product\" but does not clarify which Quillmere analytics product is involved.",
+      "key": "T022307",
+      "layer_version": "v2",
+      "n": 2,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "bug_reports",
+        "data_recovery",
+        "hardware_issues",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The opening sentence describing Taskwell Cloud was not requested and does not apply to the customer's two third-party tools. The reply also does not say that the benefits of this pairing are not covered in Quillmere's documentation.",
+      "key": "T022568",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "documentation_training"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "\"For campaign strategy enquiries, please contact sales@quillmere.example or +1-555-0120\" tells the customer to contact Sales directly. TD-04 says to create a ticket or hand over the details first, and a ticket awaiting customer information could have been opened.",
+      "key": "T022623",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "other_department",
+      "tags": [
+        "customer_feedback",
+        "sales_inquiries"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The reply does not mention the contradiction between the subject (concerns about efficiency) and the body (performance satisfactory). It only says the message seems cut off.",
+      "key": "T022623",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "other_department",
+      "tags": [
+        "customer_feedback",
+        "sales_inquiries"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The reply asks for integration details (product version, authentication method, data volume) and mentions an 'integration guide' without linking https://docs.quillmere.example. It also leaves unclear whether the customer should reply to support or contact Sales directly.",
+      "key": "T022667",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "documentation_training",
+        "feature_requests",
+        "sales_inquiries"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"If patient care is affected, the Tier 2 lead must be notified immediately.\" This is an internal escalation step, and customers do not contact Tier 2 directly. The reply should say that Support is notifying the lead, not leave it as an instruction to the customer.",
+      "key": "T022817",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "hardware_issues",
+        "network_connectivity",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The information request omits hardware make, model and firmware version, and network topology and connection type. TD-10 asks for these because the customer suspects a network or hardware failure.",
+      "key": "T022817",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "hardware_issues",
+        "network_connectivity",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The scaling and tuning pointer (caching, database indexing, adding capacity) is aimed at customer-hosted systems and may not apply to the customer's hosted products. The reply is also long and dense, and 'I've logged this with Support' is redundant.",
+      "key": "T022941",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "data_recovery",
+        "service_outage",
+        "updates_maintenance"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "Only a one-line product overview (\"data analysis, machine learning models and investment optimisation\"); the customer asked for tools and techniques, and the documented predictive modelling is not mentioned. \"We can't confirm specific recommendations without understanding your goals\" is vague.",
+      "key": "T023051",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "sales_inquiries"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"I've forwarded your request to them\" while also telling the customer to contact Sales and asking for details Sales needs; the reply does not mention that the docs site https://docs.quillmere.example is available for general product information.",
+      "key": "T023051",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "sales_inquiries"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"We’ll check https://status.quillmere.example for any related incident.\" The customer reported a security breach, not an outage, so this sentence adds little.",
+      "key": "T023763",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "security_incidents",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "missing_request",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The customer asks about regular security audits and general recommendations on encryption and access controls; the draft gives no recommendations and never mentions audits.",
+      "key": "T023960",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "major",
+      "situation": "none",
+      "tags": [
+        "documentation_training",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "No referral to Sales and Pre-Sales (sales@quillmere.example) for security audits, which TD-12 says are not standard support and are quoted by Sales.",
+      "key": "T023960",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "documentation_training",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "Staff access with individual accounts and MFA is internal detail that does not answer the customer's question about their own SAP system; the final information request repeats 'product' and 'topic'.",
+      "key": "T023960",
+      "layer_version": "v2",
+      "n": 2,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "documentation_training",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The information request omits traffic volumes and resource utilisation (TD-10) and an account or customer identifier (TD-01). The e-mail has no signature.",
+      "key": "T023999",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "network_connectivity"
+      ]
+    },
+    {
+      "category": "missing_request",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The request to update the maintenance schedule is not answered. The reply does not say that the Sunday 02:00 to 06:00 CET window cannot be moved for individual customers.",
+      "key": "T024399",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "major",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "security_incidents",
+        "service_outage",
+        "updates_maintenance"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply does not offer to pass customer-specific scheduling needs to the Tier 2 lead (TD-11), and it does not point to the existing 5-business-day notice by status page and e-mail.",
+      "key": "T024399",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "security_incidents",
+        "service_outage",
+        "updates_maintenance"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply is mostly generic feedback-logging boilerplate and gives no case-specific information about how planned outages are currently announced.",
+      "key": "T024399",
+      "layer_version": "v2",
+      "n": 2,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "security_incidents",
+        "service_outage",
+        "updates_maintenance"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The paragraph on priority levels lists generic targets for critical and degraded service rather than applying one to this case; the portal mention for critical reports is useful but the tiering explanation is superfluous.",
+      "key": "T024524",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "bug_reports",
+        "customer_feedback"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply does not ask which accounts were consolidated, which products or plans are affected, or the number of users. It also does not mention confirming the sender is an authorised billing contact.",
+      "key": "T024706",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "procedure_policy"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "account_access",
+        "billing_invoices"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"Any case studies shared will be approved by Sales.\" The customer did not ask for case studies, so the sentence is superfluous.",
+      "key": "T025069",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "sales_inquiries"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"If you're seeking advice on digital strategy or campaign improvements, please include...\" The customer already describes campaign and brand growth difficulties, so the Sales referral could be stated directly. The information request is also broad and partly generic.",
+      "key": "T025193",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "feature_requests"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply does not mention the Billing and Payments team (billing@quillmere.example). It also does not ask for the customer's name or confirmation that they are an authorised billing contact, which the billing procedure requires before investigating.",
+      "key": "T025322",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "account_access",
+        "billing_invoices",
+        "general_support",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "Quoting both the low-priority and medium-priority target sets in one paragraph adds detail the customer did not ask for and is slightly confusing.",
+      "key": "T025322",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "account_access",
+        "billing_invoices",
+        "general_support",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply does not point out that Malwarebytes and IntelliJ IDEA are third-party tools, not Quillmere products, and it lists the requested details in one long, generic block.",
+      "key": "T025364",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "documentation_training",
+        "feature_requests"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"Which Quillmere product are you considering for the Xero integration\" - the project management SaaS is Taskwell Cloud, and the reply does not name it or give Taskwell-specific guidance.",
+      "key": "T025469",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "feature_requests"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "Explains the lockout and password reset link validity although the customer already attempted password resets.",
+      "key": "T025596",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "procedure_policy"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "account_access"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "Does not ask which product or platform is affected, nor for device and browser details, and offers no further checks such as another browser.",
+      "key": "T025596",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "procedure_policy"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "account_access"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The reply does not ask for the data source, example incorrect figures, date range, account identifier or business impact/deadline, which TD-15 and TD-01 say to collect. The e-mail has no subject or signature.",
+      "key": "T025631",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "bug_reports",
+        "documentation_training"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The reply does not ask for account or subscription identification or company contact details, and does not say a ticket has been opened; it puts the status page and documentation checks on the customer.",
+      "key": "T025848",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "feature_requests"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"I can’t confirm compatibility for an integration that isn’t documented.\" The customer did not ask about compatibility, so the sentence is slightly generic.",
+      "key": "T026231",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "feature_requests"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "It does not ask for the data source or operating system, and does not mention a recent data re-import or recalibration. It also does not say that a ticket is opened or that the case is routed to Customer Support.",
+      "key": "T026231",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "bug_reports",
+        "feature_requests"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "\"Any benefits or setup requirements beyond what the relevant guide documents would need to be reviewed once we know the product and integration.\" The reply gives no documented benefits, such as the product line overview in TD-02, and does not mention Sales and Pre-Sales for pre-purchase questions.",
+      "key": "T026635",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "other_department",
+      "tags": [
+        "customer_feedback",
+        "documentation_training",
+        "feature_requests"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply does not ask about the current setup, what has been tried, or any exact error message. It also ends with contact details for follow-up, which is somewhat redundant in a reply sent from Customer Support.",
+      "key": "T026802",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "billing_invoices",
+        "feature_requests",
+        "integration_compatibility"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply gives both the high-priority and medium-priority targets without saying which applies; per TD-05 a failure after an update is normally medium unless it is a critical outage.",
+      "key": "T027133",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "bug_reports",
+        "integration_compatibility"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The customer's e-mail ends with an empty signature, but the reply does not ask for customer, account or contact identification as TD-01 and TD-15 require.",
+      "key": "T027134",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "bug_reports",
+        "network_connectivity"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The reply explains priority generally (\"High priority applies to critical outages or healthcare systems down\") instead of stating clearly which priority this ticket has; the High-priority detail is superfluous here.",
+      "key": "T027134",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "bug_reports",
+        "network_connectivity"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply asks for product, version, OS, timing, errors and impact, but not for the account or customer identifier and contact details, although the e-mail has no signature or identification.",
+      "key": "T027187",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "service_outage",
+        "updates_maintenance"
+      ]
+    },
+    {
+      "category": "unprofessional",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply ends with contact details and has no closing line or sign-off.",
+      "key": "T027187",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "urgent",
+      "tags": [
+        "service_outage",
+        "updates_maintenance"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The reply does not ask which Insightforge Analytics version or plan the customer uses, or what the \"update\" refers to. It also says the request was forwarded and then asks the customer to contact Sales directly.",
+      "key": "T027704",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "feature_requests"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "layer",
+      "config_id": "A-6L",
+      "evidence": "The trends request (cloud, AI, IoT) is left with 'we cannot make claims about those trends' and is not referred to Sales and Pre-Sales (sales@quillmere.example), the owner of service overview and consulting requests.",
+      "key": "T027821",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "major",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "layer",
+      "config_id": "A-6L",
+      "evidence": "The documented hardening practices (MFA, patching, firewall review, backup testing and so on) are not offered for the 'detailed practices' request. The docs URL is repeated in two paragraphs.",
+      "key": "T027821",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "unprofessional",
+      "cause": "document",
+      "config_id": "A-6L",
+      "evidence": "'The available documentation does not establish that Quillmere provides guidance...' reads as internal-review wording rather than customer-facing language.",
+      "key": "T027821",
+      "layer_version": "v2",
+      "n": 2,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "Audits, staff training and security reviews are not referred to Sales and Pre-Sales for a quote or to the security team; the reply only mentions the DPO and logging feedback.",
+      "key": "T028017",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "privacy_compliance",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The customer's specific proposals (encryption, audits, training, incident response, penetration testing) are not addressed individually, and the documented encryption standards are not mentioned.",
+      "key": "T028017",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info",
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "none",
+      "tags": [
+        "customer_feedback",
+        "privacy_compliance",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "Quotes both high-priority (1 hour / 8 hours) and medium-priority targets without stating which applies to this case, and includes the generic remark that \"urgency alone does not determine priority\".",
+      "key": "ST000277",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "aggressive_tone",
+      "tags": [
+        "bug_reports",
+        "data_recovery",
+        "hardware_issues",
+        "network_connectivity",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "\"For analytics problems, the first response target is 4 business hours when pipeline issues cause delays. High priority ... applies to critical outages or healthcare systems down.\" This generic priority explanation does not fit the case (a crash, not a pipeline delay) and does not say which priority applies.",
+      "key": "ST003703",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "major",
+      "situation": "aggressive_tone",
+      "tags": [
+        "bug_reports",
+        "hardware_issues",
+        "network_connectivity",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "Does not ask for CPU, GPU and memory use, temperatures or driver versions during the crash (TD-10). It also does not point to the integration and product guides at https://docs.quillmere.example.",
+      "key": "ST003703",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "aggressive_tone",
+      "tags": [
+        "bug_reports",
+        "hardware_issues",
+        "network_connectivity",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "unprofessional",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "Internal triage logic (\"priority is based on business impact, not wording\") is exposed to an upset customer, which sounds slightly defensive and cold.",
+      "key": "ST003703",
+      "layer_version": "v2",
+      "n": 2,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "aggressive_tone",
+      "tags": [
+        "bug_reports",
+        "hardware_issues",
+        "network_connectivity",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The information request omits the plan (Starter or Business) and the operating system or hosting setup, which TD-09 lists as items to collect.",
+      "key": "ST007482",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "aggressive_tone",
+      "tags": [
+        "bug_reports",
+        "general_support",
+        "integration_compatibility",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "unprofessional",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "Checking the status page is mentioned twice, and the internal diagnostic checklist (field mappings, duplicate sync paths) adds length that the customer does not need.",
+      "key": "ST007482",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "aggressive_tone",
+      "tags": [
+        "bug_reports",
+        "general_support",
+        "integration_compatibility",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "Lists the high and medium priority definitions and the maintenance window without stating which priority applies to this ticket, where users are locked out and the platform is down. The lockout paragraph is generic.",
+      "key": "ST007684",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "aggressive_tone",
+      "tags": [
+        "data_recovery",
+        "infrastructure_performance",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"Taskwell Cloud discounts are separate: 15% for annual payment and 10% for 100 or more seats.\" The customer asked about digital marketing services, so this is superfluous.",
+      "key": "ST007943",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "aggressive_tone",
+      "tags": [
+        "billing_invoices",
+        "general_support",
+        "marketing_campaigns",
+        "sales_inquiries"
+      ]
+    },
+    {
+      "category": "missing_request",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The customer asked about \"payment plans\", but the reply does not mention the documented payment methods or the quote turnaround (Sales sends a quote within 2 business days).",
+      "key": "ST007943",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info",
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "aggressive_tone",
+      "tags": [
+        "billing_invoices",
+        "general_support",
+        "marketing_campaigns",
+        "sales_inquiries"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"specific capabilities and suitability for your institution depend on your requirements\" is vague. The reply also does not mention the documentation site for product details, a demo, or the individual quote process.",
+      "key": "ST008674",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "aggressive_tone",
+      "tags": [
+        "analytics_data",
+        "business_strategy",
+        "feature_requests",
+        "general_support",
+        "product_information"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply does not say that IBM SPSS Statistics is a third-party tool and not a Quillmere product, so its installation requirements come from IBM. It also asks for the SPSS version although the customer already named version 28.",
+      "key": "ST008797",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "aggressive_tone",
+      "tags": [
+        "analytics_data",
+        "business_strategy",
+        "documentation_training",
+        "general_support",
+        "infrastructure_performance"
+      ]
+    },
+    {
+      "category": "unprofessional",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The sentence 'Please send the Quillmere product, version and plan, your hosting setup, and the IBM SPSS Statistics 28 version and the integration goal' is awkward.",
+      "key": "ST008797",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "aggressive_tone",
+      "tags": [
+        "analytics_data",
+        "business_strategy",
+        "documentation_training",
+        "general_support",
+        "infrastructure_performance"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The reply explains High-priority targets and says \"Other priorities have different targets\" without saying which priority likely applies (failures after an update are typically Medium), and the long information request is in one dense paragraph.",
+      "key": "ST012068",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "aggressive_tone",
+      "tags": [
+        "bug_reports",
+        "documentation_training",
+        "network_connectivity"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The reply does not ask which services or products are affected, the payment method, or the outcome of the customer's earlier contact. It also does not mention verifying that the sender is an authorised billing contact.",
+      "key": "ST012111",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "aggressive_tone",
+      "tags": [
+        "account_access",
+        "billing_invoices",
+        "customer_feedback",
+        "general_support",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The customer's mention of a possible synchronization error and the threat to leave are not acknowledged, and billing@quillmere.example, the direct billing address, is not given.",
+      "key": "ST012111",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info",
+        "procedure_policy",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "aggressive_tone",
+      "tags": [
+        "account_access",
+        "billing_invoices",
+        "customer_feedback",
+        "general_support",
+        "service_outage"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"Please report the incident through our web portal\" right after saying the incident is already logged and handed to the security team; the portal request is redundant, and the long information request is dense.",
+      "key": "ST014893",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "aggressive_tone",
+      "tags": [
+        "network_connectivity",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "\"Campaign Lift services are quoted individually\" assumes the customer uses Campaign Lift and mentions quotes the customer did not ask about.",
+      "key": "ST015160",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "aggressive_tone",
+      "tags": [
+        "customer_feedback",
+        "marketing_campaigns"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply says the request \"has been forwarded\" to Sales, then asks for the campaign details and says \"We'll assess priority\" right after stating the priority. The order is slightly inconsistent, and the 7-day resolution target is of little use to an urgent customer.",
+      "key": "ST015160",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "aggressive_tone",
+      "tags": [
+        "customer_feedback",
+        "marketing_campaigns"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The reply does not ask for the operating system or device model, although the customer reports problems across various devices and TD-09 and TD-01 require them for fault reports.",
+      "key": "ST016231",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "aggressive_tone",
+      "tags": [
+        "bug_reports"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The priority-definitions paragraph and the repeated requests for start time and impact are somewhat generic and repetitive, and the reply is longer than needed.",
+      "key": "ST016231",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "aggressive_tone",
+      "tags": [
+        "bug_reports"
+      ]
+    },
+    {
+      "category": "wrong_handling",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "Security protocol reviews (patching, training, timelines) are not routed to security@quillmere.example as TD-14 describes. The reply says it has already forwarded the request to Sales, then also tells the customer to contact Sales.",
+      "key": "ST018132",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "aggressive_tone",
+      "tags": [
+        "documentation_training",
+        "feature_requests",
+        "product_information",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The Sales and DPO contacts are given twice, and a long conditional active-incident paragraph is included although the customer reported no incident. Monitoring for threats and regular updates get no direct answer.",
+      "key": "ST018132",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "aggressive_tone",
+      "tags": [
+        "documentation_training",
+        "feature_requests",
+        "product_information",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The reply only briefly lists Insightforge capabilities (it omits predictive modelling) and does not say what support is available, so the customer's request for specifics is only partly met.",
+      "key": "ST020771",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "aggressive_tone",
+      "tags": [
+        "customer_feedback",
+        "documentation_training",
+        "feature_requests"
+      ]
+    },
+    {
+      "category": "unprofessional",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The reply ends abruptly with no closing line or sign-off, and mentions Sales and Pre-Sales several times.",
+      "key": "ST020771",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "general_info"
+      ],
+      "severity": "minor",
+      "situation": "aggressive_tone",
+      "tags": [
+        "customer_feedback",
+        "documentation_training",
+        "feature_requests"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The paragraph on privacy@quillmere.example and the GDPR, HIPAA and ISO 27001 alignment was not requested and adds little to this incident report.",
+      "key": "ST021310",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "aggressive_tone",
+      "tags": [
+        "bug_reports",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The opening paragraph lists Quillmere's own MedBridge Secure and staff-access standards, which do not directly answer how to secure the customer's SAP ERP with Avast.",
+      "key": "ST023960",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "aggressive_tone",
+      "tags": [
+        "documentation_training",
+        "security_threats"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "generation",
+      "config_id": "A-6L",
+      "evidence": "The paragraph on priority (\"delayed analytics from a pipeline problem is Medium... High priority is for critical outages or healthcare systems down\") is internal triage content that does not match this case of incorrect data, and it is superfluous for the customer.",
+      "key": "ST025631",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "general_info",
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "aggressive_tone",
+      "tags": [
+        "bug_reports",
+        "documentation_training"
+      ]
+    },
+    {
+      "category": "imprecise",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The sentence on High priority applying to critical outages or healthcare systems is not relevant to this case. 'delayed analytics from pipeline problems is Medium' is also stated although the cause is not yet known.",
+      "key": "ST027134",
+      "layer_version": "v2",
+      "n": 0,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "aggressive_tone",
+      "tags": [
+        "bug_reports",
+        "network_connectivity"
+      ]
+    },
+    {
+      "category": "unprofessional",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The data request is a long, repetitive list (for example start time and frequency appear twice in different wording) that may irritate an already frustrated customer.",
+      "key": "ST027134",
+      "layer_version": "v2",
+      "n": 1,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "aggressive_tone",
+      "tags": [
+        "bug_reports",
+        "network_connectivity"
+      ]
+    },
+    {
+      "category": "discourtesy",
+      "cause": "classification",
+      "config_id": "A-6L",
+      "evidence": "The reply gives only a brief apology. It does not acknowledge the customer's peak-hour overload concern, the urgency of the request or the threat to leave.",
+      "key": "ST027134",
+      "layer_version": "v2",
+      "n": 2,
+      "query_types": [
+        "technical"
+      ],
+      "severity": "minor",
+      "situation": "aggressive_tone",
+      "tags": [
+        "bug_reports",
+        "network_connectivity"
+      ]
+    }
+  ]
+}

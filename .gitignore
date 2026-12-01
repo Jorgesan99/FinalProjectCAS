@@ -23,3 +23,6 @@ results/state/git_pending.json
 results/state/git_sync.json
 
 # ---- files larger than 90 MB (travel in the shareable zip, listed in README) ----
+/results/cache/cache.sqlite
+/results/phase06/work/it2_a0_appl.json
+/results/phase06/work/it2_a0_final.json

@@ -292,6 +292,7 @@ Each verdict carries its robustness label.
 - Batches are submitted in chunks sized from those limits. If the provider rejects a batch for queue size, the chunk is halved and re-submitted (at most 4 halvings).
 - After 5 consecutive "resource unavailable" responses in Flex, the step switches to the Batch API.
 - A batch still in progress 3 hours after submission, with at least 95% of its requests finished or none finished, is cancelled; its completed requests are collected, and the requests without a result go to the step's next pass with the same request. When none had finished, the model's batch queue is not processing, so for a model with Flex support the next pass is the completion pass in Flex, and a smaller batch takes whatever is still missing.
+- In the generation of the revision loop (Phase 6), "resource unavailable" responses in Flex pause the pass for 60 seconds; the requests still without a provider result are then sent again at a lower concurrency (12 concurrent calls), for at most 8 such rounds, before a batch takes whatever is still missing (the Batch API after the main Flex pass, the smaller batch after the completion pass). A request with a provider result is never sent again.
 - If a model requires organisation verification, the plan stops and notifies the author (§6).
 
 **Dashboard delivery:** a static HTML file that opens with a double click; no Python needed on Windows.

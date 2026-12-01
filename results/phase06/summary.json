@@ -1,0 +1,1137 @@
+{
+  "analysis_plan": {
+    "configurations": [
+      {
+        "config": "D0-6L",
+        "layer_versions": [
+          "none"
+        ]
+      },
+      {
+        "config": "D-4.1m",
+        "layer_versions": [
+          "none"
+        ]
+      },
+      {
+        "config": "D-5.4m",
+        "layer_versions": [
+          "none"
+        ]
+      },
+      {
+        "config": "D-6L",
+        "layer_versions": [
+          "none"
+        ]
+      },
+      {
+        "config": "D-6S",
+        "layer_versions": [
+          "none"
+        ]
+      },
+      {
+        "config": "A-4.1m",
+        "layer_versions": [
+          "v1",
+          "v2"
+        ]
+      },
+      {
+        "config": "A-5.4m",
+        "layer_versions": [
+          "v1",
+          "v2"
+        ]
+      },
+      {
+        "config": "A-6L",
+        "layer_versions": [
+          "v1",
+          "v2"
+        ]
+      },
+      {
+        "config": "F-6L",
+        "layer_versions": [
+          "v2"
+        ]
+      }
+    ],
+    "ids": [
+      "H1-4.1m",
+      "H1-5.4m",
+      "H1-6L",
+      "H2-4.1m",
+      "H2-5.4m",
+      "H2-6L",
+      "H3",
+      "H4",
+      "H5",
+      "H6"
+    ],
+    "test_block": 1,
+    "test_emails": 261,
+    "tests": 10
+  },
+  "budget": {
+    "limits": {
+      "forms": 400,
+      "global": 800,
+      "situation": 300,
+      "tag": 400
+    },
+    "total": 10900,
+    "v1_limits": {
+      "forms": 300,
+      "global": 600,
+      "situation": 225,
+      "tag": 300
+    },
+    "v1_share": 0.75,
+    "v1_total": 8175
+  },
+  "decisions": [
+    {
+      "choice": "(a)",
+      "files_changed": [
+        "src/llm.py (a cancelled stalled batch records finished_at_cancel)",
+        "src/phases/phase06.py (unstarted_cancel; gen_batch flex_after_unstarted for it{k}_gen_b1; run decisions in the summary, the gate and docs/decisions.md)",
+        "tests/phase00/test_phase00.py (test_batch_chunking checks finished_at_cancel)",
+        "report/memoria/templates/02_environment.md.j2 (sentence on the completion pass after a batch that never started, rendered from the Phase 6 memoria step on)",
+        "report/memoria/templates/08_revision.md.j2 (decisions taken by the run listed under the limitations)",
+        "docs/action-plan.md and claude/action-plan.md (§2.9, account limits)"
+      ],
+      "id": "D-006-01",
+      "options": [
+        "(a) fix the gap: when every chunk of a generation batch pass is cancelled by the stall rule before any request finished, the following batch pass submits nothing for a model with Flex support; the same requests go to the completion pass in Flex, and the last batch pass takes whatever is still missing",
+        "(c) keep the rule as it is: submit the 405 requests as a second batch after the cancellation and wait up to 3 more hours before the completion pass"
+      ],
+      "phase": 6,
+      "reason": "The same requests (same cache keys, model and parameters) reach the model through Flex at the same price, so the comparison between layer versions is unaffected; keeping the rule would add about 3 hours to every revision iteration while the GPT-6 Luna batch queue is not processing, and a second batch remains the fallback when Flex is unavailable. The stall limit itself (3 hours) is unchanged.",
+      "step": "it1_gen_b1 (GPT-6 Luna generation batch pass after it1_gen_b0)",
+      "steps_reset": [],
+      "trigger": {
+        "condition": "the OpenAI batch queue for GPT-6 Luna has not processed any request since the afternoon: the Phase 4 retry batch finished none of its 7 requests in 3 hours (cancelled at 15:29 UTC), and the Phase 6 generation batch it1_gen_b0 (A-6L with layer v2) has finished none of its 405 requests; under the stall rule, the next pass after a cancelled batch is another batch (it1_gen_b1), which would be expected to stall in the same way",
+        "measured": "it1_gen_b0: 0 completed, 0 failed of 405 requests at 21:18 UTC, 1.5 h after submission (19:47 UTC); Phase 4 dev_b1_6L: 0 of 7 requests finished 3.0 h after submission"
+      },
+      "ts": "2026-11-30T21:22:30Z"
+    },
+    {
+      "choice": "(b)",
+      "files_changed": [
+        "src/phases/phase06.py (gen_sync: in the completion pass, Flex 'resource unavailable' responses pause the pass and the requests still without a provider result are sent again at a lower concurrency, for a bounded number of rounds, before the last batch pass)",
+        "configs/experiments.yaml (revision.completion_flex_concurrency 12, revision.completion_flex_pause_seconds 60, revision.completion_flex_rounds 8)",
+        "report/memoria/templates/02_environment.md.j2 (sentence on the paced Flex rounds of the completion pass, rendered from the Phase 6 memoria step on)",
+        "docs/action-plan.md and claude/action-plan.md (§2.9, account limits)"
+      ],
+      "id": "D-006-02",
+      "options": [
+        "(b) one bounded repair within the design of the completion pass: on 5 consecutive Flex 'resource unavailable' responses, pause 60 s and send the requests still without a provider result again at 12 concurrent calls (instead of 40), for at most 8 such rounds; then the last batch pass (it1_gen_b2) takes whatever is still missing",
+        "(c) keep the rule as it is: hand the 380 remaining requests to the last batch pass at once, on the GPT-6 Luna batch queue that has finished no request since about 10:00 UTC, and wait up to 3 hours for the stall rule"
+      ],
+      "phase": 6,
+      "reason": "Flex is answering, but not at 40 concurrent calls: 25 of the first requests of the completion pass returned valid replies before 5 consecutive 'resource unavailable' responses ended the pass, while the batch queue of the same model has not processed a request in about 13 hours (Phase 4 retry batch and it1_gen_b0, both cancelled by the stall rule with 0 requests finished). The same requests (same cache keys, model, parameters and price) reach the model through Flex, so the comparison between layer versions is unaffected; handing them to another batch would most likely add 3 hours to this iteration and to every later one. A request with a provider result is never sent again, and the last batch pass remains the fallback.",
+      "step": "it1_gen_complete (GPT-6 Luna completion pass in Flex)",
+      "steps_reset": [
+        "it1_gen_complete",
+        "it1_gen_b2"
+      ],
+      "trigger": {
+        "condition": "the completion pass in Flex switched to the last batch pass after 5 consecutive 'resource unavailable' responses at 40 concurrent calls; the batch queue of GPT-6 Luna has not processed any request since the morning",
+        "measured": "it1_gen_complete: 25 valid Flex replies of 405 requests, then FlexUnavailable at 22:59 UTC; it1_gen_b0 cancelled at 22:47 UTC with 0 of 405 requests finished 3.0 h after submission; the first submission of it1_gen_b2 failed at the file upload with a connection error (no batch created)"
+      },
+      "ts": "2026-11-30T23:02:19Z"
+    },
+    {
+      "choice": "(b)",
+      "files_changed": [
+        "src/phases/phase06.py (gen_sync: the paced Flex rounds of D-006-02 also apply to the main Flex pass it{k}_gen_flex, which switches to the Batch API only after them)",
+        "configs/experiments.yaml (the settings of D-006-02 renamed revision.flex_retry_concurrency 12, revision.flex_retry_pause_seconds 60, revision.flex_retry_rounds 8, as they now apply to both Flex passes)",
+        "report/memoria/templates/02_environment.md.j2 (the sentence covers both Flex passes of the revision loop's generation)",
+        "docs/action-plan.md and claude/action-plan.md (§2.9, account limits)"
+      ],
+      "id": "D-006-03",
+      "options": [
+        "(b) apply the paced Flex rounds of D-006-02 to the main Flex pass of the generation as well: on 5 consecutive 'resource unavailable' responses, pause 60 s and continue at 12 concurrent calls, for at most 8 such rounds, before the step switches to the Batch API",
+        "(c) keep the main Flex pass as it is: switch to the Batch API after the first 5 consecutive 'resource unavailable' responses at 40 concurrent calls"
+      ],
+      "phase": 6,
+      "reason": "In iteration 1 the main Flex pass switched to the Batch API after 34 replies, and the batch then sat for 3 hours without finishing a request before the stall rule cancelled it; the completion pass of D-006-02 then sent all 389 remaining requests through Flex at 12 concurrent calls in about 14 minutes without a single 'resource unavailable' round. Applying the same pacing to the main pass of iterations 2 and 3 avoids an expected 3-hour wait per iteration while the GPT-6 Luna batch queue is not processing. The requests, cache keys, model, parameters and price are the same, so the comparison between layer versions is unaffected; the Batch API remains the fallback.",
+      "step": "it2_gen_flex (GPT-6 Luna main Flex pass of iteration 2)",
+      "steps_reset": [],
+      "trigger": {
+        "condition": "iteration 2 reaches its generation while the GPT-6 Luna batch queue has not processed a request since the morning",
+        "measured": "it1_gen_flex: 34 Flex replies, then FlexUnavailable at 40 concurrent calls (19:46 UTC); it1_gen_b0: 0 of 405 finished in 3.0 h (cancelled 22:47 UTC); it1_gen_complete under D-006-02: 389 requests sent at 12 concurrent calls, 0 'resource unavailable' rounds, 23:03-23:18 UTC"
+      },
+      "ts": "2026-11-30T23:59:20Z"
+    }
+  ],
+  "final_version": "v2",
+  "h3_testable": true,
+  "iterations": [
+    {
+      "active": true,
+      "attempt_used": 0,
+      "attempts": [
+        {
+          "accepted": 10,
+          "actions": {
+            "modify": 10
+          },
+          "attempt": 0,
+          "document_gaps": 3,
+          "proposed": 14,
+          "rejected": 4,
+          "rejection_reasons": {
+            "unsupported claim": 4
+          },
+          "reviser_failed": false
+        }
+      ],
+      "attribution": {
+        "by_config": {
+          "A-6L": {
+            "classification": 85,
+            "document": 4,
+            "generation": 258,
+            "layer": 14
+          },
+          "F-6L": {
+            "classification": 0,
+            "document": 4,
+            "generation": 342,
+            "layer": 17
+          }
+        },
+        "n": 724,
+        "shares": {
+          "classification": 0.11740331491712708,
+          "document": 0.011049723756906077,
+          "generation": 0.8287292817679558,
+          "layer": 0.04281767955801105
+        },
+        "total": {
+          "classification": 85,
+          "document": 8,
+          "generation": 600,
+          "layer": 31
+        }
+      },
+      "base": "v1",
+      "categories": {
+        "discourtesy": 5,
+        "factual_error": 23,
+        "format": 1,
+        "imprecise": 325,
+        "missing_request": 14,
+        "unprofessional": 40,
+        "unsafe_promise": 1,
+        "wrong_handling": 315
+      },
+      "changes": [
+        {
+          "action": "modify",
+          "applicable_dev_a": 44,
+          "clusters": [
+            "C01",
+            "C04",
+            "C10"
+          ],
+          "item_id": "GL-06",
+          "justification": "Replies repeatedly told customers to report incidents to the security team themselves instead of Support logging and handing over the report as TD-04 and TD-12 require.",
+          "section": "global"
+        },
+        {
+          "action": "modify",
+          "applicable_dev_a": 208,
+          "clusters": [
+            "C02",
+            "C05",
+            "C10"
+          ],
+          "item_id": "GL-07",
+          "justification": "Replies sent customers to Sales or other teams to send their own details instead of logging and forwarding the request, and omitted contact details.",
+          "section": "global"
+        },
+        {
+          "action": "modify",
+          "applicable_dev_a": 219,
+          "clusters": [
+            "C03",
+            "C06",
+            "C09"
+          ],
+          "item_id": "FM-03",
+          "justification": "Replies to pre-purchase and handed-over requests added generic Customer Support contacts that were superfluous.",
+          "section": "forms"
+        },
+        {
+          "action": "modify",
+          "applicable_dev_a": 21,
+          "clusters": [
+            "C01",
+            "C04",
+            "C10"
+          ],
+          "item_id": "QA-SECTHR-01",
+          "justification": "Security replies must state that Support hands over the incident and must collect the full intake, including contact person and notifications.",
+          "section": "tag:security_threats"
+        },
+        {
+          "action": "modify",
+          "applicable_dev_a": 6,
+          "clusters": [
+            "C04"
+          ],
+          "item_id": "QA-BUG-04",
+          "justification": "Replies made the customer report to the security team and omitted contact person and notification intake.",
+          "section": "tag:bug_reports"
+        },
+        {
+          "action": "modify",
+          "applicable_dev_a": 34,
+          "clusters": [
+            "C10",
+            "C08"
+          ],
+          "item_id": "QA-OUTAGE-01",
+          "justification": "Technical fault emails were redirected to Sales and the operating system and hosting setup were not requested.",
+          "section": "tag:service_outage"
+        },
+        {
+          "action": "modify",
+          "applicable_dev_a": 21,
+          "clusters": [
+            "C02",
+            "C06"
+          ],
+          "item_id": "QA-FDBK-01",
+          "justification": "Strategy replies told customers to write to Sales and missed the placeholder contact number and identification.",
+          "section": "tag:customer_feedback"
+        },
+        {
+          "action": "modify",
+          "applicable_dev_a": 12,
+          "clusters": [
+            "C02"
+          ],
+          "item_id": "QA-FDBK-04",
+          "justification": "A suggestion that also asked for solutions and discussion was treated only as feedback with no referral to Sales.",
+          "section": "tag:customer_feedback"
+        },
+        {
+          "action": "modify",
+          "applicable_dev_a": 28,
+          "clusters": [
+            "C03",
+            "C05"
+          ],
+          "item_id": "QA-FEAT-01",
+          "justification": "Replies assumed a product the customer did not name and omitted authentication method and data volume.",
+          "section": "tag:feature_requests"
+        },
+        {
+          "action": "modify",
+          "applicable_dev_a": 22,
+          "clusters": [
+            "C09"
+          ],
+          "item_id": "QA-DOCS-01",
+          "justification": "The documentation link was withheld until the customer replied although the general guides could be shared at once.",
+          "section": "tag:documentation_training"
+        }
+      ],
+      "clusters": 119,
+      "decision": {
+        "accepted": true,
+        "dev_a": {
+          "met": true,
+          "overall_gain": 0.08,
+          "primary_cur": 0.015,
+          "primary_gain": 0.05,
+          "primary_new": 0.065
+        },
+        "dev_b": {
+          "met": true,
+          "overall_change": 0.115,
+          "overall_lb": 0.07,
+          "primary_change": 0.055,
+          "primary_cur": 0.04,
+          "primary_lb": 0.025,
+          "primary_new": 0.095
+        },
+        "reason": null,
+        "unsupported": {
+          "cur": 0.02,
+          "met": true,
+          "new": 0.0
+        }
+      },
+      "diff": {
+        "added": [],
+        "deprecated": [],
+        "modified": [
+          "FM-03",
+          "GL-06",
+          "GL-07",
+          "QA-BUG-04",
+          "QA-DOCS-01",
+          "QA-FDBK-01",
+          "QA-FDBK-04",
+          "QA-FEAT-01",
+          "QA-OUTAGE-01",
+          "QA-SECTHR-01"
+        ]
+      },
+      "document_gap_errors": 8,
+      "iteration": 1,
+      "tokens": 7468,
+      "top": [
+        {
+          "category": "wrong_handling",
+          "causes": {
+            "classification": 5,
+            "generation": 42,
+            "layer": 3
+          },
+          "cluster_id": "C01",
+          "n_emails": 26,
+          "n_errors": 50,
+          "query_type": "technical",
+          "situation": "none",
+          "tag": "security_threats",
+          "title": "wrong_handling errors, situation: no special situation, topic: Security Threats and Protection (SECTHR, technical)",
+          "weight": 37
+        },
+        {
+          "category": "wrong_handling",
+          "causes": {
+            "classification": 3,
+            "generation": 39,
+            "layer": 7
+          },
+          "cluster_id": "C02",
+          "n_emails": 31,
+          "n_errors": 49,
+          "query_type": "general_info",
+          "situation": "none",
+          "tag": "customer_feedback",
+          "title": "wrong_handling errors, situation: no special situation, topic: Customer Feedback (FDBK, general_info)",
+          "weight": 36
+        },
+        {
+          "category": "imprecise",
+          "causes": {
+            "classification": 3,
+            "document": 1,
+            "generation": 56
+          },
+          "cluster_id": "C03",
+          "n_emails": 35,
+          "n_errors": 60,
+          "query_type": "general_info",
+          "situation": "none",
+          "tag": "feature_requests",
+          "title": "imprecise errors, situation: no special situation, topic: Feature Requests and Improvements (FEAT, general_info)",
+          "weight": 35
+        },
+        {
+          "category": "wrong_handling",
+          "causes": {
+            "classification": 8,
+            "generation": 43,
+            "layer": 3
+          },
+          "cluster_id": "C04",
+          "n_emails": 32,
+          "n_errors": 54,
+          "query_type": "technical",
+          "situation": "none",
+          "tag": "bug_reports",
+          "title": "wrong_handling errors, situation: no special situation, topic: Bugs and Crashes (BUG, technical)",
+          "weight": 34
+        },
+        {
+          "category": "wrong_handling",
+          "causes": {
+            "classification": 3,
+            "generation": 48
+          },
+          "cluster_id": "C05",
+          "n_emails": 32,
+          "n_errors": 51,
+          "query_type": "general_info",
+          "situation": "none",
+          "tag": "feature_requests",
+          "title": "wrong_handling errors, situation: no special situation, topic: Feature Requests and Improvements (FEAT, general_info)",
+          "weight": 34
+        },
+        {
+          "category": "imprecise",
+          "causes": {
+            "classification": 3,
+            "document": 2,
+            "generation": 40,
+            "layer": 4
+          },
+          "cluster_id": "C06",
+          "n_emails": 32,
+          "n_errors": 49,
+          "query_type": "general_info",
+          "situation": "none",
+          "tag": "customer_feedback",
+          "title": "imprecise errors, situation: no special situation, topic: Customer Feedback (FDBK, general_info)",
+          "weight": 32
+        },
+        {
+          "category": "imprecise",
+          "causes": {
+            "classification": 4,
+            "generation": 37,
+            "layer": 4
+          },
+          "cluster_id": "C07",
+          "n_emails": 31,
+          "n_errors": 45,
+          "query_type": "technical",
+          "situation": "none",
+          "tag": "bug_reports",
+          "title": "imprecise errors, situation: no special situation, topic: Bugs and Crashes (BUG, technical)",
+          "weight": 31
+        },
+        {
+          "category": "imprecise",
+          "causes": {
+            "classification": 4,
+            "generation": 38,
+            "layer": 4
+          },
+          "cluster_id": "C08",
+          "n_emails": 27,
+          "n_errors": 46,
+          "query_type": "technical",
+          "situation": "none",
+          "tag": "service_outage",
+          "title": "imprecise errors, situation: no special situation, topic: Service Outages and Disruptions (OUTAGE, technical)",
+          "weight": 27
+        },
+        {
+          "category": "imprecise",
+          "causes": {
+            "classification": 6,
+            "document": 1,
+            "generation": 37
+          },
+          "cluster_id": "C09",
+          "n_emails": 26,
+          "n_errors": 44,
+          "query_type": "general_info",
+          "situation": "none",
+          "tag": "documentation_training",
+          "title": "imprecise errors, situation: no special situation, topic: Documentation and Training (DOCS, general_info)",
+          "weight": 26
+        },
+        {
+          "category": "wrong_handling",
+          "causes": {
+            "classification": 4,
+            "generation": 29,
+            "layer": 1
+          },
+          "cluster_id": "C10",
+          "n_emails": 23,
+          "n_errors": 34,
+          "query_type": "technical",
+          "situation": "none",
+          "tag": "service_outage",
+          "title": "wrong_handling errors, situation: no special situation, topic: Service Outages and Disruptions (OUTAGE, technical)",
+          "weight": 26
+        }
+      ],
+      "units": 724,
+      "version": "v2"
+    },
+    {
+      "active": true,
+      "attempt_used": 0,
+      "attempts": [
+        {
+          "accepted": 10,
+          "actions": {
+            "add": 3,
+            "modify": 7
+          },
+          "attempt": 0,
+          "document_gaps": 3,
+          "proposed": 13,
+          "rejected": 3,
+          "rejection_reasons": {
+            "high-confidence duplicate": 1,
+            "section tag": 1,
+            "unsupported claim": 1
+          },
+          "reviser_failed": false
+        }
+      ],
+      "attribution": {
+        "by_config": {
+          "A-6L": {
+            "classification": 82,
+            "document": 7,
+            "generation": 211,
+            "layer": 13
+          }
+        },
+        "n": 313,
+        "shares": {
+          "classification": 0.26198083067092653,
+          "document": 0.022364217252396165,
+          "generation": 0.6741214057507987,
+          "layer": 0.04153354632587859
+        },
+        "total": {
+          "classification": 82,
+          "document": 7,
+          "generation": 211,
+          "layer": 13
+        }
+      },
+      "base": "v2",
+      "categories": {
+        "discourtesy": 1,
+        "imprecise": 171,
+        "missing_request": 13,
+        "unprofessional": 28,
+        "wrong_handling": 100
+      },
+      "changes": [
+        {
+          "action": "modify",
+          "applicable_dev_a": 192,
+          "clusters": [
+            "C04",
+            "C07"
+          ],
+          "item_id": "GL-02",
+          "justification": "Replies omitted the account identifier and re-asked for steps the customer had already described.",
+          "section": "global"
+        },
+        {
+          "action": "add",
+          "applicable_dev_a": 216,
+          "clusters": [
+            "C01",
+            "C04",
+            "C07",
+            "C08",
+            "C09",
+            "C10"
+          ],
+          "item_id": "GL-09",
+          "justification": "Replies assumed a product or left unclear that the named third-party tools are not Quillmere products.",
+          "section": "global"
+        },
+        {
+          "action": "modify",
+          "applicable_dev_a": 219,
+          "clusters": [
+            "C02",
+            "C03",
+            "C08",
+            "C09",
+            "C10"
+          ],
+          "item_id": "FM-03",
+          "justification": "Replies repeated contacts and links and wrongly limited the web portal to opening hours.",
+          "section": "forms"
+        },
+        {
+          "action": "add",
+          "applicable_dev_a": 141,
+          "clusters": [
+            "C05",
+            "C06"
+          ],
+          "item_id": "FM-05",
+          "justification": "Replies added internal process detail, generic checklists and sometimes no empathy.",
+          "section": "forms"
+        },
+        {
+          "action": "modify",
+          "applicable_dev_a": 53,
+          "clusters": [
+            "C06"
+          ],
+          "item_id": "GL-URG-01",
+          "justification": "Replies labelled tickets urgent or quoted several priority targets without assessing impact.",
+          "section": "situation:urgent"
+        },
+        {
+          "action": "modify",
+          "applicable_dev_a": 37,
+          "clusters": [
+            "C05",
+            "C06"
+          ],
+          "item_id": "QA-OUTAGE-01",
+          "justification": "Replies to device and network disruptions asked a generic checklist instead of device and topology details.",
+          "section": "tag:service_outage"
+        },
+        {
+          "action": "add",
+          "applicable_dev_a": 7,
+          "clusters": [
+            "C07"
+          ],
+          "item_id": "QA-BUG-05",
+          "justification": "Replies to heavy-processing crashes omitted the hardware and driver data the first-line checks require.",
+          "section": "tag:bug_reports"
+        },
+        {
+          "action": "modify",
+          "applicable_dev_a": 8,
+          "clusters": [
+            "C03",
+            "C10"
+          ],
+          "item_id": "QA-DOCS-02",
+          "justification": "Replies gave only encryption facts and omitted the other documented controls and hardening recommendations.",
+          "section": "tag:documentation_training"
+        },
+        {
+          "action": "modify",
+          "applicable_dev_a": 11,
+          "clusters": [
+            "C05",
+            "C08"
+          ],
+          "item_id": "QA-SECTHR-04",
+          "justification": "Security replies generalised the encryption scope and left out documented integrity and availability controls.",
+          "section": "tag:security_threats"
+        },
+        {
+          "action": "modify",
+          "applicable_dev_a": 6,
+          "clusters": [
+            "C01",
+            "C03"
+          ],
+          "item_id": "QA-FEAT-02",
+          "justification": "Scalability answers were generic and omitted documented plans, uptime scope and trial.",
+          "section": "tag:feature_requests"
+        }
+      ],
+      "clusters": 90,
+      "decision": {
+        "accepted": false,
+        "dev_a": {
+          "met": false,
+          "overall_gain": 0.020202020202020204,
+          "primary_cur": 0.065,
+          "primary_gain": 0.009999999999999995,
+          "primary_new": 0.075
+        },
+        "dev_b": {
+          "met": true,
+          "overall_change": 0.04,
+          "overall_lb": 0.0,
+          "primary_change": 0.04000000000000001,
+          "primary_cur": 0.095,
+          "primary_lb": 0.005,
+          "primary_new": 0.135
+        },
+        "reason": null,
+        "unsupported": {
+          "cur": 0.0,
+          "met": false,
+          "new": 0.005
+        }
+      },
+      "diff": {
+        "added": [
+          "FM-05",
+          "GL-09",
+          "QA-BUG-05"
+        ],
+        "deprecated": [],
+        "modified": [
+          "FM-03",
+          "GL-02",
+          "GL-URG-01",
+          "QA-DOCS-02",
+          "QA-FEAT-02",
+          "QA-OUTAGE-01",
+          "QA-SECTHR-04"
+        ]
+      },
+      "document_gap_errors": 7,
+      "iteration": 2,
+      "tokens": 8007,
+      "top": [
+        {
+          "category": "imprecise",
+          "causes": {
+            "classification": 6,
+            "generation": 28
+          },
+          "cluster_id": "C01",
+          "n_emails": 34,
+          "n_errors": 34,
+          "query_type": "general_info",
+          "situation": "none",
+          "tag": "feature_requests",
+          "title": "imprecise errors, situation: no special situation, topic: Feature Requests and Improvements (FEAT, general_info)",
+          "weight": 34
+        },
+        {
+          "category": "imprecise",
+          "causes": {
+            "classification": 4,
+            "generation": 25,
+            "layer": 2
+          },
+          "cluster_id": "C02",
+          "n_emails": 31,
+          "n_errors": 31,
+          "query_type": "general_info",
+          "situation": "none",
+          "tag": "customer_feedback",
+          "title": "imprecise errors, situation: no special situation, topic: Customer Feedback (FDBK, general_info)",
+          "weight": 31
+        },
+        {
+          "category": "imprecise",
+          "causes": {
+            "classification": 8,
+            "generation": 16
+          },
+          "cluster_id": "C03",
+          "n_emails": 24,
+          "n_errors": 24,
+          "query_type": "general_info",
+          "situation": "none",
+          "tag": "documentation_training",
+          "title": "imprecise errors, situation: no special situation, topic: Documentation and Training (DOCS, general_info)",
+          "weight": 24
+        },
+        {
+          "category": "wrong_handling",
+          "causes": {
+            "classification": 8,
+            "generation": 13,
+            "layer": 1
+          },
+          "cluster_id": "C04",
+          "n_emails": 22,
+          "n_errors": 22,
+          "query_type": "technical",
+          "situation": "none",
+          "tag": "bug_reports",
+          "title": "wrong_handling errors, situation: no special situation, topic: Bugs and Crashes (BUG, technical)",
+          "weight": 22
+        },
+        {
+          "category": "imprecise",
+          "causes": {
+            "classification": 4,
+            "generation": 15,
+            "layer": 2
+          },
+          "cluster_id": "C05",
+          "n_emails": 21,
+          "n_errors": 21,
+          "query_type": "technical",
+          "situation": "none",
+          "tag": "service_outage",
+          "title": "imprecise errors, situation: no special situation, topic: Service Outages and Disruptions (OUTAGE, technical)",
+          "weight": 21
+        },
+        {
+          "category": "imprecise",
+          "causes": {
+            "classification": 8,
+            "generation": 15
+          },
+          "cluster_id": "C06",
+          "n_emails": 21,
+          "n_errors": 23,
+          "query_type": "technical",
+          "situation": "urgent",
+          "tag": "service_outage",
+          "title": "imprecise errors, situation: Urgent request, topic: Service Outages and Disruptions (OUTAGE, technical)",
+          "weight": 21
+        },
+        {
+          "category": "imprecise",
+          "causes": {
+            "classification": 4,
+            "document": 1,
+            "generation": 13,
+            "layer": 2
+          },
+          "cluster_id": "C07",
+          "n_emails": 20,
+          "n_errors": 20,
+          "query_type": "technical",
+          "situation": "none",
+          "tag": "bug_reports",
+          "title": "imprecise errors, situation: no special situation, topic: Bugs and Crashes (BUG, technical)",
+          "weight": 20
+        },
+        {
+          "category": "imprecise",
+          "causes": {
+            "classification": 4,
+            "generation": 11,
+            "layer": 4
+          },
+          "cluster_id": "C08",
+          "n_emails": 19,
+          "n_errors": 19,
+          "query_type": "technical",
+          "situation": "none",
+          "tag": "security_threats",
+          "title": "imprecise errors, situation: no special situation, topic: Security Threats and Protection (SECTHR, technical)",
+          "weight": 19
+        },
+        {
+          "category": "imprecise",
+          "causes": {
+            "classification": 2,
+            "generation": 15,
+            "layer": 1
+          },
+          "cluster_id": "C09",
+          "n_emails": 18,
+          "n_errors": 18,
+          "query_type": "technical",
+          "situation": "none",
+          "tag": "general_support",
+          "title": "imprecise errors, situation: no special situation, topic: General Support and Troubleshooting (SUPP, technical)",
+          "weight": 18
+        },
+        {
+          "category": "imprecise",
+          "causes": {
+            "classification": 6,
+            "generation": 11,
+            "layer": 1
+          },
+          "cluster_id": "C10",
+          "n_emails": 18,
+          "n_errors": 18,
+          "query_type": "general_info",
+          "situation": "none",
+          "tag": "product_information",
+          "title": "imprecise errors, situation: no special situation, topic: Product and Software Information (PROD, general_info)",
+          "weight": 18
+        }
+      ],
+      "units": 313,
+      "version": "v3"
+    },
+    {
+      "active": false,
+      "iteration": 3
+    }
+  ],
+  "iterations_max": 3,
+  "iterations_run": 2,
+  "no_result": 0,
+  "note": "",
+  "primary": "defect_free",
+  "refusals": 1,
+  "revision_config": {
+    "changes_max": 15,
+    "cluster_min_emails": 3,
+    "min_applicable_dev_a": 3,
+    "top_clusters": 10
+  },
+  "routing_check": {
+    "attribution": {
+      "by_config": {
+        "A-6L": {
+          "classification": 82,
+          "document": 7,
+          "generation": 211,
+          "layer": 13
+        }
+      },
+      "n": 313,
+      "shares": {
+        "classification": 0.26198083067092653,
+        "document": 0.022364217252396165,
+        "generation": 0.6741214057507987,
+        "layer": 0.04153354632587859
+      },
+      "total": {
+        "classification": 82,
+        "document": 7,
+        "generation": 211,
+        "layer": 13
+      }
+    },
+    "classification_share": 0.26198083067092653,
+    "final_version": "v2",
+    "threshold": 0.4,
+    "triggered": false
+  },
+  "rule": {
+    "bootstrap": 10000,
+    "devb_overall_lb": -0.05,
+    "devb_primary_lb": -0.03,
+    "one_sided_level": 0.9,
+    "overall_gain": 0.1,
+    "primary_gain_pp": 0.03
+  },
+  "spend_usd": {
+    "anthropic": 10.98,
+    "openai": 0.2209
+  },
+  "stop_reason": "iteration 2 was rejected by the stopping rule",
+  "versions": [
+    {
+      "items": {
+        "form": 4,
+        "guideline": 21,
+        "qa": 66
+      },
+      "metrics": {
+        "dev_a": {
+          "acceptable": 0.915,
+          "convention_compliance": 0.9966666666666666,
+          "defect_free": 0.015,
+          "errors_per_response": 1.625,
+          "jis": 0.9957301587301588,
+          "n": 200,
+          "overall": 3.93,
+          "qi": 4.369166666666667,
+          "system_errors": 0,
+          "unsupported_rate": 0.01
+        },
+        "dev_b": {
+          "acceptable": 0.87,
+          "convention_compliance": 0.9933333333333333,
+          "defect_free": 0.04,
+          "errors_per_response": 1.67,
+          "jis": 0.9977777777777778,
+          "n": 200,
+          "overall": 3.905,
+          "qi": 4.355,
+          "system_errors": 0,
+          "unsupported_rate": 0.02
+        },
+        "stress": {
+          "acceptable": 0.8461538461538461,
+          "convention_compliance": 1.0,
+          "defect_free": 0.0,
+          "errors_per_response": 1.8205128205128205,
+          "jis": 1.0,
+          "n": 39,
+          "overall": 3.8461538461538463,
+          "qi": 4.264957264957266,
+          "system_errors": 0,
+          "unsupported_rate": 0.05128205128205128
+        }
+      },
+      "tokens": 7089,
+      "version": "v1"
+    },
+    {
+      "items": {
+        "form": 4,
+        "guideline": 21,
+        "qa": 66
+      },
+      "metrics": {
+        "dev_a": {
+          "acceptable": 0.95,
+          "convention_compliance": 0.8916666666666666,
+          "defect_free": 0.065,
+          "errors_per_response": 1.415,
+          "jis": 0.9955853174603174,
+          "n": 200,
+          "overall": 4.01,
+          "qi": 4.423333333333333,
+          "system_errors": 0,
+          "unsupported_rate": 0.0
+        },
+        "dev_b": {
+          "acceptable": 0.935,
+          "convention_compliance": 0.8799999999999999,
+          "defect_free": 0.095,
+          "errors_per_response": 1.39,
+          "jis": 0.9974801587301587,
+          "n": 200,
+          "overall": 4.02,
+          "qi": 4.4325,
+          "system_errors": 0,
+          "unsupported_rate": 0.0
+        },
+        "stress": {
+          "acceptable": 0.9743589743589743,
+          "convention_compliance": 0.7863247863247864,
+          "defect_free": 0.05128205128205128,
+          "errors_per_response": 1.358974358974359,
+          "jis": 1.0,
+          "n": 39,
+          "overall": 4.0,
+          "qi": 4.358974358974359,
+          "system_errors": 0,
+          "unsupported_rate": 0.0
+        }
+      },
+      "tokens": 7468,
+      "version": "v2"
+    },
+    {
+      "items": {
+        "form": 5,
+        "guideline": 22,
+        "qa": 67
+      },
+      "metrics": {
+        "dev_a": {
+          "acceptable": 0.94,
+          "convention_compliance": 0.9309764309764309,
+          "defect_free": 0.075,
+          "errors_per_response": 1.3535353535353536,
+          "jis": 0.9697009780343113,
+          "n": 200,
+          "overall": 4.025252525252525,
+          "qi": 4.46043771043771,
+          "system_errors": 2,
+          "unsupported_rate": 0.005050505050505051
+        },
+        "dev_b": {
+          "acceptable": 0.925,
+          "convention_compliance": 0.915,
+          "defect_free": 0.135,
+          "errors_per_response": 1.29,
+          "jis": 0.9662242063492065,
+          "n": 200,
+          "overall": 4.06,
+          "qi": 4.463333333333333,
+          "system_errors": 0,
+          "unsupported_rate": 0.005
+        },
+        "stress": {
+          "acceptable": 0.9230769230769231,
+          "convention_compliance": 0.9230769230769229,
+          "defect_free": 0.07692307692307693,
+          "errors_per_response": 1.4102564102564104,
+          "jis": 0.976923076923077,
+          "n": 39,
+          "overall": 3.9743589743589745,
+          "qi": 4.363247863247863,
+          "system_errors": 0,
+          "unsupported_rate": 0.0
+        }
+      },
+      "tokens": 8007,
+      "version": "v3"
+    }
+  ]
+}

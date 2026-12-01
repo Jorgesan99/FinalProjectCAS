@@ -191,6 +191,9 @@ revision:
   reviser_cap: 12000                  # output cap of the reviser call
   reviser_attempts: 2                 # the change list + one regeneration with the rejection reasons
   review_chunk: 500
+  flex_retry_concurrency: 12          # concurrent Flex calls of the generation after 'resource unavailable' responses
+  flex_retry_pause_seconds: 60        # pause after Flex 'resource unavailable' responses before the next round
+  flex_retry_rounds: 8                # such rounds before the step hands the remaining requests to a batch pass
   accept:                             # stopping rule on the primary endpoint (natural dev emails)
     primary_gain_pp: 0.03             # dev-A gain of the primary endpoint, or
     overall_gain: 0.10                # dev-A gain of mean overall
