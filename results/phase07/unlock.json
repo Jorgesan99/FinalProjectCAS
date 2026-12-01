@@ -1,0 +1,11 @@
+{
+  "block": 1,
+  "emails": 261,
+  "locked_sha256_before": {
+    "test_pool.parquet": "607a50109e105a06305f7cd5a736b4023e2d7184dfa1a2b575ffa1420256221c",
+    "test_stress.parquet": "7e1ef2945e5ad37dc86d963849259e0ced78d8d36552d2c00c95864e01f176b4"
+  },
+  "pool_rows_read": 261,
+  "stress_emails": 55,
+  "stress_rows_read": 55
+}

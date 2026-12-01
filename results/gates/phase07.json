@@ -1,0 +1,215 @@
+{
+  "measured": {
+    "emails": 261,
+    "family": {
+      "H1-4.1m": {
+        "p_holm": 1.0,
+        "result": "non-inferiority not shown",
+        "robustness": "robust"
+      },
+      "H1-5.4m": {
+        "p_holm": 1.0,
+        "result": "non-inferiority not shown",
+        "robustness": "robust"
+      },
+      "H1-6L": {
+        "p_holm": 1.0,
+        "result": "non-inferiority not shown",
+        "robustness": "robust"
+      },
+      "H2-4.1m": {
+        "p_holm": 1.0,
+        "result": "no significant difference",
+        "robustness": "robust"
+      },
+      "H2-5.4m": {
+        "p_holm": 1.0,
+        "result": "no significant difference",
+        "robustness": "robust"
+      },
+      "H2-6L": {
+        "p_holm": 1.0,
+        "result": "no significant difference",
+        "robustness": "robust"
+      },
+      "H3": {
+        "p_holm": 0.86627197265625,
+        "result": "no significant difference",
+        "robustness": "robust"
+      },
+      "H4": {
+        "p_holm": 0.0001509720095782541,
+        "result": "a worse",
+        "robustness": "judge-dependent"
+      },
+      "H5": {
+        "p_holm": 1.0,
+        "result": "no significant interaction",
+        "robustness": "robust"
+      },
+      "H6": {
+        "p_holm": 1.0,
+        "result": "no significant difference",
+        "robustness": "robust"
+      }
+    },
+    "primary": "defect_free",
+    "rates": {
+      "A-4.1m/v1": {
+        "acceptable": 0.6743295019157088,
+        "defect_free": 0.0,
+        "qi": 4.111749680715198
+      },
+      "A-4.1m/v2": {
+        "acceptable": 0.7662835249042146,
+        "defect_free": 0.0268199233716475,
+        "qi": 4.158365261813538
+      },
+      "A-5.4m/v1": {
+        "acceptable": 0.6513409961685823,
+        "defect_free": 0.003831417624521,
+        "qi": 4.042784163473819
+      },
+      "A-5.4m/v2": {
+        "acceptable": 0.7279693486590039,
+        "defect_free": 0.0153256704980842,
+        "qi": 4.148148148148148
+      },
+      "A-6L/v1": {
+        "acceptable": 0.8735632183908046,
+        "defect_free": 0.0229885057471264,
+        "qi": 4.3480204342273305
+      },
+      "A-6L/v2": {
+        "acceptable": 0.9272030651340996,
+        "defect_free": 0.053639846743295,
+        "qi": 4.380128205128206
+      },
+      "D-4.1m/none": {
+        "acceptable": 0.6206896551724138,
+        "defect_free": 0.0076628352490421,
+        "qi": 4.092592592592592
+      },
+      "D-5.4m/none": {
+        "acceptable": 0.735632183908046,
+        "defect_free": 0.003831417624521,
+        "qi": 4.1902937420178805
+      },
+      "D-6L/none": {
+        "acceptable": 0.8850574712643678,
+        "defect_free": 0.0459770114942528,
+        "qi": 4.392948717948717
+      },
+      "D-6S/none": {
+        "acceptable": 0.8812260536398467,
+        "defect_free": 0.21455938697318,
+        "qi": 4.499361430395914
+      },
+      "D0-6L/none": {
+        "acceptable": 0.2452107279693486,
+        "defect_free": 0.0,
+        "qi": 3.727969348659004
+      },
+      "F-6L/v2": {
+        "acceptable": 0.9655172413793104,
+        "defect_free": 0.160919540229885,
+        "qi": 4.486538461538461
+      }
+    },
+    "spend_usd": {
+      "anthropic": 55.489701,
+      "anthropic:claude-opus-5-5": 7.772804,
+      "anthropic:claude-sonnet-5-5": 47.716896,
+      "openai": 7.678642,
+      "openai:gpt-4.1-mini-2025-04-14": 3.57795,
+      "openai:gpt-5.4-mini-2026-03-17": 2.056644,
+      "openai:gpt-6-luna": 0.366843,
+      "openai:gpt-6-sol": 1.677217
+    },
+    "stress_emails": 55,
+    "system_error_pairs": 4
+  },
+  "notes": [
+    "GPT-4.1 mini runs cannot be repeated after 14 Jan 2027"
+  ],
+  "phase": 7,
+  "run_id": "p7-20261201T0331-77d1",
+  "status": "pass",
+  "tests": {
+    "test_block_frozen": {
+      "file": "tests.phase07.test_phase07",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_checks_recompute": {
+      "file": "tests.phase07.test_phase07",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_completeness": {
+      "file": "tests.phase07.test_phase07",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_consistency_real_calls": {
+      "file": "tests.phase07.test_phase07",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_cost_reconciliation": {
+      "file": "tests.phase07.test_phase07",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_endpoint_logic": {
+      "file": "tests.phase07.test_phase07",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_gpt41_first": {
+      "file": "tests.phase07.test_phase07",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_hash_check": {
+      "file": "tests.phase07.test_phase07",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_memoria": {
+      "file": "tests.phase07.test_phase07",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_plan_adherence": {
+      "file": "tests.phase07.test_phase07",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_review_schema": {
+      "file": "tests.phase07.test_phase07",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_rubric_independence": {
+      "file": "tests.phase07.test_phase07",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_sqlite_integrity": {
+      "file": "tests.phase07.test_phase07",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_stats_reproducible": {
+      "file": "tests.phase07.test_phase07",
+      "message": "",
+      "outcome": "passed"
+    }
+  },
+  "thresholds": {
+    "alpha": 0.05,
+    "margin": -0.05
+  },
+  "written": "2026-12-01T03:31:35Z"
+}

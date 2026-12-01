@@ -446,3 +446,40 @@ def test_memoria():
     from src.report import memoria
 
     assert memoria.check(0) == []
+
+
+def test_sqlite_hot_journal_recovery(tmp_path, monkeypatch):
+    """A write interrupted in the middle of a transaction leaves a hot journal; `sqlite_connect` rolls it back
+    in scratch and empties the journal in place, without deleting any file next to the database."""
+    import shutil
+    import sqlite3
+
+    from src.io_safe import recover_hot_journal, sqlite_connect
+
+    monkeypatch.setenv("CAS_SCRATCH", str(tmp_path / "scratch"))
+    live = tmp_path / "live"
+    live.mkdir()
+    db = live / "c.sqlite"
+    con = sqlite3.connect(str(db))
+    con.execute("PRAGMA journal_mode=PERSIST")
+    con.execute("CREATE TABLE t (k TEXT PRIMARY KEY, v TEXT)")
+    con.executemany("INSERT INTO t VALUES (?, ?)", [(f"k{i}", "x" * 500) for i in range(200)])
+    con.commit()
+    con.execute("PRAGMA cache_size=1")
+    con.execute("BEGIN")
+    con.executemany("UPDATE t SET v = ? WHERE k = ?", [("y" * 500, f"k{i}") for i in range(200)])
+    crashed = tmp_path / "crashed"
+    crashed.mkdir()
+    shutil.copyfile(db, crashed / "c.sqlite")
+    shutil.copyfile(str(db) + "-journal", crashed / "c.sqlite-journal")
+    con.rollback()
+    con.close()
+    before = sorted(x.name for x in crashed.iterdir())
+    assert recover_hot_journal(crashed / "c.sqlite") is True
+    assert sorted(x.name for x in crashed.iterdir()) == before
+    assert (crashed / "c.sqlite-journal").stat().st_size == 0
+    c2 = sqlite_connect(crashed / "c.sqlite")
+    assert c2.execute("SELECT COUNT(*) FROM t WHERE v = ?", ("x" * 500,)).fetchone()[0] == 200
+    assert c2.execute("PRAGMA quick_check").fetchone()[0] == "ok"
+    c2.close()
+    assert recover_hot_journal(crashed / "c.sqlite") is False

@@ -1,0 +1,103 @@
+{
+  "e5a615f88ee7370e522386cd505b12b9025cca01060f763bd40f1d82bbf46880": {
+    "ok": true,
+    "parsed": {
+      "analysis": "The customer reports a suspected breach at a healthcare provider, possibly linked to outdated antivirus, with patching, scans and restarts already tried. They want the incident resolved and future breaches prevented. TD-12 and TD-05 make this a high-priority incident that the security team owns. Support should log the ticket and report internally within 1 hour, collect intake details, not repeat earlier steps, not confirm or rule out a breach, and give containment advice only after the security team agrees. The draft's facts are correct and it asks for the right details. But it sends the customer to re-report via the portal, tells them to hold off on wiping systems before security has agreed, phrases internal procedure as if it were the customer's, and ignores the prevention request.",
+      "corrected_response": "Hello,\n\nThank you for contacting us, and we are sorry to hear about the situation at your healthcare organisation. We understand the seriousness of a possible exposure of medical data and the disruption it is causing.\n\nWe are treating your message as a high-priority security incident. We are logging it as a ticket and informing our security team (security@quillmere.example), which leads the investigation. Because medical data and hospital operations are involved, please tell us as soon as possible whether patient care is currently affected, so that we can escalate the case immediately. At this stage we cannot confirm or rule out a breach or its cause; our security team will assess that. They will also advise on containment steps, so please wait for their guidance before making further changes to the affected systems.\n\nTo help the investigation, please reply with:\n- when the incident was first noticed and how it was detected\n- the affected systems, devices and software, with versions (including the antivirus software)\n- whether any data was accessed, and if so which data and roughly how many records\n- error messages, log excerpts, scan results or screenshots\n- whether the incident is still ongoing, and whether anyone has already been notified\n- your contact person and preferred time for a call\n\nWe have noted that firmware updates, antivirus scans and restarts have already been tried. Please include the dates and results of each, so these steps are not repeated and our security team can take them into account.\n\nFor protecting your data in the future, we recommend the following general measures: enable multi-factor authentication and least-privilege access, keep operating systems, firmware, applications and antivirus up to date, review firewall rules and close unused ports, and encrypt sensitive data at rest and in transit. Security reviews and audits are not part of standard support; if you are interested, our Sales and Pre-Sales team (sales@quillmere.example, +1-555-0120) can provide a quote.\n\nIf the situation changes, you can submit critical updates at any time through our web portal at https://support.quillmere.example. You can also reach us at support@quillmere.example or +1-555-0110 during opening hours (Monday to Friday, 08:00 to 18:00 CET, closed on public holidays).\n\nKind regards,\nQuillmere Customer Support",
+      "errors": [
+        {
+          "category": "wrong_handling",
+          "evidence": "\"Please report the incident through the web portal... The security team should be notified within 1 hour of detection\" - the customer already reported by e-mail. Support must log the ticket and report to security@quillmere.example itself, and the reply does not confirm that this has been done.",
+          "severity": "major"
+        },
+        {
+          "category": "missing_request",
+          "evidence": "The customer asked for help to \"prevent future breaches and safeguard medical data\"; the reply gives no hardening guidance (TD-12) and no pointer to Sales for security reviews.",
+          "severity": "minor"
+        },
+        {
+          "category": "wrong_handling",
+          "evidence": "\"please do not wipe or reimage the affected systems until the security team advises it\" - containment advice is given before the security team has agreed it. The reply also does not ask for a contact person or preferred call time.",
+          "severity": "minor"
+        },
+        {
+          "category": "unprofessional",
+          "evidence": "\"The security team should be notified within 1 hour... we should not confirm or rule out a breach before their review\" - internal procedure is written as if addressed to the customer, which is confusing.",
+          "severity": "minor"
+        }
+      ],
+      "improvement_note": "Confirm that support has opened the ticket and is informing the security team, rather than asking the customer to re-report. Keep internal rules out of the reply, request the contact details, and address the prevention question using the documented hardening recommendations.",
+      "scores": {
+        "completeness": 3,
+        "courtesy": 4,
+        "factual_accuracy": 5,
+        "handling": 3,
+        "overall": 3,
+        "precision": 3,
+        "professionalism": 3
+      },
+      "td_sections_used": [
+        "TD-12",
+        "TD-05",
+        "TD-04"
+      ],
+      "unsupported_claims": []
+    }
+  },
+  "e626a343d981006527c4543666defc6925ee7e05703ee8e706c1a653f7891daa": {
+    "ok": true,
+    "parsed": {
+      "analysis": "The customer reports an ongoing suspected breach of medical data in a hospital system. Log review and firewall updates have not stopped it. They ask for guidance on security measures and for a thorough audit. TD-12 and TD-05 require high priority and a report to the security team within 1 hour. They also require collecting the intake details (timing, affected assets, data exposure, evidence, actions taken, status, notifications, contact). Security audits are not a standard support service and go to Sales and Pre-Sales (TD-12). The draft escalates correctly and gives hardening advice that matches TD-12. However, it asks for no intake details, ignores the audit request and its Sales referral, wrongly says the security team will contact the customer, and gives an undocumented instruction to refrain from all changes.",
+      "corrected_response": "Dear Customer,\n\nThank you for contacting us, and we understand how serious a possible breach of patient data is. We have registered your report as a high-priority security incident and passed it to our security team at security@quillmere.example. The security team will direct the investigation and any containment steps, and we will keep in touch with you as the ticket owner. We cannot confirm or rule out a breach or give a root cause until the security team has released its findings. Because you have already reviewed access logs and updated firewalls without success, we will pass those details on rather than repeat those steps.\n\nTo help the security team, please reply with the following, or add it to the ticket through our web portal at https://support.quillmere.example:\n- When the issue was first noticed, how it was detected and whether it is still ongoing.\n- The affected systems, devices and software with their versions (for example the hospital information system, database, firewall).\n- Whether data was actually accessed, which data, and how many records or users are involved.\n- Any error messages, log excerpts, alerts or scan results.\n- Exactly what you have already done (log review, firewall updates, password resets, scans, restarts), with dates and results.\n- Whether regulators or affected individuals have already been informed.\n- Your contact person and the best time for a call.\nPlease do not include patient personal data in your e-mail or logs.\n\nCritical incidents can be submitted through the web portal at any time, 24 hours a day. Our standard support hours are Monday to Friday, 08:00 to 18:00 CET, closed on public holidays.\n\nAs general guidance on stronger security measures, we recommend that you:\n- Enable multi-factor authentication and apply least-privilege access.\n- Keep operating systems, firmware, applications and security software patched, and retire outdated protocols.\n- Review firewall rules, close unused ports and restrict administrative and VPN access.\n- Encrypt sensitive data at rest and in transit, particularly patient records.\n- Monitor logs and network alerts.\n\nOur security team will advise you on any containment steps that apply to your situation.\n\nA full security audit and security training are not part of standard support. For these, please contact our Sales and Pre-Sales team at sales@quillmere.example or +1-555-0120, Monday to Friday, 08:00 to 18:00 CET. They will arrange a quote.\n\nBest regards,\nQuillmere Digital Solutions Customer Support",
+      "errors": [
+        {
+          "category": "missing_request",
+          "evidence": "The customer asked for a thorough audit of the system. The reply only lists 'regular security audits' as a recommendation. It does not say audits are not standard support or refer the customer to Sales and Pre-Sales (sales@quillmere.example).",
+          "severity": "major"
+        },
+        {
+          "category": "wrong_handling",
+          "evidence": "The reply requests none of the intake details required by TD-12 (when the incident was noticed, affected systems and versions, whether data was accessed, what the earlier actions achieved, whether the incident is ongoing, a contact person and preferred call time). It only invites optional 'additional information or logs'.",
+          "severity": "major"
+        },
+        {
+          "category": "factual_error",
+          "evidence": "'A member of our security team will contact you shortly' contradicts TD-12, where Customer Support owns customer contact, and promises an undocumented timing.",
+          "severity": "major"
+        },
+        {
+          "category": "imprecise",
+          "evidence": "'Please refrain from making further changes until advised' is an undocumented blanket instruction. The generic hardening list does not address the stated problem of outdated protocols (for example retiring outdated protocols).",
+          "severity": "minor"
+        }
+      ],
+      "improvement_note": "Ask for the intake details the incident procedure requires and answer the audit request by saying audits are not standard support and referring the customer to Sales and Pre-Sales. Avoid promising who will contact the customer or when.",
+      "scores": {
+        "completeness": 3,
+        "courtesy": 4,
+        "factual_accuracy": 3,
+        "handling": 3,
+        "overall": 3,
+        "precision": 3,
+        "professionalism": 4
+      },
+      "td_sections_used": [
+        "TD-12",
+        "TD-05",
+        "TD-04",
+        "TD-03",
+        "TD-14"
+      ],
+      "unsupported_claims": [
+        {
+          "claim": "A member of our security team will contact you shortly to discuss next steps and provide guidance.",
+          "reason": "TD-12 says the security team owns the investigation while Customer Support owns customer contact. The documentation gives no timing for security team contact."
+        },
+        {
+          "claim": "Please refrain from making further changes until advised, to ensure logs and data are preserved.",
+          "reason": "The documentation covers log preservation only as containment advice that support gives after the security team agrees. A general freeze on changes is not documented."
+        }
+      ]
+    }
+  }
+}

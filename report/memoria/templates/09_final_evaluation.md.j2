@@ -1,0 +1,150 @@
+{% macro p(v, nd=1) %}{% if v is none %}–{% else %}{{ v | pct(nd) }}{% endif %}{% endmacro %}
+{% macro f(v, nd=2) %}{% if v is none %}–{% else %}{{ "%.*f" | format(nd, v) }}{% endif %}{% endmacro %}
+{% macro pp(v) %}{% if v is none %}–{% else %}{{ "%+.1f" | format(100 * v) }} pp{% endif %}{% endmacro %}
+{% macro ci_pp(c) %}{% if c is none %}–{% else %}[{{ "%+.1f" | format(100 * c[0]) }}, {{ "%+.1f" | format(100 * c[1]) }}]{% endif %}{% endmacro %}
+{% macro pv(v) %}{% if v is none %}–{% elif v < 0.0001 %}< 0.0001{% else %}{{ "%.4f" | format(v) }}{% endif %}{% endmacro %}
+# 9. Final evaluation
+
+## Objective
+
+The final evaluation compares every configuration of the analysis plan on emails that no earlier phase has seen. It runs once, with the frozen prompts, rubric, routers, thresholds, technical document and layer versions, and it computes every pre-registered test of `configs/analysis_plan.yaml` (written before any access to the test set).
+
+## Method
+
+### Test set
+
+The guard of `src/guards.py` released test block {{ summary.block }} of the locked test pool ({{ summary.emails | num }} emails) and the test stress set ({{ summary.stress_emails | num }} rewritten emails with an aggressive tone), only after every gate of Phases 0–6 had passed and the analysis plan fixed the block; each read is logged in `results/logs/test_access.jsonl`. The hashes of both locked files are checked before and after the run. Stress-set results are always reported separately from the natural test emails.
+
+### Runs
+
+{{ summary.runs | length }} configuration–layer runs answered every test email and stress email: {% for r in summary.runs %}`{{ r }}`{{ ", " if not loop.last else "." }}{% endfor %} The architecture configurations ran with layer v1 and with the final layer {{ summary.final_layer }}; the whole-layer configuration F-6L with the final layer. GPT-4.1 mini ran first, before any other test generation, because it shuts down on {{ summary.gpt41_shutdown }}; its test runs cannot be repeated live after that date and stay replayable from the response cache.
+
+Each architecture configuration routes the layer sections with the router chosen in Phase 3 (the union of its own LLM classifier and the classical baseline), using the frozen classifier prompt and thresholds on the test emails. Generation follows the attempt chains of Phase 4 (first answer, then at most one regeneration with a technical message), in Flex where the model supports it and through the Batch API otherwise. Flex passes pause after "resource unavailable" responses and continue at a lower concurrency; a batch pass takes what is still missing. A request refused by the provider's usage-policy filter, or still without a result after the last pass, makes its pair a system error, which counts as not acceptable and not defect-free.
+
+### Review, checks and consistency
+
+The frozen reviewer ({{ summary.reliability.reviewer }} with `{{ summary.reliability.rubric }}`) scored every reply against the technical document only. The reviewer returns a corrected reply with most non-acceptable reviews; a separate correction call is made for a 25% random sample of the non-acceptable replies whose review has none. The deterministic checks and the judge-independent score (JIS) use the rule version and exclusions chosen in Phase 5.
+
+The consistency study repeats the generation twice more (sample indices 1 and 2, real calls) for {{ summary.consistency_keys }} natural test emails, stratified by query type and situation, for {% for r in summary.consistency %}`{{ r }}`{{ ", " if not loop.last else "" }}{% endfor %}.
+
+### Statistics
+
+Everything follows the pre-registered plan: paired bootstrap CIs ({{ stats.bootstrap.resamples | num }} resamples by ticket, seed {{ stats.bootstrap.seed }}); non-inferiority p-values from the paired bootstrap (the share of resampled differences at or below the margin of {{ "%+.0f" | format(100 * stats.margin) }} pp); exact McNemar tests for the binary endpoints; Wilcoxon signed-rank tests for consistency; GEE logistic models clustered by ticket for H5 and H7; and the Holm correction over the {{ stats.n_tests }} confirmatory tests (α = {{ stats.alpha }}). The primary endpoint is `{{ stats.primary }}`. A confirmatory result is *robust* when the JIS difference of the same contrast is not significantly in the opposite direction, and *judge-dependent* otherwise.
+{% if stats.deviations %}
+
+Deviations from the analysis plan:
+{% for d in stats.deviations %}
+- {{ d.test }}: {{ d.reason }}; the test used is the {{ d.used }}.
+{% endfor %}
+{% endif %}
+
+## Results
+
+### Results per configuration
+
+Natural test emails ({{ summary.emails | num }}), raw rates; cost per email and per acceptable reply at the common price basis (standard list prices with the same cached share for every configuration), classification included for the architecture configurations.
+
+| Run | Acceptable | Defect-free | QI | JIS | System errors | Cost per email (USD) | Cost per acceptable (USD) |
+|---|---|---|---|---|---|---|---|
+{% for c in summary.configs if c.split == "test" %}
+| `{{ c.run_name }}` | {{ p(c.acceptable) }} | {{ p(c.defect_free) }} | {{ f(c.qi) }} | {{ p(c.jis) }} | {{ c.system_errors }} | {{ f(c.cost_common_per_email, 5) }} | {{ f(c.cost_common_per_acceptable, 5) }} |
+{% endfor %}
+
+Rates reweighted by the block sampling weights (post-stratification on queue and rarest tag):
+
+| Run | Acceptable (weighted) | Defect-free (weighted) | QI (weighted) |
+|---|---|---|---|
+{% for c in summary.configs if c.split == "test" %}
+| `{{ c.run_name }}` | {{ p(c.acceptable_weighted) }} | {{ p(c.defect_free_weighted) }} | {{ f(c.qi_weighted) }} |
+{% endfor %}
+
+### Stress set
+
+| Run | Acceptable | Defect-free | QI | JIS |
+|---|---|---|---|---|
+{% for c in summary.configs if c.split == "test_stress" %}
+| `{{ c.run_name }}` | {{ p(c.acceptable) }} | {{ p(c.defect_free) }} | {{ f(c.qi) }} | {{ p(c.jis) }} |
+{% endfor %}
+
+### Confirmatory tests
+
+| Test | Contrast | Estimate | 95% CI | p | Holm p | Result | Robustness |
+|---|---|---|---|---|---|---|---|
+{% for r in stats.family %}
+| {{ r.id }} | {{ r.contrast }} | {% if r.id == "H5" %}spread reduction {{ pp(r.spread.estimate) }}{% elif r.id == "H6" %}{{ f(r.estimate, 3) }} (SD of overall){% else %}{{ pp(r.estimate) }}{% endif %} | {% if r.id == "H5" %}{{ ci_pp(r.spread.ci) }}{% elif r.id == "H6" %}[{{ f(r.ci[0], 3) }}, {{ f(r.ci[1], 3) }}]{% else %}{{ ci_pp(r.ci) }}{% endif %} | {{ pv(r.p) }} | {{ pv(r.p_holm) }} | {{ r.result }} | {{ r.robustness }} |
+{% endfor %}
+
+{% for r in stats.family if r.id.startswith("H1-") %}
+- {{ r.id }}: A with the final layer reaches {{ p(r.rate_a) }} `{{ stats.primary }}` against {{ p(r.rate_b) }} for GPT-6 Sol with the document only; {% if r.significant %}the lower confidence bound stays above the margin, so non-inferiority is shown after the Holm correction{% else %}non-inferiority is not shown after the Holm correction{% endif %}.
+{% endfor %}
+{% for r in stats.family if r.id == "H5" %}
+- H5: the spread between the three small models is {{ pp(r.spread.spread_D) }} with the document only and {{ pp(r.spread.spread_A) }} with the architecture; the interaction test ({{ r.method }}) gives p = {{ pv(r.p) }} (Holm {{ pv(r.p_holm) }}).
+{% endfor %}
+
+### Model-power gap and gap closure
+
+| Small model | D-m − D-6S | 95% CI | Gap without the architecture | Gap closure (95% CI) |
+|---|---|---|---|---|
+{% for m, g in stats.gap.items() %}
+| {{ m }} | {{ pp(g.d_minus_strong) }} | {{ ci_pp(g.ci) }} | {{ g.gap_exists | yesno }} | {% if g.closure is defined %}{{ f(g.closure.estimate) }}{% if g.closure.ci %} [{{ f(g.closure.ci[0]) }}, {{ f(g.closure.ci[1]) }}]{% endif %}{% else %}–{% endif %} |
+{% endfor %}
+
+The gap closure G = (A-m − D-m) / (D-6S − D-m) is computed where the gap D-6S − D-m is significantly above zero. The H1 verdicts (supported, not informative, not supported) combine these results with the cost model in Phase 8.
+
+### By query type and situation
+
+Architecture effect on `{{ stats.primary }}` (A with the final layer minus D, mean of the three small models per ticket):
+
+| Group | n | Effect | 95% CI |
+|---|---|---|---|
+{% for e in stats.effects_by_group if e.model == "pooled" and e.group_kind in ("query_type", "situation") %}
+| {{ e.group_kind | replace("_", " ") }}: {{ e.group }}{% if e.split == "test_stress" %} (stress set){% endif %} | {{ e.n }} | {{ pp(e.effect) }} | [{{ "%+.1f" | format(100 * e.ci_low) }}, {{ "%+.1f" | format(100 * e.ci_high) }}] |
+{% endfor %}
+
+{% if stats.secondary.H7_gee.estimable %}H7 (GEE, `{{ stats.secondary.H7_gee.formula }}`): Wald statistic {{ f(stats.secondary.H7_gee.statistic) }} with {{ stats.secondary.H7_gee.df }} df, p = {{ pv(stats.secondary.H7_gee.p) }}.{% else %}H7: the GEE model is not estimable on this data ({{ stats.secondary.H7_gee.reason }}); the effects above are reported descriptively.{% endif %}
+
+### Coverage
+
+| Run | Covered emails | Primary (covered) | Not covered | Primary (not covered) |
+|---|---|---|---|---|
+{% for c in summary.coverage %}
+| `{{ c.run_name }}` | {{ c.covered_n }} | {{ p(c.covered_rate) }} | {{ c.not_covered_n }} | {{ p(c.not_covered_rate) }} |
+{% endfor %}
+
+An email is covered when the applicability labels of the layer version the configuration received (the final layer for the configurations without a layer) mark at least one question-and-answer entry as applicable.
+
+### Consistency
+
+| Run | Mean SD of overall | Same primary outcome | Agreement on stated facts | Same handling |
+|---|---|---|---|---|
+{% for name, c in summary.consistency.items() %}
+| `{{ name }}` | {{ f(c.mean_sd_overall, 3) }} | {{ p(c.primary_agreement) }} | {{ p(c.facts_agreement) }} | {{ p(c.handling_agreement) }} |
+{% endfor %}
+
+Across emails, the share of valid replies with at least one typed value not supported by the documentation (a statement contradicting the document) is: {% for name, c in summary.cross_email.items() %}`{{ name }}` {{ p(c.contradiction_rate) }}{{ "; " if not loop.last else "." }}{% endfor %}
+
+### Reliability of the reviewer on test
+
+Self-consistency on {{ summary.reliability.self_consistency.n }} replies reviewed again as real calls: weighted kappa on overall {{ f(summary.reliability.self_consistency.kappa_overall, 3) }}, agreement on acceptable {{ p(summary.reliability.self_consistency.agreement_acceptable) }}. Secondary reviewer ({{ summary.reliability.cross_judge.secondary }}) on {{ summary.reliability.cross_judge.n }} replies: weighted kappa {{ f(summary.reliability.cross_judge.kappa_overall, 3) }}, agreement on acceptable {{ p(summary.reliability.cross_judge.agreement_acceptable) }}, mean difference of overall {{ "%+.2f" | format(summary.reliability.cross_judge.mean_diff) }}. Structure bias (primary − secondary, architecture minus document-only replies): {{ f(summary.reliability.structure_bias.difference, 2) }} (Mann–Whitney p = {{ pv(summary.reliability.structure_bias.mannwhitney_p) }}). Length bias: within-configuration correlation of reply length and overall r = {{ f(summary.reliability.length_bias.r, 3) }}.
+
+## Validation
+
+| Test | Outcome |
+|---|---|
+{% for name, t in tests.tests.items() %}
+| `{{ name }}` | {{ t.outcome }} |
+{% endfor %}
+| `test_memoria` | checked at the gate |
+
+## Limitations
+
+- The emails are synthetic and the company is simulated; the results describe this setting.
+- The test block holds {{ summary.emails | num }} natural emails, below the {{ plan.test_set.n_star }} emails that the power target asked for; the expected 95% half-widths are in the analysis plan.
+- The reviewer is a model; every confirmatory result carries its robustness label from the judge-independent score.
+- GPT-4.1 mini cannot be re-run live after {{ summary.gpt41_shutdown }}.
+{% if summary.system_error_pairs %}
+- {{ summary.system_error_pairs | length }} request{{ "s" if summary.system_error_pairs | length > 1 else "" }} ended without a response (usage-policy refusal or no provider result); {{ "their pairs count" if summary.system_error_pairs | length > 1 else "its pair counts" }} as not acceptable.
+{% endif %}
+{% for d in summary.decisions %}
+- Decision {{ d.id }} ({{ d.step }}): {{ d.reason }}
+{% endfor %}

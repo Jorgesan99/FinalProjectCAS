@@ -312,6 +312,9 @@ def commit(message: str) -> dict:
     """Commit the current state of the project folder on `main` (no work-tree writes)."""
     write_gitignore()
     _git("add", "-A")
+    for f in large_files():
+        # a file that grew past the limit after it was first committed stays out of every later commit
+        _git("update-index", "--force-remove", "--", f)
     flagged = scan_staged()
     for f in flagged:
         _git("update-index", "--force-remove", "--", f)

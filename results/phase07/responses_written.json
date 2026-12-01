@@ -1,0 +1,66 @@
+{
+  "A-4.1m/v1": {
+    "n": 316,
+    "system_errors": 0,
+    "valid": 316
+  },
+  "A-4.1m/v2": {
+    "n": 316,
+    "system_errors": 0,
+    "valid": 316
+  },
+  "A-5.4m/v1": {
+    "n": 316,
+    "system_errors": 0,
+    "valid": 316
+  },
+  "A-5.4m/v2": {
+    "n": 316,
+    "system_errors": 0,
+    "valid": 316
+  },
+  "A-6L/v1": {
+    "n": 316,
+    "system_errors": 0,
+    "valid": 316
+  },
+  "A-6L/v2": {
+    "n": 316,
+    "system_errors": 1,
+    "valid": 315
+  },
+  "D-4.1m/none": {
+    "n": 316,
+    "system_errors": 0,
+    "valid": 316
+  },
+  "D-5.4m/none": {
+    "n": 316,
+    "system_errors": 0,
+    "valid": 316
+  },
+  "D-6L/none": {
+    "n": 316,
+    "system_errors": 2,
+    "valid": 314
+  },
+  "D-6S/none": {
+    "n": 316,
+    "system_errors": 0,
+    "valid": 316
+  },
+  "D0-6L/none": {
+    "n": 316,
+    "system_errors": 0,
+    "valid": 316
+  },
+  "F-6L/v2": {
+    "n": 316,
+    "system_errors": 2,
+    "valid": 314
+  },
+  "consistency": {
+    "n": 400,
+    "valid": 398
+  }
+}

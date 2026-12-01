@@ -1021,3 +1021,58 @@ This log records, day by day, the work done, progress made and key points. It is
 **Author action:** none. The author was notified that Phase 6 is complete.
 
 **Next:** Phase 7 — final evaluation on the test set (block 1, run once; GPT-4.1 mini first), implemented and run by the next run.
+
+### 2026-12-01 (Tue) — scheduled run, 02:09 CET
+
+**Status found at the start**
+- The previous run (23:09 CET) had finished and saved normally, so this run took the lock (`run_id` `20261201T010905Z-8086092d`); its heartbeat was refreshed at least every 10 minutes. The connection to the PC dropped once at about 03:15 CET and came back with the same VM session; the run continued under the same lock.
+- **Environment:** the VM had about 0.27 GB free in the home and 1.1 GB in `/tmp`. The environment built by the previous session under `/tmp` was present and ready (environment hash `dafe2271e8d7bd6f`), so this run used it read-only through `CAS_VENV`, with the scratch directory and the git database in this session's directory under `/tmp`.
+- Replay validation of the completed phases: Phase 0 19/19, Phase 1 12/12, Phase 2 14/14, Phase 3 9/9, Phase 4 9/9, Phase 5 11/11 and Phase 6 12/12 tests passed, manifests unchanged; no test access recorded. The `docs/` copies of the plan documents matched the Project versions.
+
+**Phase 7 — Final evaluation on the test set (completed, gate `pass`)**
+- **Code:** `src/phases/phase07.py` (69 resumable steps: unlock, baseline, applicability labels for v1 and v2, the classifiers and routing of the A configurations, generation chains per model with paced Flex passes, batch passes and a completion pass, responses, reviews, corrections, reliability requests, reviews and checks, metrics, classification, consistency, reliability, pre-registered statistics, `results/results.sqlite`, summary, tests, memoria, gate), 14 validation tests in `tests/phase07/`, the memoria template of section 9 (`09_final_evaluation.md.j2`) and test-set parts of sections 5 (classification), 6 (tokens and cost) and 7 (reviewer reliability), rendered from the Phase 7 memoria step on. The phase is registered in `src/phases/__init__.py`.
+- Before any test call, every request builder was checked on development emails: the Phase 7 generation, classification, applicability and review requests have exactly the cache keys of the frozen Phase 2–6 requests.
+- **Test set:** the guard released block 1 (261 natural emails) and the test stress set (55 emails) after gates 0–6 and the analysis plan; two reads logged in `results/logs/test_access.jsonl`; the locked-file hashes are unchanged before and after the run.
+- **GPT-4.1 mini first:** its classifier (Batch API, 316/316 valid) and its 948 generations (D-4.1m, A-4.1m v1 and v2; one batch, all valid at the first answer) ran before any other test generation (`test_gpt41_first`).
+- **Generation:** 12 configuration–layer runs × 316 emails and the consistency study (50 natural emails stratified by query type × situation, sample indices 1 and 2 for D-6L, A-6L v2, F-6L v2 and D-6S). GPT-6 Luna, GPT-5.4 mini and GPT-6 Sol ran in Flex; every Flex pass met "resource unavailable" responses and continued in paced rounds at 12 concurrent calls; no batch was needed after the GPT-4.1 runs. 4 requests of GPT-6 Luna were refused by OpenAI's usage-policy filter (D-6L ×2, A-6L v2, F-6L v2; system errors, counted as not acceptable); no request is without a provider result.
+- **Reviews:** 4,185 reviews by Claude Sonnet 5.5 (`reviewer_v1`, Message Batches; 2 re-asked with a larger output cap), the correction calls for the 25% sample of the non-acceptable replies without an inline correction, 189 self-consistency re-reviews and 450 secondary reviews by Claude Opus 5.5.
+- **Results on the natural test emails** (acceptable / defect-free / QI / JIS): D-6S 88.1% / 21.5% / 4.50 / 90.0%; F-6L 96.6% / 16.1% / 4.49 / 97.7%; A-6L v2 92.7% / 5.4% / 4.38 / 99.6% (v1 87.4% / 2.3%); D-6L 88.5% / 4.6% / 4.39 / 91.3%; A-4.1m v2 76.6% / 2.7% / 4.16 / 95.0% (v1 67.4% / 0.0%); D-4.1m 62.1% / 0.8% / 4.09 / 84.6%; A-5.4m v2 72.8% / 1.5% / 4.15 / 94.9% (v1 65.1% / 0.4%); D-5.4m 73.6% / 0.4% / 4.19 / 86.0%; D0-6L 24.5% / 0.0% / 3.73 / 85.2%.
+- **Confirmatory tests** (primary endpoint `defect_free`, Holm over 10 tests):
+  - H1 (A-m with the final layer vs D-6S, margin −5 pp): non-inferiority not shown for any small model (A-4.1m −18.8 pp [−24.1, −13.8]; A-5.4m −19.9 pp [−24.9, −14.6]; A-6L −16.1 pp [−21.5, −11.1]; Holm p 1.0). A model-power gap exists for all three (D-m − D-6S between −16.9 and −21.1 pp); gap closure 0.09 (4.1m), 0.05 (5.4m) and 0.05 (6L), CIs including 0.
+  - H2 (A-m vs D-m): +1.9 pp (4.1m), +1.1 pp (5.4m), +0.8 pp (6L); not significant.
+  - H3 (A-6L v2 vs v1): +3.1 pp [0.0, +6.1], raw p 0.096, Holm 0.87; not significant.
+  - H4 (A-6L vs F-6L): −10.7 pp [−15.3, −6.1], Holm p 0.0002: the whole layer without classification is significantly better than routing on `defect_free`; judge-dependent (JIS +1.9 pp in favour of A-6L).
+  - H5 (model × architecture, GEE logistic, estimable): Wald 2.50 (2 df), p 0.29; spread between the small models 4.2 pp with the document only and 3.8 pp with the architecture.
+  - H6 (per-email SD of overall over three generations, A-6L vs D-6L): 0.208 vs 0.135, p 0.20; not significant.
+- **Secondary results** (not confirmatory): on `acceptable` the architecture lifts GPT-4.1 mini by +14.6 pp [+8.0, +21.1] and the layer revision lifts every small model (+9.2, +7.7 and +5.4 pp); F-6L exceeds D-6S on `acceptable` (+8.4 pp [+4.2, +13.0]) and A-6L is level with it (+4.6 pp [−0.4, +9.6]); JIS is higher with the architecture for every model (+8 to +10 pp); without company knowledge (D0-6L) only 24.5% of the replies are acceptable. F-6L non-inferiority vs D-6S on `defect_free`: −5.4 pp [−11.9, +1.1], p 0.52.
+- **Reliability on test:** self-consistency weighted kappa 0.78, agreement on acceptable 92.1%; secondary reviewer kappa 0.72, agreement 92.2%, mean difference +0.07; structure bias −0.07 (p 0.10); length bias r −0.01.
+- **Classification on test:** micro F1 baseline 0.714, GPT-4.1 mini 0.507, GPT-5.4 mini 0.508, GPT-6 Luna 0.542; routing recall 0.969–0.975.
+- **Outputs:** responses, reviews, rule checks and JIS per run under `results/phase07/test/`, metrics tables by configuration, query type, situation, tag, combination and coverage, `effects_by_group.csv`, `classification_test.json`, `consistency.json`, `reliability_test.json`, `stats.json`, `summary.json` and `results/results.sqlite` (every table that Phases 8–10 need, including the development results).
+- **Validation:** 14/14 tests passed (hash check, block frozen, GPT-4.1 first, completeness, review schema, endpoint logic, rubric independence, checks recomputed, consistency real calls, statistics reproducible, cost reconciliation, SQLite integrity, plan adherence, memoria); gate `pass`. Replay validation afterwards: Phase 0 20/20 (with the new recovery test), Phases 1–6 12/12, 14/14, 9/9, 9/9, 11/11, 12/12, Phase 7 14/14; no manifest mismatch.
+- Phase 7 spend: OpenAI USD 7.68 (GPT-4.1 mini 3.58, GPT-5.4 mini 2.06, GPT-6 Sol 1.68, GPT-6 Luna 0.37); Anthropic USD 55.49 (Claude Sonnet 5.5 47.72, Claude Opus 5.5 7.77).
+
+**Decisions taken by rule**
+- Analysis plan applied as pre-registered: H3 in the family (v2 accepted in Phase 6), 10 tests; H5 by GEE (no empty model × architecture cell, so no fallback was needed); corrected responses for a 25% sample of the non-acceptable replies without one.
+
+**Decisions taken by the run**
+- **D-007-01 (test-lock assertion after Phase 7):** the validation of Phases 1–6 asserted an empty test-access log, which every replay would fail once Phase 7 had read the test set, and the guard read the block from a `test` key while the analysis plan stores it under `test_set`. Chosen (a): the guard reads `test_set.block`, and the lock assertion verifies that no access precedes the pre-registration (every entry from Phase 7, later than the plan's `written` time). The guarantee is kept and every phase stays verifiable; no result changes. Plan §2.7 updated.
+- **D-007-02 (interrupted cache write):** a shell call was cut at its time limit while the review results were being cached; the hot journal could not be rolled back in the project folder (SQLite deletes it afterwards). Chosen (a): roll back in scratch, empty the journal in place and copy the recovered cache over the original (`recover_hot_journal` in `src/io_safe.py`, used automatically by `sqlite_connect`; Phase 0 test `test_sqlite_hot_journal_recovery`); the finished review batches were collected again at no cost. `reviews_write` now writes run by run with a checkpoint.
+- Both are in `results/logs/decisions.jsonl`, `docs/decisions.md` and memoria section 9.
+
+**Technical notes**
+- Code defects fixed during the run: `outputs()` of Phase 7 referenced an undefined constant (the gate step was run again); the first upload of two batch files failed with a connection error and was retried by the step.
+- Plan documents updated in the Project and in `docs/`: `action-plan.md` (§2.7 access log; date 2026-12-01) and `action-plan-phases-2.md` (Phase 7: consistency stratification, corrected-response rule, secondary-reviewer sample, common price basis, coverage of configurations without a layer, the GEE fallback for an empty cell, the JIS analogues for H5 and H6).
+
+**Key points**
+- The pre-registered hypothesis is not supported on the primary endpoint: on `defect_free` GPT-6 Sol with the document only (21.5%) stays well ahead of every small model with the architecture (1.5–5.4%), and the architecture's gains over the document alone are small and not significant. The Phase 8 verdict rules will classify H1 as not supported for all three small models.
+- The structure does matter on the other measures: higher `acceptable` rates (significant for GPT-4.1 mini), consistently higher judge-independent scores, gains from the layer revision, and the whole layer (F-6L) at 96.6% acceptable, above GPT-6 Sol. Routing by classification (A) is worse than giving the whole layer (F) on the primary endpoint.
+
+**Saved**
+- The memoria was built by the Phase 7 memoria step (Word and PDF; sections 1, 2, 5, 6, 7, 9 and the appendices rendered).
+- Git: this run's `git-sync` restores the database from `vcs/repo.bundle`, commits the completed Phase 7 and this log entry, pushes to `Jorgesan99/FinalProjectCAS` and writes the bundle back.
+
+**Spend so far:** OpenAI USD 14.72 of the USD 20 cap; Anthropic USD 101.50 in total since the start of the project, of which USD 55.49 in December (cap USD 150 per month).
+
+**Author action:** none. The author was notified that Phase 7 is complete.
+
+**Next:** Phase 8 — analysis and business implications (verdicts with robustness labels, gap closure, value classes, persistent errors, cost model, automatic sending, orchestrator and information-control designs, findings), implemented and run by the next run.

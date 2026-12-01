@@ -66,6 +66,7 @@
 | 4 | degraded |
 | 5 | pass |
 | 6 | pass |
+| 7 | pass |
 
 ## A.4 Model roles and usage
 
@@ -73,20 +74,20 @@
 |---|---|---|---|---|---|---|
 | anthropic | bulk_label | claude-haiku-5-5 | 20527 | 16,798,619 | 1,386,785 | 0.5539 |
 | anthropic | reviewer | claude-haiku-5-5 | 620 | 17,527,905 | 1,221,856 | 0.4134 |
-| anthropic | reviewer | claude-sonnet-5-5 | 3092 | 87,164,064 | 4,337,927 | 27.6002 |
-| anthropic | reviewer_secondary | claude-opus-5-5 | 100 | 2,814,079 | 128,150 | 1.7118 |
+| anthropic | reviewer | claude-sonnet-5-5 | 7468 | 210,497,063 | 11,405,402 | 71.1202 |
+| anthropic | reviewer_secondary | claude-opus-5-5 | 550 | 15,481,493 | 734,233 | 9.4845 |
 | anthropic | utility | claude-opus-5-5 | 1 | 284 | 18 | 0.0015 |
-| anthropic | utility | claude-sonnet-5-5 | 2924 | 16,895,657 | 1,358,165 | 15.7253 |
-| openai | classification | gpt-4.1-mini-2025-04-14 | 1098 | 3,399,788 | 110,927 | 0.7687 |
-| openai | classification | gpt-5.4-mini-2026-03-17 | 1098 | 3,610,749 | 122,588 | 1.0591 |
-| openai | classification | gpt-6-luna | 1098 | 3,610,749 | 132,407 | 0.0568 |
+| anthropic | utility | claude-sonnet-5-5 | 3559 | 19,302,060 | 1,764,803 | 19.9236 |
+| openai | classification | gpt-4.1-mini-2025-04-14 | 1414 | 4,489,118 | 142,898 | 1.0121 |
+| openai | classification | gpt-5.4-mini-2026-03-17 | 1414 | 4,959,515 | 157,733 | 1.4101 |
+| openai | classification | gpt-6-luna | 1414 | 4,959,515 | 171,244 | 0.0745 |
 | openai | classification | gpt-6-sol | 1098 | 3,397,592 | 253,538 | 1.7393 |
 | openai | gen_small_gpt4 | gpt-4.1-mini | 1 | 85 | 10 | 0.0001 |
-| openai | gen_small_gpt4 | gpt-4.1-mini-2025-04-14 | 443 | 7,054,489 | 113,223 | 1.5189 |
+| openai | gen_small_gpt4 | gpt-4.1-mini-2025-04-14 | 1391 | 22,680,117 | 374,934 | 4.8534 |
 | openai | gen_small_gpt5 | gpt-5.4-mini | 1 | 83 | 16 | 0.0001 |
-| openai | gen_small_gpt5 | gpt-5.4-mini-2026-03-17 | 42 | 639,758 | 11,561 | 0.1169 |
-| openai | gen_small_gpt6 | gpt-6-luna | 2245 | 39,410,364 | 777,017 | 0.4999 |
-| openai | gen_strong | gpt-6-sol | 263 | 3,957,280 | 107,310 | 1.2775 |
+| openai | gen_small_gpt5 | gpt-5.4-mini-2026-03-17 | 990 | 16,203,603 | 307,329 | 1.8225 |
+| openai | gen_small_gpt6 | gpt-6-luna | 4142 | 68,054,108 | 1,385,492 | 0.8490 |
+| openai | gen_strong | gpt-6-sol | 681 | 10,238,682 | 287,371 | 2.9547 |
 
 ## A.5 Glossary
 

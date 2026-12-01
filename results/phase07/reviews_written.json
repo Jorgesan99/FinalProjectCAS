@@ -1,0 +1,67 @@
+{
+  "A-4.1m/v1": {
+    "acceptable": 212,
+    "defect_free": 0,
+    "reviews": 316
+  },
+  "A-4.1m/v2": {
+    "acceptable": 240,
+    "defect_free": 7,
+    "reviews": 316
+  },
+  "A-5.4m/v1": {
+    "acceptable": 201,
+    "defect_free": 1,
+    "reviews": 316
+  },
+  "A-5.4m/v2": {
+    "acceptable": 228,
+    "defect_free": 4,
+    "reviews": 316
+  },
+  "A-6L/v1": {
+    "acceptable": 273,
+    "defect_free": 8,
+    "reviews": 316
+  },
+  "A-6L/v2": {
+    "acceptable": 288,
+    "defect_free": 18,
+    "reviews": 316
+  },
+  "D-4.1m/none": {
+    "acceptable": 187,
+    "defect_free": 2,
+    "reviews": 316
+  },
+  "D-5.4m/none": {
+    "acceptable": 226,
+    "defect_free": 1,
+    "reviews": 316
+  },
+  "D-6L/none": {
+    "acceptable": 281,
+    "defect_free": 14,
+    "reviews": 316
+  },
+  "D-6S/none": {
+    "acceptable": 280,
+    "defect_free": 65,
+    "reviews": 316
+  },
+  "D0-6L/none": {
+    "acceptable": 74,
+    "defect_free": 0,
+    "reviews": 316
+  },
+  "F-6L/v2": {
+    "acceptable": 305,
+    "defect_free": 48,
+    "reviews": 316
+  },
+  "consistency": {
+    "acceptable": 364,
+    "defect_free": 49,
+    "reviews": 400
+  }
+}

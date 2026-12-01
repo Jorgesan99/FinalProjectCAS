@@ -113,6 +113,26 @@ When a router uses the LLM classifier, the cost of the classification call is pa
 
 The frozen artifacts are the classifier prompt versions, the few-shot examples, the per-model thresholds, the baseline model (`models/baseline_tfidf.joblib`) and `results/phase03/routers.json`; their hashes are in `results/phase03/frozen.json`.
 
+{% if (rendered_by_phase | default(0)) >= 7 and test7 %}
+## Results on the test set
+
+The frozen classifiers, prompts and thresholds labelled the test emails once, in Phase 7. Tags and the situations `urgent` and `other_department` are scored on the natural test emails; `aggressive_tone` on the natural emails and the test stress set.
+
+| Classifier | Micro F1 | Macro F1 | urgent F1 | other_department F1 | aggressive_tone F1 |
+|---|---|---|---|---|---|
+{% for name, c in test7.classification.items() %}
+| {{ name }} | {{ "%.3f" | format(c.micro_f1) }} | {{ "%.3f" | format(c.macro_f1) }} | {{ "%.3f" | format(c.situations.urgent) }} | {{ "%.3f" | format(c.situations.other_department) }} | {{ "%.3f" | format(c.situations.aggressive_tone) }} |
+{% endfor %}
+
+Routing recall on the natural test emails (share of the applicable layer items, by the applicability labels of each layer version, that the router delivered):
+
+| Run | Router | Recall | Recall of routable items | Emails |
+|---|---|---|---|---|
+{% for name, r in test7.routing.items() %}
+| `{{ name }}` | {{ r.router }} | {{ "%.3f" | format(r.recall) }} | {{ "%.3f" | format(r.recall_routable) }} | {{ r.emails }} |
+{% endfor %}
+
+{% endif %}
 ## Limitations
 
 - The gold tags are synthetic and noisy, so F1 values measure agreement with the dataset's tagging conventions rather than true topic correctness; the baseline learns those conventions from {{ summary.baseline_cv.pool | num }} pool emails, while the LLM classifiers see only definitions and {{ summary.fewshot.examples | length }} examples.

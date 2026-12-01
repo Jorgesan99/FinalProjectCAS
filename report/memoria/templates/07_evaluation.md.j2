@@ -159,6 +159,12 @@ The required size is n* = {{ bd.n_star | num }} emails. The projection uses the 
 | {{ t.step }} | {{ t.item if t.item is defined else "block " ~ t.block }} | {{ t.openai_total | usd(2) }} | {{ t.anthropic_total | usd(2) }} | {{ t.ok | yesno }} |
 {% endfor %}
 
+{% if (rendered_by_phase | default(0)) >= 7 and test7 %}
+## Reliability on the test set
+
+The reviewer's reliability was measured again on the test replies (Phase 7): {{ test7.reliability.self_consistency.n }} replies reviewed a second time as real calls (`sample_index` = 1) give a weighted kappa on overall of {{ "%.3f" | format(test7.reliability.self_consistency.kappa_overall) }} and an agreement on acceptable of {{ test7.reliability.self_consistency.agreement_acceptable | pct }}. The secondary reviewer ({{ test7.reliability.cross_judge.secondary }}) scored {{ test7.reliability.cross_judge.n }} replies (up to 50 per configuration): weighted kappa {{ "%.3f" | format(test7.reliability.cross_judge.kappa_overall) }}, agreement on acceptable {{ test7.reliability.cross_judge.agreement_acceptable | pct }}, mean difference of overall {{ "%+.2f" | format(test7.reliability.cross_judge.mean_diff) }}. Structure bias (architecture minus document-only replies, primary minus secondary): {{ "%+.2f" | format(test7.reliability.structure_bias.difference) }}; length bias: r = {{ "%.3f" | format(test7.reliability.length_bias.r) }}.
+
+{% endif %}
 ## Validation
 
 | Test | Result |

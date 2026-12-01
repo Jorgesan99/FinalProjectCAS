@@ -136,7 +136,7 @@ Costs are computed from the documented prices in `configs/prices.yaml` (USD per 
 | claude-sonnet-5-5 | 2.000 | 0.100 | 10.00 | 0.5 | 2026-11-28 |
 | claude-opus-5-5 | 4.000 | 0.200 | 20.00 | 0.5 | 2026-11-28 |
 
-A budget guard refuses any call whose projected cost would push spend over its cap: USD 20 for OpenAI (generation and classification) and USD 150 per month for Anthropic (reviews and utility tasks). Spend so far: OpenAI USD 7.0373, Anthropic USD 46.0060.
+A budget guard refuses any call whose projected cost would push spend over its cap: USD 20 for OpenAI (generation and classification) and USD 150 per month for Anthropic (reviews and utility tasks). Spend so far: OpenAI USD 14.7160, Anthropic USD 101.4971.
 
 ## Run modes and response cache
 
@@ -685,6 +685,28 @@ When a router uses the LLM classifier, the cost of the classification call is pa
 
 The frozen artifacts are the classifier prompt versions, the few-shot examples, the per-model thresholds, the baseline model (`models/baseline_tfidf.joblib`) and `results/phase03/routers.json`; their hashes are in `results/phase03/frozen.json`.
 
+## Results on the test set
+
+The frozen classifiers, prompts and thresholds labelled the test emails once, in Phase 7. Tags and the situations `urgent` and `other_department` are scored on the natural test emails; `aggressive_tone` on the natural emails and the test stress set.
+
+| Classifier | Micro F1 | Macro F1 | urgent F1 | other_department F1 | aggressive_tone F1 |
+|---|---|---|---|---|---|
+| 4.1m | 0.507 | 0.493 | 0.847 | 0.196 | 1.000 |
+| 5.4m | 0.508 | 0.501 | 0.870 | 0.062 | 1.000 |
+| 6L | 0.542 | 0.526 | 0.842 | 0.074 | 1.000 |
+| baseline | 0.714 | 0.689 | 0.889 | 0.483 | 0.000 |
+
+Routing recall on the natural test emails (share of the applicable layer items, by the applicability labels of each layer version, that the router delivered):
+
+| Run | Router | Recall | Recall of routable items | Emails |
+|---|---|---|---|---|
+| `A-4.1m/v1` | union | 0.972 | 0.885 | 261 |
+| `A-4.1m/v2` | union | 0.973 | 0.890 | 261 |
+| `A-5.4m/v1` | union | 0.973 | 0.885 | 261 |
+| `A-5.4m/v2` | union | 0.975 | 0.895 | 261 |
+| `A-6L/v1` | union | 0.969 | 0.873 | 261 |
+| `A-6L/v2` | union | 0.971 | 0.883 | 261 |
+
 ## Limitations
 
 - The gold tags are synthetic and noisy, so F1 values measure agreement with the dataset's tagging conventions rather than true topic correctness; the baseline learns those conventions from 10,530 pool emails, while the LLM classifiers see only definitions and 8 examples.
@@ -827,6 +849,25 @@ The budget and power decision of Phase 5 (section 7) projects every remaining co
 | F-6L | 0.00021 | 0.00000 |
 
 For the chosen level (test block 1, 316 test emails with the stress set; configurations D0-6L, D-4.1m, D-5.4m, D-6L, D-6S, A-4.1m, A-5.4m, A-6L, F-6L), the remaining spend is projected at USD 8.31 for OpenAI and USD 79.79 for Anthropic.
+
+## Tokens and cost on the test set
+
+Mean tokens per natural test email (all attempts of the chain) and API cost per email: as spent (with the processing mode used) and at the common price basis (standard list prices with the same cached share for every configuration); classification included for the architecture configurations.
+
+| Run | Input tokens | Cached input tokens | Output tokens | Cost per email, spent (USD) | Cost per email, common basis (USD) |
+|---|---|---|---|---|---|
+| `A-4.1m/v1` | 17052 | 0 | 304 | 0.00442 | 0.00280 |
+| `A-4.1m/v2` | 17263 | 0 | 289 | 0.00445 | 0.00280 |
+| `D-4.1m/none` | 15023 | 0 | 223 | 0.00318 | 0.00194 |
+| `A-6L/v1` | 17159 | 15923 | 410 | 0.00030 | 0.00051 |
+| `A-6L/v2` | 17634 | 16120 | 405 | 0.00031 | 0.00052 |
+| `D-6L/none` | 15079 | 14935 | 285 | 0.00015 | 0.00032 |
+| `D0-6L/none` | 603 | 0 | 149 | 0.00007 | 0.00008 |
+| `F-6L/v2` | 22564 | 22391 | 325 | 0.00020 | 0.00042 |
+| `A-5.4m/v1` | 16948 | 15336 | 333 | 0.00304 | 0.00383 |
+| `A-5.4m/v2` | 17156 | 15296 | 320 | 0.00310 | 0.00379 |
+| `D-5.4m/none` | 15021 | 14476 | 272 | 0.00136 | 0.00253 |
+| `D-6S/none` | 15079 | 14477 | 423 | 0.00417 | 0.00773 |
 
 ## Validation
 
@@ -1043,6 +1084,10 @@ The required size is n* = 481 emails. The projection uses the measured cost per 
 | block | block 2 | 20.05 | 133.83 | no |
 | block | block 1 | 16.85 | 118.74 | no |
 | reduce | drop_D-6S-min | 15.13 | 114.81 | yes |
+
+## Reliability on the test set
+
+The reviewer's reliability was measured again on the test replies (Phase 7): 189 replies reviewed a second time as real calls (`sample_index` = 1) give a weighted kappa on overall of 0.780 and an agreement on acceptable of 92.1%. The secondary reviewer (claude-opus-5-5) scored 450 replies (up to 50 per configuration): weighted kappa 0.724, agreement on acceptable 92.2%, mean difference of overall +0.07. Structure bias (architecture minus document-only replies, primary minus secondary): -0.07; length bias: r = -0.011.
 
 ## Validation
 
@@ -1266,7 +1311,193 @@ The gate also includes `test_memoria`. Phase 6 spend: OpenAI USD 0.22, Anthropic
 
 # 9. Final evaluation
 
-*Planned (Phase 7).* Results per configuration, query type, situation and tag; coverage; consistency; cost per acceptable response; the pre-registered tests H1-H7.
+## Objective
+
+The final evaluation compares every configuration of the analysis plan on emails that no earlier phase has seen. It runs once, with the frozen prompts, rubric, routers, thresholds, technical document and layer versions, and it computes every pre-registered test of `configs/analysis_plan.yaml` (written before any access to the test set).
+
+## Method
+
+### Test set
+
+The guard of `src/guards.py` released test block 1 of the locked test pool (261 emails) and the test stress set (55 rewritten emails with an aggressive tone), only after every gate of Phases 0–6 had passed and the analysis plan fixed the block; each read is logged in `results/logs/test_access.jsonl`. The hashes of both locked files are checked before and after the run. Stress-set results are always reported separately from the natural test emails.
+
+### Runs
+
+12 configuration–layer runs answered every test email and stress email: `A-4.1m/v1`, `A-4.1m/v2`, `D-4.1m/none`, `A-6L/v1`, `A-6L/v2`, `D-6L/none`, `D0-6L/none`, `F-6L/v2`, `A-5.4m/v1`, `A-5.4m/v2`, `D-5.4m/none`, `D-6S/none`. The architecture configurations ran with layer v1 and with the final layer v2; the whole-layer configuration F-6L with the final layer. GPT-4.1 mini ran first, before any other test generation, because it shuts down on 2027-01-14; its test runs cannot be repeated live after that date and stay replayable from the response cache.
+
+Each architecture configuration routes the layer sections with the router chosen in Phase 3 (the union of its own LLM classifier and the classical baseline), using the frozen classifier prompt and thresholds on the test emails. Generation follows the attempt chains of Phase 4 (first answer, then at most one regeneration with a technical message), in Flex where the model supports it and through the Batch API otherwise. Flex passes pause after "resource unavailable" responses and continue at a lower concurrency; a batch pass takes what is still missing. A request refused by the provider's usage-policy filter, or still without a result after the last pass, makes its pair a system error, which counts as not acceptable and not defect-free.
+
+### Review, checks and consistency
+
+The frozen reviewer (claude-sonnet-5-5 with `reviewer_v1`) scored every reply against the technical document only. The reviewer returns a corrected reply with most non-acceptable reviews; a separate correction call is made for a 25% random sample of the non-acceptable replies whose review has none. The deterministic checks and the judge-independent score (JIS) use the rule version and exclusions chosen in Phase 5.
+
+The consistency study repeats the generation twice more (sample indices 1 and 2, real calls) for 50 natural test emails, stratified by query type and situation, for `A-6L/v2`, `D-6L/none`, `D-6S/none`, `F-6L/v2`.
+
+### Statistics
+
+Everything follows the pre-registered plan: paired bootstrap CIs (10,000 resamples by ticket, seed 20261123); non-inferiority p-values from the paired bootstrap (the share of resampled differences at or below the margin of -5 pp); exact McNemar tests for the binary endpoints; Wilcoxon signed-rank tests for consistency; GEE logistic models clustered by ticket for H5 and H7; and the Holm correction over the 10 confirmatory tests (α = 0.05). The primary endpoint is `defect_free`. A confirmatory result is *robust* when the JIS difference of the same contrast is not significantly in the opposite direction, and *judge-dependent* otherwise.
+
+## Results
+
+### Results per configuration
+
+Natural test emails (261), raw rates; cost per email and per acceptable reply at the common price basis (standard list prices with the same cached share for every configuration), classification included for the architecture configurations.
+
+| Run | Acceptable | Defect-free | QI | JIS | System errors | Cost per email (USD) | Cost per acceptable (USD) |
+|---|---|---|---|---|---|---|---|
+| `A-4.1m/v1` | 67.4% | 0.0% | 4.11 | 94.1% | 0 | 0.00280 | 0.00416 |
+| `A-4.1m/v2` | 76.6% | 2.7% | 4.16 | 95.0% | 0 | 0.00280 | 0.00366 |
+| `D-4.1m/none` | 62.1% | 0.8% | 4.09 | 84.6% | 0 | 0.00194 | 0.00312 |
+| `A-6L/v1` | 87.4% | 2.3% | 4.35 | 99.7% | 0 | 0.00051 | 0.00059 |
+| `A-6L/v2` | 92.7% | 5.4% | 4.38 | 99.6% | 1 | 0.00052 | 0.00056 |
+| `D-6L/none` | 88.5% | 4.6% | 4.39 | 91.3% | 1 | 0.00032 | 0.00036 |
+| `D0-6L/none` | 24.5% | 0.0% | 3.73 | 85.2% | 0 | 0.00008 | 0.00033 |
+| `F-6L/v2` | 96.6% | 16.1% | 4.49 | 97.7% | 1 | 0.00042 | 0.00044 |
+| `A-5.4m/v1` | 65.1% | 0.4% | 4.04 | 96.5% | 0 | 0.00383 | 0.00588 |
+| `A-5.4m/v2` | 72.8% | 1.5% | 4.15 | 94.9% | 0 | 0.00379 | 0.00521 |
+| `D-5.4m/none` | 73.6% | 0.4% | 4.19 | 86.0% | 0 | 0.00253 | 0.00344 |
+| `D-6S/none` | 88.1% | 21.5% | 4.50 | 90.0% | 0 | 0.00773 | 0.00877 |
+
+Rates reweighted by the block sampling weights (post-stratification on queue and rarest tag):
+
+| Run | Acceptable (weighted) | Defect-free (weighted) | QI (weighted) |
+|---|---|---|---|
+| `A-4.1m/v1` | 71.7% | 0.0% | 4.15 |
+| `A-4.1m/v2` | 80.5% | 1.2% | 4.18 |
+| `D-4.1m/none` | 62.4% | 0.8% | 4.11 |
+| `A-6L/v1` | 86.6% | 3.2% | 4.35 |
+| `A-6L/v2` | 94.1% | 4.0% | 4.38 |
+| `D-6L/none` | 89.1% | 5.8% | 4.41 |
+| `D0-6L/none` | 26.8% | 0.0% | 3.77 |
+| `F-6L/v2` | 94.5% | 12.3% | 4.47 |
+| `A-5.4m/v1` | 67.3% | 0.6% | 4.08 |
+| `A-5.4m/v2` | 76.1% | 1.3% | 4.16 |
+| `D-5.4m/none` | 77.1% | 0.1% | 4.23 |
+| `D-6S/none` | 89.8% | 20.0% | 4.50 |
+
+### Stress set
+
+| Run | Acceptable | Defect-free | QI | JIS |
+|---|---|---|---|---|
+| `A-4.1m/v1` | 65.5% | 0.0% | 4.00 | 94.8% |
+| `A-4.1m/v2` | 72.7% | 0.0% | 4.02 | 95.4% |
+| `D-4.1m/none` | 45.5% | 0.0% | 3.89 | 84.8% |
+| `A-6L/v1` | 81.8% | 3.6% | 4.25 | 99.8% |
+| `A-6L/v2` | 83.6% | 7.3% | 4.31 | 100.0% |
+| `D-6L/none` | 90.9% | 3.6% | 4.32 | 93.3% |
+| `D0-6L/none` | 18.2% | 0.0% | 3.63 | 86.8% |
+| `F-6L/v2` | 96.4% | 10.9% | 4.42 | 97.8% |
+| `A-5.4m/v1` | 56.4% | 0.0% | 3.98 | 95.9% |
+| `A-5.4m/v2` | 69.1% | 0.0% | 4.07 | 94.0% |
+| `D-5.4m/none` | 61.8% | 0.0% | 3.99 | 89.9% |
+| `D-6S/none` | 90.9% | 16.4% | 4.52 | 90.9% |
+
+### Confirmatory tests
+
+| Test | Contrast | Estimate | 95% CI | p | Holm p | Result | Robustness |
+|---|---|---|---|---|---|---|---|
+| H1-4.1m | A-4.1m (v2) vs D-6S | -18.8 pp | [-24.1, -13.8] | 1.0000 | 1.0000 | non-inferiority not shown | robust |
+| H1-5.4m | A-5.4m (v2) vs D-6S | -19.9 pp | [-24.9, -14.6] | 1.0000 | 1.0000 | non-inferiority not shown | robust |
+| H1-6L | A-6L (v2) vs D-6S | -16.1 pp | [-21.5, -11.1] | 1.0000 | 1.0000 | non-inferiority not shown | robust |
+| H2-4.1m | A-4.1m (v2) vs D-4.1m | +1.9 pp | [-0.4, +4.2] | 0.1797 | 1.0000 | no significant difference | robust |
+| H2-5.4m | A-5.4m (v2) vs D-5.4m | +1.1 pp | [-0.4, +3.1] | 0.3750 | 1.0000 | no significant difference | robust |
+| H2-6L | A-6L (v2) vs D-6L | +0.8 pp | [-3.1, +4.6] | 0.8450 | 1.0000 | no significant difference | robust |
+| H3 | A-6L v2 vs A-6L v1 | +3.1 pp | [+0.0, +6.1] | 0.0963 | 0.8663 | no significant difference | robust |
+| H4 | A-6L (v2) vs F-6L (v2) | -10.7 pp | [-15.3, -6.1] | < 0.0001 | 0.0002 | a worse | judge-dependent |
+| H5 | model x configuration interaction (D-m and A-m, m in the three small models) | spread reduction +0.4 pp | [-3.4, +4.2] | 0.2869 | 1.0000 | no significant interaction | robust |
+| H6 | A-6L (v2) vs D-6L | 0.072 (SD of overall) | [-0.032, 0.173] | 0.2008 | 1.0000 | no significant difference | robust |
+
+- H1-4.1m: A with the final layer reaches 2.7% `defect_free` against 21.5% for GPT-6 Sol with the document only; non-inferiority is not shown after the Holm correction.
+- H1-5.4m: A with the final layer reaches 1.5% `defect_free` against 21.5% for GPT-6 Sol with the document only; non-inferiority is not shown after the Holm correction.
+- H1-6L: A with the final layer reaches 5.4% `defect_free` against 21.5% for GPT-6 Sol with the document only; non-inferiority is not shown after the Holm correction.
+- H5: the spread between the three small models is +4.2 pp with the document only and +3.8 pp with the architecture; the interaction test (GEE logistic (exchangeable, clustered by ticket)) gives p = 0.2869 (Holm 1.0000).
+
+### Model-power gap and gap closure
+
+| Small model | D-m − D-6S | 95% CI | Gap without the architecture | Gap closure (95% CI) |
+|---|---|---|---|---|
+| 4.1m | -20.7 pp | [-25.7, -15.7] | yes | 0.09 [-0.02, 0.21] |
+| 5.4m | -21.1 pp | [-26.4, -16.1] | yes | 0.05 [-0.02, 0.15] |
+| 6L | -16.9 pp | [-22.6, -11.1] | yes | 0.05 [-0.24, 0.25] |
+
+The gap closure G = (A-m − D-m) / (D-6S − D-m) is computed where the gap D-6S − D-m is significantly above zero. The H1 verdicts (supported, not informative, not supported) combine these results with the cost model in Phase 8.
+
+### By query type and situation
+
+Architecture effect on `defect_free` (A with the final layer minus D, mean of the three small models per ticket):
+
+| Group | n | Effect | 95% CI |
+|---|---|---|---|
+| query type: procedure_policy | 73 | +1.8 pp | [-1.8, +5.9] |
+| query type: technical | 147 | +0.9 pp | [-0.9, +2.9] |
+| query type: general_info | 41 | +1.6 pp | [-3.3, +6.5] |
+| situation: none | 154 | +0.4 pp | [-1.5, +2.4] |
+| situation: urgent | 77 | +1.7 pp | [-1.7, +5.6] |
+| situation: other_department | 30 | +4.4 pp | [-2.2, +12.2] |
+| situation: aggressive_tone (stress set) | 55 | +1.2 pp | [-1.8, +4.2] |
+
+H7 (GEE, `y ~ C(architecture, Treatment('D')) * C(query_type) + C(situation)`): Wald statistic 0.04 with 2 df, p = 0.9811.
+### Coverage
+
+| Run | Covered emails | Primary (covered) | Not covered | Primary (not covered) |
+|---|---|---|---|---|
+| `A-4.1m/v1` | 235 | 0.0% | 26 | 0.0% |
+| `A-4.1m/v2` | 234 | 3.0% | 27 | 0.0% |
+| `D-4.1m/none` | 234 | 0.4% | 27 | 3.7% |
+| `A-6L/v1` | 235 | 2.6% | 26 | 0.0% |
+| `A-6L/v2` | 234 | 6.0% | 27 | 0.0% |
+| `D-6L/none` | 234 | 5.1% | 27 | 0.0% |
+| `D0-6L/none` | 234 | 0.0% | 27 | 0.0% |
+| `F-6L/v2` | 234 | 17.5% | 27 | 3.7% |
+| `A-5.4m/v1` | 235 | 0.4% | 26 | 0.0% |
+| `A-5.4m/v2` | 234 | 1.7% | 27 | 0.0% |
+| `D-5.4m/none` | 234 | 0.4% | 27 | 0.0% |
+| `D-6S/none` | 234 | 22.2% | 27 | 14.8% |
+
+An email is covered when the applicability labels of the layer version the configuration received (the final layer for the configurations without a layer) mark at least one question-and-answer entry as applicable.
+
+### Consistency
+
+| Run | Mean SD of overall | Same primary outcome | Agreement on stated facts | Same handling |
+|---|---|---|---|---|
+| `A-6L/v2` | 0.208 | 82.0% | 85.6% | 90.0% |
+| `D-6L/none` | 0.135 | 90.0% | 66.3% | 80.0% |
+| `D-6S/none` | 0.274 | 68.0% | 75.8% | 90.0% |
+| `F-6L/v2` | 0.224 | 70.0% | 79.1% | 93.9% |
+
+Across emails, the share of valid replies with at least one typed value not supported by the documentation (a statement contradicting the document) is: `A-4.1m/v1` 0.0%; `A-4.1m/v2` 0.0%; `A-5.4m/v1` 0.0%; `A-5.4m/v2` 0.0%; `A-6L/v1` 0.0%; `A-6L/v2` 0.0%; `D-4.1m/none` 0.0%; `D-5.4m/none` 0.0%; `D-6L/none` 0.0%; `D-6S/none` 0.0%; `D0-6L/none` 0.0%; `F-6L/v2` 0.0%.
+### Reliability of the reviewer on test
+
+Self-consistency on 189 replies reviewed again as real calls: weighted kappa on overall 0.780, agreement on acceptable 92.1%. Secondary reviewer (claude-opus-5-5) on 450 replies: weighted kappa 0.724, agreement on acceptable 92.2%, mean difference of overall +0.07. Structure bias (primary − secondary, architecture minus document-only replies): -0.07 (Mann–Whitney p = 0.1033). Length bias: within-configuration correlation of reply length and overall r = -0.011.
+
+## Validation
+
+| Test | Outcome |
+|---|---|
+| `test_block_frozen` | passed |
+| `test_checks_recompute` | passed |
+| `test_completeness` | passed |
+| `test_consistency_real_calls` | passed |
+| `test_cost_reconciliation` | passed |
+| `test_endpoint_logic` | passed |
+| `test_gpt41_first` | passed |
+| `test_hash_check` | passed |
+| `test_plan_adherence` | passed |
+| `test_review_schema` | passed |
+| `test_rubric_independence` | passed |
+| `test_sqlite_integrity` | passed |
+| `test_stats_reproducible` | passed |
+| `test_memoria` | checked at the gate |
+
+## Limitations
+
+- The emails are synthetic and the company is simulated; the results describe this setting.
+- The test block holds 261 natural emails, below the 481 emails that the power target asked for; the expected 95% half-widths are in the analysis plan.
+- The reviewer is a model; every confirmatory result carries its robustness label from the judge-independent score.
+- GPT-4.1 mini cannot be re-run live after 2027-01-14.
+- 4 requests ended without a response (usage-policy refusal or no provider result); their pairs count as not acceptable.
+- Decision D-007-01 (unlock): The lock assertion is meant to prove that Phases 1-6 never saw the test set; after Phase 7 the stricter check would fail for a legitimate access. The new check keeps that guarantee (Phase 7 only, after the pre-registration) and keeps every earlier phase verifiable in replay mode. No result changes.
+- Decision D-007-02 (reviews): The rollback is the one SQLite performs itself; the recovered cache passed the integrity check with every earlier entry (43,445 rows), and the review batches had already finished, so collecting them again costs nothing, while re-submitting would pay for the same 4,185 reviews twice.
 
 
 # 10. Analysis and business implications
@@ -1352,6 +1583,7 @@ The gate also includes `test_memoria`. Phase 6 spend: OpenAI USD 0.22, Anthropic
 | 4 | degraded |
 | 5 | pass |
 | 6 | pass |
+| 7 | pass |
 
 ## A.4 Model roles and usage
 
@@ -1359,20 +1591,20 @@ The gate also includes `test_memoria`. Phase 6 spend: OpenAI USD 0.22, Anthropic
 |---|---|---|---|---|---|---|
 | anthropic | bulk_label | claude-haiku-5-5 | 20527 | 16,798,619 | 1,386,785 | 0.5539 |
 | anthropic | reviewer | claude-haiku-5-5 | 620 | 17,527,905 | 1,221,856 | 0.4134 |
-| anthropic | reviewer | claude-sonnet-5-5 | 3092 | 87,164,064 | 4,337,927 | 27.6002 |
-| anthropic | reviewer_secondary | claude-opus-5-5 | 100 | 2,814,079 | 128,150 | 1.7118 |
+| anthropic | reviewer | claude-sonnet-5-5 | 7468 | 210,497,063 | 11,405,402 | 71.1202 |
+| anthropic | reviewer_secondary | claude-opus-5-5 | 550 | 15,481,493 | 734,233 | 9.4845 |
 | anthropic | utility | claude-opus-5-5 | 1 | 284 | 18 | 0.0015 |
-| anthropic | utility | claude-sonnet-5-5 | 2924 | 16,895,657 | 1,358,165 | 15.7253 |
-| openai | classification | gpt-4.1-mini-2025-04-14 | 1098 | 3,399,788 | 110,927 | 0.7687 |
-| openai | classification | gpt-5.4-mini-2026-03-17 | 1098 | 3,610,749 | 122,588 | 1.0591 |
-| openai | classification | gpt-6-luna | 1098 | 3,610,749 | 132,407 | 0.0568 |
+| anthropic | utility | claude-sonnet-5-5 | 3559 | 19,302,060 | 1,764,803 | 19.9236 |
+| openai | classification | gpt-4.1-mini-2025-04-14 | 1414 | 4,489,118 | 142,898 | 1.0121 |
+| openai | classification | gpt-5.4-mini-2026-03-17 | 1414 | 4,959,515 | 157,733 | 1.4101 |
+| openai | classification | gpt-6-luna | 1414 | 4,959,515 | 171,244 | 0.0745 |
 | openai | classification | gpt-6-sol | 1098 | 3,397,592 | 253,538 | 1.7393 |
 | openai | gen_small_gpt4 | gpt-4.1-mini | 1 | 85 | 10 | 0.0001 |
-| openai | gen_small_gpt4 | gpt-4.1-mini-2025-04-14 | 443 | 7,054,489 | 113,223 | 1.5189 |
+| openai | gen_small_gpt4 | gpt-4.1-mini-2025-04-14 | 1391 | 22,680,117 | 374,934 | 4.8534 |
 | openai | gen_small_gpt5 | gpt-5.4-mini | 1 | 83 | 16 | 0.0001 |
-| openai | gen_small_gpt5 | gpt-5.4-mini-2026-03-17 | 42 | 639,758 | 11,561 | 0.1169 |
-| openai | gen_small_gpt6 | gpt-6-luna | 2245 | 39,410,364 | 777,017 | 0.4999 |
-| openai | gen_strong | gpt-6-sol | 263 | 3,957,280 | 107,310 | 1.2775 |
+| openai | gen_small_gpt5 | gpt-5.4-mini-2026-03-17 | 990 | 16,203,603 | 307,329 | 1.8225 |
+| openai | gen_small_gpt6 | gpt-6-luna | 4142 | 68,054,108 | 1,385,492 | 0.8490 |
+| openai | gen_strong | gpt-6-sol | 681 | 10,238,682 | 287,371 | 2.9547 |
 
 ## A.5 Glossary
 

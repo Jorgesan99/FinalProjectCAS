@@ -1,0 +1,79 @@
+{
+  "cross_judge": {
+    "agreement_acceptable": 0.9222222222222223,
+    "agreement_defect_free": 0.9111111111111111,
+    "by_config": {
+      "A-4.1m": {
+        "agreement_acceptable": 0.88,
+        "mean_diff": 0.0,
+        "n": 50
+      },
+      "A-5.4m": {
+        "agreement_acceptable": 0.88,
+        "mean_diff": 0.04,
+        "n": 50
+      },
+      "A-6L": {
+        "agreement_acceptable": 0.94,
+        "mean_diff": -0.02,
+        "n": 50
+      },
+      "D-4.1m": {
+        "agreement_acceptable": 0.9,
+        "mean_diff": 0.02,
+        "n": 50
+      },
+      "D-5.4m": {
+        "agreement_acceptable": 0.84,
+        "mean_diff": 0.02,
+        "n": 50
+      },
+      "D-6L": {
+        "agreement_acceptable": 0.94,
+        "mean_diff": 0.06,
+        "n": 50
+      },
+      "D-6S": {
+        "agreement_acceptable": 1.0,
+        "mean_diff": 0.14,
+        "n": 50
+      },
+      "D0-6L": {
+        "agreement_acceptable": 0.94,
+        "mean_diff": 0.28,
+        "n": 50
+      },
+      "F-6L": {
+        "agreement_acceptable": 0.98,
+        "mean_diff": 0.12,
+        "n": 50
+      }
+    },
+    "kappa_overall": 0.7241495453014484,
+    "mean_diff": 0.07333333333333333,
+    "n": 450,
+    "planned": 450,
+    "secondary": "claude-opus-5-5"
+  },
+  "inconsistent_reviews": 0,
+  "length_bias": {
+    "n": 3129,
+    "p": 0.5282857255053035,
+    "r": -0.011277898401178448
+  },
+  "reviewer": "claude-sonnet-5-5",
+  "rubric": "reviewer_v1",
+  "self_consistency": {
+    "agreement_acceptable": 0.9206349206349206,
+    "agreement_defect_free": 0.9735449735449735,
+    "kappa_overall": 0.7797844450917565,
+    "n": 189,
+    "planned": 189
+  },
+  "structure_bias": {
+    "difference": -0.06899999999999999,
+    "mannwhitney_p": 0.10334735695480138,
+    "mean_diff_af": 0.035,
+    "mean_diff_d": 0.104
+  }
+}

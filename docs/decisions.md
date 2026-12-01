@@ -64,3 +64,19 @@ Decisions taken by the pipeline's pre-written rules, by phase. Generated from `r
 - D-006-01 (taken by the run, it1_gen_b1 (GPT-6 Luna generation batch pass after it1_gen_b0)): The same requests (same cache keys, model and parameters) reach the model through Flex at the same price, so the comparison between layer versions is unaffected; keeping the rule would add about 3 hours to every revision iteration while the GPT-6 Luna batch queue is not processing, and a second batch remains the fallback when Flex is unavailable. The stall limit itself (3 hours) is unchanged.
 - D-006-02 (taken by the run, it1_gen_complete (GPT-6 Luna completion pass in Flex)): Flex is answering, but not at 40 concurrent calls: 25 of the first requests of the completion pass returned valid replies before 5 consecutive 'resource unavailable' responses ended the pass, while the batch queue of the same model has not processed a request in about 13 hours (Phase 4 retry batch and it1_gen_b0, both cancelled by the stall rule with 0 requests finished). The same requests (same cache keys, model, parameters and price) reach the model through Flex, so the comparison between layer versions is unaffected; handing them to another batch would most likely add 3 hours to this iteration and to every later one. A request with a provider result is never sent again, and the last batch pass remains the fallback.
 - D-006-03 (taken by the run, it2_gen_flex (GPT-6 Luna main Flex pass of iteration 2)): In iteration 1 the main Flex pass switched to the Batch API after 34 replies, and the batch then sat for 3 hours without finishing a request before the stall rule cancelled it; the completion pass of D-006-02 then sent all 389 remaining requests through Flex at 12 concurrent calls in about 14 minutes without a single 'resource unavailable' round. Applying the same pacing to the main pass of iterations 2 and 3 avoids an expected 3-hour wait per iteration while the GPT-6 Luna batch queue is not processing. The requests, cache keys, model, parameters and price are the same, so the comparison between layer versions is unaffected; the Batch API remains the fallback.
+
+## Phase 7
+
+- test block 1: 261 emails and 55 stress emails; 12 configuration-layer runs; final layer v2
+- H1-4.1m: non-inferiority not shown (Holm-adjusted p 1.0000; robust)
+- H1-5.4m: non-inferiority not shown (Holm-adjusted p 1.0000; robust)
+- H1-6L: non-inferiority not shown (Holm-adjusted p 1.0000; robust)
+- H2-4.1m: no significant difference (Holm-adjusted p 1.0000; robust)
+- H2-5.4m: no significant difference (Holm-adjusted p 1.0000; robust)
+- H2-6L: no significant difference (Holm-adjusted p 1.0000; robust)
+- H3: no significant difference (Holm-adjusted p 0.8663; robust)
+- H4: a worse (Holm-adjusted p 0.0002; judge-dependent)
+- H5: no significant interaction (Holm-adjusted p 1.0000; robust)
+- H6: no significant difference (Holm-adjusted p 1.0000; robust)
+- D-007-01 (taken by the run, unlock): The lock assertion is meant to prove that Phases 1-6 never saw the test set; after Phase 7 the stricter check would fail for a legitimate access. The new check keeps that guarantee (Phase 7 only, after the pre-registration) and keeps every earlier phase verifiable in replay mode. No result changes.
+- D-007-02 (taken by the run, reviews): The rollback is the one SQLite performs itself; the recovered cache passed the integrity check with every earlier entry (43,445 rows), and the review batches had already finished, so collecting them again costs nothing, while re-submitting would pay for the same 4,185 reviews twice.

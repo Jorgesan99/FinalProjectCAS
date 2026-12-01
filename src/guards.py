@@ -2,7 +2,8 @@
 
 The only way to read test emails is `load_test_block`, which requires the calling phase to be 7,
 every gate 0-6 to be `pass` or `degraded`, and `configs/analysis_plan.yaml` to fix the block. Every
-access is appended to `results/logs/test_access.jsonl`; Phases 1-6 assert that this log is empty.
+access is appended to `results/logs/test_access.jsonl`; Phases 1-6 assert that no access happened before
+or during them: every entry of the log comes from Phase 7, after the analysis plan was written.
 """
 from __future__ import annotations
 
@@ -68,8 +69,19 @@ def access_log() -> Path:
 
 
 def assert_no_test_access() -> None:
-    if read_jsonl(access_log()):
-        raise TestLockError("the test access log is not empty")
+    """No test access before the pre-registration: the access log is empty, or every entry comes from
+    Phase 7 and is later than the `written` time of `configs/analysis_plan.yaml`."""
+    entries = read_jsonl(access_log())
+    if not entries:
+        return
+    plan_p = config.path("configs", "analysis_plan.yaml")
+    written = str((config.load_yaml(str(plan_p)) or {}).get("written", "")) if plan_p.exists() else ""
+    for e in entries:
+        ts = _dt.datetime.fromisoformat(str(e.get("ts", "")).replace("Z", "+00:00"))
+        if int(e.get("phase", -1)) != 7 or not written:
+            raise TestLockError(f"test access outside Phase 7 or before the analysis plan: {e}")
+        if ts < _dt.datetime.fromisoformat(written.replace("Z", "+00:00")):
+            raise TestLockError(f"test access before the analysis plan was written: {e}")
 
 
 def load_test_block(phase: int, what: str = "test_pool"):
@@ -80,7 +92,7 @@ def load_test_block(phase: int, what: str = "test_pool"):
     if not plan_p.exists():
         raise TestLockError("analysis_plan.yaml is missing (pre-registration comes first)")
     plan = config.load_yaml(str(plan_p))
-    block = (plan.get("test") or {}).get("block")
+    block = (plan.get("test_set") or plan.get("test") or {}).get("block")
     if not block:
         raise TestLockError("the analysis plan does not fix the test block")
     manifest = read_json(config.path("data", "processed", "splits_manifest.json"), {})

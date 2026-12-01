@@ -109,6 +109,18 @@ The budget and power decision of Phase 5 (section 7) projects every remaining co
 For the chosen level (test block {{ budget.decision.block }}, {{ budget.decision.projection.test_emails | num }} test emails with the stress set; configurations {{ budget.decision.configs | join(", ") }}), the remaining spend is projected at USD {{ budget.decision.projection.openai | usd(2) }} for OpenAI and USD {{ budget.decision.projection.anthropic | usd(2) }} for Anthropic.
 
 {% endif %}
+{% if (rendered_by_phase | default(0)) >= 7 and test7 %}
+## Tokens and cost on the test set
+
+Mean tokens per natural test email (all attempts of the chain) and API cost per email: as spent (with the processing mode used) and at the common price basis (standard list prices with the same cached share for every configuration); classification included for the architecture configurations.
+
+| Run | Input tokens | Cached input tokens | Output tokens | Cost per email, spent (USD) | Cost per email, common basis (USD) |
+|---|---|---|---|---|---|
+{% for c in test7.configs if c.split == "test" %}
+| `{{ c.run_name }}` | {{ c.tokens_in_mean | round | int }} | {{ c.tokens_cached_mean | round | int }} | {{ c.tokens_out_mean | round | int }} | {{ c.cost_per_email | usd(5) }} | {{ c.cost_common_per_email | usd(5) }} |
+{% endfor %}
+
+{% endif %}
 ## Validation
 
 | Test | Outcome |

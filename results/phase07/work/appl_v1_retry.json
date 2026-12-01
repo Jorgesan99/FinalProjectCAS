@@ -1,0 +1,25 @@
+{
+  "T010430": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-06",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-OUTAGE-01",
+        "GL-URG-01",
+        "GL-URG-02",
+        "GL-URG-03"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The email reports a data analytics tool crashing and the team being unable to access critical data, so it is an urgent outage-type request. Unconditional guidelines and form items apply (GL-01, GL-02, GL-03, GL-07, GL-08, FM-01 to FM-04). GL-06 applies because it is a high-priority ticket with an escalation timeline. QA-OUTAGE-01 fits a platform failing with a request for next steps, and the urgency guidelines GL-URG-01 to GL-URG-03 apply. QA-BUG-01 and QA-BUG-02 do not apply because no update or third-party integration is mentioned. The security and hospital items do not apply because there is no suspected breach and no healthcare system. GL-04 and GL-05 do not apply because there is no account change, personal data, credential or payment matter."
+    }
+  }
+}

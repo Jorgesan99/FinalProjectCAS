@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    "test block 1: 261 emails and 55 stress emails; 12 configuration-layer runs; final layer v2",
+    "H1-4.1m: non-inferiority not shown (Holm-adjusted p 1.0000; robust)",
+    "H1-5.4m: non-inferiority not shown (Holm-adjusted p 1.0000; robust)",
+    "H1-6L: non-inferiority not shown (Holm-adjusted p 1.0000; robust)",
+    "H2-4.1m: no significant difference (Holm-adjusted p 1.0000; robust)",
+    "H2-5.4m: no significant difference (Holm-adjusted p 1.0000; robust)",
+    "H2-6L: no significant difference (Holm-adjusted p 1.0000; robust)",
+    "H3: no significant difference (Holm-adjusted p 0.8663; robust)",
+    "H4: a worse (Holm-adjusted p 0.0002; judge-dependent)",
+    "H5: no significant interaction (Holm-adjusted p 1.0000; robust)",
+    "H6: no significant difference (Holm-adjusted p 1.0000; robust)",
+    "D-007-01 (taken by the run, unlock): The lock assertion is meant to prove that Phases 1-6 never saw the test set; after Phase 7 the stricter check would fail for a legitimate access. The new check keeps that guarantee (Phase 7 only, after the pre-registration) and keeps every earlier phase verifiable in replay mode. No result changes.",
+    "D-007-02 (taken by the run, reviews): The rollback is the one SQLite performs itself; the recovered cache passed the integrity check with every earlier entry (43,445 rows), and the review batches had already finished, so collecting them again costs nothing, while re-submitting would pay for the same 4,185 reviews twice."
+  ],
+  "phase": 7
+}

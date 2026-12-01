@@ -106,23 +106,23 @@ Each phase lists: **Objective · Entry requirements · Steps · Considerations �
 3. **Applicability labels** for every test email, for layer v1 and the final layer (utility model).
 4. **Classification:** the baseline and the LLM classifiers needed by the routers of the A configurations (and the GPT-6 Sol classifier if A-6S is in the plan) → test predictions and metrics.
 5. **Generation:** every configuration and layer version in the analysis plan, on all test emails and the stress set: D0-6L, D-4.1m, D-5.4m, D-6L, D-6S, D-6S-min; A-4.1m, A-5.4m and A-6L with v1 and the final layer (once if the final layer is v1); F-6L with the final layer; the expansion items. Flex or Batch for every run.
-6. **Consistency study:** 50 test emails, stratified by query type and situation, × 2 extra generations (`sample_index` 1 and 2) for D-6L, A-6L, F-6L and D-6S.
-7. **Review** every response with the frozen reviewer, plus the deterministic checks and JIS. Corrected responses for a 25% random sample of non-acceptable responses.
-8. **Reliability on test:** self-consistency on 5% of responses (`sample_index = 1`); the secondary reviewer on 50 responses per configuration; per-configuration and structure bias checks.
+6. **Consistency study:** 50 natural test emails, stratified by query type × situation (proportional allocation with largest remainders, at least one email per stratum), × 2 extra generations (`sample_index` 1 and 2) for D-6L, A-6L and F-6L (final layer) and D-6S.
+7. **Review** every response with the frozen reviewer, plus the deterministic checks and JIS. The reviewer returns a corrected response with most non-acceptable reviews; a separate correction call is made for a 25% random sample of the non-acceptable responses whose review has none.
+8. **Reliability on test:** self-consistency on 5% of the responses (`sample_index = 1`); the secondary reviewer on 50 natural test responses per configuration (the final layer for the architecture configurations); per-configuration, structure and length bias checks.
 9. **Metrics per configuration:**
    - every endpoint, mean score per dimension, error rates by category, JIS;
    - results by query type and situation (primary), by tag (exploratory) and by tag combination (n ≥ 10, exploratory);
-   - covered vs not covered emails (applicability labels of the layer each configuration received);
+   - covered vs not covered emails (applicability labels of the layer each configuration received; the final layer's labels for the configurations without a layer);
    - convention compliance (reported separately);
    - **consistency:** run-to-run (per-email standard deviation of `overall`, agreement on the primary endpoint, agreement on the key facts stated and on the handling) and cross-email (distinct values stated per fact type within a tag; statements contradicting the document);
-   - tokens, API cost per email at the common price basis (classification included for A) and actual spend, **cost per acceptable response**; latency from the standard-processing pilot calls;
+   - tokens, API cost per email at the common price basis (standard list prices, with the cached share measured for Flex in Phase 0 applied to the input tokens of every configuration; classification included for A) and actual spend, **cost per acceptable response**; latency from the standard-processing pilot calls;
    - overall metrics raw and reweighted by the block sampling weights.
 10. **Statistics** (as pre-registered):
     - 95% bootstrap confidence intervals (10,000 resamples, paired by ticket);
     - non-inferiority p-values from the paired bootstrap; McNemar for binary endpoints; Wilcoxon signed-rank for QI and consistency;
-    - **GEE** logistic models clustered by ticket (statsmodels, exchangeable correlation): `primary ~ model × configuration` for H5, and `primary ~ configuration × query_type (+ situation)` for H7;
+    - **GEE** logistic models clustered by ticket (statsmodels, exchangeable correlation): `primary ~ model × configuration` for H5, and `primary ~ configuration × query_type (+ situation)` for H7. When a model × configuration cell has no event (or only events), the logistic interaction is not estimable; H5 then uses a bootstrap Wald test of the same interaction on the risk-difference scale (2 df), recorded as a deviation from the analysis plan, and H7 is reported descriptively;
     - Holm correction over the confirmatory family; effect sizes;
-    - the same contrasts on JIS, for the robustness labels;
+    - the same contrasts on JIS, for the robustness labels (for H5 the reduction of the spread between the three small models, D spread minus A spread; for H6 the per-email standard deviation of JIS);
     - the gap-closure ratios with bootstrap CIs.
 11. **Consolidate** into `results/results.sqlite`, with every input that the later phases need: emails, predictions, responses, reviews, rule checks, consistency, runs, calls, layer versions, evolution data, thresholds, routers, analysis plan, cost model and metrics.
 12. **Memoria:** section 9 (results per configuration, query type, situation and tag, with CIs; covered vs not covered; consistency; cost per acceptable response; every pre-registered test). Update sections 5 (test classification), 6 (test tokens and cost) and 7 (test reliability).

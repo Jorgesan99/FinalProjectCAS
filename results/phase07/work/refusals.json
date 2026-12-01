@@ -1,0 +1,46 @@
+{
+  "03d14a64b889b0263be1e2e5bbea55e912dd4b527a873db4921617983a55102a": {
+    "error": "Error code: 400 - Invalid prompt: your prompt was flagged as potentially violating our usage policy. Please try again with a different prompt: https://platform.openai.com/docs/guides/reasoning#advice-on-prompting",
+    "ref": {
+      "attempt": 0,
+      "base": "generator_base_v1",
+      "config": "D-6L",
+      "key": "T000066",
+      "layer": "none",
+      "prompt": "generator_doc_v1"
+    }
+  },
+  "08f9c5e7e36a2df1502ef4df74748e42eb157b866ead3ab3e7cf52cfa46d133e": {
+    "error": "Error code: 400 - Invalid prompt: your prompt was flagged as potentially violating our usage policy. Please try again with a different prompt: https://platform.openai.com/docs/guides/reasoning#advice-on-prompting",
+    "ref": {
+      "attempt": 0,
+      "base": "generator_base_v1",
+      "config": "F-6L",
+      "key": "ST001491",
+      "layer": "v2",
+      "prompt": "generator_full_v1"
+    }
+  },
+  "4c6be6895f4667f8fec159eaee3f4d102b14c48d750bd4e1b093ce367ffab82c": {
+    "error": "Error code: 400 - Invalid prompt: your prompt was flagged as potentially violating our usage policy. Please try again with a different prompt: https://platform.openai.com/docs/guides/reasoning#advice-on-prompting",
+    "ref": {
+      "attempt": 0,
+      "base": "generator_base_v1",
+      "config": "F-6L",
+      "key": "T001878",
+      "layer": "v2",
+      "prompt": "generator_full_v1"
+    }
+  },
+  "d512081b74549868586c3146426c72f626527962db8d88335899c482c47c63ec": {
+    "error": "Error code: 400 - Invalid prompt: your prompt was flagged as potentially violating our usage policy. Please try again with a different prompt: https://platform.openai.com/docs/guides/reasoning#advice-on-prompting",
+    "ref": {
+      "attempt": 0,
+      "base": "generator_base_v1",
+      "config": "F-6L",
+      "key": "T001878",
+      "layer": "v2",
+      "prompt": "generator_full_v1"
+    }
+  }
+}

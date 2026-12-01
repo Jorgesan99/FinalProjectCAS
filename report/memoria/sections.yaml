@@ -67,6 +67,7 @@ sections:
     updated_by: [7]
     template: 05_classification.md.j2
     data:
+      test7: results/phase07/summary.json
       summary: results/phase03/summary.json
       taxonomy: data/processed/taxonomy.json
       tests: results/phase03/tests.json
@@ -80,6 +81,7 @@ sections:
     updated_by: [5, 7]
     template: 06_generation.md.j2
     data:
+      test7: results/phase07/summary.json
       summary: results/phase04/summary.json
       tests: results/phase04/tests.json
       experiments: configs/experiments.yaml
@@ -94,6 +96,7 @@ sections:
     updated_by: [7, 10]
     template: 07_evaluation.md.j2
     data:
+      test7: results/phase07/summary.json
       summary: results/phase05/summary.json
       tests: results/phase05/tests.json
       experiments: configs/experiments.yaml
@@ -119,6 +122,13 @@ sections:
     title: Final evaluation
     owner: 7
     updated_by: []
+    template: 09_final_evaluation.md.j2
+    data:
+      summary: results/phase07/summary.json
+      stats: results/phase07/stats.json
+      tests: results/phase07/tests.json
+      plan: configs/analysis_plan.yaml
+      experiments: configs/experiments.yaml
     planned: >-
       Results per configuration, query type, situation and tag; coverage; consistency; cost per
       acceptable response; the pre-registered tests H1-H7.

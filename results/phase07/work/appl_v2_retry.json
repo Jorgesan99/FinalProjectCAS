@@ -1,0 +1,48 @@
+{
+  "T008700": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-04",
+        "GL-06",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-NETW-02",
+        "QA-SECTHR-02",
+        "QA-OUTAGE-01",
+        "QA-OUTAGE-02",
+        "GL-URG-01",
+        "GL-URG-02",
+        "GL-URG-03"
+      ],
+      "has_applicable_qa": true,
+      "reason": "Urgent hospital-system outage with network switch and device faults that persist after reboots, network diagnostics and security scans. The general guidelines and the form and language items apply. GL-06, GL-07, GL-08 and the urgency guidelines apply because of the high-priority healthcare outage, the single multi-topic ticket and the possible security impact. QA-NETW-02 covers network equipment that still fails after restarts, QA-SECTHR-02 covers a problem that persists after scans, and QA-OUTAGE-01 and QA-OUTAGE-02 cover the outage and the hospital system being down. No unauthorised access or breach is reported, no data restore is requested and no shipment is involved, so the recovery, breach, compliance, capacity and RMA items, as well as GL-05 (credentials and payment), do not apply."
+    }
+  },
+  "T009562": {
+    "ok": true,
+    "parsed": {
+      "applicable_item_ids": [
+        "GL-01",
+        "GL-02",
+        "GL-03",
+        "GL-07",
+        "GL-08",
+        "FM-01",
+        "FM-02",
+        "FM-03",
+        "FM-04",
+        "QA-DOCS-03"
+      ],
+      "has_applicable_qa": true,
+      "reason": "The customer asks for step-by-step guidance and resources on using analytics tools for investment decisions, which is a case of QA-DOCS-03 (tutorials and training on analytics, answered by pointing to https://docs.quillmere.example). General guidelines apply: GL-01 (address every request), GL-02 (product and topic are missing), GL-03 (promise only what the documentation contains), GL-07 (routing by actual problem, since the email mentions investment strategy but is a documentation request) and GL-08 (portal and hours). The form items FM-01 to FM-04 apply to every response. FM-03 applies because the request is a documentation/how-to request. Not applicable: the analytics fault entries (no report errors, sync failures or outage), strategy services entries (no request for services or case studies), integration, infrastructure and billing entries, and the personal data, credentials and escalation guidelines (no account change, credential issue, security incident or high-priority ticket)."
+    }
+  }
+}

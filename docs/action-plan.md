@@ -2,7 +2,7 @@
 
 **Project:** Generative AI Architecture for Classifying and Responding to Business Emails
 **Author:** Jorge de Santiago · CAS in Artificial Intelligence (Lugano)
-**Date:** 2026-11-30
+**Date:** 2026-12-01
 **Deadline:** end of December 2026
 **Based on:** the Final Project Proposal (`CAS Project Jorge de Santiago.pdf`) and the decisions recorded in the project log.
 
@@ -221,7 +221,7 @@ Each verdict carries its robustness label.
 
 - **Locked files,** written once in Phase 1 with their SHA-256 in `splits_manifest.json`: `test_pool.parquet` (30% hold-out with gold tags, situation labels and the nested block order) and `test_stress.parquet`.
 - **One loader** (`src/guards.py`) returns test emails only when the calling phase is 7, every gate 0–6 is `pass` or `degraded`, and `analysis_plan.yaml` fixes the block; it then returns only the emails of that block.
-- **Access log:** every access is appended to `results/logs/test_access.jsonl`; Phases 1–6 assert that it is empty.
+- **Access log:** every access is appended to `results/logs/test_access.jsonl`; the validation of Phases 1–6 asserts that no access precedes the pre-registration: the log is empty, or every entry comes from Phase 7 and is later than the `written` time of `analysis_plan.yaml`.
 - **Labelling exception (Phase 1 only):** the utility and bulk-labelling models read test-pool emails only to produce their situation labels and the test stress set, which are stored in the locked files.
 
 ### 2.8 Reproducibility, logging and writing conventions

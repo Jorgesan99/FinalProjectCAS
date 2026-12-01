@@ -1,0 +1,100 @@
+{
+  "cross_email": {
+    "A-4.1m/v1": {
+      "contradiction_rate": 0.0,
+      "groups": 116,
+      "mean_distinct_values_per_tag_kind": 2.353448275862069
+    },
+    "A-4.1m/v2": {
+      "contradiction_rate": 0.0,
+      "groups": 120,
+      "mean_distinct_values_per_tag_kind": 2.625
+    },
+    "A-5.4m/v1": {
+      "contradiction_rate": 0.0,
+      "groups": 118,
+      "mean_distinct_values_per_tag_kind": 3.059322033898305
+    },
+    "A-5.4m/v2": {
+      "contradiction_rate": 0.0,
+      "groups": 123,
+      "mean_distinct_values_per_tag_kind": 2.959349593495935
+    },
+    "A-6L/v1": {
+      "contradiction_rate": 0.0,
+      "groups": 121,
+      "mean_distinct_values_per_tag_kind": 3.71900826446281
+    },
+    "A-6L/v2": {
+      "contradiction_rate": 0.0,
+      "groups": 120,
+      "mean_distinct_values_per_tag_kind": 3.35
+    },
+    "D-4.1m/none": {
+      "contradiction_rate": 0.0,
+      "groups": 98,
+      "mean_distinct_values_per_tag_kind": 1.7551020408163265
+    },
+    "D-5.4m/none": {
+      "contradiction_rate": 0.0,
+      "groups": 111,
+      "mean_distinct_values_per_tag_kind": 1.981981981981982
+    },
+    "D-6L/none": {
+      "contradiction_rate": 0.0,
+      "groups": 120,
+      "mean_distinct_values_per_tag_kind": 2.558333333333333
+    },
+    "D-6S/none": {
+      "contradiction_rate": 0.0,
+      "groups": 74,
+      "mean_distinct_values_per_tag_kind": 2.391891891891892
+    },
+    "D0-6L/none": {
+      "contradiction_rate": 0.0,
+      "groups": 22,
+      "mean_distinct_values_per_tag_kind": 2.0
+    },
+    "F-6L/v2": {
+      "contradiction_rate": 0.0,
+      "groups": 122,
+      "mean_distinct_values_per_tag_kind": 3.1639344262295084
+    }
+  },
+  "emails": 50,
+  "generations": 3,
+  "runs": {
+    "A-6L/v2": {
+      "emails": 50,
+      "facts_agreement": 0.8559562289562288,
+      "handling_agreement": 0.9,
+      "mean_sd_jis": 0.0017171246974679937,
+      "mean_sd_overall": 0.20784609690826528,
+      "primary_agreement": 0.82
+    },
+    "D-6L/none": {
+      "emails": 50,
+      "facts_agreement": 0.6625238095238095,
+      "handling_agreement": 0.8,
+      "mean_sd_jis": 0.021978059456077417,
+      "mean_sd_overall": 0.13547005383792515,
+      "primary_agreement": 0.9
+    },
+    "D-6S/none": {
+      "emails": 50,
+      "facts_agreement": 0.7577777777777777,
+      "handling_agreement": 0.9,
+      "mean_sd_jis": 0.005432626732034707,
+      "mean_sd_overall": 0.2740341184434354,
+      "primary_agreement": 0.68
+    },
+    "F-6L/v2": {
+      "emails": 50,
+      "facts_agreement": 0.7911495911495913,
+      "handling_agreement": 0.9387755102040817,
+      "mean_sd_jis": 0.010340041366935794,
+      "mean_sd_overall": 0.22387051254291615,
+      "primary_agreement": 0.7
+    }
+  }
+}

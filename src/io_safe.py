@@ -113,13 +113,57 @@ def run_in_scratch(cmd: list[str], cwd: Path | None = None, timeout: int = 170,
     return res
 
 
+def _hot_journal(p: Path) -> Path | None:
+    j = Path(str(p) + "-journal")
+    if not j.exists() or j.stat().st_size < 28:
+        return None
+    with open(j, "rb") as fh:
+        head = fh.read(8)
+    return j if head == bytes.fromhex("d9d505f920a163d7") else None
+
+
+def recover_hot_journal(p: Path | str) -> bool:
+    """Roll back a hot journal left by an interrupted write. Opening such a database in the project
+    folder fails, because SQLite deletes the journal after the rollback and deleting is not allowed
+    there. The database and its journal are copied to scratch, SQLite rolls the transaction back there,
+    the journal in the project folder is emptied in place and the recovered database is copied over the
+    original (same inode). Returns True when a rollback was done."""
+    p = Path(p)
+    j = _hot_journal(p)
+    if j is None:
+        return False
+    work = scratch_dir("sqlite-recover")
+    name = f"{p.name}.{uuid.uuid4().hex[:8]}"
+    db, jr = work / name, work / f"{name}-journal"
+    db.write_bytes(p.read_bytes())
+    jr.write_bytes(j.read_bytes())
+    con = sqlite3.connect(str(db), timeout=30)
+    ok = con.execute("PRAGMA quick_check").fetchone()[0]
+    con.close()
+    if ok != "ok":
+        raise sqlite3.DatabaseError(f"{p.name}: integrity check after the rollback failed: {ok}")
+    with open(j, "r+b") as fh:
+        fh.truncate(0)
+    overwrite_in_place(p, db.read_bytes())
+    db.unlink()  # scratch, outside the project folder
+    return True
+
+
 def sqlite_connect(p: Path | str, shared: bool = False) -> sqlite3.Connection:
     """SQLite connection with journal mode PERSIST (the journal is kept, never deleted). A `shared`
-    connection may be used from several threads; its user serialises access with a lock."""
+    connection may be used from several threads; its user serialises access with a lock. A hot journal
+    left by an interrupted write is rolled back first (`recover_hot_journal`)."""
     p = Path(p)
     _ensure_parent(p)
     con = sqlite3.connect(str(p), timeout=30, check_same_thread=not shared)
-    con.execute("PRAGMA journal_mode=PERSIST")
+    try:
+        con.execute("PRAGMA journal_mode=PERSIST")
+    except sqlite3.OperationalError as exc:
+        con.close()
+        if "disk I/O error" not in str(exc) or not recover_hot_journal(p):
+            raise
+        con = sqlite3.connect(str(p), timeout=30, check_same_thread=not shared)
+        con.execute("PRAGMA journal_mode=PERSIST")
     con.execute("PRAGMA synchronous=NORMAL")
     return con
 
