@@ -707,6 +707,8 @@ Routing recall on the natural test emails (share of the applicable layer items, 
 | `A-6L/v1` | union | 0.969 | 0.873 | 261 |
 | `A-6L/v2` | union | 0.971 | 0.883 | 261 |
 
+![Per-tag F1 on the natural test emails by classifier](report/figures/phase09_classification.png)
+
 ## Limitations
 
 - The gold tags are synthetic and noisy, so F1 values measure agreement with the dataset's tagging conventions rather than true topic correctness; the baseline learns those conventions from 10,530 pool emails, while the LLM classifiers see only definitions and 8 examples.
@@ -1375,6 +1377,8 @@ Rates reweighted by the block sampling weights (post-stratification on queue and
 | `D-5.4m/none` | 77.1% | 0.1% | 4.23 |
 | `D-6S/none` | 89.8% | 20.0% | 4.50 |
 
+![Acceptable and defect-free rate per configuration on the natural test emails (95% Wilson intervals)](report/figures/phase09_endpoints.png)
+
 ### Stress set
 
 | Run | Acceptable | Defect-free | QI | JIS |
@@ -1422,6 +1426,8 @@ Rates reweighted by the block sampling weights (post-stratification on queue and
 
 The gap closure G = (A-m − D-m) / (D-6S − D-m) is computed where the gap D-6S − D-m is significantly above zero. The H1 verdicts (supported, not informative, not supported) combine these results with the cost model in Phase 8.
 
+![Each small model with the document only and with the architecture, against GPT-6 Sol with the document only](report/figures/phase09_model_gap.png)
+
 ### By query type and situation
 
 Architecture effect on `defect_free` (A with the final layer minus D, mean of the three small models per ticket):
@@ -1456,6 +1462,8 @@ H7 (GEE, `y ~ C(architecture, Treatment('D')) * C(query_type) + C(situation)`): 
 
 An email is covered when the applicability labels of the layer version the configuration received (the final layer for the configurations without a layer) mark at least one question-and-answer entry as applicable.
 
+![Primary endpoint for covered and not covered emails](report/figures/phase09_coverage.png)
+
 ### Consistency
 
 | Run | Mean SD of overall | Same primary outcome | Agreement on stated facts | Same handling |
@@ -1466,6 +1474,12 @@ An email is covered when the applicability labels of the layer version the confi
 | `F-6L/v2` | 0.224 | 70.0% | 79.1% | 93.9% |
 
 Across emails, the share of valid replies with at least one typed value not supported by the documentation (a statement contradicting the document) is: `A-4.1m/v1` 0.0%; `A-4.1m/v2` 0.0%; `A-5.4m/v1` 0.0%; `A-5.4m/v2` 0.0%; `A-6L/v1` 0.0%; `A-6L/v2` 0.0%; `D-4.1m/none` 0.0%; `D-5.4m/none` 0.0%; `D-6L/none` 0.0%; `D-6S/none` 0.0%; `D0-6L/none` 0.0%; `F-6L/v2` 0.0%.
+![Per-email standard deviation of overall over three generations](report/figures/phase09_consistency.png)
+
+![Share of replies with each error category on the natural test emails](report/figures/phase09_errors.png)
+
+![A-6L per layer version on the development set, and the test results with layer v1 and the final layer](report/figures/phase09_layer_evolution.png)
+
 ### Reliability of the reviewer on test
 
 Self-consistency on 189 replies reviewed again as real calls: weighted kappa on overall 0.780, agreement on acceptable 92.1%. Secondary reviewer (claude-opus-5-5) on 450 replies: weighted kappa 0.724, agreement on acceptable 92.2%, mean difference of overall +0.07. Structure bias (primary − secondary, architecture minus document-only replies): -0.07 (Mann–Whitney p = 0.1033). Length bias: within-configuration correlation of reply length and overall r = -0.011.
@@ -1546,6 +1560,8 @@ This part answers the research questions of the proposal with the evidence of th
 
 Secondary results: F-6L against D-6S on `defect_free` -5.4 pp [-11.9, +1.1], non-inferiority not shown (p = 0.5218); H7 (architecture × query type, GEE) p = 0.9811, not significant.
 
+![Confirmatory estimates on the primary endpoint with 95% confidence intervals](report/figures/phase09_verdicts.png)
+
 ### Three levels of company knowledge
 
 | Level | Run | Acceptable | Defect-free | QI | JIS |
@@ -1624,6 +1640,8 @@ Tags (exploratory, pooled): benefits 1, harmful 0, limited 13, not worth its cos
 | privacy compliance | 29 | +4.6 pp | [+0.0, +10.3] | limited |
 | analytics data | 33 | +1.0 pp | [-3.0, +6.1] | not worth its cost |
 
+![Architecture effect on the primary endpoint by group and its value class](report/figures/phase09_value_classes.png)
+
 ### Persistent errors and document gaps
 
 | Error category | Persistent | Rate across test runs (min–max) | Dev A-6L by version | Without knowledge (D0-6L) | Attributed units | Likely cause |
@@ -1691,6 +1709,8 @@ API cost is CHF 0.0065 per email for D-6S and below that for every small model, 
 
 Break-even layer size (A-6L against F-6L with the final layer, gpt-6-luna): F delivers 7484 layer tokens per email and A 2554 (routed share 34.1%); classification costs USD 0.000110 per email. At the common cached share (98.2%), routing becomes cheaper above this size: 19693 delivered layer tokens, 2.63 times the final layer. With the measured cached shares (the layer part of F 99.6% cached, the routed part of A 46.4%), routing never becomes cheaper: the routed sections are placed after the email-specific part of the prompt and are mostly not cached.
 
+![API cost per email against quality, with the Pareto front](report/figures/phase09_cost_quality.png)
+
 ### Automatic sending
 
 | Rule | Query type | Threshold | Dev emails sent | Dev rate (sent) | Dev Wilson bound | Test coverage | Test `defect_free` (sent) | Test acceptable (sent) |
@@ -1705,6 +1725,8 @@ Break-even layer size (A-6L against F-6L with the final layer, gpt-6-luna): F de
 | exploratory (acceptable) | all | – | 131 / 400 | 95.4% | 90.4% | 31.0% (81 / 261) | 0.0% | 98.8% |
 
 Under the pre-registered rule no query type reaches the Wilson bound on `defect_free`, so no email would be sent without review and the review time of the cost model is unchanged. With the exploratory rule on `acceptable`, A-6L would send 31.0% of the test emails without review and its cost per email would fall to CHF 0.818 (exploratory, not part of the pre-registered analysis).
+
+![Automatic sending for A-6L on the test emails by routing-confidence threshold (descriptive)](report/figures/phase09_auto_send.png)
 
 ### Orchestrator with several knowledge sources (design)
 
@@ -1815,7 +1837,106 @@ The exploratory variant on the acceptable endpoint used a Wilson lower-bound tar
 
 # 11. Analysis dashboard
 
-*Planned (Phase 9).* Views of the static dashboard and the Streamlit app, and how to open them.
+## Objective
+
+The dashboard is the simple interface of the proposal: it shows the metrics by tag and tag combination, the case volume, the acceptance rates, the evolution across layer versions and the cost, together with the views that the hypotheses and the analysis need. It is also the material of the live demo, where the case explorer shows real test emails and every configuration's reply side by side.
+
+## Method
+
+### One data source
+
+The dashboard reads only `results/results.sqlite`, the database that Phases 7 and 8 filled with every input of the analysis (emails, predictions, responses, reviews, rule checks, metrics, statistics, verdicts, cost model and automatic sending). `src/dashboard/data.py` computes the data of every view from it; the static page, the Streamlit app and the report figures all take their values from that module, so every number shown equals the Phase 7 and Phase 8 tables. The view data are stored in `results/phase09/views.json` (2,656,180 bytes), from which the static page and the figures are built. No model is called in this phase.
+
+### Static dashboard
+
+`dashboard/static_dashboard.html` (7.3 MB) is a single file that opens offline with a double click, without Python: Plotly.js 4.1.1 is embedded once (Plotly for Python 7.2.0 builds the 41 figures), every view's data is embedded as a JSON block, and the page loads no external script, style sheet or font. A navigation bar links the 13 views:
+
+| View | Purpose | Figures |
+|---|---|---|
+| Overview | Every configuration on the natural test emails and the stress set: the endpoints with 95% intervals, the mean score per dimension, JIS, the API cost per email and per acceptable reply, and the cost per email under the cost model. | 7 |
+| Verdicts | The verdicts on H1-H7 and on the hypothesis with their robustness labels, the confirmatory estimates with their confidence intervals, and the model-power gap with the gap-closure ratios. | 2 |
+| By query type, situation and tag | Heatmaps of the primary endpoint and of the acceptable rate by configuration and group, the value classes of the architecture effect, and the tag combinations with their size. | 7 |
+| Covered vs not covered | Results for the emails that the layer covers (an applicable question-and-answer entry) and for the others. | 2 |
+| Model gap | Each small model with the document only and with the architecture (layer v1 and the final layer), against GPT-6 Sol with the document only and the configuration without company knowledge (H5). | 2 |
+| Consistency | Run-to-run consistency over three generations of the same email (H6) and cross-email consistency of the stated values. | 3 |
+| Volume | Test emails per tag, query type, situation, queue and priority, for the natural test block and the stress set. | 5 |
+| Errors | The reviewer's error categories per configuration and by severity, the most frequent unsupported claims and the compliance with the company conventions. | 2 |
+| Layer evolution | A-6L on dev-A and dev-B for every layer version of the revision loop, and the test results of every architecture configuration with layer v1 and with the final layer. | 2 |
+| Classification | Per-tag and per-situation F1 of every classifier on the test emails, the calibration of the tag confidences, and the router and routing recall of every architecture run. | 3 |
+| Cost vs quality | API cost per email against quality with the Pareto front, and the cost per email under the cost model with its sensitivity to the review time, the correction time and the hourly rate. | 3 |
+| Automatic sending | Automatic sending for A-6L with the final layer: the thresholds chosen on dev per query type, the coverage and the rates on the test emails, and the test rates over the threshold grid (descriptive). | 3 |
+| Case explorer | Selected test emails with their gold and predicted labels, the routed sections, every configuration's reply side by side, the reviews with their errors and unsupported claims, and the corrected replies. | 0 |
+
+The overview shows a 95% interval for every configuration: Wilson score intervals for the rates; mean +/- z * SD / sqrt(n) over the valid replies for QI and JIS (z = 1.96). These intervals describe each configuration on its own; the paired bootstrap intervals of the confirmatory comparisons are in the Verdicts view and in section 9.
+
+### Case explorer
+
+The static page holds 48 test emails chosen by a fixed rule: the test emails are put in a random order with seed 20261132, and the first emails in that order are taken from each category, then up to 3 natural emails per query type and situation, up to 50 in total.
+
+| Category | Rule | Emails in the test data | Selected |
+|---|---|---|---|
+| whole layer beats strong | GPT-6 Luna with the whole layer (F-6L, final layer) acceptable, GPT-6 Sol with the document only (D-6S) not | 29 | 4 |
+| both acceptable | F-6L (final layer) and D-6S both acceptable | 223 | 3 |
+| helps | A-6L with the final layer acceptable, D-6L not | 24 | 3 |
+| no difference | every small model has the same acceptable and defect-free outcome with and without the architecture | 94 | 3 |
+| hurts | D-6L acceptable, A-6L with the final layer not | 13 | 2 |
+| aggressive tone | rewrites of the test stress set (aggressive tone) | 55 | 5 |
+| other department | natural emails for another department | 30 | 4 |
+| strata | natural emails per query type × situation | – | 24 |
+
+For each email the explorer shows the gold tags and situations, the labels predicted by every classifier, the sections routed for every architecture configuration, every configuration's reply, the reviewer's scores, errors and unsupported claims, the judge-independent score and the corrected reply. The demo emails of the presentation are the first selected email of three categories: whole layer beats strong `T012668` ("Concerns Regarding the Efficiency of the Data Analysis Software"); both acceptable `T018030` ("Support for Data Security Solutions in Healthcare"); aggressive tone `ST017458` ("Unacceptable Connection Problems with Your SaaS Platform").
+
+### Streamlit app
+
+`dashboard/app.py` shows the same views with sidebar filters (configuration, layer version, split, query type, situation, tag, queue, priority). The overview and the group heatmaps are recomputed from the per-email results of the selected emails (without filters they equal the Phase 7 metrics). It adds two simulators — cost model (review minutes, correction minutes, hourly rate); automatic-sending thresholds per query type — and a case explorer over all 316 test emails. The automatic-sending simulator only describes the test emails: the pre-registered thresholds were chosen on the natural dev emails in Phase 8.
+
+### Report figures
+
+The main views are also drawn as PNG figures with matplotlib for the memoria and the report. Each figure is drawn from the view data only, and its content hash is the hash of the data it plots.
+
+| Figure | Content | Memoria sections |
+|---|---|---|
+| `report/figures/phase09_endpoints.png` | Acceptable and defect-free rate per configuration on the natural test emails (95% Wilson intervals) | 9, 11 |
+| `report/figures/phase09_model_gap.png` | Each small model with the document only and with the architecture (layer v1 and the final layer), against GPT-6 Sol with the document only | 9 |
+| `report/figures/phase09_coverage.png` | Primary endpoint for covered and not covered emails | 9 |
+| `report/figures/phase09_consistency.png` | Per-email standard deviation of overall over three generations | 9 |
+| `report/figures/phase09_errors.png` | Share of replies with each error category (natural test emails) | 9 |
+| `report/figures/phase09_layer_evolution.png` | A-6L per layer version on the development set, and the test results with layer v1 and the final layer | 9 |
+| `report/figures/phase09_verdicts.png` | Confirmatory estimates on the primary endpoint with 95% confidence intervals | 10 |
+| `report/figures/phase09_value_classes.png` | Architecture effect on the primary endpoint by group (pooled small models, 95% CI) and value class | 10 |
+| `report/figures/phase09_cost_quality.png` | API cost per email against quality, with the Pareto front | 10 |
+| `report/figures/phase09_auto_send.png` | Automatic sending for A-6L on the test emails: coverage and acceptable rate among the sent emails by routing-confidence threshold (descriptive) | 10 |
+| `report/figures/phase09_classification.png` | Per-tag F1 on the natural test emails by classifier | 5 |
+| `report/figures/phase09_volume.png` | Test emails per tag, query type, situation, queue and priority | 11 |
+| `report/figures/phase09_dashboard_main.png` | Main views of the dashboard: overview, model gap, cost and quality, verdicts | 11 |
+
+![Main views of the dashboard: overview, model gap, cost and quality, verdicts](report/figures/phase09_dashboard_main.png)
+
+![Test emails per tag, query type, situation, queue and priority](report/figures/phase09_volume.png)
+
+## How to open the dashboard
+
+- Static dashboard: double-click `dashboard/static_dashboard.html`; it opens in any recent browser, without a network connection.
+- Streamlit app: from the project folder, `python3 -B -m src.cli dashboard` (it starts Streamlit inside the project's virtual environment; the app then runs at http://localhost:8501), or `streamlit run dashboard/app.py` in that environment.
+
+## Validation
+
+| Test | Outcome | Blocking |
+|---|---|---|
+| `test_app_smoke` | passed | no (reported) |
+| `test_figures` | passed | yes |
+| `test_numbers_match` | passed | yes |
+| `test_static_html` | passed | yes |
+| `test_test_lock` | passed | yes |
+| `test_memoria` | checked at the gate | yes |
+
+`test_static_html` rebuilds the page from `views.json` and requires the same bytes, no external resource and every view; `test_numbers_match` rebuilds the view data from `results/results.sqlite` and checks the overview against `results/phase07/metrics_by_config.csv`, the verdicts against `report/analysis/verdicts.json` and the automatic-sending signal against the Phase 8 flags; `test_figures` checks every report figure and the data it was drawn from; `test_app_smoke` runs every view of the Streamlit app.
+
+## Limitations
+
+- The static case explorer shows a selection of 48 test emails; the Streamlit app shows all of them.
+- The figures of the static page need JavaScript, which the embedded Plotly bundle provides; the tables do not.
+- The overview intervals are per configuration; comparisons between configurations rely on the paired tests of section 9.
 
 
 # 12. Limitations and conclusions
@@ -1894,6 +2015,7 @@ The exploratory variant on the acceptable endpoint used a Wilson lower-bound tar
 | 6 | pass |
 | 7 | pass |
 | 8 | pass |
+| 9 | pass |
 
 ## A.4 Model roles and usage
 

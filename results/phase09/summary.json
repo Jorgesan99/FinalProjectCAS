@@ -1,0 +1,366 @@
+{
+  "app": {
+    "case_explorer_emails": 316,
+    "filters": [
+      "configuration",
+      "layer version",
+      "split",
+      "query type",
+      "situation",
+      "tag",
+      "queue",
+      "priority"
+    ],
+    "path": "dashboard/app.py",
+    "simulators": [
+      "cost model (review minutes, correction minutes, hourly rate)",
+      "automatic-sending thresholds per query type"
+    ]
+  },
+  "cases": {
+    "available": {
+      "aggressive_tone": 55,
+      "both_acceptable": 223,
+      "helps": 24,
+      "hurts": 13,
+      "no_difference": 94,
+      "other_department": 30,
+      "whole_layer_beats_strong": 29
+    },
+    "by_selection": {
+      "aggressive_tone": 5,
+      "both_acceptable": 3,
+      "helps": 3,
+      "hurts": 2,
+      "no_difference": 3,
+      "other_department": 4,
+      "stratum": 24,
+      "whole_layer_beats_strong": 4
+    },
+    "categories": [
+      {
+        "available": 29,
+        "id": "whole_layer_beats_strong",
+        "quota": 4,
+        "rule": "GPT-6 Luna with the whole layer (F-6L, final layer) acceptable, GPT-6 Sol with the document only (D-6S) not",
+        "selected": 4
+      },
+      {
+        "available": 223,
+        "id": "both_acceptable",
+        "quota": 3,
+        "rule": "F-6L (final layer) and D-6S both acceptable",
+        "selected": 3
+      },
+      {
+        "available": 24,
+        "id": "helps",
+        "quota": 3,
+        "rule": "A-6L with the final layer acceptable, D-6L not",
+        "selected": 3
+      },
+      {
+        "available": 94,
+        "id": "no_difference",
+        "quota": 3,
+        "rule": "every small model has the same acceptable and defect-free outcome with and without the architecture",
+        "selected": 3
+      },
+      {
+        "available": 13,
+        "id": "hurts",
+        "quota": 2,
+        "rule": "D-6L acceptable, A-6L with the final layer not",
+        "selected": 2
+      },
+      {
+        "available": 55,
+        "id": "aggressive_tone",
+        "quota": 5,
+        "rule": "rewrites of the test stress set (aggressive tone)",
+        "selected": 5
+      },
+      {
+        "available": 30,
+        "id": "other_department",
+        "quota": 4,
+        "rule": "natural emails for another department",
+        "selected": 4
+      }
+    ],
+    "demo": {
+      "aggressive_tone": "ST017458",
+      "both_acceptable": "T018030",
+      "whole_layer_beats_strong": "T012668"
+    },
+    "demo_order": [
+      "whole_layer_beats_strong",
+      "both_acceptable",
+      "aggressive_tone"
+    ],
+    "demo_subjects": {
+      "aggressive_tone": "Unacceptable Connection Problems with Your SaaS Platform",
+      "both_acceptable": "Support for Data Security Solutions in Healthcare",
+      "whole_layer_beats_strong": "Concerns Regarding the Efficiency of the Data Analysis Software"
+    },
+    "rule": {
+      "aggressive_tone": 5,
+      "both_acceptable": 3,
+      "helps": 3,
+      "hurts": 2,
+      "max_cases": 50,
+      "no_difference": 3,
+      "other_department": 4,
+      "per_stratum": 3,
+      "seed_offset": 9,
+      "whole_layer_beats_strong": 4
+    },
+    "seed": 20261132,
+    "selected": 48
+  },
+  "ci_method": "Wilson score intervals for the rates; mean +/- z * SD / sqrt(n) over the valid replies for QI and JIS",
+  "ci_z": 1.96,
+  "decisions": [],
+  "emails": {
+    "test": 261,
+    "test_stress": 55
+  },
+  "figures": [
+    {
+      "bytes": 46885,
+      "data_sha256": "56fb18fb20f0002f33e65577a651f3cabf8dd3e6debd2f3f23b690ac327750b5",
+      "name": "phase09_endpoints",
+      "path": "report/figures/phase09_endpoints.png",
+      "sections": [
+        "9",
+        "11"
+      ],
+      "title": "Acceptable and defect-free rate per configuration on the natural test emails (95% Wilson intervals)"
+    },
+    {
+      "bytes": 70407,
+      "data_sha256": "c434ef3e492c9998bb91b8fc59b652cfd046a72b6ad82c0827ac10d537e07871",
+      "name": "phase09_model_gap",
+      "path": "report/figures/phase09_model_gap.png",
+      "sections": [
+        "9"
+      ],
+      "title": "Each small model with the document only and with the architecture (layer v1 and the final layer), against GPT-6 Sol with the document only"
+    },
+    {
+      "bytes": 38400,
+      "data_sha256": "fcc02f0bd5ac9a5d0da73b510a20b7eeb15b8e34644cd00a57857c112e8ea0a8",
+      "name": "phase09_coverage",
+      "path": "report/figures/phase09_coverage.png",
+      "sections": [
+        "9"
+      ],
+      "title": "Primary endpoint for covered and not covered emails"
+    },
+    {
+      "bytes": 27371,
+      "data_sha256": "cf192cded7ec396f96cbb8ffdd70f83ea2337e05d0be2f29693b50d22824b932",
+      "name": "phase09_consistency",
+      "path": "report/figures/phase09_consistency.png",
+      "sections": [
+        "9"
+      ],
+      "title": "Per-email standard deviation of overall over three generations"
+    },
+    {
+      "bytes": 113883,
+      "data_sha256": "89448b4e645722747fe4da7afa797441c9884420a77aae75ba808396069a86c0",
+      "name": "phase09_errors",
+      "path": "report/figures/phase09_errors.png",
+      "sections": [
+        "9"
+      ],
+      "title": "Share of replies with each error category (natural test emails)"
+    },
+    {
+      "bytes": 57394,
+      "data_sha256": "bbb6c7f05c2b750621951cdf74afa7f8d95934086614cd54a7f245d94befc286",
+      "name": "phase09_layer_evolution",
+      "path": "report/figures/phase09_layer_evolution.png",
+      "sections": [
+        "9"
+      ],
+      "title": "A-6L per layer version on the development set, and the test results with layer v1 and the final layer"
+    },
+    {
+      "bytes": 35754,
+      "data_sha256": "8f8e2f79fbaffc09d57e164786434d0aa1b2eed87f993715441c504413dd30c1",
+      "name": "phase09_verdicts",
+      "path": "report/figures/phase09_verdicts.png",
+      "sections": [
+        "10"
+      ],
+      "title": "Confirmatory estimates on the primary endpoint with 95% confidence intervals"
+    },
+    {
+      "bytes": 124545,
+      "data_sha256": "4a09fe2a1ae8c2957e05dfa0eb15747489a0ce62445616e4ec94da60563fb612",
+      "name": "phase09_value_classes",
+      "path": "report/figures/phase09_value_classes.png",
+      "sections": [
+        "10"
+      ],
+      "title": "Architecture effect on the primary endpoint by group (pooled small models, 95% CI) and value class"
+    },
+    {
+      "bytes": 86239,
+      "data_sha256": "7b9c5c0d88f8f2009bab710af241e0271c747e311d0e6add843518cefd2e53db",
+      "name": "phase09_cost_quality",
+      "path": "report/figures/phase09_cost_quality.png",
+      "sections": [
+        "10"
+      ],
+      "title": "API cost per email against quality, with the Pareto front"
+    },
+    {
+      "bytes": 68833,
+      "data_sha256": "7c2ba9869d20cfa277f16b51ca3b6e281a3ea7906f3e428d2acca6703f960db0",
+      "name": "phase09_auto_send",
+      "path": "report/figures/phase09_auto_send.png",
+      "sections": [
+        "10"
+      ],
+      "title": "Automatic sending for A-6L on the test emails: coverage and acceptable rate among the sent emails by routing-confidence threshold (descriptive)"
+    },
+    {
+      "bytes": 170705,
+      "data_sha256": "9ccaa7b5699045c729b8fd64772edb1605f7d4a515ec554afbc90a9ce82ee1c3",
+      "name": "phase09_classification",
+      "path": "report/figures/phase09_classification.png",
+      "sections": [
+        "5"
+      ],
+      "title": "Per-tag F1 on the natural test emails by classifier"
+    },
+    {
+      "bytes": 133057,
+      "data_sha256": "cbe8ea31b1ea68473a260da3c9ad71fe4fb4db07247ebf9fa56d81f5f9bdb563",
+      "name": "phase09_volume",
+      "path": "report/figures/phase09_volume.png",
+      "sections": [
+        "11"
+      ],
+      "title": "Test emails per tag, query type, situation, queue and priority"
+    },
+    {
+      "bytes": 173183,
+      "data_sha256": "7ddd147a0df63876919f6b3a6eeb0896568c3bea82c8a64edd9dcc33f55c53c8",
+      "name": "phase09_dashboard_main",
+      "path": "report/figures/phase09_dashboard_main.png",
+      "sections": [
+        "11"
+      ],
+      "title": "Main views of the dashboard: overview, model gap, cost and quality, verdicts"
+    }
+  ],
+  "final_layer": "v2",
+  "html": {
+    "bytes": 7266775,
+    "figures": 41,
+    "path": "dashboard/static_dashboard.html",
+    "plotly_js": "4.1.1",
+    "plotly_python": "7.2.0",
+    "sha256": "889f182653581cd58f23de48d1d318d5194f3816a31fa30c2372d897c069ebb6"
+  },
+  "primary": "defect_free",
+  "runs": [
+    "D0-6L/none",
+    "D-4.1m/none",
+    "A-4.1m/v1",
+    "A-4.1m/v2",
+    "D-5.4m/none",
+    "A-5.4m/v1",
+    "A-5.4m/v2",
+    "D-6L/none",
+    "A-6L/v1",
+    "A-6L/v2",
+    "F-6L/v2",
+    "D-6S/none"
+  ],
+  "views": [
+    {
+      "figures": 7,
+      "id": "overview",
+      "purpose": "Every configuration on the natural test emails and the stress set: the endpoints with 95% intervals, the mean score per dimension, JIS, the API cost per email and per acceptable reply, and the cost per email under the cost model.",
+      "title": "Overview"
+    },
+    {
+      "figures": 2,
+      "id": "verdicts",
+      "purpose": "The verdicts on H1-H7 and on the hypothesis with their robustness labels, the confirmatory estimates with their confidence intervals, and the model-power gap with the gap-closure ratios.",
+      "title": "Verdicts"
+    },
+    {
+      "figures": 7,
+      "id": "groups",
+      "purpose": "Heatmaps of the primary endpoint and of the acceptable rate by configuration and group, the value classes of the architecture effect, and the tag combinations with their size.",
+      "title": "By query type, situation and tag"
+    },
+    {
+      "figures": 2,
+      "id": "coverage",
+      "purpose": "Results for the emails that the layer covers (an applicable question-and-answer entry) and for the others.",
+      "title": "Covered vs not covered"
+    },
+    {
+      "figures": 2,
+      "id": "model_gap",
+      "purpose": "Each small model with the document only and with the architecture (layer v1 and the final layer), against GPT-6 Sol with the document only and the configuration without company knowledge (H5).",
+      "title": "Model gap"
+    },
+    {
+      "figures": 3,
+      "id": "consistency",
+      "purpose": "Run-to-run consistency over three generations of the same email (H6) and cross-email consistency of the stated values.",
+      "title": "Consistency"
+    },
+    {
+      "figures": 5,
+      "id": "volume",
+      "purpose": "Test emails per tag, query type, situation, queue and priority, for the natural test block and the stress set.",
+      "title": "Volume"
+    },
+    {
+      "figures": 2,
+      "id": "errors",
+      "purpose": "The reviewer's error categories per configuration and by severity, the most frequent unsupported claims and the compliance with the company conventions.",
+      "title": "Errors"
+    },
+    {
+      "figures": 2,
+      "id": "evolution",
+      "purpose": "A-6L on dev-A and dev-B for every layer version of the revision loop, and the test results of every architecture configuration with layer v1 and with the final layer.",
+      "title": "Layer evolution"
+    },
+    {
+      "figures": 3,
+      "id": "classification",
+      "purpose": "Per-tag and per-situation F1 of every classifier on the test emails, the calibration of the tag confidences, and the router and routing recall of every architecture run.",
+      "title": "Classification"
+    },
+    {
+      "figures": 3,
+      "id": "cost_quality",
+      "purpose": "API cost per email against quality with the Pareto front, and the cost per email under the cost model with its sensitivity to the review time, the correction time and the hourly rate.",
+      "title": "Cost vs quality"
+    },
+    {
+      "figures": 3,
+      "id": "auto_send",
+      "purpose": "Automatic sending for A-6L with the final layer: the thresholds chosen on dev per query type, the coverage and the rates on the test emails, and the test rates over the threshold grid (descriptive).",
+      "title": "Automatic sending"
+    },
+    {
+      "figures": 0,
+      "id": "cases",
+      "purpose": "Selected test emails with their gold and predicted labels, the routed sections, every configuration's reply side by side, the reviews with their errors and unsupported claims, and the corrected replies.",
+      "title": "Case explorer"
+    }
+  ],
+  "views_bytes": 2656180
+}

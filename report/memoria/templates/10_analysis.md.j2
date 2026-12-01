@@ -50,6 +50,10 @@ This part answers the research questions of the proposal with the evidence of th
 
 Secondary results: F-6L against D-6S on `{{ summary.primary }}` {{ pp(v.secondary.H1_F6L.estimate) }} {{ ci_pp(v.secondary.H1_F6L.ci) }}, non-inferiority {{ "shown" if v.secondary.H1_F6L.noninferior else "not shown" }} (p = {{ pv(v.secondary.H1_F6L.p_noninferiority) }}); H7 (architecture × query type, GEE) {% if v.secondary.H7.estimable %}p = {{ pv(v.secondary.H7.p) }}, {{ "significant" if v.secondary.H7.significant else "not significant" }}{% else %}not estimable{% endif %}.
 
+{% if (rendered_by_phase | default(0)) >= 9 %}
+![Confirmatory estimates on the primary endpoint with 95% confidence intervals](report/figures/phase09_verdicts.png)
+
+{% endif %}
 ### Three levels of company knowledge
 
 | Level | Run | Acceptable | Defect-free | QI | JIS |
@@ -93,6 +97,10 @@ Tags (exploratory, pooled): {% for k, n in summary.value_class_counts.tag.items(
 | {{ words(r.group) }} | {{ r.n }} | {{ pp(r.effect) }} | [{{ "%+.1f" | format(100 * r.ci_low) }}, {{ "%+.1f" | format(100 * r.ci_high) }}] | {{ words(r.value_class) }} |
 {% endfor %}
 
+{% if (rendered_by_phase | default(0)) >= 9 %}
+![Architecture effect on the primary endpoint by group and its value class](report/figures/phase09_value_classes.png)
+
+{% endif %}
 ### Persistent errors and document gaps
 
 | Error category | Persistent | Rate across test runs (min–max) | Dev A-6L by version | Without knowledge (D0-6L) | Attributed units | Likely cause |
@@ -144,6 +152,10 @@ API cost is {% for r in c.base if r.run_name == "D-6S/none" %}CHF {{ f(r.api_chf
 
 Break-even layer size (A-6L against F-6L with the final layer, {{ c.break_even.model }}): F delivers {{ c.break_even.delivered_layer_tokens_F | round | int }} layer tokens per email and A {{ c.break_even.delivered_layer_tokens_A | round | int }} (routed share {{ p(c.break_even.routed_share) }}); classification costs USD {{ "%.6f" | format(c.break_even.classification_usd_common) }} per email. At the common cached share ({{ p(c.break_even.common_cached_share) }}), {% if c.break_even.break_even_tokens_common is none %}{{ c.break_even.break_even_common_note }}{% else %}{{ c.break_even.break_even_common_note }}: {{ c.break_even.break_even_tokens_common | round | int }} delivered layer tokens, {{ f(c.break_even.break_even_ratio_common) }} times the final layer{% endif %}. With the measured cached shares (the layer part of F {{ p(c.break_even.cached_share_layer_F) }} cached, the routed part of A {{ p(c.break_even.cached_share_layer_A) }}), {% if c.break_even.break_even_tokens_measured is none %}{{ c.break_even.break_even_measured_note }}: the routed sections are placed after the email-specific part of the prompt and are mostly not cached{% else %}{{ c.break_even.break_even_measured_note }}: {{ c.break_even.break_even_tokens_measured | round | int }} delivered layer tokens{% endif %}.
 
+{% if (rendered_by_phase | default(0)) >= 9 %}
+![API cost per email against quality, with the Pareto front](report/figures/phase09_cost_quality.png)
+
+{% endif %}
 ### Automatic sending
 
 | Rule | Query type | Threshold | Dev emails sent | Dev rate (sent) | Dev Wilson bound | Test coverage | Test `{{ summary.primary }}` (sent) | Test acceptable (sent) |
@@ -157,6 +169,10 @@ Break-even layer size (A-6L against F-6L with the final layer, {{ c.break_even.m
 {% for r in c.exploratory_auto %} With the exploratory rule on `{{ summary.auto_send_config.exploratory_endpoint }}`, A-6L would send {{ p(r.auto_share) }} of the test emails without review and its cost per email would fall to CHF {{ f(r.total_chf, 3) }} (exploratory, not part of the pre-registered analysis).{% endfor %}
 
 
+{% if (rendered_by_phase | default(0)) >= 9 %}
+![Automatic sending for A-6L on the test emails by routing-confidence threshold (descriptive)](report/figures/phase09_auto_send.png)
+
+{% endif %}
 ### {{ summary.designs.orchestrator.title }}
 
 {% for para in summary.designs.orchestrator.paragraphs %}

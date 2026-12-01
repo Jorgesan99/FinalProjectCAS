@@ -1,0 +1,115 @@
+{
+  "completed": "2026-12-01T05:41:54Z",
+  "mode": "live",
+  "phase": 9,
+  "runs": [
+    {
+      "mode": "live",
+      "run_id": "p9-20261201T0532-6b6f",
+      "started": "2026-12-01T05:32:47Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p9-20261201T0532-eec2",
+      "started": "2026-12-01T05:32:59Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p9-20261201T0534-54ba",
+      "started": "2026-12-01T05:34:09Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p9-20261201T0534-47a5",
+      "started": "2026-12-01T05:34:16Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p9-20261201T0541-c398",
+      "started": "2026-12-01T05:41:20Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p9-20261201T0541-2acd",
+      "started": "2026-12-01T05:41:32Z"
+    }
+  ],
+  "steps": {
+    "figures": {
+      "attempts": 0,
+      "finished": "2026-12-01T05:41:26Z",
+      "result": {
+        "figures": 13
+      },
+      "started": "2026-12-01T05:32:49Z",
+      "status": "done"
+    },
+    "gate": {
+      "attempts": 0,
+      "finished": "2026-12-01T05:41:54Z",
+      "result": {
+        "status": "pass",
+        "tests": 6
+      },
+      "started": "2026-12-01T05:33:18Z",
+      "status": "done"
+    },
+    "html": {
+      "attempts": 0,
+      "finished": "2026-12-01T05:41:27Z",
+      "result": {
+        "bytes": 7266775,
+        "plotly_js": "4.1.1"
+      },
+      "started": "2026-12-01T05:32:53Z",
+      "status": "done"
+    },
+    "memoria": {
+      "attempts": 0,
+      "finished": "2026-12-01T05:41:51Z",
+      "result": {
+        "pdf": true,
+        "sections": [
+          "2",
+          "5",
+          "9",
+          "10",
+          "11",
+          "A"
+        ]
+      },
+      "started": "2026-12-01T05:33:09Z",
+      "status": "done"
+    },
+    "summary": {
+      "attempts": 0,
+      "finished": "2026-12-01T05:41:28Z",
+      "result": {
+        "html_bytes": 7266775,
+        "views": 13
+      },
+      "started": "2026-12-01T05:32:54Z",
+      "status": "done"
+    },
+    "tests": {
+      "attempts": 0,
+      "finished": "2026-12-01T05:41:42Z",
+      "result": {
+        "status": "pass",
+        "tests": 5
+      },
+      "started": "2026-12-01T05:33:00Z",
+      "status": "done"
+    },
+    "views": {
+      "attempts": 0,
+      "finished": "2026-12-01T05:41:22Z",
+      "result": {
+        "cases": 48,
+        "views": 13
+      },
+      "started": "2026-12-01T05:32:47Z",
+      "status": "done"
+    }
+  }
+}

@@ -69,6 +69,7 @@
 | 6 | pass |
 | 7 | pass |
 | 8 | pass |
+| 9 | pass |
 
 ## A.4 Model roles and usage
 

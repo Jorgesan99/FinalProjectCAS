@@ -133,6 +133,10 @@ Routing recall on the natural test emails (share of the applicable layer items, 
 {% endfor %}
 
 {% endif %}
+{% if (rendered_by_phase | default(0)) >= 9 %}
+![Per-tag F1 on the natural test emails by classifier](report/figures/phase09_classification.png)
+
+{% endif %}
 ## Limitations
 
 - The gold tags are synthetic and noisy, so F1 values measure agreement with the dataset's tagging conventions rather than true topic correctness; the baseline learns those conventions from {{ summary.baseline_cv.pool | num }} pool emails, while the LLM classifiers see only definitions and {{ summary.fewshot.examples | length }} examples.

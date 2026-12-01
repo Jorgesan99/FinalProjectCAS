@@ -1,0 +1,8 @@
+{
+  "decisions": [
+    "static dashboard: 13 views, 41 Plotly figures, 48 test emails in the case explorer (seed 20261132); demo emails aggressive_tone ST017458, both_acceptable T018030, whole_layer_beats_strong T012668",
+    "report figures: 13 PNGs drawn from the dashboard's view data",
+    "Streamlit smoke test (reported): test_app_smoke passed"
+  ],
+  "phase": 9
+}

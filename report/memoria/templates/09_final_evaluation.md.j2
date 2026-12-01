@@ -58,6 +58,10 @@ Rates reweighted by the block sampling weights (post-stratification on queue and
 | `{{ c.run_name }}` | {{ p(c.acceptable_weighted) }} | {{ p(c.defect_free_weighted) }} | {{ f(c.qi_weighted) }} |
 {% endfor %}
 
+{% if (rendered_by_phase | default(0)) >= 9 %}
+![Acceptable and defect-free rate per configuration on the natural test emails (95% Wilson intervals)](report/figures/phase09_endpoints.png)
+
+{% endif %}
 ### Stress set
 
 | Run | Acceptable | Defect-free | QI | JIS |
@@ -91,6 +95,10 @@ Rates reweighted by the block sampling weights (post-stratification on queue and
 
 The gap closure G = (A-m − D-m) / (D-6S − D-m) is computed where the gap D-6S − D-m is significantly above zero. The H1 verdicts (supported, not informative, not supported) combine these results with the cost model in Phase 8.
 
+{% if (rendered_by_phase | default(0)) >= 9 %}
+![Each small model with the document only and with the architecture, against GPT-6 Sol with the document only](report/figures/phase09_model_gap.png)
+
+{% endif %}
 ### By query type and situation
 
 Architecture effect on `{{ stats.primary }}` (A with the final layer minus D, mean of the three small models per ticket):
@@ -113,6 +121,10 @@ Architecture effect on `{{ stats.primary }}` (A with the final layer minus D, me
 
 An email is covered when the applicability labels of the layer version the configuration received (the final layer for the configurations without a layer) mark at least one question-and-answer entry as applicable.
 
+{% if (rendered_by_phase | default(0)) >= 9 %}
+![Primary endpoint for covered and not covered emails](report/figures/phase09_coverage.png)
+
+{% endif %}
 ### Consistency
 
 | Run | Mean SD of overall | Same primary outcome | Agreement on stated facts | Same handling |
@@ -123,6 +135,18 @@ An email is covered when the applicability labels of the layer version the confi
 
 Across emails, the share of valid replies with at least one typed value not supported by the documentation (a statement contradicting the document) is: {% for name, c in summary.cross_email.items() %}`{{ name }}` {{ p(c.contradiction_rate) }}{{ "; " if not loop.last else "." }}{% endfor %}
 
+{% if (rendered_by_phase | default(0)) >= 9 %}
+![Per-email standard deviation of overall over three generations](report/figures/phase09_consistency.png)
+
+{% endif %}
+{% if (rendered_by_phase | default(0)) >= 9 %}
+![Share of replies with each error category on the natural test emails](report/figures/phase09_errors.png)
+
+{% endif %}
+{% if (rendered_by_phase | default(0)) >= 9 %}
+![A-6L per layer version on the development set, and the test results with layer v1 and the final layer](report/figures/phase09_layer_evolution.png)
+
+{% endif %}
 ### Reliability of the reviewer on test
 
 Self-consistency on {{ summary.reliability.self_consistency.n }} replies reviewed again as real calls: weighted kappa on overall {{ f(summary.reliability.self_consistency.kappa_overall, 3) }}, agreement on acceptable {{ p(summary.reliability.self_consistency.agreement_acceptable) }}. Secondary reviewer ({{ summary.reliability.cross_judge.secondary }}) on {{ summary.reliability.cross_judge.n }} replies: weighted kappa {{ f(summary.reliability.cross_judge.kappa_overall, 3) }}, agreement on acceptable {{ p(summary.reliability.cross_judge.agreement_acceptable) }}, mean difference of overall {{ "%+.2f" | format(summary.reliability.cross_judge.mean_diff) }}. Structure bias (primary − secondary, architecture minus document-only replies): {{ f(summary.reliability.structure_bias.difference, 2) }} (Mann–Whitney p = {{ pv(summary.reliability.structure_bias.mannwhitney_p) }}). Length bias: within-configuration correlation of reply length and overall r = {{ f(summary.reliability.length_bias.r, 3) }}.

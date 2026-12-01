@@ -1,0 +1,80 @@
+{% macro p(v, nd=1) %}{% if v is none %}–{% else %}{{ v | pct(nd) }}{% endif %}{% endmacro %}
+# 11. Analysis dashboard
+
+## Objective
+
+The dashboard is the simple interface of the proposal: it shows the metrics by tag and tag combination, the case volume, the acceptance rates, the evolution across layer versions and the cost, together with the views that the hypotheses and the analysis need. It is also the material of the live demo, where the case explorer shows real test emails and every configuration's reply side by side.
+
+## Method
+
+### One data source
+
+The dashboard reads only `results/results.sqlite`, the database that Phases 7 and 8 filled with every input of the analysis (emails, predictions, responses, reviews, rule checks, metrics, statistics, verdicts, cost model and automatic sending). `src/dashboard/data.py` computes the data of every view from it; the static page, the Streamlit app and the report figures all take their values from that module, so every number shown equals the Phase 7 and Phase 8 tables. The view data are stored in `results/phase09/views.json` ({{ summary.views_bytes | num }} bytes), from which the static page and the figures are built. No model is called in this phase.
+
+### Static dashboard
+
+`{{ summary.html.path }}` ({{ "%.1f" | format(summary.html.bytes / 1000000) }} MB) is a single file that opens offline with a double click, without Python: Plotly.js {{ summary.html.plotly_js }} is embedded once (Plotly for Python {{ summary.html.plotly_python }} builds the {{ summary.html.figures }} figures), every view's data is embedded as a JSON block, and the page loads no external script, style sheet or font. A navigation bar links the {{ summary.views | length }} views:
+
+| View | Purpose | Figures |
+|---|---|---|
+{% for v in summary.views %}
+| {{ v.title }} | {{ v.purpose }} | {{ v.figures }} |
+{% endfor %}
+
+The overview shows a 95% interval for every configuration: {{ summary.ci_method }} (z = {{ summary.ci_z }}). These intervals describe each configuration on its own; the paired bootstrap intervals of the confirmatory comparisons are in the Verdicts view and in section 9.
+
+### Case explorer
+
+The static page holds {{ summary.cases.selected }} test emails chosen by a fixed rule: the test emails are put in a random order with seed {{ summary.cases.seed }}, and the first emails in that order are taken from each category, then up to {{ summary.cases.rule.per_stratum }} natural emails per query type and situation, up to {{ summary.cases.rule.max_cases }} in total.
+
+| Category | Rule | Emails in the test data | Selected |
+|---|---|---|---|
+{% for c in summary.cases.categories %}
+| {{ c.id | replace("_", " ") }} | {{ c.rule }} | {{ c.available }} | {{ c.selected }} |
+{% endfor %}
+| strata | natural emails per query type × situation | – | {{ summary.cases.by_selection.stratum | default(0) }} |
+
+For each email the explorer shows the gold tags and situations, the labels predicted by every classifier, the sections routed for every architecture configuration, every configuration's reply, the reviewer's scores, errors and unsupported claims, the judge-independent score and the corrected reply. The demo emails of the presentation are the first selected email of three categories: {% for k in summary.cases.demo_order %}{% set x = summary.cases.demo[k] %}{{ k | replace("_", " ") }} `{{ x }}` ("{{ summary.cases.demo_subjects[k] }}"){{ "; " if not loop.last else "." }}{% endfor +%}
+
+### Streamlit app
+
+`{{ summary.app.path }}` shows the same views with sidebar filters ({{ summary.app.filters | join(", ") }}). The overview and the group heatmaps are recomputed from the per-email results of the selected emails (without filters they equal the Phase 7 metrics). It adds two simulators — {{ summary.app.simulators | join("; ") }} — and a case explorer over all {{ summary.app.case_explorer_emails }} test emails. The automatic-sending simulator only describes the test emails: the pre-registered thresholds were chosen on the natural dev emails in Phase 8.
+
+### Report figures
+
+The main views are also drawn as PNG figures with matplotlib for the memoria and the report. Each figure is drawn from the view data only, and its content hash is the hash of the data it plots.
+
+| Figure | Content | Memoria sections |
+|---|---|---|
+{% for f in summary.figures %}
+| `{{ f.path }}` | {{ f.title }} | {{ f.sections | join(", ") }} |
+{% endfor %}
+
+![Main views of the dashboard: overview, model gap, cost and quality, verdicts](report/figures/phase09_dashboard_main.png)
+
+![Test emails per tag, query type, situation, queue and priority](report/figures/phase09_volume.png)
+
+## How to open the dashboard
+
+- Static dashboard: double-click `{{ summary.html.path }}`; it opens in any recent browser, without a network connection.
+- Streamlit app: from the project folder, `python3 -B -m src.cli dashboard` (it starts Streamlit inside the project's virtual environment; the app then runs at http://localhost:8501), or `streamlit run {{ summary.app.path }}` in that environment.
+
+## Validation
+
+| Test | Outcome | Blocking |
+|---|---|---|
+{% for name, t in tests.tests.items() %}
+| `{{ name }}` | {{ t.outcome }} | {{ "no (reported)" if name in tests.reported else "yes" }} |
+{% endfor %}
+| `test_memoria` | checked at the gate | yes |
+
+`test_static_html` rebuilds the page from `views.json` and requires the same bytes, no external resource and every view; `test_numbers_match` rebuilds the view data from `results/results.sqlite` and checks the overview against `results/phase07/metrics_by_config.csv`, the verdicts against `report/analysis/verdicts.json` and the automatic-sending signal against the Phase 8 flags; `test_figures` checks every report figure and the data it was drawn from; `test_app_smoke` runs every view of the Streamlit app.
+
+## Limitations
+
+- The static case explorer shows a selection of {{ summary.cases.selected }} test emails; the Streamlit app shows all of them.
+- The figures of the static page need JavaScript, which the embedded Plotly bundle provides; the tables do not.
+- The overview intervals are per configuration; comparisons between configurations rely on the paired tests of section 9.
+{% for d in summary.decisions %}
+- Decision {{ d.id }} ({{ d.step }}): {{ d.reason }}
+{% endfor %}

@@ -1,0 +1,56 @@
+{
+  "measured": {
+    "app_smoke": {
+      "test_app_smoke": "passed"
+    },
+    "cases": 48,
+    "demo": {
+      "aggressive_tone": "ST017458",
+      "both_acceptable": "T018030",
+      "whole_layer_beats_strong": "T012668"
+    },
+    "figures": 13,
+    "html_bytes": 7266775,
+    "views": 13
+  },
+  "notes": [
+    "test_app_smoke (reported, not blocking): passed"
+  ],
+  "phase": 9,
+  "run_id": "p9-20261201T0541-2acd",
+  "status": "pass",
+  "tests": {
+    "test_app_smoke": {
+      "file": "tests.phase09.test_phase09",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_figures": {
+      "file": "tests.phase09.test_phase09",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_memoria": {
+      "file": "tests.phase09.test_phase09",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_numbers_match": {
+      "file": "tests.phase09.test_phase09",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_static_html": {
+      "file": "tests.phase09.test_phase09",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_test_lock": {
+      "file": "tests.phase09.test_phase09",
+      "message": "",
+      "outcome": "passed"
+    }
+  },
+  "thresholds": {},
+  "written": "2026-12-01T05:41:53Z"
+}

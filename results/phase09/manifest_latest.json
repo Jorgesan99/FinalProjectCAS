@@ -1,0 +1,42 @@
+{
+  "config_snapshot": {
+    "analysis_plan.yaml": "ac22bb6f3419c7117e0c9c90a07abe4cb238e08db22a85644b6919864bc5512e",
+    "cost_model.yaml": "ef18086efc074e9604ceb43f8be85dd67da16a7ec8fb04bef3d49d33fb6d73f0",
+    "experiments.yaml": "fc50564510ca9d37c3ba8ac43964ce8a950644c4d144034d38e1aca29fbec3d3",
+    "models.yaml": "1fb2d46c74023a203bd86f1cb45d7752376b4e450340ef43e5309ced179bb416",
+    "prices.yaml": "b8c4df77d4d383d11f72e611d8531168ba33ea0b1319283e95a221c73c85ef12",
+    "situations.yaml": "8636933459275d3ba6d75fbd9f9eab21155b829fed68f43462fad6516cae2a6a"
+  },
+  "environment": {
+    "env_hash": "dafe2271e8d7bd6f",
+    "platform": "Linux",
+    "python": "3.10.12",
+    "venv": "/tmp/cas-rcw-01ghjfzgwjewqil5sw6cy3sg/venv"
+  },
+  "inputs": {
+    "configs/experiments.yaml": "fc50564510ca9d37c3ba8ac43964ce8a950644c4d144034d38e1aca29fbec3d3",
+    "report/analysis/cost_model_results.csv": "9ced18e3585d7543db27933ae820789e713387b98025cb5c64db7eb3c631c12e",
+    "report/analysis/verdicts.json": "64c622788194aa8cc0ea74a8375d83d018dcc59b2f948c5515b2e396356abb4d",
+    "results/phase07/metrics_by_config.csv": "63eff091185f08e2b2156d4f93d93858d1ca8da9b86e1bf114b77ac292672b75",
+    "results/results.sqlite": "5b19a45d86c7528f6c1379cd6cf9ff6ea29730417fee44d7fbae9d478ab2597e"
+  },
+  "manifest": "p9-20261201T0541-2acd.json",
+  "mode": "live",
+  "outputs": {
+    "dashboard/app.py": "1a3eb35f061db900351170ba99f71d3bab5333c6649861cc625ad8f988045397",
+    "dashboard/static_dashboard.html": "889f182653581cd58f23de48d1d318d5194f3816a31fa30c2372d897c069ebb6",
+    "report/memoria/built/CAS_project_memoria.docx": "docx:f1ad5798578f5e49119e3701df6e4322244bbaba40645cf995a7a1194ae7bef2",
+    "report/memoria/built/CAS_project_memoria.pdf": "pdf:built",
+    "report/memoria/built/memoria.md": "b2eaaf7af0864491a7132e85b8ca3a9a4e114682d1e926252e44ff34ba19ca73",
+    "results/gates/phase09.json": "6da47c04e99c19827341b48d1c069be3b48590f8f605a4c47c21d4beb49993c5",
+    "results/phase09/figures.json": "f8c3a2d45e27d2bcab1faf946392dec8781dee01108156944889552a837e9c5b",
+    "results/phase09/summary.json": "e3d97f930945f472c51a07dc6b7ee8c2a8fe303484b77ab7baa4045fe3c00f7a",
+    "results/phase09/views.json": "ca41ec4eee36060c675ed70534422cc2aa21b0b6bd283d2be4e88f8c6e920147",
+    "src/dashboard/data.py": "1933f73ed59d0461d94140c36b0138d29dc84662ac602b6aa7785f907cf7ed8b",
+    "src/dashboard/figures.py": "cedefb62bd560c6d15b942efb17c92b3f30662ba296fd7bc78f2f1bc11185e76",
+    "src/dashboard/plots.py": "1236dda0c943c35c84198eb61e25cd8a78570fa1d2ba140a1e2a569c397adc6a",
+    "src/dashboard/static.py": "812a5cd298f85492a28815aa8c28251241eb54ab53f06914e3ed21df14053f86"
+  },
+  "phase": 9,
+  "run_id": "p9-20261201T0541-2acd"
+}

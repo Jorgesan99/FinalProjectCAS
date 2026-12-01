@@ -7,6 +7,7 @@
     python3 -B -m src.cli run-all [--mode replay] [--max-seconds 150]
     python3 -B -m src.cli git-sync [--message TEXT]
     python3 -B -m src.cli export-human-sample | import-human-ratings
+    python3 -B -m src.cli dashboard [--port 8501]
 
 Every command except `bootstrap` re-runs itself inside the project virtual environment, rebuilding
 it first if it is missing. Exit codes: 0 done, 10 call again, 20 waiting for batches, 1 failed.
@@ -44,6 +45,8 @@ def _parser() -> argparse.ArgumentParser:
     sub.add_parser("export-human-sample")
     sub.add_parser("import-human-ratings")
     sub.add_parser("memoria")
+    d = sub.add_parser("dashboard")
+    d.add_argument("--port", type=int, default=8501)
     return p
 
 
@@ -156,6 +159,12 @@ def main(argv: list[str] | None = None) -> int:
         from src.human import import_ratings
 
         return import_ratings()
+    if args.cmd == "dashboard":
+        import subprocess
+
+        app = config.path("dashboard", "app.py")
+        return subprocess.call([sys.executable, "-m", "streamlit", "run", str(app), "--server.port", str(args.port),
+                                "--browser.gatherUsageStats", "false"], cwd=str(config.project_root()))
     return 1
 
 

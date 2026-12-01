@@ -64,7 +64,7 @@ sections:
   - id: "5"
     title: Classification
     owner: 3
-    updated_by: [7]
+    updated_by: [7, 9]
     template: 05_classification.md.j2
     data:
       test7: results/phase07/summary.json
@@ -121,7 +121,7 @@ sections:
   - id: "9"
     title: Final evaluation
     owner: 7
-    updated_by: []
+    updated_by: [9]
     template: 09_final_evaluation.md.j2
     data:
       summary: results/phase07/summary.json
@@ -135,7 +135,7 @@ sections:
   - id: "10"
     title: Analysis and business implications
     owner: 8
-    updated_by: []
+    updated_by: [9]
     template: 10_analysis.md.j2
     data:
       summary: results/phase08/summary.json
@@ -148,6 +148,10 @@ sections:
     title: Analysis dashboard
     owner: 9
     updated_by: []
+    template: 11_dashboard.md.j2
+    data:
+      summary: results/phase09/summary.json
+      tests: results/phase09/tests.json
     planned: Views of the static dashboard and the Streamlit app, and how to open them.
   - id: "12"
     title: Limitations and conclusions

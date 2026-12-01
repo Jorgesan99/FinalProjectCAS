@@ -1123,3 +1123,82 @@ This log records, day by day, the work done, progress made and key points. It is
 **Author action:** none. The author was notified that Phase 8 is complete.
 
 **Next:** Phase 9 — analysis dashboard (static HTML and Streamlit app reading `results.sqlite`, report figures), implemented and run by the next run.
+
+### 2026-12-01 (Tue) — author session, 05:57–06:50 CET
+
+**Done**
+- Reviewed the Phase 7 and Phase 8 results with the author. The pre-registered verdict is "not supported (robust)" on the primary endpoint `defect_free`. The robustness label means only that the judge-independent score does not point significantly in the other direction.
+- Read the token usage stored for every reply. The `responses` table holds the input, cached, output and reasoning tokens taken from the provider's usage object.
+  - Natural test emails, document-only configurations, mean per reply: about 15,000 input tokens for every model (the technical document).
+  - Output tokens: 223 for GPT-4.1 mini, 272 for GPT-5.4 mini, 286 for GPT-6 Luna and 423 for GPT-6 Sol. Of GPT-6 Sol's output, 171 are reasoning tokens on average (at most 446).
+  - GPT-4.1 mini, GPT-5.4 mini and GPT-6 Luna (minimum effort) produced no reasoning tokens.
+  - API cost per reply: GPT-6 Luna USD 0.00015, GPT-5.4 mini 0.0014, GPT-4.1 mini 0.0032 (Batch API, no cached input), GPT-6 Sol 0.0042. Input caching decides most of the API cost.
+- Exploratory check of the stored test reviews, to be reproduced by code in Phase 10:
+  - on `acceptable`, D-6L 88.5% vs D-6S 88.1%, so there is no model-power gap;
+  - on `defect_free`, D-6L 4.6% vs D-6S 21.5%;
+  - F-6L vs D-6L on `defect_free`: +11.5 pp [+6.1, +16.9] (exact McNemar p < 0.001); gap-closure ratio of F-6L 0.68 [0.39, 1.10];
+  - F-6L vs D-6S (Phase 7 secondary contrasts): acceptable +8.4 pp [+4.2, +13.0]; QI −0.02 [−0.07, +0.04]; JIS +7.6 pp; `defect_free` −5.4 pp [−11.9, +1.1];
+  - total cost per email under the base cost model: F-6L CHF 0.949, D-6S CHF 1.236.
+
+**Decisions by the author**
+- **Main message of the presentation and the report:**
+  - model generation matters more than any structure added to the prompt: GPT-6 Luna with company knowledge is better and cheaper than GPT-4.1 mini and GPT-5.4 mini in every configuration;
+  - within the same generation, the lower-cost model (GPT-6 Luna, minimum reasoning effort) with the whole structured layer gives at least as many usable replies as GPT-6 Sol with the document only, at a lower total cost, while GPT-6 Sol keeps more flawless replies;
+  - routing by classification does not pay at this layer size.
+- **How the message is presented:**
+  - the pre-registered hypothesis and its verdict are stated first and unchanged;
+  - the main message is presented as an exploratory analysis of the same test results;
+  - the refined hypothesis is the project's conclusion, for a new pre-registered study: "Within the same model generation, a lower-cost model with complete structured company guidance gives at least as many usable replies as the stronger model, at a lower total cost."
+- **Phase 10 plan rewritten accordingly** (`action-plan-phases-2.md`, in the Project and in `docs/`):
+  - an exploratory-analysis step computed by code, with rule-based wording and Holm correction within its own family;
+  - a within-generation view in the dashboard;
+  - report results split into pre-registered and exploratory parts; memoria sections 10 and 12;
+  - a 13-slide deck that opens with the main message;
+  - required examiner questions: whether this was the hypothesis from the start, reasoning effort, tokens and cost, GPT-6 Luna vs GPT-6 Sol, whole layer vs routing, multiple comparisons;
+  - a demo script with emails chosen by rule.
+
+  `analysis_plan.yaml`, the verdicts and every Phase 0–8 output are unchanged.
+- The Phase 10 section as agreed is also kept in `docs/phase10-design.md`. The run that starts Phase 10 checks that the Phase 10 section of `action-plan-phases-2.md` contains the exploratory-analysis step and the 13-slide structure of that file. If it does not, the run restores the section from `docs/phase10-design.md` before implementing the phase.
+
+**Author action:** none.
+
+**Next:** finish Phase 9 (in progress in the 06:08 CET run); then Phase 10 with this design.
+
+### 2026-12-01 (Tue) — scheduled run, 06:08 CET
+
+**Status found at the start**
+- The previous run (05:08 CET) had finished and saved normally, so this run took the lock (`run_id` `20261201T050849Z-cc18d2b8`); its heartbeat was refreshed at least every 10 minutes.
+- **Environment:** the VM had about 0.27 GB free in the home and 0.21 GB in `/tmp`. The environment built by an earlier session under `/tmp` was present and ready (environment hash `dafe2271e8d7bd6f`), so this run used it read-only through `CAS_VENV`, with the scratch directory under `/tmp` and the git database in the VM home.
+- Replay validation of the completed phases: Phase 0 20/20, Phase 1 12/12, Phase 2 14/14, Phase 3 9/9, Phase 4 9/9, Phase 5 11/11, Phase 6 12/12, Phase 7 14/14 and Phase 8 12/12 tests passed, manifests unchanged. The plan documents were read from the Project and matched the `docs/` copies. After the Phase 9 changes every phase (0–9) was validated again, with the same result.
+- An author session ran at the same time (05:57–06:50 CET) and rewrote the Phase 10 plan (entry above). It changed `docs/action-plan-phases-2.md` and wrote `docs/phase10-design.md` while this run was implementing Phase 9; this run kept those changes and aligned the demo emails of the case explorer with the new Phase 10 rule (see below).
+
+**Phase 9 — Analysis dashboard (completed, gate `pass`)**
+- **Code:** `src/dashboard/` (`data.py`: the data of every view, read only from `results/results.sqlite`; `plots.py`: the Plotly figures shared by the static page and the app; `static.py`: the offline HTML page; `figures.py`: the report figures), `dashboard/app.py` (Streamlit), `src/phases/phase09.py` (7 steps: view data, figures, HTML, summary, tests, memoria, gate), 6 validation tests in `tests/phase09/`, the memoria template of section 11 (`11_dashboard.md.j2`), figure blocks in sections 5, 9 and 10 (rendered from the Phase 9 memoria step on), a `dashboard` block in `configs/experiments.yaml` and the CLI command `python3 -B -m src.cli dashboard`. The phase is registered in `src/phases/__init__.py`. No model was called.
+- **One data source:** every number of the dashboard comes from `results/results.sqlite` through `src/dashboard/data.py`, stored as `results/phase09/views.json`. The per-email aggregation that the app uses for its filters reproduces `metrics_by_config` exactly (largest difference below 1e-15), and the recomputed automatic-sending signal reproduces the Phase 8 flags under both rules.
+- **Static dashboard:** `dashboard/static_dashboard.html`, 7.3 MB, 13 views (overview, verdicts, groups, coverage, model gap, consistency, volume, errors, layer evolution, classification, cost vs quality, automatic sending, case explorer) with 41 Plotly figures; Plotly.js 4.1.1 embedded, no external resource. Opened offline in a headless browser: every figure rendered, no script error and no network request.
+- **Overview intervals:** Wilson 95% intervals for the rates and mean ± 1.96·SE for QI and JIS, per configuration; the paired intervals of the comparisons stay in the Verdicts view.
+- **Calibration on test** (new in the Classification view): expected calibration error of the tag confidences — baseline 0.063, GPT-4.1 mini 0.199, GPT-6 Luna 0.235, GPT-5.4 mini 0.292.
+- **Case explorer:** 48 test emails chosen by a seeded rule (seed 20261132): 4 where GPT-6 Luna with the whole layer (F-6L) is acceptable and GPT-6 Sol with the document only (D-6S) is not (29 such emails in the test data), 3 where both are acceptable (223), 3 where the architecture helps A-6L against D-6L (24), 3 with no difference for any small model (94), 2 where the architecture hurts (13), 5 aggressive-tone rewrites (55), 4 requests for another department (30) and 24 by query type × situation. **Demo emails for Phase 10** (the first selected email of each rule of the new demo script): `T012668` (F-6L acceptable, D-6S not), `T018030` (both acceptable), `ST017458` (aggressive tone).
+- **Streamlit app:** the same views with eight filters, cost-model sliders, an automatic-sending threshold simulator (descriptive on test) and a case explorer over all 316 test emails; the smoke test (`AppTest`, every view and the stress-set split) passed.
+- **Report figures:** 13 PNGs (`report/figures/phase09_*.png`), each hashed by the data it plots (`results/phase09/figures.json`), embedded in memoria sections 5, 9, 10 and 11.
+- **Validation:** 6/6 tests (static HTML rebuilt byte for byte from `views.json`, numbers match, figures, app smoke test (reported), test lock, memoria); gate `pass`. Replay validation of Phase 9 afterwards: 6/6, no manifest mismatch.
+- **Memoria:** sections 2, 5, 9, 10, 11 and the appendices rendered; Word and PDF built.
+- Phase 9 spend: none.
+
+**Decisions taken by rule**
+- Case-explorer selection, overview intervals and the reported (non-blocking) Streamlit smoke test, as written in the Phase 9 plan and in `configs/experiments.yaml` (`dashboard`).
+- The demo emails follow the rule of the Phase 10 demo script agreed in the author session (F-6L acceptable and D-6S not; both acceptable; an aggressive customer or another department), so Phase 10 can take them from the unchanged Phase 9 case explorer.
+
+**Decisions taken by the run:** none.
+
+**Plan documents** updated in the Project and in `docs/`: `action-plan-phases-2.md` (Phase 9 as built: the view-data module, the case-explorer rule and the Phase 10 demo emails, the app command, the report figures, outputs and tests; the Phase 10 section written by the author session is unchanged) and `action-plan.md` (§2.3: the dashboard settings in `experiments.yaml`). `README.md`: the dashboard command and how to open the static page.
+
+**Saved**
+- The memoria was built by the Phase 9 memoria step and rebuilt in the save step (Word and PDF, same content).
+- Git: this run's `git-sync` restores the database from `vcs/repo.bundle`, commits the completed Phase 9, the plan documents and this log entry, pushes to `Jorgesan99/FinalProjectCAS` and writes the bundle back.
+
+**Spend so far:** OpenAI USD 14.72 of the USD 20 cap; Anthropic USD 101.80 in total since the start of the project, of which USD 55.79 in December (cap USD 150 per month). No model calls in this run.
+
+**Author action:** none. The author was notified that Phase 9 is complete.
+
+**Next:** Phase 10 — report, presentation and deliverables, with the design agreed in the author session (exploratory analysis, within-generation dashboard view, report, 13-slide deck, speaker notes, question bank, demo script, reproducibility package), implemented and run by the next run.

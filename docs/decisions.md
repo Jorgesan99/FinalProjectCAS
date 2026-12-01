@@ -97,3 +97,9 @@ Decisions taken by the pipeline's pre-written rules, by phase. Generated from `r
 - automatic sending (A-6L): thresholds per query type chosen on natural dev emails with the rule of the analysis plan: procedure_policy never, technical never, general_info never
 - D-008-01 (taken by the run, cost_model): Under the cost model the correction makes every reply acceptable, so the cost of one acceptable reply is the cost per email; (b) would charge the correction twice and (c) would ignore the review time the plan's cost model exists to include. No H1 verdict depends on the choice: the non-inferiority test fails for every small model.
 - D-008-02 (taken by the run, cost_model): The pre-registered assumptions stay byte-identical and the Phase 6 check keeps its full strength; the exchange rate is a documented input, not a pre-registered element, and its value is unchanged.
+
+## Phase 9
+
+- static dashboard: 13 views, 41 Plotly figures, 48 test emails in the case explorer (seed 20261132); demo emails aggressive_tone ST017458, both_acceptable T018030, whole_layer_beats_strong T012668
+- report figures: 13 PNGs drawn from the dashboard's view data
+- Streamlit smoke test (reported): test_app_smoke passed

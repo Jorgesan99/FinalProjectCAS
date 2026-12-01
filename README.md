@@ -27,7 +27,10 @@ python3 -B -m src.cli status                    # current phase, gates, steps, s
 python3 -B -m src.cli validate 0 --mode replay  # Phase 0 validation offline from the cache
 python3 -B -m src.cli run-all --mode replay     # reproduce every phase offline
 python3 -B -m src.cli git-sync                  # commit, push and save the history bundle vcs/repo.bundle
+python3 -B -m src.cli dashboard                 # Streamlit app of the analysis dashboard (http://localhost:8501)
 ```
+
+The static dashboard `dashboard/static_dashboard.html` opens offline with a double click, without Python.
 
 Exit codes: `0` done, `10` call again, `20` waiting for provider batches, `1` failed.
 

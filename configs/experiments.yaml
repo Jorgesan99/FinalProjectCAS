@@ -234,3 +234,19 @@ analysis:                             # Phase 8: analysis and business implicati
     prompt: findings_v1
     output_cap: 9000
     attempts: 3                       # the draft + at most 2 regenerations of the sections with untraceable numbers
+dashboard:                            # Phase 9: analysis dashboard (reads only results/results.sqlite)
+  ci_z: 1.96                          # overview intervals: Wilson for the rates, mean +/- z*SD/sqrt(n) for QI and JIS
+  calibration_bins: 10                # reliability bins of the tag confidences on the test emails
+  top_unsupported_claims: 15
+  cases:                              # case explorer of the static dashboard (the Streamlit app shows every email)
+    seed_offset: 9                    # order of the test emails: seed = global seed + offset
+    whole_layer_beats_strong: 4       # F-6L (final layer) acceptable, D-6S not
+    both_acceptable: 3                # F-6L (final layer) and D-6S both acceptable
+    helps: 3                          # A-6L with the final layer acceptable, D-6L not
+    no_difference: 3                  # each small model: the same outcome with and without the architecture
+    hurts: 2                          # D-6L acceptable, A-6L with the final layer not
+    aggressive_tone: 5                # rewrites of the test stress set
+    other_department: 4               # natural emails for another department
+    per_stratum: 3                    # then natural emails per query type x situation stratum
+    max_cases: 50
+  app_smoke_timeout_seconds: 60       # per run of the Streamlit app in the smoke test

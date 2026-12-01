@@ -1,0 +1,135 @@
+{
+  "figures": [
+    {
+      "bytes": 46885,
+      "data_sha256": "56fb18fb20f0002f33e65577a651f3cabf8dd3e6debd2f3f23b690ac327750b5",
+      "name": "phase09_endpoints",
+      "path": "report/figures/phase09_endpoints.png",
+      "sections": [
+        "9",
+        "11"
+      ],
+      "title": "Acceptable and defect-free rate per configuration on the natural test emails (95% Wilson intervals)"
+    },
+    {
+      "bytes": 70407,
+      "data_sha256": "c434ef3e492c9998bb91b8fc59b652cfd046a72b6ad82c0827ac10d537e07871",
+      "name": "phase09_model_gap",
+      "path": "report/figures/phase09_model_gap.png",
+      "sections": [
+        "9"
+      ],
+      "title": "Each small model with the document only and with the architecture (layer v1 and the final layer), against GPT-6 Sol with the document only"
+    },
+    {
+      "bytes": 38400,
+      "data_sha256": "fcc02f0bd5ac9a5d0da73b510a20b7eeb15b8e34644cd00a57857c112e8ea0a8",
+      "name": "phase09_coverage",
+      "path": "report/figures/phase09_coverage.png",
+      "sections": [
+        "9"
+      ],
+      "title": "Primary endpoint for covered and not covered emails"
+    },
+    {
+      "bytes": 27371,
+      "data_sha256": "cf192cded7ec396f96cbb8ffdd70f83ea2337e05d0be2f29693b50d22824b932",
+      "name": "phase09_consistency",
+      "path": "report/figures/phase09_consistency.png",
+      "sections": [
+        "9"
+      ],
+      "title": "Per-email standard deviation of overall over three generations"
+    },
+    {
+      "bytes": 113883,
+      "data_sha256": "89448b4e645722747fe4da7afa797441c9884420a77aae75ba808396069a86c0",
+      "name": "phase09_errors",
+      "path": "report/figures/phase09_errors.png",
+      "sections": [
+        "9"
+      ],
+      "title": "Share of replies with each error category (natural test emails)"
+    },
+    {
+      "bytes": 57394,
+      "data_sha256": "bbb6c7f05c2b750621951cdf74afa7f8d95934086614cd54a7f245d94befc286",
+      "name": "phase09_layer_evolution",
+      "path": "report/figures/phase09_layer_evolution.png",
+      "sections": [
+        "9"
+      ],
+      "title": "A-6L per layer version on the development set, and the test results with layer v1 and the final layer"
+    },
+    {
+      "bytes": 35754,
+      "data_sha256": "8f8e2f79fbaffc09d57e164786434d0aa1b2eed87f993715441c504413dd30c1",
+      "name": "phase09_verdicts",
+      "path": "report/figures/phase09_verdicts.png",
+      "sections": [
+        "10"
+      ],
+      "title": "Confirmatory estimates on the primary endpoint with 95% confidence intervals"
+    },
+    {
+      "bytes": 124545,
+      "data_sha256": "4a09fe2a1ae8c2957e05dfa0eb15747489a0ce62445616e4ec94da60563fb612",
+      "name": "phase09_value_classes",
+      "path": "report/figures/phase09_value_classes.png",
+      "sections": [
+        "10"
+      ],
+      "title": "Architecture effect on the primary endpoint by group (pooled small models, 95% CI) and value class"
+    },
+    {
+      "bytes": 86239,
+      "data_sha256": "7b9c5c0d88f8f2009bab710af241e0271c747e311d0e6add843518cefd2e53db",
+      "name": "phase09_cost_quality",
+      "path": "report/figures/phase09_cost_quality.png",
+      "sections": [
+        "10"
+      ],
+      "title": "API cost per email against quality, with the Pareto front"
+    },
+    {
+      "bytes": 68833,
+      "data_sha256": "7c2ba9869d20cfa277f16b51ca3b6e281a3ea7906f3e428d2acca6703f960db0",
+      "name": "phase09_auto_send",
+      "path": "report/figures/phase09_auto_send.png",
+      "sections": [
+        "10"
+      ],
+      "title": "Automatic sending for A-6L on the test emails: coverage and acceptable rate among the sent emails by routing-confidence threshold (descriptive)"
+    },
+    {
+      "bytes": 170705,
+      "data_sha256": "9ccaa7b5699045c729b8fd64772edb1605f7d4a515ec554afbc90a9ce82ee1c3",
+      "name": "phase09_classification",
+      "path": "report/figures/phase09_classification.png",
+      "sections": [
+        "5"
+      ],
+      "title": "Per-tag F1 on the natural test emails by classifier"
+    },
+    {
+      "bytes": 133057,
+      "data_sha256": "cbe8ea31b1ea68473a260da3c9ad71fe4fb4db07247ebf9fa56d81f5f9bdb563",
+      "name": "phase09_volume",
+      "path": "report/figures/phase09_volume.png",
+      "sections": [
+        "11"
+      ],
+      "title": "Test emails per tag, query type, situation, queue and priority"
+    },
+    {
+      "bytes": 173183,
+      "data_sha256": "7ddd147a0df63876919f6b3a6eeb0896568c3bea82c8a64edd9dcc33f55c53c8",
+      "name": "phase09_dashboard_main",
+      "path": "report/figures/phase09_dashboard_main.png",
+      "sections": [
+        "11"
+      ],
+      "title": "Main views of the dashboard: overview, model gap, cost and quality, verdicts"
+    }
+  ]
+}

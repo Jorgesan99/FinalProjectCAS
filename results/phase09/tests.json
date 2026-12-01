@@ -1,0 +1,33 @@
+{
+  "reported": [
+    "test_app_smoke"
+  ],
+  "status": "pass",
+  "tests": {
+    "test_app_smoke": {
+      "file": "tests.phase09.test_phase09",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_figures": {
+      "file": "tests.phase09.test_phase09",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_numbers_match": {
+      "file": "tests.phase09.test_phase09",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_static_html": {
+      "file": "tests.phase09.test_phase09",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_test_lock": {
+      "file": "tests.phase09.test_phase09",
+      "message": "",
+      "outcome": "passed"
+    }
+  }
+}
