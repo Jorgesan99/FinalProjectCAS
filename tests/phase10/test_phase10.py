@@ -227,8 +227,17 @@ def test_dashboard_exploratory():
         con.close()
 
 
+def rebuilt_by_phase11() -> bool:
+    """Phase 11 rebuilds the exploratory analysis, the dashboard, the report, the presentation and the package; once it
+    has started, these shared outputs are verified by its own tests against its manifest."""
+    return config.path("results", "state", "phase11.json").exists()
+
+
 def test_report_sections():
     from src.report import build_report as BR
+
+    if rebuilt_by_phase11():
+        pytest.skip("the report is rebuilt and verified by Phase 11")
 
     md = config.path("report", "final_report.md").read_text(encoding="utf-8")
     snap = J(R / "report_snapshot.json")

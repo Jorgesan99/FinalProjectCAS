@@ -218,9 +218,16 @@ PLACEHOLDER_RE = re.compile(r"\{\{|\}\}|\{%|%\}")
 IMAGE_RE = re.compile(r"!\[[^\]]*\]\(([^)\s]+)")
 
 
+def later_started(phase: int) -> list[int]:
+    """Later phases that have started (state file present): they re-render the sections they own or update."""
+    return [p for p in range(phase + 1, 12) if config.path("results", "state", f"{config.phase_tag(p)}.json").exists()]
+
+
 def check(phase: int) -> list[str]:
-    """Problems with the memoria for a phase (empty list = OK)."""
+    """Problems with the memoria for a phase (empty list = OK). A section that a later phase in progress re-renders
+    is verified by that phase."""
     problems = []
+    later = later_started(phase)
     snap = read_json(mpath("built", "snapshot.json"), None)
     index = read_json(mpath("built", "index.json"), {}) or {}
     if snap is None:
@@ -238,14 +245,15 @@ def check(phase: int) -> list[str]:
         for img in IMAGE_RE.findall(text):
             if not config.path(img).exists():
                 problems.append(f"section {sec['id']} references a missing figure {img}")
-        if index.get(sec["id"]) == phase and int(snap.get("rendered_by_phase", -1)) == phase:
+        if (index.get(sec["id"]) == phase and int(snap.get("rendered_by_phase", -1)) == phase
+                and not any(_owned_or_updated(sec, p) for p in later)):
             if render_section(sec, snap) != text:
                 problems.append(f"section {sec['id']} differs from its result files (stale numbers)")
     gate_rows = {r["phase"]: r["status"] for r in snap.get("gates", [])}
     if phase not in gate_rows:
         problems.append(f"the gate table does not include phase {phase}")
     md = mpath("built", "memoria.md")
-    if not md.exists() or md.read_text(encoding="utf-8") != assemble():
+    if not later and (not md.exists() or md.read_text(encoding="utf-8") != assemble()):
         problems.append("built/memoria.md is not the assembly of the current sections")
     docx_p, pdf_p = mpath("built", DOCX_NAME), mpath("built", PDF_NAME)
     if not docx_p.exists() or docx_p.stat().st_size == 0:

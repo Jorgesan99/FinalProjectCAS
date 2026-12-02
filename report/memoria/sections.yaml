@@ -121,7 +121,7 @@ sections:
   - id: "9"
     title: Final evaluation
     owner: 7
-    updated_by: [9]
+    updated_by: [9, 11]
     template: 09_final_evaluation.md.j2
     data:
       summary: results/phase07/summary.json
@@ -135,7 +135,7 @@ sections:
   - id: "10"
     title: Analysis and business implications
     owner: 8
-    updated_by: [9, 10]
+    updated_by: [9, 10, 11]
     template: 10_analysis.md.j2
     data:
       summary: results/phase08/summary.json
@@ -157,7 +157,7 @@ sections:
   - id: "12"
     title: Limitations and conclusions
     owner: 10
-    updated_by: []
+    updated_by: [11]
     template: 12_conclusions.md.j2
     data:
       explo: report/analysis/exploratory.json

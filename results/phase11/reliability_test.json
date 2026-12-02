@@ -1,0 +1,50 @@
+{
+  "cross_judge": {
+    "agreement_acceptable": 0.8933333333333333,
+    "agreement_defect_free": 0.9133333333333333,
+    "by_config": {
+      "F-4.1m": {
+        "agreement_acceptable": 0.84,
+        "mean_diff": -0.12,
+        "n": 50
+      },
+      "F-5.4m": {
+        "agreement_acceptable": 0.86,
+        "mean_diff": 0.04,
+        "n": 50
+      },
+      "F-6S": {
+        "agreement_acceptable": 0.98,
+        "mean_diff": -0.12,
+        "n": 50
+      }
+    },
+    "kappa_overall": 0.4213459065580798,
+    "mean_diff": -0.06666666666666667,
+    "n": 150,
+    "planned": 150,
+    "secondary": "claude-opus-5-5"
+  },
+  "length_bias": {
+    "n": 2086,
+    "p": 0.22271305959818952,
+    "r": 0.026708688830476293
+  },
+  "reviewer": "claude-sonnet-5-5",
+  "rubric": "reviewer_v1",
+  "self_consistency": {
+    "agreement_acceptable": 0.9574468085106383,
+    "agreement_defect_free": 0.8723404255319149,
+    "kappa_overall": 0.6672566371681417,
+    "n": 47,
+    "planned": 47
+  },
+  "structure_bias": {
+    "difference": -0.08,
+    "mannwhitney_p": 0.08804973659066484,
+    "mean_diff_d": 0.06,
+    "mean_diff_f": -0.02,
+    "n_d": 200,
+    "n_f": 200
+  }
+}

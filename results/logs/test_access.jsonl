@@ -1,2 +1,4 @@
 {"block": 1, "file": "data/processed/test_pool.parquet", "phase": 7, "rows": 261, "ts": "2026-12-01T01:30:54.218269+00:00"}
 {"block": 1, "file": "data/processed/test_stress.parquet", "phase": 7, "rows": 55, "ts": "2026-12-01T01:30:54.306693+00:00"}
+{"block": 1, "file": "data/processed/test_pool.parquet", "phase": 11, "rows": 261, "ts": "2026-12-02T19:45:54.611813+00:00"}
+{"block": 1, "file": "data/processed/test_stress.parquet", "phase": 11, "rows": 55, "ts": "2026-12-02T19:45:54.699391+00:00"}

@@ -1,0 +1,6 @@
+{
+  "decisions": [
+    "author decision (2026-12-02): OpenAI budget cap raised from USD 20 to USD 30 for Phase 11 (budget.openai_cap_usd in configs/experiments.yaml; author_decision event in results/logs/runner.jsonl); the prepaid credit is topped up by the author"
+  ],
+  "phase": 11
+}

@@ -1,0 +1,21 @@
+{
+  "F-4.1m/v2": {
+    "n": 316,
+    "system_errors": 0,
+    "valid": 316
+  },
+  "F-5.4m/v2": {
+    "n": 316,
+    "system_errors": 0,
+    "valid": 316
+  },
+  "F-6S/v2": {
+    "n": 316,
+    "system_errors": 0,
+    "valid": 316
+  },
+  "consistency": {
+    "n": 100,
+    "valid": 100
+  }
+}

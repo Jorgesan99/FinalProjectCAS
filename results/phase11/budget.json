@@ -1,0 +1,42 @@
+{
+  "by_config": {
+    "D-6S-min": {
+      "projected_usd": 2.1481,
+      "replies": 316,
+      "unit_usd": 0.006179774999999999
+    },
+    "F-4.1m": {
+      "projected_usd": 1.6348,
+      "replies": 316,
+      "unit_usd": 0.00470324
+    },
+    "F-5.4m": {
+      "projected_usd": 0.7345,
+      "replies": 316,
+      "unit_usd": 0.0021130855
+    },
+    "F-6S": {
+      "projected_usd": 7.918,
+      "replies": 416,
+      "unit_usd": 0.01730343
+    },
+    "F-6S-min": {
+      "projected_usd": 1.7103,
+      "replies": 316,
+      "unit_usd": 0.004920315
+    }
+  },
+  "cap_usd": 30.0,
+  "consistency_generations": 100,
+  "headroom": 0.8,
+  "main_usd": 10.2873,
+  "projection_all_usd": 29.4425,
+  "projection_main_usd": 25.5841,
+  "retry_share": 0.1,
+  "rule": "the secondary configurations run if the projection after the pilot, including them, stays within 80% of the OpenAI cap",
+  "secondary": false,
+  "secondary_limit_usd": 24.0,
+  "secondary_usd": 3.8584,
+  "spent_openai_usd": 15.2968,
+  "test_emails": 316
+}

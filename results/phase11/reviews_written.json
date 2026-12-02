@@ -1,0 +1,22 @@
+{
+  "F-4.1m/v2": {
+    "acceptable": 231,
+    "defect_free": 0,
+    "reviews": 316
+  },
+  "F-5.4m/v2": {
+    "acceptable": 261,
+    "defect_free": 9,
+    "reviews": 316
+  },
+  "F-6S/v2": {
+    "acceptable": 307,
+    "defect_free": 111,
+    "reviews": 316
+  },
+  "consistency": {
+    "acceptable": 97,
+    "defect_free": 36,
+    "reviews": 100
+  }
+}

@@ -72,9 +72,9 @@ def cmd_status() -> dict:
     from src.report.memoria import spend_by_provider
     from src import config
 
-    gates = {p: guards.gate_status(p) for p in range(0, 11)}
+    gates = {p: guards.gate_status(p) for p in range(0, 12)}
     cur = guards.current_phase()
-    st = load_state(cur) if cur <= 10 else {}
+    st = load_state(cur) if cur <= 11 else {}
     steps = {k: v.get("status") for k, v in (st.get("steps") or {}).items()}
     pending = read_json(config.path("results", "state", "git_pending.json"), {}) or {}
     out = {"current_phase": cur, "gates": gates, "steps": steps, "stopped": st.get("stopped"),
@@ -174,11 +174,11 @@ def default_commit_message() -> str:
 
     cur = guards.current_phase()
     lines = []
-    for p in range(0, 11):
+    for p in range(0, 12):
         s = guards.gate_status(p)
         if s:
             lines.append(f"Phase {p} gate: {s}")
-    if cur <= 10:
+    if cur <= 11:
         st = load_state(cur)
         done = [k for k, v in (st.get("steps") or {}).items() if v.get("status") == "done"]
         waiting = [k for k, v in (st.get("steps") or {}).items() if v.get("status") == "waiting_batch"]

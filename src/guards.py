@@ -1,9 +1,11 @@
 """Gate checks and the test-set lock.
 
-The only way to read test emails is `load_test_block`, which requires the calling phase to be 7,
-every gate 0-6 to be `pass` or `degraded`, and `configs/analysis_plan.yaml` to fix the block. Every
-access is appended to `results/logs/test_access.jsonl`; Phases 1-6 assert that no access happened before
-or during them: every entry of the log comes from Phase 7, after the analysis plan was written.
+The only way to read test emails is `load_test_block`. It serves Phase 7, once every gate 0-6 is `pass` or
+`degraded` and `configs/analysis_plan.yaml` fixes the block, and Phase 11, once every gate 0-10 is `pass` or
+`degraded` and the pre-registered addendum `configs/analysis_plan_addendum.yaml` exists. Every access is appended
+to `results/logs/test_access.jsonl`; the validation of the phases asserts that no access precedes its
+pre-registration: every entry comes from Phase 7 and is later than the `written` time of the analysis plan, or
+from Phase 11 and is later than the `written` time of the addendum.
 """
 from __future__ import annotations
 
@@ -58,39 +60,50 @@ def write_gate(phase: int, status: str, tests: dict[str, Any], measured: dict[st
 
 def current_phase() -> int:
     """The first phase whose gate is not pass/degraded."""
-    for p in range(0, 11):
+    for p in range(0, 12):
         if not gate_ok(p):
             return p
-    return 11
+    return 12
 
 
 def access_log() -> Path:
     return config.path("results", "logs", "test_access.jsonl")
 
 
+PREREGISTRATION = {7: "analysis_plan.yaml", 11: "analysis_plan_addendum.yaml"}
+
+
+def _written(name: str) -> str:
+    p = config.path("configs", name)
+    return str((config.load_yaml(str(p)) or {}).get("written", "")) if p.exists() else ""
+
+
 def assert_no_test_access() -> None:
-    """No test access before the pre-registration: the access log is empty, or every entry comes from
-    Phase 7 and is later than the `written` time of `configs/analysis_plan.yaml`."""
+    """No test access before its pre-registration: the access log is empty, or every entry comes from Phase 7
+    and is later than the `written` time of `configs/analysis_plan.yaml`, or from Phase 11 and is later than the
+    `written` time of `configs/analysis_plan_addendum.yaml`."""
     entries = read_jsonl(access_log())
     if not entries:
         return
-    plan_p = config.path("configs", "analysis_plan.yaml")
-    written = str((config.load_yaml(str(plan_p)) or {}).get("written", "")) if plan_p.exists() else ""
     for e in entries:
         ts = _dt.datetime.fromisoformat(str(e.get("ts", "")).replace("Z", "+00:00"))
-        if int(e.get("phase", -1)) != 7 or not written:
-            raise TestLockError(f"test access outside Phase 7 or before the analysis plan: {e}")
+        phase = int(e.get("phase", -1))
+        written = _written(PREREGISTRATION[phase]) if phase in PREREGISTRATION else ""
+        if not written:
+            raise TestLockError(f"test access outside Phases 7 and 11 or before their pre-registration: {e}")
         if ts < _dt.datetime.fromisoformat(written.replace("Z", "+00:00")):
-            raise TestLockError(f"test access before the analysis plan was written: {e}")
+            raise TestLockError(f"test access before {PREREGISTRATION[phase]} was written: {e}")
 
 
 def load_test_block(phase: int, what: str = "test_pool"):
-    if phase != 7:
-        raise TestLockError("test emails can only be read in Phase 7")
-    require_gates(list(range(0, 7)))
+    if phase not in PREREGISTRATION:
+        raise TestLockError("test emails can only be read in Phases 7 and 11")
+    require_gates(list(range(0, phase)))
     plan_p = config.path("configs", "analysis_plan.yaml")
     if not plan_p.exists():
         raise TestLockError("analysis_plan.yaml is missing (pre-registration comes first)")
+    if not _written(PREREGISTRATION[phase]):
+        raise TestLockError(f"{PREREGISTRATION[phase]} is missing (pre-registration comes first)")
     plan = config.load_yaml(str(plan_p))
     block = (plan.get("test_set") or plan.get("test") or {}).get("block")
     if not block:

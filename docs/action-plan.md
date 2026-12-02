@@ -2,11 +2,11 @@
 
 **Project:** Generative AI Architecture for Classifying and Responding to Business Emails
 **Author:** Jorge de Santiago · CAS in Artificial Intelligence (Lugano)
-**Date:** 2026-12-01
+**Date:** 2026-12-02
 **Deadline:** end of December 2026
 **Based on:** the Final Project Proposal (`CAS Project Jorge de Santiago.pdf`) and the decisions recorded in the project log.
 
-This document holds the principles, global conventions, configurations, hypotheses, budget rules, execution model, memoria rules, autonomous decisions, risks and author actions. The detailed phase plans are in `action-plan-phases.md` (Phases 0–5) and `action-plan-phases-2.md` (Phases 6–10).
+This document holds the principles, global conventions, configurations, hypotheses, budget rules, execution model, memoria rules, autonomous decisions, risks and author actions. The detailed phase plans are in `action-plan-phases.md` (Phases 0–5), `action-plan-phases-2.md` (Phases 6–10) and `action-plan-phases-3.md` (Phase 11).
 
 ---
 
@@ -107,7 +107,7 @@ Values measured by the pipeline (resolved models, limits, Flex support, tools, c
 | Classification in A configurations | the router selected in Phase 3 (the configuration's own model, the classical baseline or their union) | the baseline |
 
 - **Distinct models.** Roles are resolved in table order; a fallback already assigned to another generation role is skipped. If a role cannot be filled with a distinct model, its D/A pair is dropped and recorded; H5 then uses the remaining small models (at least two are required, otherwise H5 is reported as not testable).
-- **Reasoning effort.** The small models run at their minimum reasoning effort (GPT-4.1 mini at temperature 0), as part of the low-cost design. GPT-6 Sol runs at its default effort in D-6S and A-6S, as a company would use it, and at minimum effort in D-6S-min.
+- **Reasoning effort.** The small models run at their minimum reasoning effort (GPT-4.1 mini at temperature 0), as part of the low-cost design. GPT-6 Sol runs at its default effort in D-6S, A-6S and F-6S, as a company would use it, and at minimum effort in D-6S-min and F-6S-min.
 
 **Evaluation and utility tasks: Anthropic Claude models only (through the API)**
 
@@ -133,12 +133,16 @@ The generators are all GPT models and the judge is a Claude model, so no generat
 | D-5.4m | GPT-5.4 mini, min | Whole | No | None | pilot, test |
 | D-6L | GPT-6 Luna, min | Whole | No | None | pilot, dev, test |
 | D-6S | GPT-6 Sol, default | Whole | No | None | pilot, dev-B, test |
-| D-6S-min | GPT-6 Sol, min | Whole | No | None | pilot, test (secondary) |
+| D-6S-min | GPT-6 Sol, min | Whole | No | None | pilot, test (Phase 11, secondary, budget permitting) |
 | A-4.1m | GPT-4.1 mini, temp 0 | Whole | Yes (selected router) | Global items + routed sections | pilot, dev-B (v1), test (v1, final) |
 | A-5.4m | GPT-5.4 mini, min | Whole | Yes | Global items + routed sections | pilot, test (v1, final) |
 | A-6L | GPT-6 Luna, min | Whole | Yes | Global items + routed sections | pilot, dev (every version), test (v1, final) |
 | F-6L | GPT-6 Luna, min | Whole | No | Whole layer | pilot, dev (v1), test (final) |
 | A-6S | GPT-6 Sol, default | Whole | Yes | Global items + routed sections | pilot; test through the expansion ladder |
+| F-4.1m | GPT-4.1 mini, temp 0 | Whole | No | Whole layer | Phase 11: pilot, test (final) |
+| F-5.4m | GPT-5.4 mini, min | Whole | No | Whole layer | Phase 11: pilot, test (final) |
+| F-6S | GPT-6 Sol, default | Whole | No | Whole layer | Phase 11: pilot, test (final), consistency |
+| F-6S-min | GPT-6 Sol, min | Whole | No | Whole layer | Phase 11: pilot, test (final; secondary, budget permitting) |
 
 **What each comparison answers**
 - **D vs A for each small model:** the value of the structured layer and the architecture over the company document alone.
@@ -148,6 +152,7 @@ The generators are all GPT models and the judge is a Claude model, so no generat
 - **Layer v1 vs final:** the effect of revising the layer from detected errors.
 - **Repeated generations:** consistency. **Query types and situations:** where the architecture adds value.
 - **D0-6L:** the proposal's direct configuration without company knowledge, as a reference point.
+- **Whole-layer comparison (Phase 11):** D-m vs F-m for the four models (GPT-4.1 mini, GPT-5.4 mini, GPT-6 Luna, GPT-6 Sol) on the same test emails, a model × knowledge design: the layer's effect on each model, whether the stronger model is worth it with the layer (F-6L vs F-6S), model generation with the layer, and whether the layer's effect depends on the model. It is analysed under the pre-registered addendum `configs/analysis_plan_addendum.yaml` (16 tests, Holm), written after the Phase 7 results were known and before any test generation of the new configurations; `analysis_plan.yaml` and H1–H7 are unchanged. Routing (A) is not extended to other models.
 
 **Identical in every configuration:**
 - the base prompt: support assistant of the company (name and one-line profile), answer the customer's email in English, plus one grounding sentence: "Base your answer on the company documentation and do not state company-specific details that it does not contain." D0-6L receives the company profile in place of the documentation;
@@ -197,9 +202,11 @@ The **gap-closure ratio** G_m = (A-m − D-m) / (D-6S − D-m), with a bootstrap
 
 Each verdict carries its robustness label.
 
+**Cost of a configuration:** its GPT generation cost: the OpenAI API cost of the calls that produce its replies (generation, plus classification for the A configurations), per reply and per acceptable reply, at the common price basis (standard list prices with the measured cached share) and as actually spent, reported with the tokens per reply (input, cached, output, reasoning). The presentation, speaker notes, question bank, demo script, dashboard and the main text of the report use only this cost; the calls of the evaluation (Claude reviewer, corrections, utility tasks) are project costs. The cost model with review and correction time (Phase 8) belongs to the pre-registered analysis, because the H1 verdict rule refers to it, and is used for no other comparison.
+
 ### 2.6 Budget, power and sample size
 
-- **Caps** (`experiments.yaml`): `openai_cap_usd: 20` (generation and classification); `anthropic_cap_usd_per_month: 150` (reviews and utility tasks, within the USD 200 monthly API credit of the Claude Ultra plan). The wrapper refuses any call that would push projected spend over a cap.
+- **Caps** (`experiments.yaml`): `openai_cap_usd: 30` (generation and classification, in total); `anthropic_cap_usd_per_month: 150` (reviews and utility tasks, within the USD 200 monthly API credit of the Claude Ultra plan). The wrapper refuses any call that would push projected spend over a cap.
 - **Cost-saving defaults:**
   - Flex processing where supported, the Batch API otherwise; Anthropic Message Batches;
   - standard processing only for pings, probes and the first 5 pilot emails per configuration (the latency measurements);
@@ -216,6 +223,7 @@ Each verdict carries its robustness label.
   2. A-6S;
   3. each next larger block (up to block 4).
 - If n* exceeds the largest affordable block, the largest affordable block is used and its expected half-width is written to the analysis plan.
+- **Phase 11 projection:** after the Phase 11 pilot, every test run of the new configurations (316 emails each), the F-6S consistency study and 10% retries are projected from the pilot's generation cost per reply; the secondary configurations (D-6S-min, F-6S-min) run only if the projection including them stays within 80% of the OpenAI cap. A projection of the main configurations above the cap is a money stop.
 - **Reduction ladders,** if even block 1 does not fit:
   - **OpenAI:** (1) drop D-6S-min; (2) consistency subset 50 → 30 emails; (3) layer iterations 3 → 2; (4) drop the GPT-5.4 mini pair (H5 then uses two small models); (5) stop and ask for a top-up of the exact projected amount.
   - **Anthropic:** (1) corrected-response sample on test 25% → 10%; (2) secondary-reviewer subset 50 → 30 per configuration; (3) test self-consistency 5% → 3%; (4) stop and notify.
@@ -225,8 +233,8 @@ Each verdict carries its robustness label.
 ### 2.7 Test-set lock
 
 - **Locked files,** written once in Phase 1 with their SHA-256 in `splits_manifest.json`: `test_pool.parquet` (30% hold-out with gold tags, situation labels and the nested block order) and `test_stress.parquet`.
-- **One loader** (`src/guards.py`) returns test emails only when the calling phase is 7, every gate 0–6 is `pass` or `degraded`, and `analysis_plan.yaml` fixes the block; it then returns only the emails of that block.
-- **Access log:** every access is appended to `results/logs/test_access.jsonl`; the validation of Phases 1–6 asserts that no access precedes the pre-registration: the log is empty, or every entry comes from Phase 7 and is later than the `written` time of `analysis_plan.yaml`.
+- **One loader** (`src/guards.py`) returns test emails only to Phase 7, when every gate 0–6 is `pass` or `degraded` and `analysis_plan.yaml` fixes the block, and to Phase 11, when every gate 0–10 is `pass` or `degraded` and the pre-registered addendum `analysis_plan_addendum.yaml` exists; it then returns only the emails of that block.
+- **Access log:** every access is appended to `results/logs/test_access.jsonl`; the validation of the phases asserts that no access precedes its pre-registration: the log is empty, or every entry comes from Phase 7 and is later than the `written` time of `analysis_plan.yaml`, or from Phase 11 and is later than the `written` time of `analysis_plan_addendum.yaml`.
 - **Labelling exception (Phase 1 only):** the utility and bulk-labelling models read test-pool emails only to produce their situation labels and the test stress set, which are stored in the locked files.
 
 ### 2.8 Reproducibility, logging and writing conventions
@@ -304,7 +312,7 @@ Each verdict carries its robustness label.
 
 ### 2.10 Order of work and date constraint
 
-- Phases run in order 0 → 10. Phase 3 needs Gates 1 and 2 (router selection uses the applicability labels).
+- Phases run in order 0 → 11. Phase 3 needs Gates 1 and 2 (router selection uses the applicability labels).
 - GPT-4.1 mini shuts down on 14 Jan 2027. Its runs happen in Phase 4 (pilot, dev-B) and first in Phase 7, before any other configuration. The report notes that these runs cannot be repeated after that date.
 
 ### 2.11 Project memoria (living technical document)
@@ -334,10 +342,10 @@ Each verdict carries its robustness label.
 | 6 | Response generation: prompts and configurations, routing, pilot, measured costs | 4 | 5 (budget decision), 7 (test cost) |
 | 7 | Automated evaluation: reviewer program, rubric and endpoints, deterministic checks, reviewer selection, reliability study, endpoint decision, budget and power decision | 5 | 7 (test reliability), 10 (human calibration, if any) |
 | 8 | Layer revision loop: error attribution, reviser agent, iterations, stopping rule, evolution, pre-registration | 6 | — |
-| 9 | Final evaluation: results per configuration, query type, situation and tag, coverage, consistency, cost, statistics, H1–H7 | 7 | — |
+| 9 | Final evaluation: results per configuration, query type, situation and tag, coverage, consistency, cost, statistics, H1–H7; whole-layer comparison across the four models (pre-registered addendum) | 7 | 11 |
 | 10 | Analysis and business implications: verdicts, gap closure, value classes, persistent errors, cost model, automatic sending, orchestrator, information control | 8 | — |
 | 11 | Analysis dashboard: views and how to open it | 9 | — |
-| 12 | Limitations and conclusions | 10 | — |
+| 12 | Limitations and conclusions | 10 | 11 |
 | A | Appendices: configuration snapshot, prompt list, gate summary table, glossary, model roles and usage | 0 | every phase (gate table), 10 (model usage) |
 
 **How an update works.** `src/report/memoria.py` exposes `update(phase)` and `build()`, called by the CLI at the end of every phase.
@@ -390,7 +398,7 @@ Money and credentials stay with the author (§1, item 5): keys, tokens, credit, 
 
 ## 3. Phase plans
 
-See `action-plan-phases.md` (Phases 0–5) and `action-plan-phases-2.md` (Phases 6–10). Each phase lists: **Objective · Entry requirements · Steps · Considerations · Success criteria · Outputs · Validation tests and exit gate · Auto-fix**.
+See `action-plan-phases.md` (Phases 0–5), `action-plan-phases-2.md` (Phases 6–10) and `action-plan-phases-3.md` (Phase 11). Each phase lists: **Objective · Entry requirements · Steps · Considerations · Success criteria · Outputs · Validation tests and exit gate · Auto-fix**.
 
 ---
 
@@ -408,7 +416,8 @@ See `action-plan-phases.md` (Phases 0–5) and `action-plan-phases-2.md` (Phases
 | 7 Test evaluation | test results, consistency, metrics, statistics, `results.sqlite` with every input | 8, 9, 10 |
 | 8 Analysis | verdicts, gap closure, value classes, cost model, automatic sending, diagrams, findings | 9, 10 |
 | 9 Dashboard | static HTML, Streamlit app, figures | 10 |
-| 10 Report and presentation | report (.docx/.pdf), final memoria, presentation deck, speaker notes, question bank, demo script, reproducibility package | — |
+| 10 Report and presentation | report (.docx/.pdf), final memoria, presentation deck, speaker notes, question bank, demo script, reproducibility package | 11 |
+| 11 Whole-layer comparison | pilot of the new configurations, budget projection, pre-registered addendum, test results of F-4.1m, F-5.4m and F-6S (and the secondary configurations), addendum family, `p11_*` tables, rebuilt exploratory analysis, dashboard, report, memoria, 10-slide presentation and package | — |
 
 ---
 

@@ -1,0 +1,55 @@
+{
+  "contrasts": [
+    {
+      "a": "F-6S/v2",
+      "b": "D-6S/none",
+      "ci": [
+        -0.11547005383792516,
+        0.1270170592217177
+      ],
+      "estimate": 0.003094010767585036,
+      "method": "Wilcoxon signed-rank on the per-email SD of overall",
+      "n": 50,
+      "p": 1.0
+    },
+    {
+      "a": "F-6S/v2",
+      "b": "F-6L/v2",
+      "ci": [
+        -0.05891329277445161,
+        0.17673987832335483
+      ],
+      "estimate": 0.05891329277445161,
+      "method": "Wilcoxon signed-rank on the per-email SD of overall",
+      "n": 49,
+      "p": 0.31105564219275983
+    }
+  ],
+  "emails": 50,
+  "generations": 3,
+  "runs": {
+    "D-6S/none": {
+      "emails": 50,
+      "facts_agreement": 0.7577777777777777,
+      "handling_agreement": 0.9,
+      "mean_sd_jis": 0.005432626732034707,
+      "mean_sd_overall": 0.2740341184434354
+    },
+    "F-6L/v2": {
+      "emails": 50,
+      "facts_agreement": 0.7911495911495913,
+      "handling_agreement": 0.9387755102040817,
+      "mean_sd_jis": 0.010340041366935794,
+      "mean_sd_overall": 0.22387051254291615
+    },
+    "F-6S/v2": {
+      "acceptable_agreement": 0.94,
+      "defect_free_agreement": 0.56,
+      "emails": 50,
+      "facts_agreement": 0.745021164021164,
+      "handling_agreement": 0.86,
+      "mean_sd_jis": 0.005017448767957462,
+      "mean_sd_overall": 0.2771281292110204
+    }
+  }
+}

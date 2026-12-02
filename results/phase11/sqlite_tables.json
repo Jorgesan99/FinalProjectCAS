@@ -1,0 +1,18 @@
+{
+  "p11_consistency_by_email": 50,
+  "p11_cost_ratios": 2,
+  "p11_documents": 6,
+  "p11_effects_by_group": 56,
+  "p11_generation_cost": 16,
+  "p11_jis": 1048,
+  "p11_metrics_by_config": 16,
+  "p11_metrics_by_query_type": 24,
+  "p11_metrics_by_situation": 32,
+  "p11_pilot": 100,
+  "p11_responses": 1048,
+  "p11_reviews": 1048,
+  "p11_rule_checks": 10117,
+  "p11_secondary_contrasts": 64,
+  "p11_statistics": 16,
+  "p11_tokens": 8
+}

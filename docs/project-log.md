@@ -1264,3 +1264,72 @@ This log records, day by day, the work done, progress made and key points. It is
 **Author action:** none required. Optional: empty `_to_delete/` and `_replay/` when convenient; rehearse with `presentation/deck.pptx`, `speaker_notes.md`, `question_bank.md` and `demo_script.md`.
 
 **Next:** the project is complete; later runs only check that nothing changed.
+
+### 2026-12-02 (Wed) — author session, 08:58–11:35 CET
+
+*Pending entry for `claude/project-log.md`, written from a session without the project folder; the next scheduled run adds it to the log.*
+
+**Done**
+- Redesigned the presentation as a Claude Slides deck, downloadable as PowerPoint (.pptx) or PDF: "Bigger Model or Better Structure? — CAS Final Project" (https://claude.ai/artifact/ERfHztt3MMbWYqXUcVp9aL). Ten slides instead of thirteen, with speaker notes on every slide: title; the project; the author's three reasons for choosing it; a fictional company (Quillmere) that takes the newest model without any architecture; method; pre-registered result; finding 1 (model generation); finding 2 (within GPT-6, F-6L vs D-6S); finding 3 (routing, H4); recommendation and refined hypothesis. Every number comes from the Phase 7, 8 and 10 results.
+- The deck's cost lines were changed to the GPT generation cost only (API cost per reply); the total cost per email with review time was removed from the deck.
+- Reviewed why GPT-6 Sol was never run with the structured layer: in the design, GPT-6 Sol with the document only was the strong comparator, and A-6S was an expansion item that the Phase 5 budget decision did not reach. Without GPT-6 Sol with the whole layer, the within-GPT-6 comparison changes the model and the knowledge at the same time.
+- Wrote `claude/action-plan-phases-3.md` (Phase 11: whole-layer comparison across the four models) and updated the scheduled task "CAS Final Project: siguiente fase" so that it implements and runs Phase 11 after Phase 10.
+
+**Decisions by the author**
+- Opening order of the presentation: the project, then three reasons (AI can now build any technical project, so our job is the analysis and the ideas; AI changes fast, and what stays is the concept of models; the case applies to a real company), then the fictional company, then the results. Fewer slides, with clear results. Tool: Claude Slides.
+- **Phase 11:** complete the model × knowledge design with the document only and with the whole structured layer for the four models: new configurations F-4.1m, F-5.4m and F-6S on the same test block, with D-6S-min and F-6S-min as secondary configurations if the budget allows. Routing (A) is not extended to other models, because the whole layer gave more defect-free replies and is cheaper with caching (H4).
+- **Cost reporting:** the cost of a configuration is its GPT generation cost only. Review and correction time and the cost of the Claude evaluation are never presented as the cost of a configuration; the pre-registered cost model stays only where the H1 verdict rule needs it.
+- **Budget:** OpenAI cap raised from USD 20 to USD 30; the author tops up the prepaid credit accordingly. Projected Phase 11 OpenAI spend: about USD 5.5, plus about USD 1.5 for the secondary configurations.
+
+**Author action**
+- Top up USD 10 of OpenAI prepaid credit (without automatic recharge), and keep the PC on with the Claude app open so the scheduled task can run Phase 11.
+
+### 2026-12-02 (Wed) — scheduled run, 20:09 CET
+
+**Status found at the start**
+- The previous run (08:09 CET) had finished normally, so this run took the lock (`run_id` `20261202T190924Z-7ba29c5b`); its heartbeat was refreshed at least every 10 minutes.
+- **Environment:** `bootstrap` rebuilt the virtual environment under the VM's `/tmp` from the wheelhouse (88 packages, 29 s; about 0.14 GB free in the VM home and 3.4 GB in `/tmp`).
+- Replay validation of Phases 0–10: 20, 12, 14, 9, 9, 11, 12, 14, 12, 6 and 14 tests passed, no manifest mismatch. Gates 0–10 `pass` or `degraded`; Phase 11 not started.
+- The pending author entry of 08:58–11:35 CET (`claude/log-pending-2026-12-02-author.md`) was added above, and the Project document was then deleted. `claude/action-plan-phases-3.md` was copied to `docs/`.
+
+**Phase 11 — Whole-layer comparison across the four models (started; experiment complete, deliverables pending)**
+- **Settings (step 1):** `budget.openai_cap_usd: 30` in `configs/experiments.yaml`, recorded as an `author_decision` event in `results/logs/runner.jsonl` and in `docs/decisions.md`; a new `extension` block (the five new configurations with their reasoning effort and the secondary ones flagged, the Phase 7 configurations, the model pairs, the effort pairs, the pilot configurations, the consistency study, the 80% rule, 10% retries, the −5 pp margin, α, resamples and the refined hypothesis with the generation cost). `action-plan.md` (Project and `docs/`) gained the Phase 11 settings: §2.4 reasoning effort of F-6S and F-6S-min, §2.5 the new configurations, the whole-layer comparison and the cost of a configuration, §2.6 the cap and the Phase 11 projection, §2.7 the loader and the access log for Phase 11, §2.10, §2.11 (sections 9 and 12 updated by Phase 11), §3 and §4.
+- **Code:** `src/phases/phase11.py` (56 resumable steps for the experiment: entry checks with the frozen hashes, pilot chains per model, pilot responses with the technical validation, pilot reviews, pilot report, budget, addendum, unlock, generation chains with GPT-4.1 mini first, responses, reviews, corrections, reliability, reviews and checks, metrics, consistency, reliability on test, statistics, `p11_*` tables), a placeholder step `deliverables` for steps 11–16 (`src/phases/phase11_deliverables.py`), 14 validation tests in `tests/phase11/test_phase11.py`, and the phase registered in `src/phases/__init__.py`. Every new configuration's request is built by the Phase 4 generator with exactly the F-6L prompt; only the model and its effort differ (checked before any call: same system and user text as F-6L).
+- **Guard (step 5):** `src/guards.py` serves Phase 7 (gates 0–6 and the analysis plan) and Phase 11 (gates 0–10 and the addendum); the test-lock assertion accepts Phase 7 entries after `analysis_plan.yaml` and Phase 11 entries after the addendum. `current_phase`, `status`, the commit message, `record_decisions` and the shared-output check now cover Phase 11.
+- **Pilot (dev-A, 20 natural emails × 5 configurations):** 100/100 valid at the first answer; no template defect (0% schema, empty, language or placeholder problems). D-6S-min's 20 replies came from the Phase 4 cache (identical requests). Generation cost per reply at the test processing mode: F-4.1m USD 0.0047 (Batch, no cached input), F-5.4m 0.0021, F-6S 0.0173 (only 40% of the input cached in the pilot; 273 reasoning tokens per reply on test), D-6S-min 0.0062, F-6S-min 0.0049. Reviews (descriptive): acceptable F-4.1m 80%, F-5.4m 95%, F-6S 100%, D-6S-min 85%, F-6S-min 100%.
+- **Budget (step 3, rule of the plan):** OpenAI spent USD 15.30 before the test runs; projected main configurations USD 10.29 (total 25.58, within the USD 30 cap); with the secondary configurations USD 29.44, above 80% of the cap (USD 24.00), so **D-6S-min and F-6S-min were not run**. Written to `results/phase11/budget.json`.
+- **Addendum (step 4):** `configs/analysis_plan_addendum.yaml` written at 19:45:54 UTC, before any test call of the new configurations (hash in `results/phase11/addendum.json`): block 1 (261 natural and 55 stress emails), layer v2, the 16 tests E1–E4 with Holm, the secondary analyses, the robustness rule and the limitations. `analysis_plan.yaml` and `verdicts.json` unchanged.
+- **Test access (step 5):** two guard reads by Phase 11 (test pool block 1 and the test stress set), after the addendum; the emails equal the Phase 7 block.
+- **Generation (steps 6–7):** GPT-4.1 mini first (one batch, 316/316 valid at the first answer), then GPT-5.4 mini and GPT-6 Sol in Flex with paced rounds after "resource unavailable" responses (no batch needed); F-6S consistency study on the 50 Phase 7 consistency emails with sample indices 1 and 2. 948 test replies and 100 consistency replies, all valid; no refusal and no request without a result.
+- **Reviews and checks (step 8):** 1,048 reviews by Claude Sonnet 5.5 (`reviewer_v1`, Message Batches), all valid at the first pass; every non-acceptable review carried its corrected response, so the 25% correction sample needed no call; rule checks v3 and JIS; self-consistency on 47 replies (weighted kappa 0.67, agreement on acceptable 95.7%); the secondary reviewer (Claude Opus 5.5) on 150 replies (kappa 0.42, agreement on acceptable 89.3%, mean difference −0.07); structure bias −0.08 (p 0.09), length bias r 0.03.
+- **Results on the natural test emails** (acceptable / defect-free / QI / JIS; generation cost per reply at the common price basis): D-4.1m 62.1% / 0.8% / 4.09 / 84.6% (USD 0.0019) → F-4.1m 75.5% / 0.0% / 4.15 / 88.5% (0.0028); D-5.4m 73.6% / 0.4% / 4.19 / 86.0% (0.0025) → F-5.4m 83.5% / 3.1% / 4.26 / 90.2% (0.0034); D-6L 88.5% / 4.6% / 4.39 / 91.3% (0.0003) → F-6L 96.6% / 16.1% / 4.49 / 97.7% (0.0004); D-6S 88.1% / 21.5% / 4.50 / 90.0% (0.0077) → **F-6S 97.3% / 36.0% / 4.64 / 99.3% (0.0115)**. Stress set (acceptable / defect-free): F-6S 96.4% / 30.9%, F-6L 96.4% / 10.9%.
+- **Addendum family (Holm over 16 tests):**
+  - E1 (the layer's effect): significant on `acceptable` for all four models (+13.4 pp for GPT-4.1 mini, +10.0 for GPT-5.4 mini, +8.0 for GPT-6 Luna, +9.2 for GPT-6 Sol); on `defect_free` significant for GPT-6 Luna (+11.5 pp) and GPT-6 Sol (+14.6 pp, 95% CI +7.7 to +21.5), not for GPT-4.1 mini (−0.8 pp) and GPT-5.4 mini (+2.7 pp, Holm p 0.16).
+  - E2 (F-6L vs F-6S, margin −5 pp): non-inferior on `acceptable` (−0.8 pp, 95% CI −3.4 to +1.9, Holm p 0.008; judge-dependent: F-6S has the higher JIS); non-inferiority not shown on `defect_free` (−19.9 pp, 95% CI −26.8 to −13.0).
+  - E3 (model generation with the layer): F-6L better than F-4.1m and F-5.4m on both endpoints (+13.0 to +21.1 pp; Holm p < 0.001).
+  - E4 (model × layer interaction): not significant on `acceptable` (GEE Wald 7.66, 3 df, Holm p 0.16); significant on `defect_free` (bootstrap Wald 39.0, 3 df, Holm p < 0.001), estimated with the addendum's fallback because F-4.1m has no defect-free reply (recorded as a deviation from the planned GEE).
+- **Secondary results:** generation cost ratio F-6S / F-6L 27.0 per reply (95% CI 26.5 to 27.6) and 26.8 per acceptable reply; F-6S / D-6S 1.48 per reply and 1.34 per acceptable reply (common price basis). Tokens per reply: about 22,600 input with the layer (15,000 without), output F-6S 621 (273 reasoning, at most 993) against D-6S 423 (171 reasoning). Consistency over three generations (mean per-email SD of `overall`): F-6S 0.277, D-6S 0.274, F-6L 0.224; no significant difference.
+- **Database:** 16 `p11_*` tables in `results/results.sqlite` (responses, reviews, rule checks, JIS, consistency, pilot, metrics, statistics, secondary contrasts, effects by group, tokens, generation cost, cost ratios, documents); the Phase 7–10 tables are unchanged.
+- **Validation so far:** the 14 Phase 11 tests written for the experiment pass (addendum before generation, same block, frozen inputs and identical prompts, GPT-4.1 mini first, completeness, review schema, endpoint logic, rubric independence, consistency real calls, statistics reproducible, addendum adherence, cost reconciliation, SQLite tables, test lock).
+
+**Code changes for the earlier phases' validation**
+- `tests/phase07/test_phase07.py` (`test_hash_check`): the access log may now also hold Phase 11 entries; the Phase 7 entries are checked as before.
+- `src/report/memoria.py` (`check`): a section that a later phase in progress re-renders is verified by that phase; `report/memoria/sections.yaml`: sections 9, 10 and 12 are updated by Phase 11. Section 2 had become "stale" for Phase 10 only because the cap is now 30.
+- `tests/phase10/test_phase10.py` (`test_report_sections`): skipped once Phase 11 has started, because Phase 11 rebuilds the report (its usage appendix is read live from the call log). Replay validation after these changes: Phases 0, 1, 2, 3, 6, 7, 8, 9 and 10 pass.
+
+**Decisions taken by rule**
+- Pilot technical validation: no template defect; templates unchanged.
+- Budget rule: the secondary configurations (D-6S-min, F-6S-min) were not run (projection USD 29.44 above 80% of the cap).
+- E4 on `defect_free`: the addendum's bootstrap fallback (an empty model × layer cell).
+
+**Decisions taken by the run:** none.
+
+**Saved**
+- The memoria was rebuilt (Word and PDF); its content is unchanged until the Phase 11 memoria step.
+- Git: this run's `git-sync` commits Phase 11 so far, pushes to `Jorgesan99/FinalProjectCAS` and writes `vcs/repo.bundle`.
+
+**Spend so far:** OpenAI USD 19.64 of the USD 30 cap (Phase 11: USD 4.93 — GPT-6 Sol 2.76, GPT-4.1 mini 1.58, GPT-5.4 mini 0.59); Anthropic USD 73.79 in December (cap USD 150 per month; Phase 11: USD 13.34), USD 115.96 since the start of the project.
+
+**Author action:** none.
+
+**Next:** Phase 11 deliverables (steps 11–16 of `claude/action-plan-phases-3.md`), implemented by the next run in `src/phases/phase11_deliverables.py` in place of the placeholder step `deliverables` (which exits with "call again" until then): the exploratory analysis with the generation cost and the whole-layer configurations (`p10_*` tables, statements and figures rebuilt as shared outputs), the dashboard view "Document vs whole layer (four models)", memoria section 9 part and report section 8.3, the redrafted framing sections, the 10-slide presentation with notes, question bank and demo script, the Claude Slides deck update (slides 5, 7, 8 and 10), the README, zip and replay check for Phases 0–11, the remaining tests (generation cost only, earlier phases unchanged, exploratory labels, statement wording, presentation, package, memoria) and the gate. Phase 10 tests on outputs that Phase 11 rebuilds are to be deferred to Phase 11 in the same way as `test_report_sections`.

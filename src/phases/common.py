@@ -150,7 +150,7 @@ def _rewritten_later(phase: int, rel: str) -> bool:
     later phase and verified against the manifest of the latest phase that wrote it."""
     if not rel.startswith(SHARED_OUTPUTS):
         return False
-    for later in range(phase + 1, 11):
+    for later in range(phase + 1, 12):
         m = read_json(config.path("results", config.phase_tag(later), "manifest_latest.json"), None)
         if m and rel in m.get("outputs", {}):
             return True
@@ -175,7 +175,7 @@ def record_decisions(phase: int, lines: list[str]) -> None:
     head = ("# Decisions\n\nDecisions taken by the pipeline's pre-written rules, by phase. "
             "Generated from `results/phaseNN/decisions.json`.\n")
     parts = [head]
-    for ph in range(0, 11):
+    for ph in range(0, 12):
         d = read_json(config.path("results", config.phase_tag(ph), "decisions.json"), None)
         if d and d.get("decisions"):
             parts.append(f"\n## Phase {ph}\n\n" + "".join(f"- {x}\n" for x in d["decisions"]))

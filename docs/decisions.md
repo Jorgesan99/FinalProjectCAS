@@ -110,3 +110,7 @@ Decisions taken by the pipeline's pre-written rules, by phase. Generated from `r
 - drafts by the utility model: fallbacks used for none
 - end-to-end replay: 300 of 300 content hashes reproduced, 0 provider requests
 - D-010-01 (taken by the run, replay_run): It keeps what the check is for (a third party verifies every result offline from the package, without keys and without any provider request) and is the verification path the project already uses in every run; it changes no result and no pre-registered element, costs nothing and fits the deadline, while (a) would change the frozen tables of every phase. The README now gives `validate --mode replay` as the verification command; `run-all --mode replay` remains a re-execution, not a verification.
+
+## Phase 11
+
+- author decision (2026-12-02): OpenAI budget cap raised from USD 20 to USD 30 for Phase 11 (budget.openai_cap_usd in configs/experiments.yaml; author_decision event in results/logs/runner.jsonl); the prepaid credit is topped up by the author

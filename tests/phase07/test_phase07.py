@@ -54,8 +54,9 @@ def test_hash_check():
 
     assert_no_test_access()
     acc = read_jsonl(config.path("results", "logs", "test_access.jsonl"))
-    assert acc and all(int(a["phase"]) == 7 for a in acc)
-    assert {a["file"] for a in acc} == {f"data/processed/{f}" for f in p7.LOCKED}
+    assert acc and all(int(a["phase"]) in (7, 11) for a in acc)
+    acc7 = [a for a in acc if int(a["phase"]) == 7]
+    assert {a["file"] for a in acc7} == {f"data/processed/{f}" for f in p7.LOCKED}
 
 
 def test_block_frozen(resp):

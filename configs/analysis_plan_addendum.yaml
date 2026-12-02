@@ -1,0 +1,201 @@
+# Pre-registered addendum of Phase 11, written by src/phases/phase11.py before any test generation of the new
+# configurations. configs/analysis_plan.yaml is unchanged.
+written: '2026-12-02T19:45:54Z'
+title: 'Pre-registered addendum: whole-layer comparison across the four models (Phase 11)'
+status: Written after the Phase 7 results were known and before any test generation of the new configurations. configs/analysis_plan.yaml,
+  its confirmatory family (H1-H7) and the verdicts are unchanged.
+analysis_plan_sha256: bf25086d81b5d96b1309b4b2e0e183a3921201b9b11f3c344369ab77ad2f5d8a
+test_set:
+  block: 1
+  natural_emails: 261
+  stress_emails: 55
+  same_as: test block 1 and the test stress set of Phase 7
+layer:
+  version: v2
+  file: knowledge/final.json
+configurations:
+  phase7:
+  - D-4.1m
+  - D-5.4m
+  - D-6L
+  - D-6S
+  - F-6L
+  new:
+  - F-4.1m
+  - F-5.4m
+  - F-6S
+  secondary:
+  - D-6S-min
+  - F-6S-min
+  secondary_run: false
+  design: four models x {document only (D), document plus the whole final layer (F)}; D0-6L remains the reference
+  prompt: every new configuration receives exactly the F-6L prompt (generator_base_v1 with generator_full_v1, the
+    technical document and the final layer); only the model and its reasoning effort differ
+  efforts:
+    F-4.1m: minimum
+    F-5.4m: minimum
+    F-6S: default
+    D-6S-min: minimum
+    F-6S-min: minimum
+endpoints:
+  co_primary:
+  - acceptable
+  - defect_free
+  secondary:
+  - qi
+  - jis
+  definitions: as in configs/analysis_plan.yaml
+  generation_cost: the OpenAI API cost of the calls that produce a configuration's replies, per reply and per acceptable
+    reply, at the common price basis (standard list prices with the measured cached share) and as actually spent,
+    with the tokens per reply (input, cached, output, reasoning)
+family:
+  correction: Holm
+  alpha: 0.05
+  n_tests: 16
+  tests:
+  - id: E1-4.1m-acceptable
+    group: E1
+    question: the layer's effect on each model
+    model: 4.1m
+    endpoint: acceptable
+    contrast: F-4.1m vs D-4.1m
+    test: superiority, two-sided
+    method: exact McNemar
+  - id: E1-4.1m-defect_free
+    group: E1
+    question: the layer's effect on each model
+    model: 4.1m
+    endpoint: defect_free
+    contrast: F-4.1m vs D-4.1m
+    test: superiority, two-sided
+    method: exact McNemar
+  - id: E1-5.4m-acceptable
+    group: E1
+    question: the layer's effect on each model
+    model: 5.4m
+    endpoint: acceptable
+    contrast: F-5.4m vs D-5.4m
+    test: superiority, two-sided
+    method: exact McNemar
+  - id: E1-5.4m-defect_free
+    group: E1
+    question: the layer's effect on each model
+    model: 5.4m
+    endpoint: defect_free
+    contrast: F-5.4m vs D-5.4m
+    test: superiority, two-sided
+    method: exact McNemar
+  - id: E1-6L-acceptable
+    group: E1
+    question: the layer's effect on each model
+    model: 6L
+    endpoint: acceptable
+    contrast: F-6L vs D-6L
+    test: superiority, two-sided
+    method: exact McNemar
+  - id: E1-6L-defect_free
+    group: E1
+    question: the layer's effect on each model
+    model: 6L
+    endpoint: defect_free
+    contrast: F-6L vs D-6L
+    test: superiority, two-sided
+    method: exact McNemar
+  - id: E1-6S-acceptable
+    group: E1
+    question: the layer's effect on each model
+    model: 6S
+    endpoint: acceptable
+    contrast: F-6S vs D-6S
+    test: superiority, two-sided
+    method: exact McNemar
+  - id: E1-6S-defect_free
+    group: E1
+    question: the layer's effect on each model
+    model: 6S
+    endpoint: defect_free
+    contrast: F-6S vs D-6S
+    test: superiority, two-sided
+    method: exact McNemar
+  - id: E2-acceptable
+    group: E2
+    question: whether the stronger model is worth it with the layer
+    endpoint: acceptable
+    contrast: F-6L vs F-6S
+    test: non-inferiority, one-sided, margin -5 pp
+    method: paired bootstrap (10,000 resamples by ticket)
+  - id: E2-defect_free
+    group: E2
+    question: whether the stronger model is worth it with the layer
+    endpoint: defect_free
+    contrast: F-6L vs F-6S
+    test: non-inferiority, one-sided, margin -5 pp
+    method: paired bootstrap (10,000 resamples by ticket)
+  - id: E3-4.1m-acceptable
+    group: E3
+    question: model generation with the layer
+    endpoint: acceptable
+    model: 4.1m
+    contrast: F-6L vs F-4.1m
+    test: superiority, two-sided
+    method: exact McNemar
+  - id: E3-4.1m-defect_free
+    group: E3
+    question: model generation with the layer
+    endpoint: defect_free
+    model: 4.1m
+    contrast: F-6L vs F-4.1m
+    test: superiority, two-sided
+    method: exact McNemar
+  - id: E3-5.4m-acceptable
+    group: E3
+    question: model generation with the layer
+    endpoint: acceptable
+    model: 5.4m
+    contrast: F-6L vs F-5.4m
+    test: superiority, two-sided
+    method: exact McNemar
+  - id: E3-5.4m-defect_free
+    group: E3
+    question: model generation with the layer
+    endpoint: defect_free
+    model: 5.4m
+    contrast: F-6L vs F-5.4m
+    test: superiority, two-sided
+    method: exact McNemar
+  - id: E4-acceptable
+    group: E4
+    question: whether the layer's effect depends on the model
+    endpoint: acceptable
+    contrast: model x layer interaction across the four models
+    test: Wald test, 3 df
+    method: GEE logistic, exchangeable correlation, clustered by ticket
+    fallback: bootstrap Wald test on the risk-difference scale (3 df) when a model x layer cell is empty
+  - id: E4-defect_free
+    group: E4
+    question: whether the layer's effect depends on the model
+    endpoint: defect_free
+    contrast: model x layer interaction across the four models
+    test: Wald test, 3 df
+    method: GEE logistic, exchangeable correlation, clustered by ticket
+    fallback: bootstrap Wald test on the risk-difference scale (3 df) when a model x layer cell is empty
+  margin: -0.05
+  bootstrap:
+    resamples: 10000
+    paired_by: ticket_id
+    ci: 0.95
+secondary_analyses:
+- QI and JIS for the E1-E3 contrasts (Wilcoxon signed-rank, bootstrap CIs)
+- generation cost per reply and per acceptable reply with bootstrap CIs; the ratios F-6S / F-6L and F-6S / D-6S
+- tokens and reasoning tokens per reply
+- consistency of F-6S (sample_index 1 and 2 on the 50 consistency emails of Phase 7) against D-6S and F-6L
+- results by query type and situation
+- the stress set, reported separately
+- 'reasoning effort of GPT-6 Sol: D-6S vs D-6S-min and F-6S vs F-6S-min, when the secondary configurations run'
+robustness: the same E1-E3 contrasts on JIS; a result is judge-dependent if the JIS difference is significant in
+  the opposite direction
+statements: the rule-based wording of Phase 10, step 1 (better, worse, not worse, not significantly different)
+limitations:
+- the addendum was written after the main test results were known
+- the layer was revised on GPT-6 Luna's errors only
+- reasoning effort differs between the low-cost models (minimum) and GPT-6 Sol (default)

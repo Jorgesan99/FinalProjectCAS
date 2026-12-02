@@ -1,0 +1,25 @@
+{
+  "author_decision": "2026-12-02T19:26:36Z",
+  "base_prompt": "generator_base_v1",
+  "final_layer": "v2",
+  "frozen": {
+    "configs/analysis_plan.yaml": "bf25086d81b5d96b1309b4b2e0e183a3921201b9b11f3c344369ab77ad2f5d8a",
+    "knowledge/final.json": "2a458e0f66ed8cd419f2441fa817c2e3c011124f3eb66c0657bae6083ab21730",
+    "knowledge/response_layer_v2.json": "031bf33d377d489c0599567bd97b8dee1b5d3eec4624227b877209795b976a69",
+    "knowledge/technical_doc.md": "9c3e8c6867c9e016d9e8899ccd05b71d204a1b8b9f38a9482e4a73739e0d9ca4",
+    "knowledge/technical_facts.json": "f5b0281b98eaac074ed9332da69f8e27bef9c01d932eb56acc1aee5283b75209",
+    "prompts/generator_base_v1.md": "26c4768e60701cf92fe31d7a49e7e759702a8cd170308a43df32f2db824799d6",
+    "prompts/generator_doc_v1.md": "fe9487bbaf7518d5fe1de7b3a479ddebf496fb1599eb15bab99ec0c916044301",
+    "prompts/generator_full_v1.md": "a0886e80656f5b9aab3af488e69965e045f0e92540b412e13d38cede29460db5",
+    "prompts/reviewer_correct_v1.md": "15ea879aba898c79c6de303ba98bdce5889ffb54628d3b37f1ed1b76498b74da",
+    "prompts/reviewer_v1.md": "bce9c9671704f41679e8a53d1f876d626fe744cecb8b66901b320257bd791535",
+    "report/analysis/verdicts.json": "c66156fe15cf9eca61425d0ccf924f7f0380e6b98276d579cd4e49bbdd497dca",
+    "results/phase05/checks_validation.json": "9440e4779d7cfefd1284a5f95807d20da17a788b247ebf9ed672246f508b5611",
+    "results/phase05/reviewer_selection.json": "002d4cc56c55dc71cb9055dddd8383412fd757b2302721d775e850efadf3a8d6"
+  },
+  "openai_cap_usd": 30.0,
+  "reviewer": "claude-sonnet-5-5",
+  "rubric": "reviewer_v1",
+  "rule_version": "v3",
+  "secondary_reviewer": "claude-opus-5-5"
+}

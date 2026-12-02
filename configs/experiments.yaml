@@ -6,7 +6,7 @@ seeds:
   langdetect: 0
 
 budget:
-  openai_cap_usd: 20                  # generation and classification
+  openai_cap_usd: 30                  # generation and classification (set by the author for Phase 11)
   anthropic_cap_usd_per_month: 150    # reviews and utility tasks (within the USD 200 monthly API credit)
   ladder_headroom: 0.80               # expansion while the projection stays within 80% of each cap
 
@@ -294,3 +294,24 @@ package:                              # Phase 10: reproducibility package
   keep: [data/raw/customer-support-tickets/SOURCE.md]
   stored_suffixes: [.bundle, .png, .zip, .pdf, .docx, .pptx, .joblib]
   replay_dir: _replay                 # clean copy for the end-to-end replay check (excluded from git and the zip)
+extension:                            # Phase 11: whole-layer comparison across the four models
+  configurations:                     # every new configuration receives exactly the F-6L prompt; only model and effort differ
+    F-4.1m: {role: gen_small_gpt4, effort: minimum, document: true, layer: whole, classification: false, secondary: false}
+    F-5.4m: {role: gen_small_gpt5, effort: minimum, document: true, layer: whole, classification: false, secondary: false}
+    F-6S: {role: gen_strong, effort: default, document: true, layer: whole, classification: false, secondary: false}
+    D-6S-min: {role: gen_strong, effort: minimum, document: true, layer: none, classification: false, secondary: true}
+    F-6S-min: {role: gen_strong, effort: minimum, document: true, layer: whole, classification: false, secondary: true}
+  phase7_configs: [D-4.1m, D-5.4m, D-6L, D-6S, F-6L]   # read from results.sqlite and the Phase 7 run files
+  models: {"4.1m": [D-4.1m, F-4.1m], "5.4m": [D-5.4m, F-5.4m], "6L": [D-6L, F-6L], "6S": [D-6S, F-6S]}
+  effort_pairs: [[D-6S, D-6S-min], [F-6S, F-6S-min]]  # reasoning effort of GPT-6 Sol (secondary configurations)
+  pilot_configs: [F-4.1m, F-5.4m, F-6S, D-6S-min, F-6S-min]
+  consistency: {config: F-6S, compare: [D-6S, F-6L], extra_generations: [1, 2]}
+  secondary_headroom: 0.80            # the secondary configurations run if the projection stays within 80% of the OpenAI cap
+  retry_share: 0.10                   # projected retries, as a share of the test generations
+  ni_margin: -0.05                    # E2 non-inferiority margin (percentage points as a share)
+  alpha: 0.05                         # Holm within the addendum family
+  resamples: 10000                    # paired bootstrap by ticket
+  seed_offset: 11                     # bootstrap seed = global seed + offset (per contrast: + a hash of its id)
+  refined_hypothesis: >-
+    Within the same model generation, a lower-cost model with complete structured company guidance gives at least as
+    many usable replies as the stronger model, at a lower generation cost.

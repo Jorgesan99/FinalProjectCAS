@@ -1,0 +1,76 @@
+{
+  "configs": {
+    "D-6S-min": {
+      "defect_share": 0.0,
+      "first_answer_defects": {
+        "empty": 0,
+        "language": 0,
+        "placeholder": 0,
+        "schema": 0
+      },
+      "n": 20,
+      "regenerations": 0,
+      "system_errors": 0,
+      "template_defect": false,
+      "valid": 20
+    },
+    "F-4.1m": {
+      "defect_share": 0.0,
+      "first_answer_defects": {
+        "empty": 0,
+        "language": 0,
+        "placeholder": 0,
+        "schema": 0
+      },
+      "n": 20,
+      "regenerations": 0,
+      "system_errors": 0,
+      "template_defect": false,
+      "valid": 20
+    },
+    "F-5.4m": {
+      "defect_share": 0.0,
+      "first_answer_defects": {
+        "empty": 0,
+        "language": 0,
+        "placeholder": 0,
+        "schema": 0
+      },
+      "n": 20,
+      "regenerations": 0,
+      "system_errors": 0,
+      "template_defect": false,
+      "valid": 20
+    },
+    "F-6S": {
+      "defect_share": 0.0,
+      "first_answer_defects": {
+        "empty": 0,
+        "language": 0,
+        "placeholder": 0,
+        "schema": 0
+      },
+      "n": 20,
+      "regenerations": 0,
+      "system_errors": 0,
+      "template_defect": false,
+      "valid": 20
+    },
+    "F-6S-min": {
+      "defect_share": 0.0,
+      "first_answer_defects": {
+        "empty": 0,
+        "language": 0,
+        "placeholder": 0,
+        "schema": 0
+      },
+      "n": 20,
+      "regenerations": 0,
+      "system_errors": 0,
+      "template_defect": false,
+      "valid": 20
+    }
+  },
+  "template_defect": false,
+  "threshold": 0.1
+}
