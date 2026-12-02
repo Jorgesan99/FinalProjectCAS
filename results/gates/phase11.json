@@ -1,0 +1,164 @@
+{
+  "measured": {
+    "addendum_tests": 16,
+    "exploratory_tests": 342,
+    "fallbacks": [],
+    "questions": 37,
+    "replay_requests": 0,
+    "replay_share": 1.0,
+    "report_words": 55752,
+    "unresolved_references": []
+  },
+  "notes": [
+    "unresolved references (listed in the log): none"
+  ],
+  "phase": 11,
+  "run_id": "p11-20261202T2218-eb3f",
+  "status": "pass",
+  "tests": {
+    "test_addendum_adherence": {
+      "file": "tests.phase11.test_phase11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_addendum_before_generation": {
+      "file": "tests.phase11.test_phase11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_completeness": {
+      "file": "tests.phase11.test_phase11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_consistency_real_calls": {
+      "file": "tests.phase11.test_phase11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_cost_reconciliation": {
+      "file": "tests.phase11.test_phase11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_dashboard_whole_layer": {
+      "file": "tests.phase11.test_outputs_p11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_deliverables_p11": {
+      "file": "tests.phase11.test_outputs_p11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_earlier_phases_unchanged": {
+      "file": "tests.phase11.test_outputs_p11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_endpoint_logic": {
+      "file": "tests.phase11.test_phase11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_exploratory_labels": {
+      "file": "tests.phase11.test_outputs_p11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_exploratory_recompute": {
+      "file": "tests.phase11.test_outputs_p11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_frozen_inputs": {
+      "file": "tests.phase11.test_phase11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_generation_cost_only": {
+      "file": "tests.phase11.test_outputs_p11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_gpt41_first_p11": {
+      "file": "tests.phase11.test_phase11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_memoria": {
+      "file": "tests.phase11.test_outputs_p11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_package_p11": {
+      "file": "tests.phase11.test_outputs_p11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_presentation_p11": {
+      "file": "tests.phase11.test_outputs_p11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_replay_end_to_end_p11": {
+      "file": "tests.phase11.test_outputs_p11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_report_numbers_p11": {
+      "file": "tests.phase11.test_outputs_p11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_report_references_p11": {
+      "file": "tests.phase11.test_outputs_p11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_report_sections_p11": {
+      "file": "tests.phase11.test_outputs_p11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_review_schema": {
+      "file": "tests.phase11.test_phase11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_rubric_independence": {
+      "file": "tests.phase11.test_phase11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_same_block": {
+      "file": "tests.phase11.test_phase11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_sqlite_tables": {
+      "file": "tests.phase11.test_phase11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_statement_wording": {
+      "file": "tests.phase11.test_outputs_p11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_stats_reproducible": {
+      "file": "tests.phase11.test_phase11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_test_lock": {
+      "file": "tests.phase11.test_phase11",
+      "message": "",
+      "outcome": "passed"
+    }
+  },
+  "thresholds": {
+    "replay_hashes": 1.0
+  },
+  "written": "2026-12-02T22:18:25Z"
+}

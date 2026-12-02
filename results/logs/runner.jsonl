@@ -1377,3 +1377,5 @@
 {"event": "step_done", "phase": 11, "run_id": "p11-20261202T2212-8623", "step": "x_summary", "ts": "2026-12-02T22:14:23Z"}
 {"event": "step_done", "phase": 11, "run_id": "p11-20261202T2214-a717", "step": "x_tests", "ts": "2026-12-02T22:15:39Z"}
 {"event": "step_done", "phase": 11, "run_id": "p11-20261202T2215-1809", "step": "x_memoria", "ts": "2026-12-02T22:15:59Z"}
+{"event": "step_done", "phase": 11, "run_id": "p11-20261202T2215-1809", "step": "x_package", "ts": "2026-12-02T22:18:03Z"}
+{"event": "step_done", "phase": 11, "run_id": "p11-20261202T2218-eb3f", "step": "x_gate", "ts": "2026-12-02T22:18:27Z"}

@@ -1,4 +1,5 @@
 {
+  "completed": "2026-12-02T22:18:27Z",
   "mode": "live",
   "phase": 11,
   "runs": [
@@ -251,6 +252,11 @@
       "mode": "live",
       "run_id": "p11-20261202T2215-1809",
       "started": "2026-12-02T22:15:46Z"
+    },
+    {
+      "mode": "live",
+      "run_id": "p11-20261202T2218-eb3f",
+      "started": "2026-12-02T22:18:09Z"
     }
   ],
   "steps": {
@@ -3549,7 +3555,13 @@
     },
     "x_gate": {
       "attempts": 0,
-      "status": "pending"
+      "finished": "2026-12-02T22:18:27Z",
+      "result": {
+        "status": "pass",
+        "tests": 28
+      },
+      "started": "2026-12-02T22:18:09Z",
+      "status": "done"
     },
     "x_memoria": {
       "attempts": 0,
@@ -3579,8 +3591,29 @@
     },
     "x_package": {
       "attempts": 0,
+      "checkpoint": {
+        "next": 1201,
+        "sync": {
+          "committed": true,
+          "head": "801e6b5",
+          "pushed": true,
+          "reason": null
+        },
+        "synced": true
+      },
+      "finished": "2026-12-02T22:18:03Z",
+      "result": {
+        "bytes": 248390384,
+        "members": 1201,
+        "sync": {
+          "committed": true,
+          "head": "801e6b5",
+          "pushed": true,
+          "reason": null
+        }
+      },
       "started": "2026-12-02T22:15:59Z",
-      "status": "running"
+      "status": "done"
     },
     "x_presentation": {
       "attempts": 0,

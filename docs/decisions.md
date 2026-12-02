@@ -113,4 +113,8 @@ Decisions taken by the pipeline's pre-written rules, by phase. Generated from `r
 
 ## Phase 11
 
-- author decision (2026-12-02): OpenAI budget cap raised from USD 20 to USD 30 for Phase 11 (budget.openai_cap_usd in configs/experiments.yaml; author_decision event in results/logs/runner.jsonl); the prepaid credit is topped up by the author
+- addendum: 16 tests with Holm, written before any test generation of the new configurations
+- budget rule: secondary configurations not run (projection USD 29.44 against 80% of the USD 30 cap)
+- exploratory analysis rebuilt with the generation cost: 342 tests with Holm
+- drafts by the utility model: fallbacks used for none
+- end-to-end replay: 304 of 304 content hashes reproduced, 0 provider requests
