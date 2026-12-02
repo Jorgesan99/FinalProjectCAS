@@ -2,128 +2,103 @@
 
 Final presentation · CAS in Artificial Intelligence (Lugano) · Jorge de Santiago
 
-## Slide 1. Problem and question
+## Slide 1. Bigger model or better structure?
 
-- Companies often give an AI assistant their technical documentation and let it answer customer emails.
-- Question: can company structure (classification of the email, a structured response layer, automated review) let a cheaper model replace a stronger one?
-- Prototype: 261 natural test emails of a public support dataset, a simulated company, GPT models under test and an automated Claude reviewer.
+- A generative AI architecture for classifying and answering business emails.
+- Jorge de Santiago · CAS in Artificial Intelligence, Lugano · final project.
 
-**Speaker notes.** Many companies give an AI assistant their technical documentation and let it answer customer emails. My question was whether adding company structure could let a cheaper model replace a stronger one. By structure I mean classifying the email, a structured response layer, and an automated review of the replies. To test this I built a prototype. It uses 261 natural test emails from a public support dataset, a simulated company, several GPT models under test, and an automated Claude reviewer. The stronger model is the benchmark, and the cheaper model has to match it. I will first give you the answer and say clearly what kind of evidence it rests on. Then I will go back through the data, the method, the pre-registered test and the findings.
+**Speaker notes.** Good morning. My question is simple: when a company answers customer emails with a language model, does quality come from buying the strongest model, or from the structure built around a cheaper one? I am Jorge de Santiago, and this is my final project for the CAS in Artificial Intelligence in Lugano. I will show a controlled study on a simulated company, what was fixed in advance, what the pre-registered test concluded, and what a later exploratory analysis suggests. I will keep those two kinds of results clearly apart, because that separation decides how much weight each one deserves.
 
-## Slide 2. The answer *(exploratory analysis)*
+## Slide 2. The project: what it does and its key figures
 
-- Main message (exploratory analysis): Model generation matters more than any structure added to the prompt; within the same generation, a lower-cost model with complete structured company guidance gives at least as many usable replies as the stronger model, at a lower total cost.
-- Usable replies: F-6L 96.6%, D-6S 88.1%; F-6L is better than D-6S on acceptable (usable) replies (+8.4 pp, 95% CI +4.2 pp to +13.0 pp; exploratory).
-- Total cost per email: F-6L CHF 0.949, D-6S CHF 1.236; F-6L has a lower total cost per email than D-6S (CHF −0.287, 95% CI CHF −0.428 to CHF −0.147; exploratory).
-- Usable replies: D-6L 88.5%, A-4.1m with the architecture 76.6%; D-6L is better than A-4.1m (v2) on acceptable (usable) replies (+11.9 pp, 95% CI +5.7 pp to +18.0 pp; exploratory).
+- Pipeline: a customer email is classified into topics and situations, a GPT model drafts the reply with the simulated company's knowledge, and an automated Claude reviewer and rule checks score every reply.
+- Data: 15,726 clean English emails of a public support dataset (CC BY-NC 4.0), 3 topics; the company Quillmere Digital Solutions has a technical document of 14,742 tokens and a structured response layer of 91 items that adds no facts.
+- Experiment: 12 configurations on the same 261 natural test emails and 55 aggressive-tone rewrites, locked until the analysis was pre-registered.
+- Everything is code: every result is recomputed offline from the shipped package, without API keys.
+
+![The project: what it does and its key figures](../report/figures/architecture_system.png)
+
+**Speaker notes.** Here is what the project does. A customer email is classified into topics and situations, a GPT model drafts the reply using the simulated company's knowledge, and an automated Claude reviewer plus rule checks score every reply. The data are 15,726 clean English emails from a public support dataset, with 3 topics. The company Quillmere Digital Solutions has a technical document of 14,742 tokens and a structured response layer of 91 items that adds no facts. The experiment compares 12 configurations on the same 261 natural test emails and 55 aggressive-tone rewrites, which stayed locked until the analysis was pre-registered. Everything is code, so every result can be recomputed offline from the shipped package without API keys.
+
+## Slide 3. Why this project: three reasons
+
+- AI can now build any technical project, so our job is the analysis and the ideas: AI agents wrote and ran the code, while I set the question, the design decisions and the analysis.
+- AI changes fast, and what stays is the concept of models: GPT-4.1 mini shuts down on 14 January 2027; knowing how to choose and combine models lasts.
+- The case applies to a real company: every support inbox faces the same choice of model, knowledge and cost.
+
+**Speaker notes.** Three reasons for this project. First, AI can now build almost any technical project, so the human job moves to analysis and ideas. AI agents wrote and ran the code; I set the question, the design decisions and the analysis. Second, AI changes fast, and what lasts is the concept of how to choose and combine models. GPT-4.1 mini shuts down on 14 January 2027, a concrete reminder that a service locked to one model has a limited life. Third, the case is real. Every company with a support inbox faces the same three choices: which model, which knowledge, and what it costs per reply.
+
+## Slide 4. A fictional company that takes the newest model without any architecture
+
+- Quillmere Digital Solutions (fictional) plugs the newest, most powerful model into its inbox with its documentation, and nothing else.
+- It pays the top price for every email: a generation cost of USD 0.0077 per reply with GPT-6 Sol, against USD 0.00032 with GPT-6 Luna.
+- It knows the facts, not the rules: only 21.5% of GPT-6 Sol's replies are flawless, and wrong handling appears in 42.9% to 87.0% of the replies of the test runs with company knowledge.
+- Nothing classifies, checks or measures the replies, and the service is locked to one model that will be retired.
+- The real question: does reply quality depend on the power of the model, or on the architecture around it?
+
+**Speaker notes.** Meet Quillmere Digital Solutions, a fictional company that plugs the newest and most powerful model into its inbox with its documentation and nothing else. Cost here means generation cost only, the API cost of the calls that produce the replies. With GPT-6 Sol that is USD 0.0077 per reply; with GPT-6 Luna it is USD 0.00032. The model knows the facts but not the rules: only 21.5% of GPT-6 Sol's replies are flawless, and wrong handling appears in 42.9% to 87.0% of replies across the test runs with company knowledge. Nothing classifies, checks or measures the replies, and the service depends on one model that will be retired. So the real question is whether quality depends on model power or on architecture.
+
+## Slide 5. Method: models × knowledge, two measures and an independent judge
+
+- Four GPT models: GPT-4.1 mini, GPT-5.4 mini and GPT-6 Luna (low cost, minimum reasoning effort; GPT-4.1 mini at temperature 0) and GPT-6 Sol (strong, default effort).
+- Knowledge: none (D0-6L); the technical document only (D, four models); the document and the layer routed by classification (A, the three low-cost models); the document and the whole structured layer (F, four models: F-4.1m, F-5.4m and F-6S added by the pre-registered addendum).
+- Two measures: usable replies (acceptable: no critical error, overall and factual accuracy rated at least four of five) and flawless replies (defect-free: no error at all).
+- Independent judge: Claude Sonnet 5.5 never sees the configuration (self-consistency kappa 0.78 on test); rule checks give a judge-independent score.
+- Hypotheses fixed before the test emails were opened; the addendum (16 tests, Holm) written before any reply of its new configurations was generated.
+
+**Speaker notes.** The method crosses models with knowledge. I test GPT-4.1 mini, GPT-5.4 mini and GPT-6 Luna as low-cost models at minimum reasoning effort, with GPT-4.1 mini at temperature zero, and GPT-6 Sol as the strong model at default effort. Knowledge ranges from none, through the technical document only, to the document with the layer routed by classification, and finally the document with the whole structured layer. Two measures matter: usable replies, with no critical error, and flawless replies, with no error at all. The judge is Claude Sonnet 5.5, which never sees the configuration, with self-consistency kappa 0.78 on test, plus rule checks. Hypotheses were fixed before the test emails were opened; the addendum, with 16 tests under Holm correction, was written before its new replies were generated.
+
+## Slide 6. Pre-registered result (unchanged)
+
+- H1: a low-cost model with the architecture gives as many flawless replies as D-6S, within −5 pp.
 - Pre-registered verdict: not supported (robust) on the primary endpoint (defect-free replies); H1 is not supported for A-4.1m, A-5.4m, A-6L.
+- Flawless replies: D-6S 21.5%; A-6L 5.4%, A-4.1m 2.7%, A-5.4m 1.5%.
+- Architecture against the document alone (H2): not supported (robust) for GPT-4.1 mini, not supported (robust) for GPT-5.4 mini, not supported (robust) for GPT-6 Luna.
 
-**Speaker notes.** Let me give the answer, and be precise about its status. The main message comes from an exploratory analysis of the same test results. I defined that analysis after the confirmatory analysis, so it suggests and does not confirm. The pre-registered verdict is shown unchanged on the slide: it is not supported. Now the message itself: Model generation matters more than any structure added to the prompt; within the same generation, a lower-cost model with complete structured company guidance gives at least as many usable replies as the stronger model, at a lower total cost. On usable replies, F-6L reaches 96.6% and D-6S reaches 88.1%; F-6L is better than D-6S on acceptable (usable) replies (+8.4 pp, 95% CI +4.2 pp to +13.0 pp; exploratory). On total cost per email, F-6L is at CHF 0.949 and D-6S at CHF 1.236; F-6L has a lower total cost per email than D-6S (CHF −0.287, 95% CI CHF −0.428 to CHF −0.147; exploratory). Across generations, D-6L is better than A-4.1m (v2) on acceptable (usable) replies (+11.9 pp, 95% CI +5.7 pp to +18.0 pp; exploratory).
+![Pre-registered result (unchanged)](../report/figures/phase09_verdicts.png)
 
-## Slide 3. Data and the simulated company
+**Speaker notes.** This is the pre-registered result, shown unchanged. H1 asked whether a low-cost model with the architecture gives as many flawless replies as GPT-6 Sol, within the −5 pp margin. The verdict is not supported, and robustly so, for A-4.1m, A-5.4m and A-6L. On flawless replies, D-6S reaches 21.5%, while A-6L reaches 5.4%, A-4.1m 2.7% and A-5.4m 1.5%. The architecture against the document alone, H2, is also not supported (robust) for GPT-4.1 mini, not supported (robust) for GPT-5.4 mini and not supported (robust) for GPT-6 Luna. I am not softening this; everything after this slide leaves this verdict untouched.
 
-- Customer Support Tickets dataset (CC BY-NC 4.0): 15,726 clean English emails, 3 tags, situations urgent, other department and aggressive tone (stress rewrites).
-- Simulated company Quillmere Digital Solutions: a technical document of 14,742 tokens, frozen and identical for every configuration.
-- Structured response layer (final version v2): 91 items, 7,468 tokens of question-and-answer entries, guidelines and forms; it adds no facts.
-- Development set of 400 emails for every rule and revision; a locked test set opened once.
+## Slide 7. Finding 1: model generation *(exploratory analysis)*
 
-**Speaker notes.** The data come from the public Customer Support Tickets dataset, licensed for non-commercial use. After filtering and deduplication I had 15,726 clean English emails, grouped under 3 tags. I also marked three situations: urgent, other department, and aggressive tone. The aggressive tone exists only in rewritten stress emails. The simulated company is Quillmere Digital Solutions. Its technical document has 14,742 tokens and is frozen, identical for every configuration. On top of it sits a structured response layer, final version v2, with 91 items and 7,468 tokens. It holds question-and-answer entries, guidelines and forms, and it adds no new facts. I used a development set of 400 emails for every rule and every revision. The test set was locked and opened once.
-
-## Slide 4. System and configurations
-
-- Model generations and tiers: GPT-4.1 mini, GPT-5.4 mini, GPT-6 Luna (lower cost) and GPT-6 Sol (stronger, more expensive).
-- Reasoning effort fixed before the test: minimum for the small models (GPT-4.1 mini at temperature 0), default for GPT-6 Sol.
-- D: technical document only. F: document and the whole structured layer. A: classification of topics and situations, then the document and the routed layer sections.
-- D0-6L: no company knowledge (the proposal's direct configuration, as a reference).
-
-![System and configurations](../report/figures/architecture_system.png)
-
-**Speaker notes.** Here are the models and the configurations. There are three lower-cost models: GPT-4.1 mini, GPT-5.4 mini and GPT-6 Luna. The stronger and more expensive one is GPT-6 Sol. I fixed the reasoning effort for each configuration before the test: minimum for the small models, with GPT-4.1 mini at temperature zero, and default for GPT-6 Sol. There are three ways to build the prompt. In D, the model gets only the technical document. In F, it gets the document and the whole structured layer. In A, the email is first classified by topic and situation, and the model then gets the document and only the routed layer sections. Finally, D0-6L has no company knowledge at all. It is the proposal's original direct configuration, kept as a reference.
-
-## Slide 5. Evaluation
-
-- Automated reviewer Claude Sonnet 5.5: frozen rubric, facts judged only against the technical document; it never sees the layer, the tags or the configuration (status pass).
-- Reliability: self-consistency kappa 0.75 on development data and 0.78 on test; agreement with Claude Opus 5.5 kappa 0.72.
-- Endpoints: acceptable (a usable reply), defect-free (a flawless reply), quality index; judge-independent score from deterministic checks.
-
-**Speaker notes.** Every reply was judged by an automated reviewer, Claude Sonnet 5.5. It is a program with a frozen rubric. It judges facts only against the technical document, and it never sees the layer, the tags or the configuration. Its status in the reliability study is pass. Self-consistency, measured by weighted kappa, is 0.75 on development data and 0.78 on the test set. Agreement with a second reviewer, Claude Opus 5.5, is 0.72. I used several endpoints. Acceptable means a usable reply. Defect-free means a flawless reply with no error at all. There is also a quality index. Finally, a judge-independent score comes from deterministic checks, so I do not rely on the reviewer alone.
-
-## Slide 6. Pre-registered test
-
-- Pre-registered hypothesis H1: a small model with the architecture is non-inferior to D-6S (margin −5 pp) at a lower cost per acceptable reply.
-- Primary endpoint chosen by rule on development data: defect-free replies.
-- Pre-registered verdict: not supported (robust) on the primary endpoint (defect-free replies); H1 is not supported for A-4.1m, A-5.4m, A-6L.
-- Where the gap lies, flawless replies: D-6S 21.5%; A-6L 5.4%, A-4.1m 2.7%, A-5.4m 1.5%.
-
-![Pre-registered test](../report/figures/phase09_verdicts.png)
-
-**Speaker notes.** This slide is the confirmatory part. Hypothesis H1 said that a small model with the architecture is non-inferior to D-6S, with a margin of −5 pp, at a lower cost per acceptable reply. The primary endpoint was chosen by a rule on development data, and it is defect-free replies. The result is stated plainly: Pre-registered verdict: not supported (robust) on the primary endpoint (defect-free replies); H1 is not supported for A-4.1m, A-5.4m, A-6L. The estimates on the primary endpoint were −18.8 pp for A-4.1m, −19.9 pp for A-5.4m and −16.1 pp for A-6L. Non-inferiority was not shown, so H1 fails. The gap lies in flawless replies. D-6S reaches 21.5%, while A-6L reaches 5.4%, A-4.1m 2.7% and A-5.4m 1.5%. This verdict stands as registered.
-
-## Slide 7. Finding 1: model generation matters more than structure *(exploratory analysis)*
-
-- Exploratory analysis: 20 of the 24 pairs of an older-generation configuration and a GPT-6 Luna configuration are dominated (better on no endpoint, higher total cost).
+- Exploratory analysis: 28 of the 32 pairs of an older-generation configuration and a GPT-6 Luna configuration are dominated (better on no endpoint, higher generation cost).
 - D-6L is better than A-4.1m (v2) on acceptable (usable) replies (+11.9 pp, 95% CI +5.7 pp to +18.0 pp; exploratory).
-- D-6L is better than A-5.4m (v2) on acceptable (usable) replies (+15.7 pp, 95% CI +9.6 pp to +21.8 pp; exploratory).
+- With the whole layer for every model: F-6L is better than F-4.1m on acceptable (usable) replies (+21.1 pp; pre-registered addendum); F-6L is better than F-5.4m on acceptable (usable) replies (+13.0 pp; pre-registered addendum).
+- Company knowledge is needed too: usable replies 24.5% without it (D0-6L) and 88.5% with the document (D-6L).
 
-![Finding 1: model generation matters more than structure](../report/figures/p10_generation.png)
+![Finding 1: model generation](../report/figures/p10_generation.png)
 
-**Speaker notes.** Now the exploratory findings, defined after the test results were known. The first is that model generation matters more than structure added to the prompt. Of the 24 pairs of an older-generation configuration and a GPT-6 Luna configuration, 20 are dominated. That means the older one is better on no endpoint and has a higher total cost. This is exploratory. To make it concrete, on usable replies: D-6L is better than A-4.1m (v2) on acceptable (usable) replies (+11.9 pp, 95% CI +5.7 pp to +18.0 pp; exploratory). And for the other older small model: D-6L is better than A-5.4m (v2) on acceptable (usable) replies (+15.7 pp, 95% CI +9.6 pp to +21.8 pp; exploratory). So the architecture did not rescue the older generations.
+**Speaker notes.** Finding one is exploratory, defined after the test results were known, so it never changes a pre-registered verdict. In this exploratory analysis, 28 of the 32 pairs of an older-generation configuration and a GPT-6 Luna configuration are dominated. Then, exploratory: D-6L is better than A-4.1m (v2) on acceptable (usable) replies (+11.9 pp, 95% CI +5.7 pp to +18.0 pp; exploratory). With the whole layer given to every model, the pre-registered addendum reports that F-6L is better than F-4.1m on acceptable (usable) replies (+21.1 pp; pre-registered addendum), and that F-6L is better than F-5.4m on acceptable (usable) replies (+13.0 pp; pre-registered addendum). Knowledge still matters: usable replies are 24.5% without company knowledge and 88.5% with the document.
 
-## Slide 8. Finding 2: within GPT-6, the lower-cost model with the whole layer *(exploratory analysis)*
+## Slide 8. Finding 2: document vs whole layer for the four models *(exploratory analysis)*
 
-- Exploratory analysis within the GPT-6 generation:
-- F-6L is better than D-6S on acceptable (usable) replies (+8.4 pp, 95% CI +4.2 pp to +13.0 pp; exploratory).
-- F-6L is not significantly different from D-6S, non-inferiority not shown on defect-free replies (−5.4 pp, 95% CI −11.9 pp to +1.1 pp; exploratory).
-- Gap closure on flawless replies: F-6L closes 0.68 of the D-6L to D-6S gap (exploratory).
+- Pre-registered addendum (E1): the whole layer gave significantly more acceptable replies for GPT-4.1 mini, GPT-5.4 mini, GPT-6 Luna and GPT-6 Sol (+8.0 pp to +13.4 pp), significantly more defect-free replies for GPT-6 Luna and GPT-6 Sol (+11.5 pp to +14.6 pp) and no significant change in defect-free replies for GPT-4.1 mini and GPT-5.4 mini.
+- Usable and flawless replies with the whole layer: F-4.1m 75.5% and 0.0%, F-5.4m 83.5% and 3.1%, F-6L 96.6% and 16.1%, F-6S 97.3% and 36.0%.
+- Pre-registered addendum (E2): with the whole layer, GPT-6 Luna was not worse than GPT-6 Sol on acceptable replies (−0.8 pp, 95% CI −3.4 pp to +1.9 pp), and non-inferiority was not shown on defect-free replies (−19.9 pp, 95% CI −26.8 pp to −13.0 pp), at the −5 pp margin.
+- Generation cost per reply: F-6L USD 0.00042, F-6S USD 0.0115 (27.0 times as much), D-6S USD 0.0077.
+- Exploratory analysis: F-6L is better than D-6S on acceptable (usable) replies (+8.4 pp, 95% CI +4.2 pp to +13.0 pp; exploratory).
 
-![Finding 2: within GPT-6, the lower-cost model with the whole layer](../report/figures/p10_within_gpt6.png)
+![Finding 2: document vs whole layer for the four models](../report/figures/p11_whole_layer.png)
 
-**Speaker notes.** The second finding is also exploratory. I look within the GPT-6 generation only, so the comparison is fair on generation. Here is what the analysis says about the lower-cost model with the whole layer against the stronger model. On usable replies: F-6L is better than D-6S on acceptable (usable) replies (+8.4 pp, 95% CI +4.2 pp to +13.0 pp; exploratory). On flawless replies: F-6L is not significantly different from D-6S, non-inferiority not shown on defect-free replies (−5.4 pp, 95% CI −11.9 pp to +1.1 pp; exploratory). I will not read more into that second line than it says. I can also express it as gap closure. On flawless replies, F-6L closes 0.68 of the gap between D-6L and D-6S. Again, this is exploratory, and a new pre-registered study must test it.
+**Speaker notes.** Now I compare the document alone with the document plus the whole layer, for all four models. These are results of the pre-registered addendum, confirmatory within the addendum. Pre-registered addendum (E1): the whole layer gave significantly more acceptable replies for GPT-4.1 mini, GPT-5.4 mini, GPT-6 Luna and GPT-6 Sol (+8.0 pp to +13.4 pp), significantly more defect-free replies for GPT-6 Luna and GPT-6 Sol (+11.5 pp to +14.6 pp) and no significant change in defect-free replies for GPT-4.1 mini and GPT-5.4 mini. With the whole layer, usable and flawless replies are: F-4.1m 75.5% and 0.0%, F-5.4m 83.5% and 3.1%, F-6L 96.6% and 16.1%, and F-6S 97.3% and 36.0%. Next, the small model against the strong one. Pre-registered addendum (E2): with the whole layer, GPT-6 Luna was not worse than GPT-6 Sol on acceptable replies (−0.8 pp, 95% CI −3.4 pp to +1.9 pp), and non-inferiority was not shown on defect-free replies (−19.9 pp, 95% CI −26.8 pp to −13.0 pp), at the −5 pp margin. On generation cost per reply, meaning the API cost of the calls that produce it, F-6L is USD 0.00042 and F-6S is USD 0.0115, which is 27.0 times as much, while D-6S is USD 0.0077. Finally, one comparison is exploratory, and I flag it as such: F-6L is better than D-6S on acceptable (usable) replies (+8.4 pp, 95% CI +4.2 pp to +13.0 pp; exploratory).
 
-## Slide 9. Finding 3: tokens and cost *(exploratory analysis)*
-
-- Exploratory analysis: every reply reads about 15,079 input tokens (the technical document), mostly cached.
-- Output tokens: D-6L 285, D-6S 423, of which 171 reasoning tokens on average (at most 457).
-- API cost per reply: D-6L USD 0.00015, F-6L USD 0.00020, D-6S USD 0.00417.
-- Review and correction time dominate the total: F-6L CHF 0.949 vs D-6S CHF 1.236 per email; F-6L has a lower total cost per email than D-6S (CHF −0.287, 95% CI CHF −0.428 to CHF −0.147; exploratory).
-
-![Finding 3: tokens and cost](../report/figures/p10_tokens.png)
-
-**Speaker notes.** The third finding is about tokens and cost, and it is exploratory too. Every reply reads about 15,079 input tokens, which is essentially the technical document, mostly cached. For output, D-6L writes 285 tokens and D-6S writes 423. For D-6S, 171 of them are reasoning tokens on average, and at most 457. The API cost per reply is USD 0.00015 for D-6L, USD 0.00020 for F-6L and USD 0.00417 for D-6S. These amounts are tiny. Review and correction time dominate the total. F-6L is at CHF 0.949 per email and D-6S at CHF 1.236; F-6L has a lower total cost per email than D-6S (CHF −0.287, 95% CI CHF −0.428 to CHF −0.147; exploratory).
-
-## Slide 10. Finding 4: routing by classification does not pay at this layer size
+## Slide 9. Finding 3: routing by classification does not pay
 
 - H4: routing (A-6L) against the whole layer (F-6L), opposite (judge-dependent): −10.7 pp on flawless replies.
-- Break-even: routing would become cheaper only above about 19,693 layer tokens at the common cached share; with the measured caching it never does.
-- Layer revision (H3): not supported (robust). Consistency (H6): not supported (robust).
+- Routing gives each email only part of the layer, while the whole layer is mostly served from the provider's cache (99.6% of its tokens, against 46.4% for the routed sections).
+- Break-even: routing would become cheaper only above about 19,693 layer tokens (2.6 times this layer) at equal caching; with the measured caching, never.
+- So the four-model comparison gives every model the whole layer, without classification.
 
-**Speaker notes.** The fourth finding is that routing by classification does not pay at this layer size. Hypothesis H4 compared routing, A-6L, with the whole layer, F-6L. The pre-registered verdict is opposite (judge-dependent), with an estimate of −10.7 pp on flawless replies. Opposite means the effect went against routing, and it depended on the judge. On cost, routing would become cheaper only above about 19,693 layer tokens, at the common cached share. That is 2.6 times the final layer. With the measured caching, the whole layer is cached at 99.6% against 46.4% for the routed sections, so it never gets there. For the layer revision, H3, the verdict is not supported (robust). For consistency, H6, it is not supported (robust).
+**Speaker notes.** Finding three: routing by classification does not pay at this size. H4 compared routing, A-6L, with the whole layer, F-6L. The pre-registered verdict is opposite (judge-dependent), with an estimate of −10.7 pp on flawless replies. One reason is cost. Routing gives each email only part of the layer, but the whole layer is mostly served from the provider's cache, 99.6% of its tokens against 46.4% for the routed sections. Routing would become cheaper only above about 19,693 layer tokens, 2.6 times this layer, at equal caching, and with the measured caching, never. That is why the four-model comparison gives every model the whole layer, without classification.
 
-## Slide 11. Limitations
-
-- The exploratory analysis was defined after the test results were known: it suggests, it does not confirm.
-- Reasoning effort is not matched between GPT-6 Luna (minimum) and GPT-6 Sol (default).
-- Synthetic data and a simulated company; an automated reviewer without a human calibration sample.
-- One test run; GPT-4.1 mini shuts down on 14 January 2027.
-
-**Speaker notes.** Here are the limitations. First, the exploratory analysis was defined after I knew the test results. It suggests and does not confirm, and it never changes a pre-registered verdict. Second, reasoning effort is not matched between GPT-6 Luna, at minimum, and GPT-6 Sol, at default. I fixed these settings before the test, but any comparison between the two carries this caveat. Third, the data are synthetic and the company is simulated, and the reviewer is automated. It has no human calibration sample, even though its agreement figures are good. Fourth, there is one test run only. Last, GPT-4.1 mini shuts down on 14 January 2027, which limits that configuration's practical relevance.
-
-## Slide 12. Business implications
-
-- Run the lower-cost model with the whole structured layer: F-6L has the lowest total cost per email under the cost model (CHF 0.949).
-- Automatic sending: none under the pre-registered rule; in the exploratory variant, 55.1% of the technical emails would be sent, 98.8% of them acceptable (exploratory).
-- Next steps: an orchestrator over several knowledge sources, and information control based on the sender.
-
-![Business implications](../report/figures/architecture_orchestrator.png)
-
-**Speaker notes.** What does this mean for a business? The suggestion, from exploratory evidence, is to run the lower-cost model with the whole structured layer. F-6L has the lowest total cost per email under my cost model, at CHF 0.949. This holds only under the assumptions of that model. On automatic sending, the answer under the pre-registered rule is none. In an exploratory variant, 55.1% of the technical emails would be sent automatically, and 98.8% of them are acceptable. I stress that this is exploratory and based on synthetic data. Replies should still be reviewed by people. The next steps are an orchestrator over several knowledge sources, and information control based on the sender.
-
-## Slide 13. Conclusion and refined hypothesis
+## Slide 10. Recommendation and refined hypothesis *(exploratory analysis)*
 
 - Pre-registered verdict: not supported (robust) on the primary endpoint (defect-free replies); H1 is not supported for A-4.1m, A-5.4m, A-6L.
-- Main message, from the exploratory analysis: Model generation matters more than any structure added to the prompt; within the same generation, a lower-cost model with complete structured company guidance gives at least as many usable replies as the stronger model, at a lower total cost.
-- Refined hypothesis, for confirmation in a new pre-registered study: Within the same model generation, a lower-cost model with complete structured company guidance gives at least as many usable replies as the stronger model, at a lower total cost.
-- Support in this study, exploratory: F-6L is better than D-6S on acceptable (usable) replies (+8.4 pp, 95% CI +4.2 pp to +13.0 pp; exploratory); F-6L has a lower total cost per email than D-6S (CHF −0.287, 95% CI CHF −0.428 to CHF −0.147; exploratory).
+- Recommendation: choose the newest generation, give it all the company knowledge, send the whole structured layer (no routing at this size) and keep a reviewer and rule checks on every reply.
+- Usable replies at the lowest generation cost: F-6L (96.6%, USD 0.00042 per reply); the most flawless replies: F-6S (36.0%, USD 0.0115 per reply).
+- Main message, from the exploratory analysis: Model generation matters more than any structure added to the prompt; within the same generation, a lower-cost model with complete structured company guidance gives at least as many usable replies as the stronger model, at a lower generation cost.
+- Refined hypothesis, for confirmation in a new pre-registered study: Within the same model generation, a lower-cost model with complete structured company guidance gives at least as many usable replies as the stronger model, at a lower generation cost.
+- Support in this study, exploratory: F-6L is better than D-6S on acceptable (usable) replies (+8.4 pp, 95% CI +4.2 pp to +13.0 pp; exploratory); F-6L has a lower generation cost per reply than D-6S (USD −0.00730, 95% CI USD −0.00744 to USD −0.00717; exploratory).
 
-**Speaker notes.** To conclude, I separate what is confirmed from what is suggested. The pre-registered verdict is shown unchanged: Pre-registered verdict: not supported (robust) on the primary endpoint (defect-free replies); H1 is not supported for A-4.1m, A-5.4m, A-6L. The main message comes from an exploratory analysis of the same test results, defined after the confirmatory analysis, so it is a suggestion. It reads: Model generation matters more than any structure added to the prompt; within the same generation, a lower-cost model with complete structured company guidance gives at least as many usable replies as the stronger model, at a lower total cost. That leads to a refined hypothesis, to be confirmed in a new pre-registered study: Within the same model generation, a lower-cost model with complete structured company guidance gives at least as many usable replies as the stronger model, at a lower total cost. The support in this study, exploratory again, is this: Support in this study, exploratory: F-6L is better than D-6S on acceptable (usable) replies (+8.4 pp, 95% CI +4.2 pp to +13.0 pp; exploratory); F-6L has a lower total cost per email than D-6S (CHF −0.287, 95% CI CHF −0.428 to CHF −0.147; exploratory).. That is a reason to run the next study, not a conclusion. Thank you, and I am happy to take your questions.
+**Speaker notes.** To close. The pre-registered verdict is shown unchanged: the hypothesis is not supported on flawless replies. My recommendation is to choose the newest generation, give it all the company knowledge, send the whole layer, and keep a reviewer and rule checks on every reply. The main message is exploratory: it comes from an exploratory analysis of the same test results, defined after the confirmatory analysis, so it is a lead, not a proof. It reads: Model generation matters more than any structure added to the prompt; within the same generation, a lower-cost model with complete structured company guidance gives at least as many usable replies as the stronger model, at a lower generation cost. Exploratory support: Support in this study, exploratory: F-6L is better than D-6S on acceptable (usable) replies (+8.4 pp, 95% CI +4.2 pp to +13.0 pp; exploratory); F-6L has a lower generation cost per reply than D-6S (USD −0.00730, 95% CI USD −0.00744 to USD −0.00717; exploratory).. The refined hypothesis needs confirmation in a new pre-registered study.
 

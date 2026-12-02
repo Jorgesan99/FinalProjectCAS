@@ -1,0 +1,126 @@
+{
+  "slides": [
+    {
+      "bullets": [
+        "A generative AI architecture for classifying and answering business emails.",
+        "Jorge de Santiago · CAS in Artificial Intelligence, Lugano · final project."
+      ],
+      "exploratory": false,
+      "figure": null,
+      "number": 1,
+      "title": "Bigger model or better structure?"
+    },
+    {
+      "bullets": [
+        "Pipeline: a customer email is classified into topics and situations, a GPT model drafts the reply with the simulated company's knowledge, and an automated Claude reviewer and rule checks score every reply.",
+        "Data: {{v:n.clean_emails}} clean English emails of a public support dataset (CC BY-NC 4.0), {{v:n.tags}} topics; the company {{v:company.name}} has a technical document of {{v:td.tokens}} tokens and a structured response layer of {{v:layer.final.items}} items that adds no facts.",
+        "Experiment: {{v:n.setups}} configurations on the same {{v:n.test_emails}} natural test emails and {{v:n.stress_emails}} aggressive-tone rewrites, locked until the analysis was pre-registered.",
+        "Everything is code: every result is recomputed offline from the shipped package, without API keys."
+      ],
+      "exploratory": false,
+      "figure": "report/figures/architecture_system.png",
+      "number": 2,
+      "title": "The project: what it does and its key figures"
+    },
+    {
+      "bullets": [
+        "AI can now build any technical project, so our job is the analysis and the ideas: AI agents wrote and ran the code, while I set the question, the design decisions and the analysis.",
+        "AI changes fast, and what stays is the concept of models: GPT-4.1 mini shuts down on {{v:date.gpt41_shutdown}}; knowing how to choose and combine models lasts.",
+        "The case applies to a real company: every support inbox faces the same choice of model, knowledge and cost."
+      ],
+      "exploratory": false,
+      "figure": null,
+      "number": 3,
+      "title": "Why this project: three reasons"
+    },
+    {
+      "bullets": [
+        "{{v:company.name}} (fictional) plugs the newest, most powerful model into its inbox with its documentation, and nothing else.",
+        "It pays the top price for every email: a generation cost of {{v:D6S.gen_cost}} per reply with GPT-6 Sol, against {{v:D6L.gen_cost}} with GPT-6 Luna.",
+        "It knows the facts, not the rules: only {{v:D6S.defect_free}} of GPT-6 Sol's replies are flawless, and wrong handling appears in {{v:errors.wrong_handling.min}} to {{v:errors.wrong_handling.max}} of the replies of the test runs with company knowledge.",
+        "Nothing classifies, checks or measures the replies, and the service is locked to one model that will be retired.",
+        "The real question: does reply quality depend on the power of the model, or on the architecture around it?"
+      ],
+      "exploratory": false,
+      "figure": null,
+      "number": 4,
+      "title": "A fictional company that takes the newest model without any architecture"
+    },
+    {
+      "bullets": [
+        "Four GPT models: GPT-4.1 mini, GPT-5.4 mini and GPT-6 Luna (low cost, minimum reasoning effort; GPT-4.1 mini at temperature 0) and GPT-6 Sol (strong, default effort).",
+        "Knowledge: none (D0-6L); the technical document only (D, four models); the document and the layer routed by classification (A, the three low-cost models); the document and the whole structured layer (F, four models: F-4.1m, F-5.4m and F-6S added by the pre-registered addendum).",
+        "Two measures: usable replies (acceptable: no critical error, overall and factual accuracy rated at least four of five) and flawless replies (defect-free: no error at all).",
+        "Independent judge: {{v:reviewer.model}} never sees the configuration (self-consistency kappa {{v:reviewer.kappa_test}} on test); rule checks give a judge-independent score.",
+        "Hypotheses fixed before the test emails were opened; the addendum ({{v:add.n_tests}} tests, Holm) written before any reply of its new configurations was generated."
+      ],
+      "exploratory": false,
+      "figure": null,
+      "number": 5,
+      "title": "Method: models × knowledge, two measures and an independent judge"
+    },
+    {
+      "bullets": [
+        "H1: a low-cost model with the architecture gives as many flawless replies as D-6S, within {{v:margin}}.",
+        "{{v:text.verdict_line}}",
+        "Flawless replies: D-6S {{v:D6S.defect_free}}; A-6L {{v:A6L_v2.defect_free}}, A-4.1m {{v:A41m_v2.defect_free}}, A-5.4m {{v:A54m_v2.defect_free}}.",
+        "Architecture against the document alone (H2): {{v:verdict.H2-4.1m}} for GPT-4.1 mini, {{v:verdict.H2-5.4m}} for GPT-5.4 mini, {{v:verdict.H2-6L}} for GPT-6 Luna."
+      ],
+      "exploratory": false,
+      "figure": "report/figures/phase09_verdicts.png",
+      "number": 6,
+      "title": "Pre-registered result (unchanged)"
+    },
+    {
+      "bullets": [
+        "Exploratory analysis: {{v:x.dominated}} of the {{v:x.pairs}} pairs of an older-generation configuration and a GPT-6 Luna configuration are dominated (better on no endpoint, higher generation cost).",
+        "{{s:generation.D6L_vs_A41m_v2.acceptable|short}}.",
+        "With the whole layer for every model: {{s:add.E3-4.1m-acceptable|short}}; {{s:add.E3-5.4m-acceptable|short}}.",
+        "Company knowledge is needed too: usable replies {{v:D06L.acceptable}} without it (D0-6L) and {{v:D6L.acceptable}} with the document (D-6L)."
+      ],
+      "exploratory": true,
+      "figure": "report/figures/p10_generation.png",
+      "number": 7,
+      "title": "Finding 1: model generation"
+    },
+    {
+      "bullets": [
+        "{{s:add.E1.summary}}",
+        "Usable and flawless replies with the whole layer: F-4.1m {{v:F41m_v2.acceptable}} and {{v:F41m_v2.defect_free}}, F-5.4m {{v:F54m_v2.acceptable}} and {{v:F54m_v2.defect_free}}, F-6L {{v:F6L_v2.acceptable}} and {{v:F6L_v2.defect_free}}, F-6S {{v:F6S_v2.acceptable}} and {{v:F6S_v2.defect_free}}.",
+        "{{s:add.E2.summary}}",
+        "Generation cost per reply: F-6L {{v:F6L_v2.gen_cost}}, F-6S {{v:F6S_v2.gen_cost}} ({{v:add.ratio.f6s_f6l}} times as much), D-6S {{v:D6S.gen_cost}}.",
+        "Exploratory analysis: {{s:within.F6L_v2_vs_D6S.acceptable|short}}."
+      ],
+      "exploratory": true,
+      "figure": "report/figures/p11_whole_layer.png",
+      "number": 8,
+      "title": "Finding 2: document vs whole layer for the four models"
+    },
+    {
+      "bullets": [
+        "H4: routing (A-6L) against the whole layer (F-6L), {{v:verdict.H4}}: {{v:estimate.H4}} on flawless replies.",
+        "Routing gives each email only part of the layer, while the whole layer is mostly served from the provider's cache ({{v:cost.cached_share_layer_F}} of its tokens, against {{v:cost.cached_share_layer_A}} for the routed sections).",
+        "Break-even: routing would become cheaper only above about {{v:cost.break_even_tokens}} layer tokens ({{v:cost.break_even_ratio}} times this layer) at equal caching; with the measured caching, never.",
+        "So the four-model comparison gives every model the whole layer, without classification."
+      ],
+      "exploratory": false,
+      "figure": null,
+      "number": 9,
+      "title": "Finding 3: routing by classification does not pay"
+    },
+    {
+      "bullets": [
+        "{{v:text.verdict_line}}",
+        "Recommendation: choose the newest generation, give it all the company knowledge, send the whole structured layer (no routing at this size) and keep a reviewer and rule checks on every reply.",
+        "Usable replies at the lowest generation cost: F-6L ({{v:F6L_v2.acceptable}}, {{v:F6L_v2.gen_cost}} per reply); the most flawless replies: F-6S ({{v:F6S_v2.defect_free}}, {{v:F6S_v2.gen_cost}} per reply).",
+        "Main message, from the exploratory analysis: {{v:text.main_message}}",
+        "Refined hypothesis, for confirmation in a new pre-registered study: {{v:text.refined_hypothesis}}",
+        "{{s:refined.support}}"
+      ],
+      "exploratory": true,
+      "figure": null,
+      "number": 10,
+      "title": "Recommendation and refined hypothesis"
+    }
+  ]
+}

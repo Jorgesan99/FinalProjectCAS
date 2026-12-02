@@ -1,0 +1,20 @@
+{
+  "figures": {
+    "p10_generation": {
+      "data_sha256": "852f81e164ee76e33cb3e2701ef423d221fac44369b4f994465ee329d5d98918",
+      "path": "report/figures/p10_generation.png"
+    },
+    "p10_tokens": {
+      "data_sha256": "3e1ab95e16d57ec03e2d7c702030242ea840d2d25bc5f0698263942d2c882312",
+      "path": "report/figures/p10_tokens.png"
+    },
+    "p10_within_gpt6": {
+      "data_sha256": "6596a47807ba7a968e13c43011ff2ea8350b7c7320fc47ac92063a05bba1fcc9",
+      "path": "report/figures/p10_within_gpt6.png"
+    },
+    "p11_whole_layer": {
+      "data_sha256": "8e813c9484c6d814fb2fb9f096740b14c7a22da8a9535a24ba43962f13a79d0f",
+      "path": "report/figures/p11_whole_layer.png"
+    }
+  }
+}

@@ -172,3 +172,75 @@ Self-consistency on {{ summary.reliability.self_consistency.n }} replies reviewe
 {% for d in summary.decisions %}
 - Decision {{ d.id }} ({{ d.step }}): {{ d.reason }}
 {% endfor %}
+{% if p11 and rendered_by_phase >= 11 %}
+
+## Whole-layer comparison across the four models (pre-registered addendum)
+
+### Design
+
+The main study gave the whole structured layer without classification only to GPT-6 Luna (F-6L). Phase 11 completes the model × knowledge design: each of the four GPT models with the technical document only (D) and with the document plus the whole final layer ({{ p11.final_layer }}), on the same {{ p11.emails.test }} natural test emails and {{ p11.emails.test_stress }} stress emails of block 1. The new configurations {{ p11.new_configs | join(", ") }} receive exactly the F-6L prompt (`generator_base_v1` with `generator_full_v1`, the technical document and the final layer); only the model and its reasoning effort differ ({% for c in p11.configs %}{{ c.config_id }}: {{ c.effort }}{{ "; " if not loop.last else "" }}{% endfor %}). GPT-4.1 mini ran first, through the Batch API; GPT-5.4 mini and GPT-6 Sol through Flex with paced rounds. Routing by classification (A) is not extended to other models: H4 showed that the whole layer gives more defect-free replies than routing, and with provider caching the whole layer is also cheaper at this layer size.
+
+The analysis was pre-registered in `configs/analysis_plan_addendum.yaml`, written at {{ p11.addendum.written }} (SHA-256 `{{ p11.addendum.sha256[:16] }}…`), after the main test results were known and before any test reply of the new configurations was generated; `configs/analysis_plan.yaml` and the verdicts H1–H7 are unchanged. Endpoints: `acceptable` and `defect_free` (co-primary within the addendum), QI and JIS; the cost of a configuration is its generation cost (the API cost of the calls that produce its replies, at the common price basis). The addendum family has {{ p11.n_tests }} tests with the Holm correction (α = {{ p11.alpha }}): E1, the layer's effect on each model (F-m vs D-m, exact McNemar, two-sided); E2, non-inferiority of F-6L to F-6S at {{ pp(p11.margin) }} (one-sided paired bootstrap, {{ p11.resamples | num }} resamples by ticket); E3, F-6L against F-4.1m and F-5.4m (exact McNemar); E4, the model × layer interaction across the four models (Wald test with 3 df in a GEE logistic model clustered by ticket, or the bootstrap Wald test on the risk-difference scale when a model × layer cell is empty).
+
+**Pilot and budget.** On the {{ p11.pilot.emails }} natural dev-A pilot emails every new configuration gave valid replies at the first answer ({{ p11.pilot.valid }} of {{ p11.pilot.planned }}), with no template defect. The budget projection after the pilot (USD {{ "%.2f" | format(p11.budget.projection_main_usd) }} of total OpenAI spend for the main configurations, USD {{ "%.2f" | format(p11.budget.projection_all_usd) }} with the secondary ones, against {{ p11.budget.headroom | pct(0) }} of the USD {{ p11.budget.cap_usd | int }} cap) {{ "ran" if p11.budget.secondary_run else "did not run" }} the secondary configurations D-6S-min and F-6S-min.
+
+### Results per configuration
+
+Natural test emails ({{ p11.emails.test }}); the generation cost at the common price basis:
+
+| Run | Model | Knowledge | Acceptable | Defect-free | QI | JIS | USD per reply | USD per acceptable reply |
+|---|---|---|---|---|---|---|---|---|
+{% for r in p11.metrics if r.split == "test" %}
+| {{ r.run_name }} | {{ r.model_label }} | {{ r.knowledge }} | {{ p(r.acceptable) }} | {{ p(r.defect_free) }} | {{ f(r.qi) }} | {{ p(r.jis) }} | {{ r.gen_cost_common_per_reply | usd(5) }} | {{ r.gen_cost_common_per_acceptable | usd(5) }} |
+{% endfor %}
+
+Stress set ({{ p11.emails.test_stress }} aggressive-tone rewrites, reported apart):
+
+| Run | Acceptable | Defect-free | QI | JIS |
+|---|---|---|---|---|
+{% for r in p11.metrics if r.split == "test_stress" %}
+| {{ r.run_name }} | {{ p(r.acceptable) }} | {{ p(r.defect_free) }} | {{ f(r.qi) }} | {{ p(r.jis) }} |
+{% endfor %}
+
+![Document only vs document + whole layer, four models (pre-registered addendum)](report/figures/p11_whole_layer.png)
+
+### Addendum tests
+
+| Test | Contrast | Endpoint | Estimate [95% CI] | Holm p | Result | Robustness |
+|---|---|---|---|---|---|---|
+{% for t in p11.tests %}
+| {{ t.id }} | {{ t.contrast }} | {{ t.endpoint }} | {% if t.estimate is not none %}{{ pp(t.estimate) }} {{ ci_pp(t.ci) }}{% else %}Wald {{ f(t.statistic) }}, {{ t.df }} df{% endif %} | {{ pv(t.p_holm) }} | {{ t.result }} | {{ t.robustness }} |
+{% endfor %}
+
+{% for s in p11.statements %}
+- {{ s }}
+{% endfor %}
+
+{% for d in p11.deviations %}
+**Deviation ({{ d.test }}).** Planned: {{ d.planned }}. Used: {{ d.used }}, because {{ d.reason }}; the pre-registered addendum names this fallback.
+{% endfor %}
+
+### Generation cost, tokens and consistency
+
+Generation cost ratios at the common price basis (secondary analyses of the pre-registered addendum): {% for r in p11.ratios %}{{ r.a }} / {{ r.b }} {{ "%.2f" | format(r.per_reply) }} per reply (95% CI {{ "%.2f" | format(r.per_reply_ci[0]) }} to {{ "%.2f" | format(r.per_reply_ci[1]) }}) and {{ "%.2f" | format(r.per_acceptable) }} per acceptable reply{{ "; " if not loop.last else "." }}{% endfor %}
+
+
+| Run | Input | Cached | Output | Reasoning (mean / max) | USD per reply (common) | USD per reply (spent) |
+|---|---|---|---|---|---|---|
+{% for r in p11.tokens %}
+| {{ r.run_name }} | {{ r.input | round | int }} | {{ r.cached | round | int }} | {{ r.output | round | int }} | {{ r.reasoning | round | int }} / {{ r.reasoning_max }} | {{ r.gen_cost_common_per_reply | usd(5) }} | {{ r.gen_cost_per_reply | usd(5) }} |
+{% endfor %}
+
+**Consistency.** F-6S answered the {{ p11.consistency.emails }} consistency emails of Phase 7 twice more (real calls with sample indices 1 and 2): mean per-email SD of `overall` over three generations {% for run, c in p11.consistency.runs.items() %}{{ run }} {{ f(c.mean_sd_overall, 3) }}{{ ", " if not loop.last else "" }}{% endfor %}; {% for c in p11.consistency.contrasts %}{{ c.a }} vs {{ c.b }} {{ "%+.3f" | format(c.estimate) }} (p = {{ f(c.p, 3) }}){{ "; " if not loop.last else "" }}{% endfor %} (secondary analysis, not in the family).
+
+**Reviewer reliability on the new replies.** Self-consistency on {{ p11.reliability.self_consistency.n }} replies: weighted kappa {{ f(p11.reliability.self_consistency.kappa_overall, 2) }}, agreement on acceptable {{ p(p11.reliability.self_consistency.agreement_acceptable) }}. Secondary reviewer on {{ p11.reliability.cross_judge.n }} replies: weighted kappa {{ f(p11.reliability.cross_judge.kappa_overall, 2) }}, agreement on acceptable {{ p(p11.reliability.cross_judge.agreement_acceptable) }}, mean difference {{ "%+.2f" | format(p11.reliability.cross_judge.mean_diff) }}.
+
+### Limitations of the addendum
+
+- The addendum was written after the main test results of Phase 7 were known; its tests are confirmatory only within the addendum.
+- The structured layer was revised on GPT-6 Luna's errors only (Phase 6), so the other models receive a layer tuned to another model.
+- Reasoning effort differs between the low-cost models (minimum; GPT-4.1 mini at temperature 0) and GPT-6 Sol (default effort).
+{% for d in p11.decisions %}
+- Decision {{ d.id }} ({{ d.step }}): {{ d.reason }}
+{% endfor %}
+{% endif %}

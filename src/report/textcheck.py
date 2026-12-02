@@ -19,7 +19,7 @@ CITE_RE = re.compile(r"\[@[^\]]*\]")
 CFG_RE = re.compile(r"\b(?:D0|D|A|F)-(?:4\.1m|5\.4m|6L|6S)\b")
 COMPARATIVE_RE = re.compile(r"\b(better|worse|outperform\w*|higher|lower|more|fewer|less|exceed\w*|beat\w*|superior|"
                             r"inferior|match\w*|equal\w*|as many|as good|non-inferior|ahead|behind|cheaper|dearer)\b", re.I)
-CONFIRMATORY_MARK_RE = re.compile(r"\b(H[1-7](?:-[\w.]+)?|pre-registered|confirmatory|preregistered)\b", re.I)
+CONFIRMATORY_MARK_RE = re.compile(r"\b(H[1-7](?:-[\w.]+)?|E[1-4](?:-[\w.]+)?|pre-registered|confirmatory|preregistered)\b", re.I)
 NEGATION_RE = re.compile(r"\b(not|never|no|unlike|outside|apart|separate\w*|rather than|instead of|after)\b", re.I)
 YEAR_RE = re.compile(r"^(19|20)\d\d$")
 ALLOWED_LITERALS = ["CC BY-NC 4.0", "temperature 0", "24/7", "95%"]
@@ -32,7 +32,7 @@ def placeholders(text: str) -> list[tuple[str, str, str | None]]:
 
 def _is_x(kind: str, pid: str, facts: dict) -> bool:
     if kind == "s":
-        return True
+        return bool(facts["statements"].get(pid, {}).get("exploratory", True))
     v = facts["values"].get(pid)
     return bool(v and v.get("exploratory"))
 
@@ -51,6 +51,8 @@ def fill(text: str, facts: dict) -> str:
 def exploratory_pairs(facts: dict) -> set[frozenset]:
     out = set()
     for st in facts.get("all_statements", facts["statements"]).values():
+        if not st.get("exploratory", True):
+            continue
         a, b = st.get("a_cfg"), st.get("b_cfg")
         if a and b and a != b:
             out.add(frozenset((a, b)))
@@ -114,7 +116,8 @@ def problems(text: str, facts: dict, *, bib: dict | None = None, words: tuple[in
 def wording_problems(text: str, statements: list[dict], allowed: list[str]) -> list[str]:
     """Final-text check: every sentence that compares two configurations of an exploratory contrast (and is not marked as
     a confirmatory result) must contain the full or short form of one of the statements, or an allowed fixed text."""
-    pairs = {frozenset((s["a_cfg"], s["b_cfg"])) for s in statements if s.get("a_cfg") and s.get("b_cfg") and s["a_cfg"] != s["b_cfg"]}
+    pairs = {frozenset((s["a_cfg"], s["b_cfg"])) for s in statements if s.get("a_cfg") and s.get("b_cfg") and s["a_cfg"] != s["b_cfg"]
+             and s.get("exploratory", True)}
     forms = [s["text"] for s in statements] + [s["short"] for s in statements] + list(allowed)
     out = []
     for sent in sentences(text):

@@ -126,7 +126,7 @@ Document gaps: {{ summary.persistent_extra.document_gaps.units | length }} error
 - Iteration {{ g.iteration }}, cluster {{ g.cluster_id }}: {{ g.missing_information }}
 {% endfor %}
 
-### Cost model
+### {{ "Pre-registered cost model (H1 verdict rule)" if rendered_by_phase >= 11 else "Cost model" }}
 
 Base assumptions, natural test emails (CHF per email; the cost per acceptable response equals the cost per email):
 

@@ -36,6 +36,20 @@ PHASE10_COMPARED = ["report/analysis/exploratory.json", "report/analysis/explora
 P10_GROUPS = {"10a": "exploratory or labels or report_numbers or references",
               "10b": "dashboard or report_sections or presentation"}
 REPLAY_STEPS = list(range(0, 10)) + list(P10_GROUPS)
+PHASE11_COMPARED = ["results/phase11 experiment outputs (stats, metrics, p11 tables)", "report/analysis/exploratory.json",
+                    "report/analysis/exploratory_contrasts.csv", "results/results.sqlite (p10 and p11 tables)",
+                    "dashboard/static_dashboard.html", "report/final_report.md", "presentation/deck.pptx",
+                    "presentation/question_bank.md"]
+P11_GROUPS = {"11a": "addendum or same_block or frozen or gpt41 or completeness or review_schema or endpoint or rubric or "
+                     "consistency or stats or adherence or reconciliation or sqlite or test_lock",
+              "11b": "exploratory or wording or dashboard or report or presentation or generation_cost"}
+GROUPS = {**{k: (10, v) for k, v in P10_GROUPS.items()}, **{k: (11, v) for k, v in P11_GROUPS.items()}}
+
+
+def replay_steps(phase: int) -> list:
+    """Phases validated in the clean copy, then the test groups of the phase that runs the check."""
+    groups = P10_GROUPS if phase == 10 else P11_GROUPS
+    return list(range(0, phase)) + list(groups)
 
 
 def PK() -> dict:
@@ -95,8 +109,9 @@ def validate_copy(attempt: str, phase, seconds: float) -> dict:
     checks that need the finished package)."""
     root = replay_root(attempt)
     t0 = time.time()
-    if phase in P10_GROUPS:
-        cmd = [sys.executable, "-B", "-m", "pytest", "tests/phase10", "-p", "no:cacheprovider", "-q", "-k", P10_GROUPS[phase],
+    if phase in GROUPS:
+        ph, sel = GROUPS[phase]
+        cmd = [sys.executable, "-B", "-m", "pytest", f"tests/{config.phase_tag(ph)}", "-p", "no:cacheprovider", "-q", "-k", sel,
                "--basetemp", str(config.scratch_root() / f"replay-{attempt}" / "pytest")]
     else:
         cmd = [sys.executable, "-B", "-m", "src.cli", "validate", str(phase), "--mode", "replay"]
@@ -107,7 +122,7 @@ def validate_copy(attempt: str, phase, seconds: float) -> dict:
         out.update({"ok": False, "exit": None, "error": f"timeout after {seconds:.0f} s", "seconds": round(time.time() - t0, 1)})
         return out
     out.update({"exit": res.returncode, "seconds": round(time.time() - t0, 1)})
-    if phase in P10_GROUPS:
+    if phase in GROUPS:
         out.update({"ok": res.returncode == 0, "tail": (res.stdout[-700:] + res.stderr[-300:])})
     else:
         try:
@@ -125,8 +140,8 @@ def compare(attempt: str, results: list[dict], calls_before: int, rewritten: set
     total = mism = 0
     rows = []
     for r in results:
-        if r["phase"] in P10_GROUPS:
-            k = len(PHASE10_COMPARED) // len(P10_GROUPS)
+        if r["phase"] in GROUPS:
+            k = (len(PHASE10_COMPARED) // len(P10_GROUPS)) if r["phase"] in P10_GROUPS else (len(PHASE11_COMPARED) // len(P11_GROUPS))
             total += k
             if not r.get("ok"):
                 mism += k
@@ -197,7 +212,7 @@ def readme_section(replay: dict | None) -> str:
              "with the same models costs about the same (GPT-4.1 mini only until 14 January 2027).", "",
              "| Phase | Wall-clock hours | OpenAI USD | Anthropic USD |", "|---|---|---|---|"]
     to, ta = 0.0, 0.0
-    for ph in range(0, 11):
+    for ph in range(0, 12):
         s = sp.get(str(ph), {"openai": 0.0, "anthropic": 0.0})
         to += s.get("openai", 0.0)
         ta += s.get("anthropic", 0.0)
@@ -210,10 +225,10 @@ def readme_section(replay: dict | None) -> str:
                   f"content hashes and made {replay['provider_requests']} provider requests.", ""]
     lines += ["Verify every phase offline from the response cache (no keys needed; each validation recomputes the phase's "
               "outputs and compares them with the content hashes of its manifest):", "", "```bash"]
-    lines += [f"python3 -B -m src.cli validate {ph} --mode replay" for ph in range(0, 11)]
+    lines += [f"python3 -B -m src.cli validate {ph} --mode replay" for ph in range(0, 12)]
     lines += ["```", "", "Run each phase live with your own keys in `.env` (call until exit code 0; `run-all` runs them in order):",
               "", "```bash"]
-    lines += [f"python3 -B -m src.cli run {ph} --max-seconds 150" for ph in range(0, 11)]
+    lines += [f"python3 -B -m src.cli run {ph} --max-seconds 150" for ph in range(0, 12)]
     lines += ["python3 -B -m src.cli run-all --mode live", "```", ""]
     return "\n".join(lines)
 

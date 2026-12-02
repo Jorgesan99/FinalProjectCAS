@@ -94,11 +94,39 @@ def readme_commands() -> str:
     return text[i:j if j > 0 else None].replace("## Commands", "").strip() + "\n"
 
 
-def parts(facts: dict, snap: dict) -> list[dict]:
+WHOLE_LAYER = "Whole-layer comparison across the four models (pre-registered addendum)"
+COST_MODEL_APPENDIX = "K. Pre-registered cost model (Phase 8)"
+
+
+def blocks(text: str) -> list[str]:
+    """`text` cut before every heading of level 2 to 4 (outside code fences)."""
+    out, cur, fence = [], [], False
+    for line in text.splitlines():
+        if line.startswith("```"):
+            fence = not fence
+        if not fence and re.match(r"^#{2,4} ", line) and cur:
+            out.append("\n".join(cur) + "\n")
+            cur = []
+        cur.append(line)
+    if cur:
+        out.append("\n".join(cur) + "\n")
+    return out
+
+
+def split_cost_model(business: str) -> tuple[str, str]:
+    """(main text, cost-model text): the blocks of the Phase 8 analysis that state costs with review and correction time
+    (CHF amounts of the pre-registered cost model) leave the main text for Appendix K."""
+    keep, move = [], []
+    for b in blocks(business):
+        (move if ("CHF" in b or "Pre-registered cost model" in b.split("\n", 1)[0]) else keep).append(b)
+    return "".join(keep), "".join(move)
+
+
+def parts(facts: dict, snap: dict, phase: int = 10) -> list[dict]:
     """Every part of the report, in order: (kind, source, title level, text)."""
     x = read_json(config.path("report", "analysis", "exploratory.json"))
     plan = config.load_yaml(str(config.path("configs", "analysis_plan.yaml")))
-    drafted = read_json(config.path("results", "phase10", "drafts_final.json"))["report"]
+    drafted = read_json(config.path("results", config.phase_tag(phase), "drafts_final.json"))["report"]
     P: list[dict] = []
 
     def add(kind, source, text, heading=None):
@@ -126,22 +154,33 @@ def parts(facts: dict, snap: dict) -> list[dict]:
     for k, (sid, title) in enumerate((("7", "Automated evaluation"), ("8", "Layer revision loop")), start=6):
         add("memoria", sid, f"## 7.{k} {title}\n\n" + demote(strip_title(memoria_section(sid, snap)), 1))
     chapter("8", "Results")
-    add("memoria", "9", "## 8.1 Pre-registered results\n\n" + demote(strip_title(memoria_section("9", snap)), 1))
+    s9, whole = split_section(strip_title(memoria_section("9", snap)), WHOLE_LAYER)
+    add("memoria", "9", "## 8.1 Pre-registered results\n\n" + demote(s9, 1))
     s10 = strip_title(memoria_section("10", snap))
     business, explor = split_section(s10, "Exploratory analysis")
     add("memoria", "10:exploratory", "## 8.2 Exploratory analysis\n\n" + demote(explor.replace("## Exploratory analysis\n", "", 1), 1))
+    if phase >= 11 and whole:
+        add("memoria", "9:whole_layer", f"## 8.3 {WHOLE_LAYER}\n\n" + demote(whole.replace(f"## {WHOLE_LAYER}\n", "", 1), 1))
     chapter("9", "Discussion"); draft("discussion")
     s12 = strip_title(memoria_section("12", snap))
     lim, _concl = split_section(s12, "Conclusions")
     chapter("10", "Limitations")
     add("memoria", "12:limitations", lim.replace("## Limitations\n", "", 1))
     chapter("11", "Business implications")
-    add("memoria", "10:analysis", business)
+    if phase >= 11:
+        main, _cost = split_cost_model(business)
+        add("template", "report:cost_note", "In this report the cost of a configuration is its generation cost: the API cost of "
+            "the GPT calls that produce its replies (generation, plus classification for the architecture configurations) at "
+            f"the common price basis. The parts of the Phase 8 analysis that use the pre-registered cost model (review and "
+            f"correction time, used only by the H1 verdict rule) are in Appendix {COST_MODEL_APPENDIX.split('.')[0]}.\n")
+        add("memoria", "10:analysis", main)
+    else:
+        add("memoria", "10:analysis", business)
     chapter("12", "Conclusion"); draft("conclusion")
     return P
 
 
-def appendices(x: dict) -> list[dict]:
+def appendices(x: dict, snap: dict | None = None, phase: int = 10) -> list[dict]:
     prompts = sorted(p.stem for p in config.path("prompts").glob("*.md"))
     A = [{"kind": "template", "source": "appendix:prompts", "text": "## A. Prompts\n\nVersioned prompt templates in `prompts/` "
           "(a used version is never edited): " + ", ".join(f"`{p}`" for p in prompts) + ".\n"}]
@@ -162,7 +201,8 @@ def appendices(x: dict) -> list[dict]:
               "the judge-independent score.\n"})
     A.append({"kind": "template", "source": "appendix:usage", "text": "## H. Model roles and usage\n\nEvery provider call of "
               "the project from the call log (`results/logs/calls.jsonl`; cache hits excluded), by role.\n\n" + usage_table()})
-    tok = ["| Configuration | Effort | Input | Cached | Output | Reasoning | Visible output | API USD per reply |", "|---|---|---|---|---|---|---|---|"]
+    tok = ["| Configuration | Effort | Input | Cached | Output | Reasoning | Visible output | "
+           + ("Generation USD per reply (spent) |" if phase >= 11 else "API USD per reply |"), "|---|---|---|---|---|---|---|---|"]
     for r in x["tokens"]:
         tok.append(f"| {r['run_name']} | {r['effort']} | {r['tokens_in_mean']:.0f} | {r['tokens_cached_mean']:.0f} | "
                    f"{r['tokens_out_mean']:.0f} | {r['tokens_reasoning_mean']:.0f} | {r['visible_out_mean']:.0f} | {r['api_usd_spent_mean']:.5f} |")
@@ -172,17 +212,25 @@ def appendices(x: dict) -> list[dict]:
               "its command-line interface (`README.md`). Replay mode validates every phase offline from the shipped response cache "
               "and reproduces the content hashes of the run manifests; live mode calls the APIs with the user's own keys.\n\n"
               + readme_commands()})
+    if phase >= 11 and snap is not None:
+        s10 = strip_title(memoria_section("10", snap))
+        business, _explor = split_section(s10, "Exploratory analysis")
+        _main, cost = split_cost_model(business)
+        A.append({"kind": "memoria", "source": "10:cost_model", "text": f"## {COST_MODEL_APPENDIX}\n\nThe pre-registered cost model "
+                  "of the analysis plan adds to the API cost the review time of every reply and the correction time of every reply "
+                  "that is not acceptable. It is part of the pre-registered analysis, because the H1 verdict rule refers to it, and is "
+                  "used for no other comparison; it is not the cost of a configuration.\n\n" + demote(cost, 1)})
     return A
 
 
-def assemble(facts: dict, snap: dict) -> tuple[str, list[dict]]:
+def assemble(facts: dict, snap: dict, phase: int = 10) -> tuple[str, list[dict]]:
     x = read_json(config.path("report", "analysis", "exploratory.json"))
-    P = parts(facts, snap)
+    P = parts(facts, snap, phase)
     P.append({"kind": "heading", "source": None, "heading": None, "text": "# 13. References\n"})
     ref_idx = len(P)
     P.append({"kind": "references", "source": "report/references.bib", "heading": None, "text": ""})
     P.append({"kind": "heading", "source": None, "heading": None, "text": "# 14. Appendices\n"})
-    P += appendices(x)
+    P += appendices(x, snap, phase)
     body_before = "\n".join(p["text"] for p in P)
     order = RF.cited_keys(body_before)
     bib = RF.load_bib()
@@ -193,13 +241,13 @@ def assemble(facts: dict, snap: dict) -> tuple[str, list[dict]]:
     return md, P
 
 
-def build_md_docx(facts: dict) -> dict:
+def build_md_docx(facts: dict, phase: int = 10) -> dict:
     snap = M.take_snapshot()
-    snap["rendered_by_phase"] = 10
-    write_json(config.path("results", "phase10", "report_snapshot.json"), snap)
-    md, P = assemble(facts, snap)
+    snap["rendered_by_phase"] = phase
+    write_json(config.path("results", config.phase_tag(phase), "report_snapshot.json"), snap)
+    md, P = assemble(facts, snap, phase)
     overwrite_in_place(config.path(*OUT_MD), md)
-    write_json(config.path("results", "phase10", "report_parts.json"),
+    write_json(config.path("results", config.phase_tag(phase), "report_parts.json"),
                {"parts": [{"kind": p["kind"], "source": p["source"], "sha256": config.sha256_text(p["text"])} for p in P],
                 "cited": RF.cited_keys("\n".join(p["text"] for p in P))})
     work = scratch_dir("report-build")

@@ -12,12 +12,24 @@
 {% for d in decisions if d.phase == 10 %}
 - **Decision {{ d.id }} ({{ d.step }}), taken by the run.** {{ d.trigger }} Choice {{ d.choice }}: {{ d.reason }}
 {% endfor %}
+{% if p11 and rendered_by_phase >= 11 %}
+- **The pre-registered addendum was written after the main test results were known.** The whole-layer comparison of the four models (Phase 11) was pre-registered before any of its new replies was generated, but its design was chosen knowing the Phase 7 results; its tests are confirmatory only within the addendum.
+- **The layer was revised on GPT-6 Luna's errors only.** The revision loop used the errors of A-6L on dev-A, so GPT-4.1 mini, GPT-5.4 mini and GPT-6 Sol receive a layer tuned to another model.
+- **Reasoning effort differs between the low-cost models and GPT-6 Sol** in the four-model comparison as well: F-6S used {{ p11.f6s_reasoning | round | int }} reasoning tokens per reply on average, the low-cost models none.
+{% for d in p11.decisions %}
+- **Decision {{ d.id }} ({{ d.step }}), taken by the run.** {{ d.reason }}
+{% endfor %}
+{% endif %}
 - **The GPT-4.1 shutdown.** GPT-4.1 mini is shut down on 14 January 2027, so its runs can be replayed from the response cache but not re-run live after that date.
 
 ## Conclusions
 
 **Pre-registered result.** {{ explo.verdict_line }} The architecture did not let a small model match GPT-6 Sol with the document only on defect-free replies, and none of the confirmatory tests of the architecture's effect (H2, H3, H5, H6) is significant; routing by classification is worse than the whole layer (H4, opposite direction).
 
+{% if p11 and rendered_by_phase >= 11 %}
+**Pre-registered addendum (four models).** {{ p11.e1_summary }} {{ p11.e2_summary }} The generation cost per reply of F-6S is {{ "%.1f" | format(p11.ratio_f6s_f6l) }} times that of F-6L.
+
+{% endif %}
 **Main message (exploratory).** {{ explo.meta.main_message }}
 
 {% for h in explo.headline %}

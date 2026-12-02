@@ -1,0 +1,120 @@
+{
+  "status": "pass",
+  "tests": {
+    "test_addendum_adherence": {
+      "file": "tests.phase11.test_phase11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_addendum_before_generation": {
+      "file": "tests.phase11.test_phase11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_completeness": {
+      "file": "tests.phase11.test_phase11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_consistency_real_calls": {
+      "file": "tests.phase11.test_phase11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_cost_reconciliation": {
+      "file": "tests.phase11.test_phase11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_dashboard_whole_layer": {
+      "file": "tests.phase11.test_outputs_p11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_endpoint_logic": {
+      "file": "tests.phase11.test_phase11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_exploratory_labels": {
+      "file": "tests.phase11.test_outputs_p11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_exploratory_recompute": {
+      "file": "tests.phase11.test_outputs_p11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_frozen_inputs": {
+      "file": "tests.phase11.test_phase11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_generation_cost_only": {
+      "file": "tests.phase11.test_outputs_p11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_gpt41_first_p11": {
+      "file": "tests.phase11.test_phase11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_presentation_p11": {
+      "file": "tests.phase11.test_outputs_p11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_report_numbers_p11": {
+      "file": "tests.phase11.test_outputs_p11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_report_references_p11": {
+      "file": "tests.phase11.test_outputs_p11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_report_sections_p11": {
+      "file": "tests.phase11.test_outputs_p11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_review_schema": {
+      "file": "tests.phase11.test_phase11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_rubric_independence": {
+      "file": "tests.phase11.test_phase11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_same_block": {
+      "file": "tests.phase11.test_phase11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_sqlite_tables": {
+      "file": "tests.phase11.test_phase11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_statement_wording": {
+      "file": "tests.phase11.test_outputs_p11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_stats_reproducible": {
+      "file": "tests.phase11.test_phase11",
+      "message": "",
+      "outcome": "passed"
+    },
+    "test_test_lock": {
+      "file": "tests.phase11.test_phase11",
+      "message": "",
+      "outcome": "passed"
+    }
+  }
+}

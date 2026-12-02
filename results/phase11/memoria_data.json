@@ -1,0 +1,767 @@
+{
+  "addendum": {
+    "sha256": "d7f142f1ff988647e2fc437791c2129210ba7e4ee88425cc3df47c7baefd54b6",
+    "written": "2026-12-02T19:45:54Z"
+  },
+  "alpha": 0.05,
+  "budget": {
+    "cap_usd": 30.0,
+    "headroom": 0.8,
+    "projection_all_usd": 29.4425,
+    "projection_main_usd": 25.5841,
+    "secondary_run": false
+  },
+  "configs": [
+    {
+      "config_id": "F-4.1m",
+      "effort": "temperature 0 (no reasoning)"
+    },
+    {
+      "config_id": "F-5.4m",
+      "effort": "minimum reasoning effort"
+    },
+    {
+      "config_id": "F-6S",
+      "effort": "default reasoning effort"
+    }
+  ],
+  "consistency": {
+    "contrasts": [
+      {
+        "a": "F-6S/v2",
+        "b": "D-6S/none",
+        "ci": [
+          -0.11547005383792516,
+          0.1270170592217177
+        ],
+        "estimate": 0.003094010767585036,
+        "method": "Wilcoxon signed-rank on the per-email SD of overall",
+        "n": 50,
+        "p": 1.0
+      },
+      {
+        "a": "F-6S/v2",
+        "b": "F-6L/v2",
+        "ci": [
+          -0.05891329277445161,
+          0.17673987832335483
+        ],
+        "estimate": 0.05891329277445161,
+        "method": "Wilcoxon signed-rank on the per-email SD of overall",
+        "n": 49,
+        "p": 0.31105564219275983
+      }
+    ],
+    "emails": 50,
+    "generations": 3,
+    "runs": {
+      "D-6S/none": {
+        "emails": 50,
+        "facts_agreement": 0.7577777777777777,
+        "handling_agreement": 0.9,
+        "mean_sd_jis": 0.005432626732034707,
+        "mean_sd_overall": 0.2740341184434354
+      },
+      "F-6L/v2": {
+        "emails": 50,
+        "facts_agreement": 0.7911495911495913,
+        "handling_agreement": 0.9387755102040817,
+        "mean_sd_jis": 0.010340041366935794,
+        "mean_sd_overall": 0.22387051254291615
+      },
+      "F-6S/v2": {
+        "acceptable_agreement": 0.94,
+        "defect_free_agreement": 0.56,
+        "emails": 50,
+        "facts_agreement": 0.745021164021164,
+        "handling_agreement": 0.86,
+        "mean_sd_jis": 0.005017448767957462,
+        "mean_sd_overall": 0.2771281292110204
+      }
+    }
+  },
+  "decisions": [],
+  "deviations": [
+    {
+      "planned": "GEE logistic, exchangeable correlation, clustered by ticket",
+      "reason": "a model x layer cell has no events (or only events), so the logistic interaction is not estimable",
+      "test": "E4-defect_free",
+      "used": "bootstrap Wald test of the interaction on the risk-difference scale"
+    }
+  ],
+  "e1_summary": "Pre-registered addendum (E1): the whole layer gave significantly more acceptable replies for GPT-4.1 mini, GPT-5.4 mini, GPT-6 Luna and GPT-6 Sol (+8.0 pp to +13.4 pp), significantly more defect-free replies for GPT-6 Luna and GPT-6 Sol (+11.5 pp to +14.6 pp) and no significant change in defect-free replies for GPT-4.1 mini and GPT-5.4 mini.",
+  "e2_summary": "Pre-registered addendum (E2): with the whole layer, GPT-6 Luna was not worse than GPT-6 Sol on acceptable replies (−0.8 pp, 95% CI −3.4 pp to +1.9 pp), and non-inferiority was not shown on defect-free replies (−19.9 pp, 95% CI −26.8 pp to −13.0 pp), at the −5 pp margin.",
+  "emails": {
+    "test": 261,
+    "test_stress": 55
+  },
+  "f6s_reasoning": 273.2068965517241,
+  "final_layer": "v2",
+  "margin": -0.05,
+  "metrics": [
+    {
+      "acceptable": 0.6206896551724138,
+      "defect_free": 0.0076628352490421,
+      "gen_cost_common_per_acceptable": 0.0031222129629629,
+      "gen_cost_common_per_reply": 0.0019379252873563,
+      "jis": 0.8461047254150702,
+      "knowledge": "document only",
+      "model_label": "GPT-4.1 mini",
+      "qi": 4.092592592592592,
+      "run_name": "D-4.1m/none",
+      "split": "test"
+    },
+    {
+      "acceptable": 0.7547892720306514,
+      "defect_free": 0.0,
+      "gen_cost_common_per_acceptable": 0.0036680949238578,
+      "gen_cost_common_per_reply": 0.002768638697318,
+      "jis": 0.884573982849845,
+      "knowledge": "document + whole layer",
+      "model_label": "GPT-4.1 mini",
+      "qi": 4.154533844189017,
+      "run_name": "F-4.1m/v2",
+      "split": "test"
+    },
+    {
+      "acceptable": 0.735632183908046,
+      "defect_free": 0.003831417624521,
+      "gen_cost_common_per_acceptable": 0.00343522875,
+      "gen_cost_common_per_reply": 0.0025270648275862,
+      "jis": 0.8595785440613026,
+      "knowledge": "document only",
+      "model_label": "GPT-5.4 mini",
+      "qi": 4.1902937420178805,
+      "run_name": "D-5.4m/none",
+      "split": "test"
+    },
+    {
+      "acceptable": 0.8352490421455939,
+      "defect_free": 0.0306513409961685,
+      "gen_cost_common_per_acceptable": 0.0040240394954128,
+      "gen_cost_common_per_reply": 0.0033610751340996,
+      "jis": 0.9016085872407712,
+      "knowledge": "document + whole layer",
+      "model_label": "GPT-5.4 mini",
+      "qi": 4.264367816091954,
+      "run_name": "F-5.4m/v2",
+      "split": "test"
+    },
+    {
+      "acceptable": 0.8850574712643678,
+      "defect_free": 0.0459770114942528,
+      "gen_cost_common_per_acceptable": 0.000358521082251,
+      "gen_cost_common_per_reply": 0.0003173117624521,
+      "jis": 0.9129075091575092,
+      "knowledge": "document only",
+      "model_label": "GPT-6 Luna",
+      "qi": 4.392948717948717,
+      "run_name": "D-6L/none",
+      "split": "test"
+    },
+    {
+      "acceptable": 0.9655172413793104,
+      "defect_free": 0.160919540229885,
+      "gen_cost_common_per_acceptable": 0.0004391120238095,
+      "gen_cost_common_per_reply": 0.000423970229885,
+      "jis": 0.9771764346764348,
+      "knowledge": "document + whole layer",
+      "model_label": "GPT-6 Luna",
+      "qi": 4.486538461538461,
+      "run_name": "F-6L/v2",
+      "split": "test"
+    },
+    {
+      "acceptable": 0.8812260536398467,
+      "defect_free": 0.21455938697318,
+      "gen_cost_common_per_acceptable": 0.0087686573913043,
+      "gen_cost_common_per_reply": 0.007727169348659,
+      "jis": 0.9004469987228607,
+      "knowledge": "document only",
+      "model_label": "GPT-6 Sol",
+      "qi": 4.499361430395914,
+      "run_name": "D-6S/none",
+      "split": "test"
+    },
+    {
+      "acceptable": 0.9731800766283524,
+      "defect_free": 0.3601532567049808,
+      "gen_cost_common_per_acceptable": 0.0117694826771653,
+      "gen_cost_common_per_reply": 0.0114538260536398,
+      "jis": 0.9932113969470292,
+      "knowledge": "document + whole layer",
+      "model_label": "GPT-6 Sol",
+      "qi": 4.642401021711366,
+      "run_name": "F-6S/v2",
+      "split": "test"
+    },
+    {
+      "acceptable": 0.4545454545454545,
+      "defect_free": 0.0,
+      "gen_cost_common_per_acceptable": 0.004275112,
+      "gen_cost_common_per_reply": 0.0019432327272727,
+      "jis": 0.8484848484848484,
+      "knowledge": "document only",
+      "model_label": "GPT-4.1 mini",
+      "qi": 3.887878787878788,
+      "run_name": "D-4.1m/none",
+      "split": "test_stress"
+    },
+    {
+      "acceptable": 0.6181818181818182,
+      "defect_free": 0.0,
+      "gen_cost_common_per_acceptable": 0.0045648647058823,
+      "gen_cost_common_per_reply": 0.0028219163636363,
+      "jis": 0.9188744588744588,
+      "knowledge": "document + whole layer",
+      "model_label": "GPT-4.1 mini",
+      "qi": 3.9303030303030297,
+      "run_name": "F-4.1m/v2",
+      "split": "test_stress"
+    },
+    {
+      "acceptable": 0.6181818181818182,
+      "defect_free": 0.0,
+      "gen_cost_common_per_acceptable": 0.0041752667647058,
+      "gen_cost_common_per_reply": 0.0025810739999999,
+      "jis": 0.8993939393939394,
+      "knowledge": "document only",
+      "model_label": "GPT-5.4 mini",
+      "qi": 3.987878787878788,
+      "run_name": "D-5.4m/none",
+      "split": "test_stress"
+    },
+    {
+      "acceptable": 0.7818181818181819,
+      "defect_free": 0.0181818181818181,
+      "gen_cost_common_per_acceptable": 0.0044178755813953,
+      "gen_cost_common_per_reply": 0.0034539754545454,
+      "jis": 0.9209090909090908,
+      "knowledge": "document + whole layer",
+      "model_label": "GPT-5.4 mini",
+      "qi": 4.124242424242424,
+      "run_name": "F-5.4m/v2",
+      "split": "test_stress"
+    },
+    {
+      "acceptable": 0.9090909090909092,
+      "defect_free": 0.0363636363636363,
+      "gen_cost_common_per_acceptable": 0.0004026856,
+      "gen_cost_common_per_reply": 0.0003660778181818,
+      "jis": 0.9331569664902998,
+      "knowledge": "document only",
+      "model_label": "GPT-6 Luna",
+      "qi": 4.324074074074074,
+      "run_name": "D-6L/none",
+      "split": "test_stress"
+    },
+    {
+      "acceptable": 0.9636363636363636,
+      "defect_free": 0.109090909090909,
+      "gen_cost_common_per_acceptable": 0.0004439922641509,
+      "gen_cost_common_per_reply": 0.000427847090909,
+      "jis": 0.9779320987654322,
+      "knowledge": "document + whole layer",
+      "model_label": "GPT-6 Luna",
+      "qi": 4.416666666666667,
+      "run_name": "F-6L/v2",
+      "split": "test_stress"
+    },
+    {
+      "acceptable": 0.9090909090909092,
+      "defect_free": 0.1636363636363636,
+      "gen_cost_common_per_acceptable": 0.009434912,
+      "gen_cost_common_per_reply": 0.0085771927272727,
+      "jis": 0.909090909090909,
+      "knowledge": "document only",
+      "model_label": "GPT-6 Sol",
+      "qi": 4.5181818181818185,
+      "run_name": "D-6S/none",
+      "split": "test_stress"
+    },
+    {
+      "acceptable": 0.9636363636363636,
+      "defect_free": 0.3090909090909091,
+      "gen_cost_common_per_acceptable": 0.0134462490566037,
+      "gen_cost_common_per_reply": 0.0129572945454545,
+      "jis": 0.9969696969696968,
+      "knowledge": "document + whole layer",
+      "model_label": "GPT-6 Sol",
+      "qi": 4.618181818181818,
+      "run_name": "F-6S/v2",
+      "split": "test_stress"
+    }
+  ],
+  "n_tests": 16,
+  "new_configs": [
+    "F-4.1m",
+    "F-5.4m",
+    "F-6S"
+  ],
+  "pilot": {
+    "emails": 20,
+    "planned": 100,
+    "valid": 100
+  },
+  "pilot_validation": null,
+  "ratio_f6s_f6l": 27.015637528948893,
+  "ratios": [
+    {
+      "a": "F-6S/v2",
+      "b": "F-6L/v2",
+      "basis": "common",
+      "per_acceptable": 26.80291597360284,
+      "per_acceptable_ci": [
+        25.92897623203146,
+        27.726424176774444
+      ],
+      "per_reply": 27.015637528948893,
+      "per_reply_ci": [
+        26.450878131976232,
+        27.614779530715474
+      ]
+    },
+    {
+      "a": "F-6S/v2",
+      "b": "D-6S/none",
+      "basis": "common",
+      "per_acceptable": 1.3422217509418086,
+      "per_acceptable_ci": [
+        1.2755796885782937,
+        1.4067646445922568
+      ],
+      "per_reply": 1.482279672779215,
+      "per_reply_ci": [
+        1.4611379961874404,
+        1.5031466349428526
+      ]
+    }
+  ],
+  "reliability": {
+    "cross_judge": {
+      "agreement_acceptable": 0.8933333333333333,
+      "agreement_defect_free": 0.9133333333333333,
+      "by_config": {
+        "F-4.1m": {
+          "agreement_acceptable": 0.84,
+          "mean_diff": -0.12,
+          "n": 50
+        },
+        "F-5.4m": {
+          "agreement_acceptable": 0.86,
+          "mean_diff": 0.04,
+          "n": 50
+        },
+        "F-6S": {
+          "agreement_acceptable": 0.98,
+          "mean_diff": -0.12,
+          "n": 50
+        }
+      },
+      "kappa_overall": 0.4213459065580798,
+      "mean_diff": -0.06666666666666667,
+      "n": 150,
+      "planned": 150,
+      "secondary": "claude-opus-5-5"
+    },
+    "length_bias": {
+      "n": 2086,
+      "p": 0.22271305959818952,
+      "r": 0.026708688830476293
+    },
+    "reviewer": "claude-sonnet-5-5",
+    "rubric": "reviewer_v1",
+    "self_consistency": {
+      "agreement_acceptable": 0.9574468085106383,
+      "agreement_defect_free": 0.8723404255319149,
+      "kappa_overall": 0.6672566371681417,
+      "n": 47,
+      "planned": 47
+    },
+    "structure_bias": {
+      "difference": -0.08,
+      "mannwhitney_p": 0.08804973659066484,
+      "mean_diff_d": 0.06,
+      "mean_diff_f": -0.02,
+      "n_d": 200,
+      "n_f": 200
+    }
+  },
+  "resamples": 10000,
+  "statements": [
+    "Pre-registered addendum (E1), acceptable (usable) replies: F-4.1m is better than D-4.1m (+13.4 pp, 95% CI +7.7 pp to +19.5 pp; Holm-adjusted p < 0.001 for the difference).",
+    "Pre-registered addendum (E1), defect-free replies: F-4.1m is not significantly different from D-4.1m (−0.8 pp, 95% CI −1.9 pp to +0.0 pp; Holm-adjusted p = 1.000 for the difference).",
+    "Pre-registered addendum (E1), acceptable (usable) replies: F-5.4m is better than D-5.4m (+10.0 pp, 95% CI +3.8 pp to +16.1 pp; Holm-adjusted p = 0.013 for the difference).",
+    "Pre-registered addendum (E1), defect-free replies: F-5.4m is not significantly different from D-5.4m (+2.7 pp, 95% CI +0.8 pp to +5.0 pp; Holm-adjusted p = 0.156 for the difference).",
+    "Pre-registered addendum (E1), acceptable (usable) replies: F-6L is better than D-6L (+8.0 pp, 95% CI +3.8 pp to +12.3 pp; Holm-adjusted p = 0.002 for the difference).",
+    "Pre-registered addendum (E1), defect-free replies: F-6L is better than D-6L (+11.5 pp, 95% CI +6.5 pp to +16.9 pp; Holm-adjusted p < 0.001 for the difference).",
+    "Pre-registered addendum (E1), acceptable (usable) replies: F-6S is better than D-6S (+9.2 pp, 95% CI +5.0 pp to +13.4 pp; Holm-adjusted p < 0.001 for the difference).",
+    "Pre-registered addendum (E1), defect-free replies: F-6S is better than D-6S (+14.6 pp, 95% CI +7.7 pp to +21.5 pp; Holm-adjusted p < 0.001 for the difference).",
+    "Pre-registered addendum (E2), acceptable (usable) replies: F-6L is not worse than F-6S at the −5 pp margin (−0.8 pp, 95% CI −3.4 pp to +1.9 pp; Holm-adjusted p = 0.008 for non-inferiority).",
+    "Pre-registered addendum (E2), defect-free replies: non-inferiority of F-6L to F-6S at the −5 pp margin is not shown (−19.9 pp, 95% CI −26.8 pp to −13.0 pp; Holm-adjusted p = 1.000 for non-inferiority).",
+    "Pre-registered addendum (E3), acceptable (usable) replies: F-6L is better than F-4.1m (+21.1 pp, 95% CI +15.7 pp to +26.4 pp; Holm-adjusted p < 0.001 for the difference).",
+    "Pre-registered addendum (E3), defect-free replies: F-6L is better than F-4.1m (+16.1 pp, 95% CI +11.9 pp to +20.7 pp; Holm-adjusted p < 0.001 for the difference).",
+    "Pre-registered addendum (E3), acceptable (usable) replies: F-6L is better than F-5.4m (+13.0 pp, 95% CI +8.4 pp to +17.6 pp; Holm-adjusted p < 0.001 for the difference).",
+    "Pre-registered addendum (E3), defect-free replies: F-6L is better than F-5.4m (+13.0 pp, 95% CI +8.4 pp to +18.0 pp; Holm-adjusted p < 0.001 for the difference).",
+    "Pre-registered addendum (E4), acceptable (usable) replies: the layer's effect does not differ significantly between the four models (model x layer interaction, Wald 7.66 with 3 df; Holm-adjusted p = 0.161).",
+    "Pre-registered addendum (E4), defect-free replies: the layer's effect depends on the model (model x layer interaction, Wald 39.01 with 3 df; Holm-adjusted p < 0.001)."
+  ],
+  "tests": [
+    {
+      "ci": [
+        0.07662835249042145,
+        0.19540229885057472
+      ],
+      "contrast": "F-4.1m vs D-4.1m",
+      "df": null,
+      "endpoint": "acceptable",
+      "estimate": 0.13409961685823754,
+      "group": "E1",
+      "id": "E1-4.1m-acceptable",
+      "p": 3.884758279363993e-05,
+      "p_holm": 0.00039476707742469586,
+      "result": "a better",
+      "robustness": "robust",
+      "statistic": null
+    },
+    {
+      "ci": [
+        -0.019157088122605363,
+        0.0
+      ],
+      "contrast": "F-4.1m vs D-4.1m",
+      "df": null,
+      "endpoint": "defect_free",
+      "estimate": -0.007662835249042145,
+      "group": "E1",
+      "id": "E1-4.1m-defect_free",
+      "p": 0.5,
+      "p_holm": 1.0,
+      "result": "no significant difference",
+      "robustness": "judge-dependent",
+      "statistic": null
+    },
+    {
+      "ci": [
+        0.038314176245210725,
+        0.16091954022988506
+      ],
+      "contrast": "F-5.4m vs D-5.4m",
+      "df": null,
+      "endpoint": "acceptable",
+      "estimate": 0.09961685823754789,
+      "group": "E1",
+      "id": "E1-5.4m-acceptable",
+      "p": 0.0025475648982539578,
+      "p_holm": 0.012737824491269789,
+      "result": "a better",
+      "robustness": "robust",
+      "statistic": null
+    },
+    {
+      "ci": [
+        0.007662835249042145,
+        0.04980842911877394
+      ],
+      "contrast": "F-5.4m vs D-5.4m",
+      "df": null,
+      "endpoint": "defect_free",
+      "estimate": 0.02681992337164751,
+      "group": "E1",
+      "id": "E1-5.4m-defect_free",
+      "p": 0.0390625,
+      "p_holm": 0.15625,
+      "result": "no significant difference",
+      "robustness": "robust",
+      "statistic": null
+    },
+    {
+      "ci": [
+        0.038314176245210725,
+        0.12260536398467432
+      ],
+      "contrast": "F-6L vs D-6L",
+      "df": null,
+      "endpoint": "acceptable",
+      "estimate": 0.08045977011494253,
+      "group": "E1",
+      "id": "E1-6L-acceptable",
+      "p": 0.0003240634687244892,
+      "p_holm": 0.0022684442810714245,
+      "result": "a better",
+      "robustness": "robust",
+      "statistic": null
+    },
+    {
+      "ci": [
+        0.06513409961685823,
+        0.1685823754789272
+      ],
+      "contrast": "F-6L vs D-6L",
+      "df": null,
+      "endpoint": "defect_free",
+      "estimate": 0.11494252873563218,
+      "group": "E1",
+      "id": "E1-6L-defect_free",
+      "p": 3.5887916129517805e-05,
+      "p_holm": 0.00039476707742469586,
+      "result": "a better",
+      "robustness": "robust",
+      "statistic": null
+    },
+    {
+      "ci": [
+        0.04980842911877394,
+        0.13409961685823754
+      ],
+      "contrast": "F-6S vs D-6S",
+      "df": null,
+      "endpoint": "acceptable",
+      "estimate": 0.09195402298850575,
+      "group": "E1",
+      "id": "E1-6S-acceptable",
+      "p": 3.8558151572942734e-05,
+      "p_holm": 0.00039476707742469586,
+      "result": "a better",
+      "robustness": "robust",
+      "statistic": null
+    },
+    {
+      "ci": [
+        0.07662835249042145,
+        0.21455938697318008
+      ],
+      "contrast": "F-6S vs D-6S",
+      "df": null,
+      "endpoint": "defect_free",
+      "estimate": 0.14559386973180077,
+      "group": "E1",
+      "id": "E1-6S-defect_free",
+      "p": 0.00011112062020663294,
+      "p_holm": 0.0008889649616530635,
+      "result": "a better",
+      "robustness": "robust",
+      "statistic": null
+    },
+    {
+      "ci": [
+        -0.034482758620689655,
+        0.019157088122605363
+      ],
+      "contrast": "F-6L vs F-6S",
+      "df": null,
+      "endpoint": "acceptable",
+      "estimate": -0.007662835249042145,
+      "group": "E2",
+      "id": "E2-acceptable",
+      "p": 0.0013998600139986002,
+      "p_holm": 0.008399160083991601,
+      "result": "non-inferior",
+      "robustness": "judge-dependent",
+      "statistic": null
+    },
+    {
+      "ci": [
+        -0.2681992337164751,
+        -0.13026819923371646
+      ],
+      "contrast": "F-6L vs F-6S",
+      "df": null,
+      "endpoint": "defect_free",
+      "estimate": -0.19923371647509577,
+      "group": "E2",
+      "id": "E2-defect_free",
+      "p": 1.0,
+      "p_holm": 1.0,
+      "result": "non-inferiority not shown",
+      "robustness": "judge-dependent",
+      "statistic": null
+    },
+    {
+      "ci": [
+        0.15708812260536398,
+        0.26436781609195403
+      ],
+      "contrast": "F-6L vs F-4.1m",
+      "df": null,
+      "endpoint": "acceptable",
+      "estimate": 0.210727969348659,
+      "group": "E3",
+      "id": "E3-4.1m-acceptable",
+      "p": 1.3821257506541063e-13,
+      "p_holm": 2.21140120104657e-12,
+      "result": "a better",
+      "robustness": "robust",
+      "statistic": null
+    },
+    {
+      "ci": [
+        0.11877394636015326,
+        0.20689655172413793
+      ],
+      "contrast": "F-6L vs F-4.1m",
+      "df": null,
+      "endpoint": "defect_free",
+      "estimate": 0.16091954022988506,
+      "group": "E3",
+      "id": "E3-4.1m-defect_free",
+      "p": 4.547473508864641e-13,
+      "p_holm": 6.821210263296962e-12,
+      "result": "a better",
+      "robustness": "robust",
+      "statistic": null
+    },
+    {
+      "ci": [
+        0.0842911877394636,
+        0.17624521072796934
+      ],
+      "contrast": "F-6L vs F-5.4m",
+      "df": null,
+      "endpoint": "acceptable",
+      "estimate": 0.13026819923371646,
+      "group": "E3",
+      "id": "E3-5.4m-acceptable",
+      "p": 1.4051624930289108e-07,
+      "p_holm": 1.826711240937584e-06,
+      "result": "a better",
+      "robustness": "robust",
+      "statistic": null
+    },
+    {
+      "ci": [
+        0.0842911877394636,
+        0.18007662835249041
+      ],
+      "contrast": "F-6L vs F-5.4m",
+      "df": null,
+      "endpoint": "defect_free",
+      "estimate": 0.13026819923371646,
+      "group": "E3",
+      "id": "E3-5.4m-defect_free",
+      "p": 1.4051624930289108e-07,
+      "p_holm": 1.826711240937584e-06,
+      "result": "a better",
+      "robustness": "robust",
+      "statistic": null
+    },
+    {
+      "ci": null,
+      "contrast": "model x layer interaction across the four models",
+      "df": 3,
+      "endpoint": "acceptable",
+      "estimate": null,
+      "group": "E4",
+      "id": "E4-acceptable",
+      "p": 0.053631302229705025,
+      "p_holm": 0.16089390668911507,
+      "result": "no significant interaction",
+      "robustness": "not applicable (interaction)",
+      "statistic": 7.658143971052747
+    },
+    {
+      "ci": null,
+      "contrast": "model x layer interaction across the four models",
+      "df": 3,
+      "endpoint": "defect_free",
+      "estimate": null,
+      "group": "E4",
+      "id": "E4-defect_free",
+      "p": 1.72771920539034e-08,
+      "p_holm": 2.418806887546476e-07,
+      "result": "interaction",
+      "robustness": "not applicable (interaction)",
+      "statistic": 39.00940681362681
+    }
+  ],
+  "tokens": [
+    {
+      "cached": 0.0,
+      "gen_cost_common_per_reply": 0.001937925287356322,
+      "gen_cost_per_reply": 0.003182813793103448,
+      "input": 15023.494252873563,
+      "n": 261,
+      "output": 222.64367816091954,
+      "reasoning": 0.0,
+      "reasoning_max": 0,
+      "run_name": "D-4.1m/none"
+    },
+    {
+      "cached": 14476.260536398468,
+      "gen_cost_common_per_reply": 0.002527064827586207,
+      "gen_cost_per_reply": 0.001358294367816092,
+      "input": 15021.494252873563,
+      "n": 261,
+      "output": 271.544061302682,
+      "reasoning": 0.0,
+      "reasoning_max": 0,
+      "run_name": "D-5.4m/none"
+    },
+    {
+      "cached": 14992.442307692309,
+      "gen_cost_common_per_reply": 0.0003185321923076923,
+      "gen_cost_per_reply": 0.00015379053846153846,
+      "input": 15137.288461538461,
+      "n": 260,
+      "output": 286.35,
+      "reasoning": 0.0,
+      "reasoning_max": 0,
+      "run_name": "D-6L/none"
+    },
+    {
+      "cached": 14477.222222222223,
+      "gen_cost_common_per_reply": 0.007727169348659004,
+      "gen_cost_per_reply": 0.004166312260536398,
+      "input": 15079.04980842912,
+      "n": 261,
+      "output": 423.3524904214559,
+      "reasoning": 171.43295019157088,
+      "reasoning_max": 457,
+      "run_name": "D-6S/none"
+    },
+    {
+      "cached": 22477.0,
+      "gen_cost_common_per_reply": 0.00042560088461538457,
+      "gen_cost_per_reply": 0.00020266415384615386,
+      "input": 22650.35,
+      "n": 260,
+      "output": 326.4384615384615,
+      "reasoning": 0.0,
+      "reasoning_max": 0,
+      "run_name": "F-6L/v2"
+    },
+    {
+      "cached": 0.0,
+      "gen_cost_common_per_reply": 0.002768638697318008,
+      "gen_cost_per_reply": 0.004709564750957855,
+      "input": 22565.494252873563,
+      "n": 261,
+      "output": 245.5823754789272,
+      "reasoning": 0.0,
+      "reasoning_max": 0,
+      "run_name": "F-4.1m/v2"
+    },
+    {
+      "cached": 22046.896551724138,
+      "gen_cost_common_per_reply": 0.0033610751340996162,
+      "gen_cost_per_reply": 0.0017208596934865901,
+      "input": 22563.494252873563,
+      "n": 261,
+      "output": 311.27969348659,
+      "reasoning": 0.0,
+      "reasoning_max": 0,
+      "run_name": "F-5.4m/v2"
+    },
+    {
+      "cached": 22563.11877394636,
+      "gen_cost_common_per_reply": 0.011453826053639848,
+      "gen_cost_per_reply": 0.00544628888888889,
+      "input": 22649.954022988506,
+      "n": 261,
+      "output": 620.6283524904214,
+      "reasoning": 273.2068965517241,
+      "reasoning_max": 993,
+      "run_name": "F-6S/v2"
+    }
+  ]
+}

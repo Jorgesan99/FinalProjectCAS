@@ -1,0 +1,57 @@
+{
+  "notes": [
+    {
+      "id": "5",
+      "problems": [
+        "cost wording not allowed (the cost of a configuration is its generation cost): 'cost model'"
+      ]
+    },
+    {
+      "id": "6",
+      "problems": [
+        "cost wording not allowed (the cost of a configuration is its generation cost): 'cost model'"
+      ]
+    },
+    {
+      "id": "8",
+      "problems": [
+        "length 50 words, outside 60-280"
+      ]
+    }
+  ],
+  "qbank": [
+    {
+      "id": "bank",
+      "problems": [
+        "required question missing or invalid: Why do you report only the generation cost?"
+      ]
+    },
+    {
+      "id": "question 'Why does this question matter for a company?'",
+      "problems": [
+        "cost wording not allowed (the cost of a configuration is its generation cost): 'cost model'"
+      ]
+    },
+    {
+      "id": "question 'Why do you report only the generation cost?'",
+      "problems": [
+        "cost wording not allowed (the cost of a configuration is its generation cost): 'correction time'"
+      ]
+    }
+  ],
+  "report": [
+    {
+      "id": "introduction",
+      "problems": [
+        "cost wording not allowed (the cost of a configuration is its generation cost): 'correction time'",
+        "cost wording not allowed (the cost of a configuration is its generation cost): 'cost model'"
+      ]
+    },
+    {
+      "id": "discussion",
+      "problems": [
+        "cost wording not allowed (the cost of a configuration is its generation cost): 'cost model'"
+      ]
+    }
+  ]
+}

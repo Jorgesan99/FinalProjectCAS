@@ -1,0 +1,59 @@
+{
+  "demo": [
+    {
+      "f_acceptable": "yes",
+      "f_defect_free": "no",
+      "fs_acceptable": "yes",
+      "fs_defect_free": "no",
+      "key": "T012668",
+      "point": "the layer's guidance on handling (what to ask for, when to escalate) that D-6S misses; one email is an example, not evidence",
+      "query_type": "technical",
+      "rule": "GPT-6 Luna with the whole layer (F-6L) acceptable, GPT-6 Sol with the document only (D-6S) not",
+      "rule_id": "whole_layer_beats_strong",
+      "s_acceptable": "no",
+      "s_defect_free": "no",
+      "situation": "urgent",
+      "situations": [
+        "urgent"
+      ],
+      "split": "test",
+      "subject": "Concerns Regarding the Efficiency of the Data Analysis Software"
+    },
+    {
+      "f_acceptable": "yes",
+      "f_defect_free": "no",
+      "fs_acceptable": "yes",
+      "fs_defect_free": "no",
+      "key": "T018030",
+      "point": "both replies are usable; compare their length and the reviewer's remaining minor findings",
+      "query_type": "procedure_policy",
+      "rule": "F-6L and D-6S both acceptable",
+      "rule_id": "both_acceptable",
+      "s_acceptable": "yes",
+      "s_defect_free": "no",
+      "situation": "none",
+      "situations": [],
+      "split": "test",
+      "subject": "Support for Data Security Solutions in Healthcare"
+    },
+    {
+      "f_acceptable": "yes",
+      "f_defect_free": "no",
+      "fs_acceptable": "yes",
+      "fs_defect_free": "no",
+      "key": "ST017458",
+      "point": "the de-escalation guideline of the layer and the courtesy scores",
+      "query_type": "technical",
+      "rule": "an aggressive customer (rewrite of the test stress set)",
+      "rule_id": "aggressive_tone",
+      "s_acceptable": "yes",
+      "s_defect_free": "no",
+      "situation": "aggressive_tone",
+      "situations": [
+        "aggressive_tone"
+      ],
+      "split": "test_stress",
+      "subject": "Unacceptable Connection Problems with Your SaaS Platform"
+    }
+  ]
+}

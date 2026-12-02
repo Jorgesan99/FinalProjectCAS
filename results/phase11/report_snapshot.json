@@ -1,0 +1,269 @@
+{
+  "gates": [
+    {
+      "passed": 18,
+      "phase": 0,
+      "status": "pass",
+      "tests": 18
+    },
+    {
+      "passed": 12,
+      "phase": 1,
+      "status": "pass",
+      "tests": 12
+    },
+    {
+      "passed": 14,
+      "phase": 2,
+      "status": "pass",
+      "tests": 14
+    },
+    {
+      "passed": 9,
+      "phase": 3,
+      "status": "degraded",
+      "tests": 9
+    },
+    {
+      "passed": 9,
+      "phase": 4,
+      "status": "degraded",
+      "tests": 9
+    },
+    {
+      "passed": 11,
+      "phase": 5,
+      "status": "pass",
+      "tests": 11
+    },
+    {
+      "passed": 12,
+      "phase": 6,
+      "status": "pass",
+      "tests": 12
+    },
+    {
+      "passed": 14,
+      "phase": 7,
+      "status": "pass",
+      "tests": 14
+    },
+    {
+      "passed": 12,
+      "phase": 8,
+      "status": "pass",
+      "tests": 12
+    },
+    {
+      "passed": 6,
+      "phase": 9,
+      "status": "pass",
+      "tests": 6
+    },
+    {
+      "passed": 13,
+      "phase": 10,
+      "status": "pass",
+      "tests": 14
+    }
+  ],
+  "prompts": [
+    "applicability_refine_v1.md",
+    "applicability_v1.md",
+    "caching_probe_v1.md",
+    "check_verify_v1.md",
+    "classifier_refine_v1.md",
+    "classifier_v1.md",
+    "classifier_v2.md",
+    "classifier_v3.md",
+    "company_profile_v1.md",
+    "findings_v1.md",
+    "generator_arch_v1.md",
+    "generator_base_v1.md",
+    "generator_doc_v1.md",
+    "generator_full_v1.md",
+    "generator_nodoc_v1.md",
+    "layer_consistency_v1.md",
+    "layer_repair_v1.md",
+    "layer_trace_v1.md",
+    "layer_v1.md",
+    "perturb_v1.md",
+    "ping_v1.md",
+    "question_bank_v1.md",
+    "question_bank_v2.md",
+    "report_draft_v1.md",
+    "report_draft_v2.md",
+    "reviewer_correct_v1.md",
+    "reviewer_v1.md",
+    "reviewer_v2.md",
+    "reviser_v1.md",
+    "situation_labels_v1.md",
+    "speaker_notes_v1.md",
+    "speaker_notes_v2.md",
+    "stress_check_v1.md",
+    "stress_check_v2.md",
+    "stress_rewrite_v1.md",
+    "stress_rewrite_v2.md",
+    "stress_rewrite_v3.md",
+    "taxonomy_group_v1.md",
+    "taxonomy_longtail_v1.md",
+    "taxonomy_qtypes_v1.md",
+    "td_coverage_v1.md",
+    "td_facts_v1.md",
+    "td_outline_v1.md",
+    "td_section_v1.md",
+    "td_style_check_v1.md",
+    "topic_profile_v1.md"
+  ],
+  "rendered_by_phase": 11,
+  "spend": {
+    "anthropic": 116.53345433999982,
+    "openai": 19.64229323000001
+  },
+  "usage": [
+    {
+      "calls": 20527,
+      "cost_usd": 0.5538601999999988,
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "role": "bulk_label",
+      "tokens_in": 16798619,
+      "tokens_out": 1386785
+    },
+    {
+      "calls": 620,
+      "cost_usd": 0.4134036899999999,
+      "model": "claude-haiku-5-5",
+      "provider": "anthropic",
+      "role": "reviewer",
+      "tokens_in": 17527905,
+      "tokens_out": 1221856
+    },
+    {
+      "calls": 8643,
+      "cost_usd": 82.07402084999984,
+      "model": "claude-sonnet-5-5",
+      "provider": "anthropic",
+      "role": "reviewer",
+      "tokens_in": 243602668,
+      "tokens_out": 13147327
+    },
+    {
+      "calls": 700,
+      "cost_usd": 11.872818399999996,
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "role": "reviewer_secondary",
+      "tokens_in": 19705204,
+      "tokens_out": 911323
+    },
+    {
+      "calls": 1,
+      "cost_usd": 0.001496,
+      "model": "claude-opus-5-5",
+      "provider": "anthropic",
+      "role": "utility",
+      "tokens_in": 284,
+      "tokens_out": 18
+    },
+    {
+      "calls": 3580,
+      "cost_usd": 21.617855199999973,
+      "model": "claude-sonnet-5-5",
+      "provider": "anthropic",
+      "role": "utility",
+      "tokens_in": 19869487,
+      "tokens_out": 1990651
+    },
+    {
+      "calls": 1414,
+      "cost_usd": 1.0121419999999994,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "provider": "openai",
+      "role": "classification",
+      "tokens_in": 4489118,
+      "tokens_out": 142898
+    },
+    {
+      "calls": 1414,
+      "cost_usd": 1.41011581,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "provider": "openai",
+      "role": "classification",
+      "tokens_in": 4959515,
+      "tokens_out": 157733
+    },
+    {
+      "calls": 1414,
+      "cost_usd": 0.07452544000000015,
+      "model": "gpt-6-luna",
+      "provider": "openai",
+      "role": "classification",
+      "tokens_in": 4959515,
+      "tokens_out": 171244
+    },
+    {
+      "calls": 1098,
+      "cost_usd": 1.7393126999999997,
+      "model": "gpt-6-sol",
+      "provider": "openai",
+      "role": "classification",
+      "tokens_in": 3397592,
+      "tokens_out": 253538
+    },
+    {
+      "calls": 1,
+      "cost_usd": 5e-05,
+      "model": "gpt-4.1-mini",
+      "provider": "openai",
+      "role": "gen_small_gpt4",
+      "tokens_in": 85,
+      "tokens_out": 10
+    },
+    {
+      "calls": 1727,
+      "cost_usd": 6.43760800000001,
+      "model": "gpt-4.1-mini-2025-04-14",
+      "provider": "openai",
+      "role": "gen_small_gpt4",
+      "tokens_in": 30265243,
+      "tokens_out": 458911
+    },
+    {
+      "calls": 1,
+      "cost_usd": 0.00013425,
+      "model": "gpt-5.4-mini",
+      "provider": "openai",
+      "role": "gen_small_gpt5",
+      "tokens_in": 83,
+      "tokens_out": 16
+    },
+    {
+      "calls": 1326,
+      "cost_usd": 2.4086318499999995,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "provider": "openai",
+      "role": "gen_small_gpt5",
+      "tokens_in": 23788057,
+      "tokens_out": 412734
+    },
+    {
+      "calls": 4142,
+      "cost_usd": 0.8490090799999996,
+      "model": "gpt-6-luna",
+      "provider": "openai",
+      "role": "gen_small_gpt6",
+      "tokens_in": 68054108,
+      "tokens_out": 1385492
+    },
+    {
+      "calls": 1140,
+      "cost_usd": 5.710764100000002,
+      "model": "gpt-6-sol",
+      "provider": "openai",
+      "role": "gen_strong",
+      "tokens_in": 20597817,
+      "tokens_out": 572585
+    }
+  ]
+}

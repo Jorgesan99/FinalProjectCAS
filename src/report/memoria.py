@@ -59,7 +59,7 @@ def _load(p: Path) -> Any:
 
 def gate_table() -> list[dict]:
     rows = []
-    for ph in range(0, 11):
+    for ph in range(0, 12):
         g = read_json(config.path("results", "gates", f"{config.phase_tag(ph)}.json"), None)
         tests = read_json(config.path("results", config.phase_tag(ph), "tests.json"), None)
         if g:

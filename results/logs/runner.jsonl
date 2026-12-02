@@ -1338,3 +1338,42 @@
 {"event": "step_done", "phase": 11, "run_id": "p11-20261202T2020-5941", "step": "reliability_test", "ts": "2026-12-02T20:21:35Z"}
 {"event": "step_done", "phase": 11, "run_id": "p11-20261202T2021-6325", "step": "stats", "ts": "2026-12-02T20:21:49Z"}
 {"event": "step_done", "phase": 11, "run_id": "p11-20261202T2021-6325", "step": "sqlite", "ts": "2026-12-02T20:21:52Z"}
+{"event": "step_done", "phase": 11, "run_id": "p11-20261202T2146-0b76", "step": "x_exploratory", "ts": "2026-12-02T21:46:57Z"}
+{"event": "step_done", "phase": 11, "run_id": "p11-20261202T2146-0b76", "step": "x_dashboard", "ts": "2026-12-02T21:47:01Z"}
+{"event": "step_done", "phase": 11, "run_id": "p11-20261202T2146-0b76", "step": "x_facts", "ts": "2026-12-02T21:47:05Z"}
+{"batches": ["msgbatch_01SGkAogaKkMHLJH8tHNw53P"], "event": "batch_submitted", "phase": 11, "step": "drafts_a0", "ts": "2026-12-02T21:47:08Z"}
+{"event": "step_done", "phase": 11, "run_id": "p11-20261202T2152-99af", "step": "drafts_a0", "ts": "2026-12-02T21:52:44Z"}
+{"batches": [], "event": "batch_submitted", "phase": 11, "step": "drafts_a0_retry", "ts": "2026-12-02T21:52:44Z"}
+{"event": "step_done", "phase": 11, "run_id": "p11-20261202T2152-99af", "step": "drafts_a0_retry", "ts": "2026-12-02T21:52:44Z"}
+{"event": "step_done", "phase": 11, "run_id": "p11-20261202T2152-99af", "step": "drafts_check_0", "ts": "2026-12-02T21:52:45Z"}
+{"batches": ["msgbatch_01GyZ4LXEfd1HQnxT2yApEJ7"], "event": "batch_submitted", "phase": 11, "step": "drafts_a1", "ts": "2026-12-02T21:52:46Z"}
+{"error": "RuntimeError: slide 10 update: ['numbers written without a value placeholder: 1', 'numbers written without a value placeholder: 2', 'numbers written without a value placeholder: 3']", "event": "step_failed", "phase": 11, "step": "x_slides_update", "trace": "Traceback (most recent call last):\n  File \"/sessions/rcw-01ghjfzek2eq1kxwlzgu2guy/mnt/CAS Final Project/src/runner.py\", line 175, in run_phase\n    result = step.run(ctx) if step.run else None\n  File \"/sessions/rcw-01ghjfzek2eq1kxwlzgu2guy/mnt/CAS Final Project/src/phases/phase11_deliverables.py\", line 150, in step_slides_update\n    raise RuntimeError(f\"slide {s['slide']} update: {bad[:3]}\")\nRuntimeError: slide 10 update: ['numbers written without a value placeholder: 1', 'numbers written without a value placeholder: 2', 'numbers written without a value placeholder: 3']\n", "ts": "2026-12-02T21:52:47Z"}
+{"error": "RuntimeError: slide 10 update: ['numbers written without a value placeholder: 1', 'numbers written without a value placeholder: 2', 'numbers written without a value placeholder: 3']", "event": "step_failed", "phase": 11, "step": "x_slides_update", "trace": "Traceback (most recent call last):\n  File \"/sessions/rcw-01ghjfzek2eq1kxwlzgu2guy/mnt/CAS Final Project/src/runner.py\", line 175, in run_phase\n    result = step.run(ctx) if step.run else None\n  File \"/sessions/rcw-01ghjfzek2eq1kxwlzgu2guy/mnt/CAS Final Project/src/phases/phase11_deliverables.py\", line 150, in step_slides_update\n    raise RuntimeError(f\"slide {s['slide']} update: {bad[:3]}\")\nRuntimeError: slide 10 update: ['numbers written without a value placeholder: 1', 'numbers written without a value placeholder: 2', 'numbers written without a value placeholder: 3']\n", "ts": "2026-12-02T21:52:47Z"}
+{"event": "step_done", "phase": 11, "run_id": "p11-20261202T2153-dd20", "step": "x_slides_update", "ts": "2026-12-02T21:53:12Z"}
+{"event": "step_done", "phase": 11, "run_id": "p11-20261202T2159-bb1f", "step": "drafts_a1", "ts": "2026-12-02T21:59:53Z"}
+{"batches": [], "event": "batch_submitted", "phase": 11, "step": "drafts_a1_retry", "ts": "2026-12-02T21:59:53Z"}
+{"event": "step_done", "phase": 11, "run_id": "p11-20261202T2159-bb1f", "step": "drafts_a1_retry", "ts": "2026-12-02T21:59:53Z"}
+{"event": "step_done", "phase": 11, "run_id": "p11-20261202T2159-bb1f", "step": "drafts_check_1", "ts": "2026-12-02T21:59:54Z"}
+{"batches": [], "event": "batch_submitted", "phase": 11, "step": "drafts_a2", "ts": "2026-12-02T21:59:54Z"}
+{"event": "step_done", "phase": 11, "run_id": "p11-20261202T2159-bb1f", "step": "drafts_a2", "ts": "2026-12-02T21:59:54Z"}
+{"batches": [], "event": "batch_submitted", "phase": 11, "step": "drafts_a2_retry", "ts": "2026-12-02T21:59:54Z"}
+{"event": "step_done", "phase": 11, "run_id": "p11-20261202T2159-bb1f", "step": "drafts_a2_retry", "ts": "2026-12-02T21:59:54Z"}
+{"event": "step_done", "phase": 11, "run_id": "p11-20261202T2159-bb1f", "step": "drafts_check_2", "ts": "2026-12-02T21:59:55Z"}
+{"event": "step_done", "phase": 11, "run_id": "p11-20261202T2159-bb1f", "step": "x_drafts_final", "ts": "2026-12-02T21:59:55Z"}
+{"event": "step_done", "phase": 11, "run_id": "p11-20261202T2159-bb1f", "step": "x_references", "ts": "2026-12-02T22:00:06Z"}
+{"event": "step_done", "phase": 11, "run_id": "p11-20261202T2159-bb1f", "step": "x_memoria_data", "ts": "2026-12-02T22:00:07Z"}
+{"event": "step_done", "phase": 11, "run_id": "p11-20261202T2200-5c44", "step": "x_report", "ts": "2026-12-02T22:00:20Z"}
+{"event": "step_done", "phase": 11, "run_id": "p11-20261202T2200-5c44", "step": "x_report_pdf", "ts": "2026-12-02T22:00:27Z"}
+{"event": "step_done", "phase": 11, "run_id": "p11-20261202T2200-5c44", "step": "x_presentation", "ts": "2026-12-02T22:00:28Z"}
+{"event": "step_done", "phase": 11, "run_id": "p11-20261202T2200-5c44", "step": "x_deck_pdf", "ts": "2026-12-02T22:00:30Z"}
+{"event": "step_done", "phase": 11, "run_id": "p11-20261202T2200-5c44", "step": "x_replay_prepare", "ts": "2026-12-02T22:01:42Z"}
+{"event": "repair", "phase": 11, "steps": ["x_report", "x_report_pdf", "x_replay_prepare", "x_replay_run"], "reason": "memoria section 9 template: the addendum's ratio and deviation sentences name the pre-registered addendum (statement-wording rule); report rebuilt and a new replay copy prepared", "ts": "2026-12-02T22:03:12Z"}
+{"event": "step_done", "phase": 11, "run_id": "p11-20261202T2203-4253", "step": "x_report", "ts": "2026-12-02T22:03:48Z"}
+{"event": "step_done", "phase": 11, "run_id": "p11-20261202T2203-4253", "step": "x_report_pdf", "ts": "2026-12-02T22:03:55Z"}
+{"event": "step_done", "phase": 11, "run_id": "p11-20261202T2203-4253", "step": "x_replay_prepare", "ts": "2026-12-02T22:05:08Z"}
+{"event": "step_done", "phase": 11, "run_id": "p11-20261202T2212-8623", "step": "x_replay_run", "ts": "2026-12-02T22:14:19Z"}
+{"event": "step_done", "phase": 11, "run_id": "p11-20261202T2212-8623", "step": "x_replay_compare", "ts": "2026-12-02T22:14:20Z"}
+{"event": "step_done", "phase": 11, "run_id": "p11-20261202T2212-8623", "step": "x_readme", "ts": "2026-12-02T22:14:21Z"}
+{"event": "step_done", "phase": 11, "run_id": "p11-20261202T2212-8623", "step": "x_summary", "ts": "2026-12-02T22:14:23Z"}
+{"event": "step_done", "phase": 11, "run_id": "p11-20261202T2214-a717", "step": "x_tests", "ts": "2026-12-02T22:15:39Z"}
+{"event": "step_done", "phase": 11, "run_id": "p11-20261202T2215-1809", "step": "x_memoria", "ts": "2026-12-02T22:15:59Z"}

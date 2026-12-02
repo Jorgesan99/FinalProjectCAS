@@ -142,17 +142,25 @@ def write_manifest(ctx: Context, inputs: list[str], outputs: list[str]) -> Path:
     return p
 
 
-SHARED_OUTPUTS = ("report/memoria/built/", "knowledge/CHANGELOG.md", "dashboard/", "src/dashboard/")
+SHARED_OUTPUTS = ("report/memoria/built/", "knowledge/CHANGELOG.md", "dashboard/", "src/dashboard/",
+                  "report/analysis/exploratory", "report/analysis/generation_dominance.csv",
+                  "report/analysis/tokens_by_config.csv", "report/analysis/report_facts.json", "report/figures/p10_",
+                  "report/sections/", "report/final_report.", "presentation/", "README.md")
 
 
 def _rewritten_later(phase: int, rel: str) -> bool:
-    """A shared output (the memoria, and the layer changelog that the revision loop extends) is rewritten by a
-    later phase and verified against the manifest of the latest phase that wrote it."""
+    """A shared output (the memoria, the layer changelog that the revision loop extends, and the exploratory analysis,
+    dashboard, report, presentation and README that Phase 11 rebuilds) is rewritten by a later phase and verified
+    against the manifest of the latest phase that wrote it; while that later phase is in progress (state file present,
+    gate missing), its own tests verify it."""
     if not rel.startswith(SHARED_OUTPUTS):
         return False
     for later in range(phase + 1, 12):
         m = read_json(config.path("results", config.phase_tag(later), "manifest_latest.json"), None)
         if m and rel in m.get("outputs", {}):
+            return True
+        if (later == 11 and config.path("results", "state", f"{config.phase_tag(later)}.json").exists()
+                and not config.path("results", "gates", f"{config.phase_tag(later)}.json").exists()):
             return True
     return False
 
@@ -175,7 +183,7 @@ def record_decisions(phase: int, lines: list[str]) -> None:
     head = ("# Decisions\n\nDecisions taken by the pipeline's pre-written rules, by phase. "
             "Generated from `results/phaseNN/decisions.json`.\n")
     parts = [head]
-    for ph in range(0, 12):
+    for ph in range(0, 13):
         d = read_json(config.path("results", config.phase_tag(ph), "decisions.json"), None)
         if d and d.get("decisions"):
             parts.append(f"\n## Phase {ph}\n\n" + "".join(f"- {x}\n" for x in d["decisions"]))

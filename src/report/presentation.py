@@ -180,11 +180,11 @@ def notes_md(slides: list[dict], notes: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
-def qbank_md(questions: list[dict], slides: list[dict]) -> str:
+def qbank_md(questions: list[dict], slides: list[dict], themes: list | None = None) -> str:
     title = {s["number"]: s["title"] for s in slides}
     lines = ["# Question bank", "", f"{len(questions)} questions an examiner is likely to ask, with a short answer, its numbers "
              "and where the slides or the dashboard show it. Exploratory results are labelled as such.", ""]
-    for th, desc in THEMES:
+    for th, desc in (themes or THEMES):
         qs = [q for q in questions if q["theme"] == th]
         if not qs:
             continue

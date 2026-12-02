@@ -1,8 +1,9 @@
 """Streamlit app of the analysis dashboard.
 
 The views of the static dashboard with sidebar filters (configuration, layer version, split, query type, situation,
-tag, queue, priority), cost-model sliders, an automatic-sending threshold simulator and a case explorer over every
-test email. Like the static dashboard, the app reads only `results/results.sqlite`.
+tag, queue, priority), an automatic-sending threshold simulator and a case explorer over every test email, with the
+whole-layer configurations of Phase 11 and the view "Document vs whole layer (four models)". The cost of a
+configuration is its generation cost. Like the static dashboard, the app reads only `results/results.sqlite`.
 
 Run from the project folder: `python3 -B -m src.cli dashboard` (or `streamlit run dashboard/app.py` inside the
 project's virtual environment).
@@ -22,19 +23,28 @@ import streamlit as st  # noqa: E402
 from src.dashboard import data as D  # noqa: E402
 from src.dashboard import plots as PL  # noqa: E402
 from src.dashboard import exploratory_view as XV  # noqa: E402
+from src.dashboard import extension as E  # noqa: E402
 
 st.set_page_config(page_title="CAS project dashboard", layout="wide")
 
 
 @st.cache_resource
 def connection():
-    return D.connect()
+    """results.sqlite, with the Phase 11 configurations added to the tables of the Phase 9 views when they exist."""
+    return D.connect(E.union_db()) if E.available() else D.connect()
 
 
 @st.cache_data(show_spinner="Reading results/results.sqlite ...")
 def load() -> dict:
     c = connection()
-    return {"views": D.build_views(c), "frame": D.email_frame(c), "signal": D.signal_frame(c)}
+    views = E.views11() if E.available() else D.build_views(c)
+    return {"views": views, "frame": D.email_frame(c), "signal": D.signal_frame(c)}
+
+
+@st.cache_data(show_spinner=False)
+def load_whole_layer():
+    """The Phase 11 view (document vs whole layer, four models), read only from the p11_* tables."""
+    return E.view_data()
 
 
 @st.cache_data(show_spinner=False)
@@ -70,7 +80,17 @@ labels = [t for _i, t, _p in D.VIEWS]
 XDATA = load_exploratory()
 if XDATA is not None:
     labels.append(XV.TITLE)
+WDATA = load_whole_layer()
+if WDATA is not None:
+    labels.append(E.TITLE)
 view = st.sidebar.radio("View", labels, key="view")
+if view == E.TITLE:
+    st.title(view)
+    st.caption(E.PURPOSE)
+    for _fid, _title, fig in E.figures(WDATA):
+        st.plotly_chart(fig, use_container_width=True)
+    st.markdown(E.tables_html(WDATA), unsafe_allow_html=True)
+    st.stop()
 if view == XV.TITLE:
     st.title(view)
     st.caption(XV.PURPOSE)
@@ -118,7 +138,7 @@ if vid == "overview":
     if agg.empty:
         st.info("No email matches the filters.")
     else:
-        show(PL.overview({"rows": D.records(agg)}, SPLIT))
+        show(PL.overview({"rows": D.records(agg), "generation_cost_only": V["overview"].get("generation_cost_only")}, SPLIT))
         table(D.records(agg), ["run_name", "n", "valid", "system_errors", "acceptable", "defect_free", "qi", "jis",
                                "convention_compliance", "cost_common_per_email", "cost_common_per_acceptable"])
         st.caption("Computed from the per-email results of the selected emails; without filters the values equal the "
@@ -129,6 +149,8 @@ elif vid == "verdicts":
     st.markdown(f"**Overall verdict on the hypothesis: {v['verdicts']['overall']['verdict'].replace('_', ' ')}** "
                 f"({v['verdicts']['overall']['robustness']})")
     show(PL.verdicts(v))
+    if v.get("cost_model_note"):
+        st.caption(v["cost_model_note"])
     table(v["table"])
     table(v["family"], ["id", "hypothesis", "contrast", "endpoint", "estimate", "ci", "p", "p_holm", "result", "robustness"])
 
@@ -152,7 +174,7 @@ elif vid == "groups":
             sub = D.records(gdf[gdf["kind"] == kind])
             show([PL._heat(sub, kind, PE, f"{PE} rate by configuration and {kind.replace('_', ' ')} (filtered)", f"g-{kind}")])
     show([f for f in PL.groups(V["groups"]) if f[0] == "groups-value-classes"])
-    table([r for r in V["groups"]["value_classes"] if r["model"] == "pooled"])
+    table([{k: x for k, x in r.items() if not k.endswith("_chf")} for r in V["groups"]["value_classes"] if r["model"] == "pooled"])
     table(V["groups"]["combo"])
 
 elif vid == "coverage":
@@ -192,6 +214,13 @@ elif vid == "classification":
             "subset_accuracy": c["subset_accuracy"], "ece": V["classification"]["calibration"].get(k, {}).get("ece")}
            for k, c in V["classification"]["classifiers"].items()])
     table(V["classification"]["routing"])
+
+elif vid == "cost_quality" and V["cost_quality"].get("generation_cost_only"):
+    show(PL.cost_quality(V["cost_quality"]))
+    table([p for p in V["cost_quality"]["points"] if p["run_name"] in sel_runs],
+          ["run_name", "api_usd", "api_per_acceptable_usd", "acceptable", "defect_free", "qi"])
+    st.caption("The cost of a configuration is its generation cost: the API cost of the calls that produce its replies "
+               "(generation, plus classification for the architecture configurations) at the common price basis.")
 
 elif vid == "cost_quality":
     show(PL.cost_quality(V["cost_quality"]))

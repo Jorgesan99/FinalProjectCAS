@@ -136,7 +136,7 @@ Costs are computed from the documented prices in `configs/prices.yaml` (USD per 
 | claude-sonnet-5-5 | 2.000 | 0.100 | 10.00 | 0.5 | 2026-11-28 |
 | claude-opus-5-5 | 4.000 | 0.200 | 20.00 | 0.5 | 2026-11-28 |
 
-A budget guard refuses any call whose projected cost would push spend over its cap: USD 20 for OpenAI (generation and classification) and USD 150 per month for Anthropic (reviews and utility tasks). Spend so far: OpenAI USD 14.7160, Anthropic USD 102.6186.
+A budget guard refuses any call whose projected cost would push spend over its cap: USD 30 for OpenAI (generation and classification) and USD 150 per month for Anthropic (reviews and utility tasks). Spend so far: OpenAI USD 19.6423, Anthropic USD 116.5335.
 
 ## Run modes and response cache
 
@@ -1513,6 +1513,111 @@ Self-consistency on 189 replies reviewed again as real calls: weighted kappa on 
 - Decision D-007-01 (unlock): The lock assertion is meant to prove that Phases 1-6 never saw the test set; after Phase 7 the stricter check would fail for a legitimate access. The new check keeps that guarantee (Phase 7 only, after the pre-registration) and keeps every earlier phase verifiable in replay mode. No result changes.
 - Decision D-007-02 (reviews): The rollback is the one SQLite performs itself; the recovered cache passed the integrity check with every earlier entry (43,445 rows), and the review batches had already finished, so collecting them again costs nothing, while re-submitting would pay for the same 4,185 reviews twice.
 
+## Whole-layer comparison across the four models (pre-registered addendum)
+
+### Design
+
+The main study gave the whole structured layer without classification only to GPT-6 Luna (F-6L). Phase 11 completes the model × knowledge design: each of the four GPT models with the technical document only (D) and with the document plus the whole final layer (v2), on the same 261 natural test emails and 55 stress emails of block 1. The new configurations F-4.1m, F-5.4m, F-6S receive exactly the F-6L prompt (`generator_base_v1` with `generator_full_v1`, the technical document and the final layer); only the model and its reasoning effort differ (F-4.1m: temperature 0 (no reasoning); F-5.4m: minimum reasoning effort; F-6S: default reasoning effort). GPT-4.1 mini ran first, through the Batch API; GPT-5.4 mini and GPT-6 Sol through Flex with paced rounds. Routing by classification (A) is not extended to other models: H4 showed that the whole layer gives more defect-free replies than routing, and with provider caching the whole layer is also cheaper at this layer size.
+
+The analysis was pre-registered in `configs/analysis_plan_addendum.yaml`, written at 2026-12-02T19:45:54Z (SHA-256 `d7f142f1ff988647…`), after the main test results were known and before any test reply of the new configurations was generated; `configs/analysis_plan.yaml` and the verdicts H1–H7 are unchanged. Endpoints: `acceptable` and `defect_free` (co-primary within the addendum), QI and JIS; the cost of a configuration is its generation cost (the API cost of the calls that produce its replies, at the common price basis). The addendum family has 16 tests with the Holm correction (α = 0.05): E1, the layer's effect on each model (F-m vs D-m, exact McNemar, two-sided); E2, non-inferiority of F-6L to F-6S at -5.0 pp (one-sided paired bootstrap, 10,000 resamples by ticket); E3, F-6L against F-4.1m and F-5.4m (exact McNemar); E4, the model × layer interaction across the four models (Wald test with 3 df in a GEE logistic model clustered by ticket, or the bootstrap Wald test on the risk-difference scale when a model × layer cell is empty).
+
+**Pilot and budget.** On the 20 natural dev-A pilot emails every new configuration gave valid replies at the first answer (100 of 100), with no template defect. The budget projection after the pilot (USD 25.58 of total OpenAI spend for the main configurations, USD 29.44 with the secondary ones, against 80% of the USD 30 cap) did not run the secondary configurations D-6S-min and F-6S-min.
+
+### Results per configuration
+
+Natural test emails (261); the generation cost at the common price basis:
+
+| Run | Model | Knowledge | Acceptable | Defect-free | QI | JIS | USD per reply | USD per acceptable reply |
+|---|---|---|---|---|---|---|---|---|
+| D-4.1m/none | GPT-4.1 mini | document only | 62.1% | 0.8% | 4.09 | 84.6% | 0.00194 | 0.00312 |
+| F-4.1m/v2 | GPT-4.1 mini | document + whole layer | 75.5% | 0.0% | 4.15 | 88.5% | 0.00277 | 0.00367 |
+| D-5.4m/none | GPT-5.4 mini | document only | 73.6% | 0.4% | 4.19 | 86.0% | 0.00253 | 0.00344 |
+| F-5.4m/v2 | GPT-5.4 mini | document + whole layer | 83.5% | 3.1% | 4.26 | 90.2% | 0.00336 | 0.00402 |
+| D-6L/none | GPT-6 Luna | document only | 88.5% | 4.6% | 4.39 | 91.3% | 0.00032 | 0.00036 |
+| F-6L/v2 | GPT-6 Luna | document + whole layer | 96.6% | 16.1% | 4.49 | 97.7% | 0.00042 | 0.00044 |
+| D-6S/none | GPT-6 Sol | document only | 88.1% | 21.5% | 4.50 | 90.0% | 0.00773 | 0.00877 |
+| F-6S/v2 | GPT-6 Sol | document + whole layer | 97.3% | 36.0% | 4.64 | 99.3% | 0.01145 | 0.01177 |
+
+Stress set (55 aggressive-tone rewrites, reported apart):
+
+| Run | Acceptable | Defect-free | QI | JIS |
+|---|---|---|---|---|
+| D-4.1m/none | 45.5% | 0.0% | 3.89 | 84.8% |
+| F-4.1m/v2 | 61.8% | 0.0% | 3.93 | 91.9% |
+| D-5.4m/none | 61.8% | 0.0% | 3.99 | 89.9% |
+| F-5.4m/v2 | 78.2% | 1.8% | 4.12 | 92.1% |
+| D-6L/none | 90.9% | 3.6% | 4.32 | 93.3% |
+| F-6L/v2 | 96.4% | 10.9% | 4.42 | 97.8% |
+| D-6S/none | 90.9% | 16.4% | 4.52 | 90.9% |
+| F-6S/v2 | 96.4% | 30.9% | 4.62 | 99.7% |
+
+![Document only vs document + whole layer, four models (pre-registered addendum)](report/figures/p11_whole_layer.png)
+
+### Addendum tests
+
+| Test | Contrast | Endpoint | Estimate [95% CI] | Holm p | Result | Robustness |
+|---|---|---|---|---|---|---|
+| E1-4.1m-acceptable | F-4.1m vs D-4.1m | acceptable | +13.4 pp [+7.7, +19.5] | 0.0004 | a better | robust |
+| E1-4.1m-defect_free | F-4.1m vs D-4.1m | defect_free | -0.8 pp [-1.9, +0.0] | 1.0000 | no significant difference | judge-dependent |
+| E1-5.4m-acceptable | F-5.4m vs D-5.4m | acceptable | +10.0 pp [+3.8, +16.1] | 0.0127 | a better | robust |
+| E1-5.4m-defect_free | F-5.4m vs D-5.4m | defect_free | +2.7 pp [+0.8, +5.0] | 0.1562 | no significant difference | robust |
+| E1-6L-acceptable | F-6L vs D-6L | acceptable | +8.0 pp [+3.8, +12.3] | 0.0023 | a better | robust |
+| E1-6L-defect_free | F-6L vs D-6L | defect_free | +11.5 pp [+6.5, +16.9] | 0.0004 | a better | robust |
+| E1-6S-acceptable | F-6S vs D-6S | acceptable | +9.2 pp [+5.0, +13.4] | 0.0004 | a better | robust |
+| E1-6S-defect_free | F-6S vs D-6S | defect_free | +14.6 pp [+7.7, +21.5] | 0.0009 | a better | robust |
+| E2-acceptable | F-6L vs F-6S | acceptable | -0.8 pp [-3.4, +1.9] | 0.0084 | non-inferior | judge-dependent |
+| E2-defect_free | F-6L vs F-6S | defect_free | -19.9 pp [-26.8, -13.0] | 1.0000 | non-inferiority not shown | judge-dependent |
+| E3-4.1m-acceptable | F-6L vs F-4.1m | acceptable | +21.1 pp [+15.7, +26.4] | < 0.0001 | a better | robust |
+| E3-4.1m-defect_free | F-6L vs F-4.1m | defect_free | +16.1 pp [+11.9, +20.7] | < 0.0001 | a better | robust |
+| E3-5.4m-acceptable | F-6L vs F-5.4m | acceptable | +13.0 pp [+8.4, +17.6] | < 0.0001 | a better | robust |
+| E3-5.4m-defect_free | F-6L vs F-5.4m | defect_free | +13.0 pp [+8.4, +18.0] | < 0.0001 | a better | robust |
+| E4-acceptable | model x layer interaction across the four models | acceptable | Wald 7.66, 3 df | 0.1609 | no significant interaction | not applicable (interaction) |
+| E4-defect_free | model x layer interaction across the four models | defect_free | Wald 39.01, 3 df | < 0.0001 | interaction | not applicable (interaction) |
+
+- Pre-registered addendum (E1), acceptable (usable) replies: F-4.1m is better than D-4.1m (+13.4 pp, 95% CI +7.7 pp to +19.5 pp; Holm-adjusted p < 0.001 for the difference).
+- Pre-registered addendum (E1), defect-free replies: F-4.1m is not significantly different from D-4.1m (−0.8 pp, 95% CI −1.9 pp to +0.0 pp; Holm-adjusted p = 1.000 for the difference).
+- Pre-registered addendum (E1), acceptable (usable) replies: F-5.4m is better than D-5.4m (+10.0 pp, 95% CI +3.8 pp to +16.1 pp; Holm-adjusted p = 0.013 for the difference).
+- Pre-registered addendum (E1), defect-free replies: F-5.4m is not significantly different from D-5.4m (+2.7 pp, 95% CI +0.8 pp to +5.0 pp; Holm-adjusted p = 0.156 for the difference).
+- Pre-registered addendum (E1), acceptable (usable) replies: F-6L is better than D-6L (+8.0 pp, 95% CI +3.8 pp to +12.3 pp; Holm-adjusted p = 0.002 for the difference).
+- Pre-registered addendum (E1), defect-free replies: F-6L is better than D-6L (+11.5 pp, 95% CI +6.5 pp to +16.9 pp; Holm-adjusted p < 0.001 for the difference).
+- Pre-registered addendum (E1), acceptable (usable) replies: F-6S is better than D-6S (+9.2 pp, 95% CI +5.0 pp to +13.4 pp; Holm-adjusted p < 0.001 for the difference).
+- Pre-registered addendum (E1), defect-free replies: F-6S is better than D-6S (+14.6 pp, 95% CI +7.7 pp to +21.5 pp; Holm-adjusted p < 0.001 for the difference).
+- Pre-registered addendum (E2), acceptable (usable) replies: F-6L is not worse than F-6S at the −5 pp margin (−0.8 pp, 95% CI −3.4 pp to +1.9 pp; Holm-adjusted p = 0.008 for non-inferiority).
+- Pre-registered addendum (E2), defect-free replies: non-inferiority of F-6L to F-6S at the −5 pp margin is not shown (−19.9 pp, 95% CI −26.8 pp to −13.0 pp; Holm-adjusted p = 1.000 for non-inferiority).
+- Pre-registered addendum (E3), acceptable (usable) replies: F-6L is better than F-4.1m (+21.1 pp, 95% CI +15.7 pp to +26.4 pp; Holm-adjusted p < 0.001 for the difference).
+- Pre-registered addendum (E3), defect-free replies: F-6L is better than F-4.1m (+16.1 pp, 95% CI +11.9 pp to +20.7 pp; Holm-adjusted p < 0.001 for the difference).
+- Pre-registered addendum (E3), acceptable (usable) replies: F-6L is better than F-5.4m (+13.0 pp, 95% CI +8.4 pp to +17.6 pp; Holm-adjusted p < 0.001 for the difference).
+- Pre-registered addendum (E3), defect-free replies: F-6L is better than F-5.4m (+13.0 pp, 95% CI +8.4 pp to +18.0 pp; Holm-adjusted p < 0.001 for the difference).
+- Pre-registered addendum (E4), acceptable (usable) replies: the layer's effect does not differ significantly between the four models (model x layer interaction, Wald 7.66 with 3 df; Holm-adjusted p = 0.161).
+- Pre-registered addendum (E4), defect-free replies: the layer's effect depends on the model (model x layer interaction, Wald 39.01 with 3 df; Holm-adjusted p < 0.001).
+
+**Deviation (E4-defect_free).** Planned: GEE logistic, exchangeable correlation, clustered by ticket. Used: bootstrap Wald test of the interaction on the risk-difference scale, because a model x layer cell has no events (or only events), so the logistic interaction is not estimable; the pre-registered addendum names this fallback.
+
+### Generation cost, tokens and consistency
+
+Generation cost ratios at the common price basis (secondary analyses of the pre-registered addendum): F-6S/v2 / F-6L/v2 27.02 per reply (95% CI 26.45 to 27.61) and 26.80 per acceptable reply; F-6S/v2 / D-6S/none 1.48 per reply (95% CI 1.46 to 1.50) and 1.34 per acceptable reply.
+
+| Run | Input | Cached | Output | Reasoning (mean / max) | USD per reply (common) | USD per reply (spent) |
+|---|---|---|---|---|---|---|
+| D-4.1m/none | 15023 | 0 | 223 | 0 / 0 | 0.00194 | 0.00318 |
+| D-5.4m/none | 15021 | 14476 | 272 | 0 / 0 | 0.00253 | 0.00136 |
+| D-6L/none | 15137 | 14992 | 286 | 0 / 0 | 0.00032 | 0.00015 |
+| D-6S/none | 15079 | 14477 | 423 | 171 / 457 | 0.00773 | 0.00417 |
+| F-6L/v2 | 22650 | 22477 | 326 | 0 / 0 | 0.00043 | 0.00020 |
+| F-4.1m/v2 | 22565 | 0 | 246 | 0 / 0 | 0.00277 | 0.00471 |
+| F-5.4m/v2 | 22563 | 22047 | 311 | 0 / 0 | 0.00336 | 0.00172 |
+| F-6S/v2 | 22650 | 22563 | 621 | 273 / 993 | 0.01145 | 0.00545 |
+
+**Consistency.** F-6S answered the 50 consistency emails of Phase 7 twice more (real calls with sample indices 1 and 2): mean per-email SD of `overall` over three generations D-6S/none 0.274, F-6L/v2 0.224, F-6S/v2 0.277; F-6S/v2 vs D-6S/none +0.003 (p = 1.000); F-6S/v2 vs F-6L/v2 +0.059 (p = 0.311) (secondary analysis, not in the family).
+
+**Reviewer reliability on the new replies.** Self-consistency on 47 replies: weighted kappa 0.67, agreement on acceptable 95.7%. Secondary reviewer on 150 replies: weighted kappa 0.42, agreement on acceptable 89.3%, mean difference -0.07.
+
+### Limitations of the addendum
+
+- The addendum was written after the main test results of Phase 7 were known; its tests are confirmatory only within the addendum.
+- The structured layer was revised on GPT-6 Luna's errors only (Phase 6), so the other models receive a layer tuned to another model.
+- Reasoning effort differs between the low-cost models (minimum; GPT-4.1 mini at temperature 0) and GPT-6 Sol (default effort).
+
 
 # 10. Analysis and business implications
 
@@ -1667,7 +1772,7 @@ Document gaps: 15 error units of the revision loop were attributed to informatio
 - Iteration 2, cluster C03: Security best-practice guidance for customer-managed third-party systems (for example database or CRM encryption settings) and step-by-step integration instructions for specific third-party tools.
 - Iteration 2, cluster C02: Which metrics Campaign Lift uses to evaluate campaign success and how they are adapted over time; only Sales can answer this.
 
-### Cost model
+### Pre-registered cost model (H1 verdict rule)
 
 Base assumptions, natural test emails (CHF per email; the cost per acceptable response equals the cost per email):
 
@@ -1838,70 +1943,88 @@ The exploratory variant on the acceptable endpoint used a Wilson lower-bound tar
 
 *Every result in this part is exploratory.* These comparisons of the test results are not in the analysis plan (`configs/analysis_plan.yaml`): they were defined after the confirmatory analysis, once the test results were known, and they never change a pre-registered verdict. The analysis plan, `report/analysis/verdicts.json` and every output of Phases 7 and 8 are only read (`src/analysis/exploratory.py`, no model calls).
 
-**Method.** Natural test emails (the stress set is reported apart), with the layer versions of the confirmatory analysis (final layer v2); a system error counts as not acceptable. Differences come from a paired bootstrap by ticket (10,000 resamples, fixed seed per contrast); the difference tests are the exact McNemar test for `acceptable` and `defect_free`, the Wilcoxon signed-rank test for QI and JIS, and a two-sided bootstrap test for the total cost per email under the base cost model of Phase 8 (API cost at the common price basis, review time and the correction of every reply that is not acceptable). Non-inferiority uses the pre-registered margins (−5 pp for the rates and JIS, −0.15 for QI; the cost has no margin). The exploratory family holds 252 tests (140 difference tests and 112 non-inferiority tests over 140 contrasts), with the Holm correction within the family (α = 0.05); raw and adjusted p-values are in `report/analysis/exploratory_contrasts.csv`. With 10,000 resamples the smallest bootstrap p-value is about 1/10,000, so several adjusted p-values share the same value. Each contrast becomes one sentence by fixed rules: *better* when the difference is significant after Holm in the favourable direction; *worse* when it is significant in the other direction; *not worse than* when non-inferiority holds at its margin without a significant difference; otherwise *not significantly different, non-inferiority not shown*. These sentences (`report/analysis/exploratory_statements.json`) are the only wording of exploratory results in the report, the memoria, the deck, the speaker notes and the question bank.
+**Method.** Natural test emails (the stress set is reported apart), with the layer versions of the confirmatory analysis (final layer v2) and the whole-layer configurations of the pre-registered addendum (F-4.1m, F-5.4m, F-6S), whose replies were generated in Phase 11 on the same emails; a system error counts as not acceptable. Differences come from a paired bootstrap by ticket (10,000 resamples, fixed seed per contrast); the difference tests are the exact McNemar test for `acceptable` and `defect_free`, the Wilcoxon signed-rank test for QI and JIS, and a two-sided bootstrap test for the generation cost per reply (the API cost of the calls that produce the reply, at the common price basis). Non-inferiority uses the pre-registered margins (−5 pp for the rates and JIS, −0.15 for QI; the cost has no margin). The exploratory family holds 342 tests (190 difference tests and 152 non-inferiority tests over 190 contrasts), with the Holm correction within the family (α = 0.05); raw and adjusted p-values are in `report/analysis/exploratory_contrasts.csv`. With 10,000 resamples the smallest bootstrap p-value is about 1/10,000, so several adjusted p-values share the same value. Each contrast becomes one sentence by fixed rules: *better* when the difference is significant after Holm in the favourable direction; *worse* when it is significant in the other direction; *not worse than* when non-inferiority holds at its margin without a significant difference; otherwise *not significantly different, non-inferiority not shown*. These sentences (`report/analysis/exploratory_statements.json`) are the only wording of exploratory results in the report, the memoria, the deck, the speaker notes and the question bank.
 
 ### Model generation
 
-Every GPT-6 Luna configuration with company knowledge (D-6L, A-6L with layers v1 and v2, F-6L) was compared with every GPT-4.1 mini and GPT-5.4 mini configuration on acceptable, defect-free, QI, JIS and the total cost per email. An older-generation configuration is *dominated* when it is better on no endpoint and has a significantly higher total cost per email: 20 of the 24 pairs are dominated.
+Every GPT-6 Luna configuration with company knowledge (D-6L, A-6L with layers v1 and v2, F-6L) was compared with every GPT-4.1 mini and GPT-5.4 mini configuration on acceptable, defect-free, QI, JIS and the generation cost per reply. An older-generation configuration is *dominated* when it is better on no endpoint and has a significantly higher generation cost per reply: 28 of the 32 pairs are dominated.
 
 | GPT-6 Luna | Older configuration | Older better on | GPT-6 Luna better on | Older costs more | Dominated |
 |---|---|---|---|---|---|
 | D-6L/none | D-4.1m/none | none | acceptable, qi, jis | yes | yes |
 | D-6L/none | A-4.1m/v1 | jis | acceptable, defect_free, qi | yes | no |
 | D-6L/none | A-4.1m/v2 | jis | acceptable, qi | yes | no |
+| D-6L/none | F-4.1m/v2 | none | acceptable, defect_free, qi, jis | yes | yes |
 | D-6L/none | D-5.4m/none | none | acceptable, qi, jis | yes | yes |
 | D-6L/none | A-5.4m/v1 | jis | acceptable, qi | yes | no |
 | D-6L/none | A-5.4m/v2 | jis | acceptable, qi | yes | no |
+| D-6L/none | F-5.4m/v2 | none | qi | yes | yes |
 | A-6L/v1 | D-4.1m/none | none | acceptable, qi, jis | yes | yes |
 | A-6L/v1 | A-4.1m/v1 | none | acceptable, qi, jis | yes | yes |
 | A-6L/v1 | A-4.1m/v2 | none | acceptable, qi, jis | yes | yes |
+| A-6L/v1 | F-4.1m/v2 | none | acceptable, qi, jis | yes | yes |
 | A-6L/v1 | D-5.4m/none | none | acceptable, qi, jis | yes | yes |
 | A-6L/v1 | A-5.4m/v1 | none | acceptable, qi, jis | yes | yes |
 | A-6L/v1 | A-5.4m/v2 | none | acceptable, qi, jis | yes | yes |
+| A-6L/v1 | F-5.4m/v2 | none | qi, jis | yes | yes |
 | A-6L/v2 | D-4.1m/none | none | acceptable, qi, jis | yes | yes |
 | A-6L/v2 | A-4.1m/v1 | none | acceptable, defect_free, qi, jis | yes | yes |
 | A-6L/v2 | A-4.1m/v2 | none | acceptable, qi, jis | yes | yes |
+| A-6L/v2 | F-4.1m/v2 | none | acceptable, defect_free, qi, jis | yes | yes |
 | A-6L/v2 | D-5.4m/none | none | acceptable, defect_free, qi, jis | yes | yes |
 | A-6L/v2 | A-5.4m/v1 | none | acceptable, defect_free, qi, jis | yes | yes |
 | A-6L/v2 | A-5.4m/v2 | none | acceptable, qi, jis | yes | yes |
+| A-6L/v2 | F-5.4m/v2 | none | acceptable, qi, jis | yes | yes |
 | F-6L/v2 | D-4.1m/none | none | acceptable, defect_free, qi, jis | yes | yes |
 | F-6L/v2 | A-4.1m/v1 | none | acceptable, defect_free, qi, jis | yes | yes |
 | F-6L/v2 | A-4.1m/v2 | none | acceptable, defect_free, qi, jis | yes | yes |
+| F-6L/v2 | F-4.1m/v2 | none | acceptable, defect_free, qi, jis | yes | yes |
 | F-6L/v2 | D-5.4m/none | none | acceptable, defect_free, qi, jis | yes | yes |
 | F-6L/v2 | A-5.4m/v1 | none | acceptable, defect_free, qi | yes | yes |
 | F-6L/v2 | A-5.4m/v2 | none | acceptable, defect_free, qi, jis | yes | yes |
+| F-6L/v2 | F-5.4m/v2 | none | acceptable, defect_free, qi, jis | yes | yes |
 
 GPT-6 Luna without the layer against the older models with the architecture and the final layer:
 
-- Exploratory analysis, acceptable (usable) replies: D-6L is better than A-4.1m (v2) (+11.9 pp, 95% CI +5.7 pp to +18.0 pp; Holm-adjusted p = 0.017 for the difference, p = 0.017 for non-inferiority at −5 pp).
-- Exploratory analysis, defect-free replies: D-6L is not worse than A-4.1m (v2) (+1.9 pp, 95% CI −1.1 pp to +5.4 pp; Holm-adjusted p = 1.000 for the difference, p = 0.017 for non-inferiority at −5 pp).
-- Exploratory analysis, acceptable (usable) replies: D-6L is better than A-5.4m (v2) (+15.7 pp, 95% CI +9.6 pp to +21.8 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).
-- Exploratory analysis, defect-free replies: D-6L is not worse than A-5.4m (v2) (+3.1 pp, 95% CI +0.4 pp to +6.1 pp; Holm-adjusted p = 1.000 for the difference, p = 0.017 for non-inferiority at −5 pp).
+- Exploratory analysis, acceptable (usable) replies: D-6L is better than A-4.1m (v2) (+11.9 pp, 95% CI +5.7 pp to +18.0 pp; Holm-adjusted p = 0.023 for the difference, p = 0.023 for non-inferiority at −5 pp).
+- Exploratory analysis, defect-free replies: D-6L is not worse than A-4.1m (v2) (+1.9 pp, 95% CI −1.1 pp to +5.4 pp; Holm-adjusted p = 1.000 for the difference, p = 0.023 for non-inferiority at −5 pp).
+- Exploratory analysis, acceptable (usable) replies: D-6L is better than A-5.4m (v2) (+15.7 pp, 95% CI +9.6 pp to +21.8 pp; Holm-adjusted p < 0.001 for the difference, p = 0.023 for non-inferiority at −5 pp).
+- Exploratory analysis, defect-free replies: D-6L is not worse than A-5.4m (v2) (+3.1 pp, 95% CI +0.4 pp to +6.1 pp; Holm-adjusted p = 1.000 for the difference, p = 0.023 for non-inferiority at −5 pp).
 
-![Model generation vs structure: quality against total cost per email (exploratory)](report/figures/p10_generation.png)
+![Model generation vs structure: quality against the generation cost per reply (exploratory)](report/figures/p10_generation.png)
 
 ### Within the GPT-6 generation
 
-- Exploratory analysis, acceptable (usable) replies: D-6L is not significantly different from D-6S, non-inferiority not shown (+0.4 pp, 95% CI −5.0 pp to +6.1 pp; Holm-adjusted p = 1.000 for the difference, p = 0.546 for non-inferiority at −5 pp).
+- Exploratory analysis, acceptable (usable) replies: D-6L is not significantly different from D-6S, non-inferiority not shown (+0.4 pp, 95% CI −5.0 pp to +6.1 pp; Holm-adjusted p = 1.000 for the difference, p = 0.744 for non-inferiority at −5 pp).
 - Exploratory analysis, defect-free replies: D-6L is worse than D-6S (−16.9 pp, 95% CI −22.6 pp to −11.1 pp; Holm-adjusted p < 0.001 for the difference, p = 1.000 for non-inferiority at −5 pp).
-- Exploratory analysis, quality index (QI): D-6L is worse than D-6S (−0.11, 95% CI −0.16 to −0.05; Holm-adjusted p = 0.001 for the difference, p = 0.836 for non-inferiority at −0.15).
-- Exploratory analysis, judge-independent score (JIS): D-6L is better than D-6S (+1.2 pp, 95% CI +0.5 pp to +1.9 pp; Holm-adjusted p = 0.017 for the difference, p = 0.017 for non-inferiority at −5 pp).
-- Exploratory analysis, total cost per email: D-6L is not significantly different from D-6S in total cost per email (CHF −0.019, 95% CI CHF −0.211 to CHF +0.173; Holm-adjusted p = 1.000 for the difference).
-- Exploratory analysis, acceptable (usable) replies: F-6L is better than D-6L (+8.0 pp, 95% CI +3.8 pp to +12.3 pp; Holm-adjusted p = 0.017 for the difference, p = 0.017 for non-inferiority at −5 pp).
-- Exploratory analysis, defect-free replies: F-6L is better than D-6L (+11.5 pp, 95% CI +6.1 pp to +16.9 pp; Holm-adjusted p = 0.006 for the difference, p = 0.017 for non-inferiority at −5 pp).
-- Exploratory analysis, quality index (QI): F-6L is better than D-6L (+0.10, 95% CI +0.06 to +0.14; Holm-adjusted p = 0.001 for the difference, p = 0.017 for non-inferiority at −0.15).
-- Exploratory analysis, judge-independent score (JIS): F-6L is better than D-6L (+6.4 pp, 95% CI +5.1 pp to +7.7 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).
-- Exploratory analysis, total cost per email: F-6L has a lower total cost per email than D-6L (CHF −0.268, 95% CI CHF −0.409 to CHF −0.128; Holm-adjusted p = 0.017 for the difference).
-- Exploratory analysis, acceptable (usable) replies: F-6L is better than D-6S (+8.4 pp, 95% CI +4.2 pp to +13.0 pp; Holm-adjusted p = 0.017 for the difference, p = 0.017 for non-inferiority at −5 pp).
+- Exploratory analysis, quality index (QI): D-6L is worse than D-6S (−0.11, 95% CI −0.16 to −0.05; Holm-adjusted p = 0.002 for the difference, p = 1.000 for non-inferiority at −0.15).
+- Exploratory analysis, judge-independent score (JIS): D-6L is better than D-6S (+1.2 pp, 95% CI +0.5 pp to +1.9 pp; Holm-adjusted p = 0.023 for the difference, p = 0.023 for non-inferiority at −5 pp).
+- Exploratory analysis, generation cost per reply: D-6L has a lower generation cost per reply than D-6S (USD −0.00741, 95% CI USD −0.00755 to USD −0.00727; Holm-adjusted p = 0.023 for the difference).
+- Exploratory analysis, acceptable (usable) replies: F-6L is better than D-6L (+8.0 pp, 95% CI +3.8 pp to +12.3 pp; Holm-adjusted p = 0.023 for the difference, p = 0.023 for non-inferiority at −5 pp).
+- Exploratory analysis, defect-free replies: F-6L is better than D-6L (+11.5 pp, 95% CI +6.1 pp to +16.9 pp; Holm-adjusted p = 0.008 for the difference, p = 0.023 for non-inferiority at −5 pp).
+- Exploratory analysis, quality index (QI): F-6L is better than D-6L (+0.10, 95% CI +0.06 to +0.14; Holm-adjusted p = 0.002 for the difference, p = 0.023 for non-inferiority at −0.15).
+- Exploratory analysis, judge-independent score (JIS): F-6L is better than D-6L (+6.4 pp, 95% CI +5.1 pp to +7.7 pp; Holm-adjusted p < 0.001 for the difference, p = 0.023 for non-inferiority at −5 pp).
+- Exploratory analysis, generation cost per reply: F-6L has a higher generation cost per reply than D-6L (USD +0.00011, 95% CI USD +0.00010 to USD +0.00012; Holm-adjusted p = 0.023 for the difference).
+- Exploratory analysis, acceptable (usable) replies: F-6L is better than D-6S (+8.4 pp, 95% CI +4.2 pp to +13.0 pp; Holm-adjusted p = 0.023 for the difference, p = 0.023 for non-inferiority at −5 pp).
 - Exploratory analysis, defect-free replies: F-6L is not significantly different from D-6S, non-inferiority not shown (−5.4 pp, 95% CI −11.9 pp to +1.1 pp; Holm-adjusted p = 1.000 for the difference, p = 1.000 for non-inferiority at −5 pp).
-- Exploratory analysis, quality index (QI): F-6L is not worse than D-6S (−0.02, 95% CI −0.07 to +0.04; Holm-adjusted p = 1.000 for the difference, p = 0.017 for non-inferiority at −0.15).
-- Exploratory analysis, judge-independent score (JIS): F-6L is better than D-6S (+7.6 pp, 95% CI +6.1 pp to +9.1 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).
-- Exploratory analysis, total cost per email: F-6L has a lower total cost per email than D-6S (CHF −0.287, 95% CI CHF −0.428 to CHF −0.147; Holm-adjusted p = 0.017 for the difference).
-- Exploratory analysis, acceptable (usable) replies: A-6L (v2) is not worse than D-6S (+4.6 pp, 95% CI −0.4 pp to +9.6 pp; Holm-adjusted p = 1.000 for the difference, p = 0.017 for non-inferiority at −5 pp).
+- Exploratory analysis, quality index (QI): F-6L is not worse than D-6S (−0.02, 95% CI −0.07 to +0.04; Holm-adjusted p = 1.000 for the difference, p = 0.023 for non-inferiority at −0.15).
+- Exploratory analysis, judge-independent score (JIS): F-6L is better than D-6S (+7.6 pp, 95% CI +6.1 pp to +9.1 pp; Holm-adjusted p < 0.001 for the difference, p = 0.023 for non-inferiority at −5 pp).
+- Exploratory analysis, generation cost per reply: F-6L has a lower generation cost per reply than D-6S (USD −0.00730, 95% CI USD −0.00744 to USD −0.00717; Holm-adjusted p = 0.023 for the difference).
+- Exploratory analysis, acceptable (usable) replies: A-6L (v2) is not worse than D-6S (+4.6 pp, 95% CI −0.4 pp to +9.6 pp; Holm-adjusted p = 1.000 for the difference, p = 0.023 for non-inferiority at −5 pp).
 - Exploratory analysis, defect-free replies: A-6L (v2) is worse than D-6S (−16.1 pp, 95% CI −21.5 pp to −11.1 pp; Holm-adjusted p < 0.001 for the difference, p = 1.000 for non-inferiority at −5 pp).
 - Exploratory analysis, quality index (QI): A-6L (v2) is worse than D-6S (−0.12, 95% CI −0.17 to −0.07; Holm-adjusted p < 0.001 for the difference, p = 1.000 for non-inferiority at −0.15).
-- Exploratory analysis, judge-independent score (JIS): A-6L (v2) is better than D-6S (+9.6 pp, 95% CI +7.8 pp to +11.4 pp; Holm-adjusted p < 0.001 for the difference, p = 0.017 for non-inferiority at −5 pp).
-- Exploratory analysis, total cost per email: A-6L (v2) is not significantly different from D-6S in total cost per email (CHF −0.159, 95% CI CHF −0.325 to CHF +0.007; Holm-adjusted p = 1.000 for the difference).
+- Exploratory analysis, judge-independent score (JIS): A-6L (v2) is better than D-6S (+9.6 pp, 95% CI +7.8 pp to +11.4 pp; Holm-adjusted p < 0.001 for the difference, p = 0.023 for non-inferiority at −5 pp).
+- Exploratory analysis, generation cost per reply: A-6L (v2) has a lower generation cost per reply than D-6S (USD −0.00721, 95% CI USD −0.00735 to USD −0.00707; Holm-adjusted p = 0.023 for the difference).
+- Exploratory analysis, acceptable (usable) replies: F-6L is not worse than F-6S (−0.8 pp, 95% CI −3.4 pp to +1.9 pp; Holm-adjusted p = 1.000 for the difference, p = 0.048 for non-inferiority at −5 pp).
+- Exploratory analysis, defect-free replies: F-6L is worse than F-6S (−19.9 pp, 95% CI −26.8 pp to −13.0 pp; Holm-adjusted p < 0.001 for the difference, p = 1.000 for non-inferiority at −5 pp).
+- Exploratory analysis, quality index (QI): F-6L is worse than F-6S (−0.16, 95% CI −0.20 to −0.11; Holm-adjusted p < 0.001 for the difference, p = 1.000 for non-inferiority at −0.15).
+- Exploratory analysis, judge-independent score (JIS): F-6L is worse than F-6S (−1.6 pp, 95% CI −2.2 pp to −1.1 pp; Holm-adjusted p < 0.001 for the difference, p = 0.023 for non-inferiority at −5 pp).
+- Exploratory analysis, generation cost per reply: F-6L has a lower generation cost per reply than F-6S (USD −0.01103, 95% CI USD −0.01125 to USD −0.01083; Holm-adjusted p = 0.023 for the difference).
+- Exploratory analysis, acceptable (usable) replies: F-6S is better than D-6S (+9.2 pp, 95% CI +5.0 pp to +13.4 pp; Holm-adjusted p = 0.009 for the difference, p = 0.023 for non-inferiority at −5 pp).
+- Exploratory analysis, defect-free replies: F-6S is better than D-6S (+14.6 pp, 95% CI +7.7 pp to +21.5 pp; Holm-adjusted p = 0.023 for the difference, p = 0.023 for non-inferiority at −5 pp).
+- Exploratory analysis, quality index (QI): F-6S is better than D-6S (+0.14, 95% CI +0.09 to +0.19; Holm-adjusted p < 0.001 for the difference, p = 0.023 for non-inferiority at −0.15).
+- Exploratory analysis, judge-independent score (JIS): F-6S is better than D-6S (+9.3 pp, 95% CI +7.5 pp to +11.0 pp; Holm-adjusted p < 0.001 for the difference, p = 0.023 for non-inferiority at −5 pp).
+- Exploratory analysis, generation cost per reply: F-6S has a higher generation cost per reply than D-6S (USD +0.00373, 95% CI USD +0.00358 to USD +0.00388; Holm-adjusted p = 0.023 for the difference).
 
 **Gap closure.** Where GPT-6 Sol with the document only (D-6S) is ahead of GPT-6 Luna with the document only (D-6L), the gap-closure ratio is the share of that gap that the structure recovers, (X − D-6L) / (D-6S − D-6L), with a bootstrap interval:
 
@@ -1911,7 +2034,7 @@ GPT-6 Luna without the layer against the older models with the architecture and 
 - Exploratory analysis, quality index (QI): F-6L closes 0.87 of the gap between D-6L and D-6S (95% CI 0.52 to 1.56).
 - Exploratory analysis, quality index (QI): A-6L (v2) closes −0.14 of the gap between D-6L and D-6S (95% CI −0.77 to 0.20).
 - Exploratory analysis, judge-independent score (JIS): there is no gap between D-6L and D-6S to close (D-6S minus D-6L −1.2 pp, 95% CI −1.9 pp to −0.5 pp).
-- Exploratory analysis, total cost per email: there is no gap between D-6L and D-6S to close (D-6S minus D-6L CHF +0.019, 95% CI CHF −0.173 to CHF +0.211).
+- Exploratory analysis, generation cost per reply: there is no gap between D-6L and D-6S to close (D-6S minus D-6L USD +0.00741, 95% CI USD +0.00727 to USD +0.00755).
 ![Within the GPT-6 generation, with 95% intervals (exploratory)](report/figures/p10_within_gpt6.png)
 
 ### Tokens and reasoning
@@ -1931,26 +2054,36 @@ Reasoning effort was fixed per configuration before the test: minimum effort for
 | D-6L/none | GPT-6 Luna | minimum reasoning effort | 15079 | 14935 | 285 | 0 / 0 | 285 | 0.00015 | 0.00032 |
 | D-6S/none | GPT-6 Sol | default reasoning effort | 15079 | 14477 | 423 | 171 / 457 | 252 | 0.00417 | 0.00773 |
 | D0-6L/none | GPT-6 Luna | minimum reasoning effort | 603 | 0 | 149 | 0 / 0 | 149 | 0.00007 | 0.00008 |
+| F-4.1m/v2 | GPT-4.1 mini | temperature 0 (no reasoning) | 22565 | 0 | 246 | 0 / 0 | 246 | 0.00471 | 0.00277 |
+| F-5.4m/v2 | GPT-5.4 mini | minimum reasoning effort | 22563 | 22047 | 311 | 0 / 0 | 311 | 0.00172 | 0.00336 |
 | F-6L/v2 | GPT-6 Luna | minimum reasoning effort | 22564 | 22391 | 325 | 0 / 0 | 325 | 0.00020 | 0.00042 |
+| F-6S/v2 | GPT-6 Sol | default reasoning effort | 22650 | 22563 | 621 | 273 / 993 | 347 | 0.00545 | 0.01145 |
 
 ![Tokens per reply by configuration, reasoning shown apart (exploratory)](report/figures/p10_tokens.png)
 
-### Cost
+### Generation cost
 
-API cost and total cost per email under the base cost model and over the sensitivity scenarios of Phase 8 (rank among the 12 test configurations):
+The cost of a configuration is its generation cost: the API cost of the calls that produce its replies (generation, plus classification for the A configurations) at the common price basis (standard list prices with the measured cached share), and as actually spent with the processing mode used. Configurations ordered by the generation cost per reply:
 
-| Configuration | API CHF per email | Total CHF per email (base) | Total CHF over the scenarios | Rank (base) | Rank range |
+| Rank | Configuration | Acceptable | USD per reply (common basis) | USD per acceptable reply (common basis) | USD per reply (spent) |
 |---|---|---|---|---|---|
-| F-6L/v2 | 0.0004 | 0.949 | 0.285–5.018 | 1 | 1–1 |
-| A-6L/v2 | 0.0004 | 1.076 | 0.323–5.592 | 2 | 2–2 |
-| D-6L/none | 0.0003 | 1.217 | 0.365–6.224 | 3 | 3–3 |
-| D-6S/none | 0.0065 | 1.236 | 0.375–6.288 | 4 | 4–4 |
+| 1 | D-6L/none | 88.5% | 0.00032 | 0.00036 | 0.00015 |
+| 2 | F-6L/v2 | 96.6% | 0.00042 | 0.00044 | 0.00020 |
+| 3 | A-6L/v2 | 92.7% | 0.00052 | 0.00056 | 0.00031 |
+| 4 | D-4.1m/none | 62.1% | 0.00194 | 0.00312 | 0.00318 |
+| 5 | D-5.4m/none | 73.6% | 0.00253 | 0.00344 | 0.00136 |
+| 6 | F-4.1m/v2 | 75.5% | 0.00277 | 0.00367 | 0.00471 |
+| 7 | A-4.1m/v2 | 76.6% | 0.00280 | 0.00366 | 0.00445 |
+| 8 | F-5.4m/v2 | 83.5% | 0.00336 | 0.00402 | 0.00172 |
+| 9 | A-5.4m/v2 | 72.8% | 0.00379 | 0.00521 | 0.00310 |
+| 10 | D-6S/none | 88.1% | 0.00773 | 0.00877 | 0.00417 |
+| 11 | F-6S/v2 | 97.3% | 0.01145 | 0.01177 | 0.00545 |
 
-The ratio F-6L / D-6S is 0.055 for the API cost per email (95% CI 0.054 to 0.056) and 0.77 for the total cost per email (95% CI 0.68 to 0.87); exploratory.
+The ratio of the generation cost per reply F-6L / D-6S is 0.055 (95% CI 0.054 to 0.056), F-6S / F-6L 27.0 (95% CI 26.4 to 27.6) and F-6S / D-6S 1.48 (95% CI 1.46 to 1.50); exploratory.
 
 ### Refined hypothesis
 
-The conclusion of the exploratory analysis, and the hypothesis for a new pre-registered study (never the hypothesis tested in Phase 7): "Within the same model generation, a lower-cost model with complete structured company guidance gives at least as many usable replies as the stronger model, at a lower total cost." It is supported in this study (exploratory). Support in this study, exploratory: F-6L is better than D-6S on acceptable (usable) replies (+8.4 pp, 95% CI +4.2 pp to +13.0 pp; exploratory); F-6L has a lower total cost per email than D-6S (CHF −0.287, 95% CI CHF −0.428 to CHF −0.147; exploratory).
+The conclusion of the exploratory analysis, and the hypothesis for a new pre-registered study (never the hypothesis tested in Phase 7): "Within the same model generation, a lower-cost model with complete structured company guidance gives at least as many usable replies as the stronger model, at a lower generation cost." It is supported in this study (exploratory). Support in this study, exploratory: F-6L is better than D-6S on acceptable (usable) replies (+8.4 pp, 95% CI +4.2 pp to +13.0 pp; exploratory); F-6L has a lower generation cost per reply than D-6S (USD −0.00730, 95% CI USD −0.00744 to USD −0.00717; exploratory).
 
 
 # 11. Analysis dashboard
@@ -2061,25 +2194,30 @@ The main views are also drawn as PNG figures with matplotlib for the memoria and
 
 ## Limitations
 
-- **The exploratory analysis was defined after the test results were known.** The comparisons of the main message (model generation, the GPT-6 configurations against each other, tokens and cost) are not in the analysis plan. They use the confirmatory methods with a Holm correction over their own family of 252 tests, but they can only suggest hypotheses; the refined hypothesis needs a new pre-registered study.
+- **The exploratory analysis was defined after the test results were known.** The comparisons of the main message (model generation, the GPT-6 configurations against each other, tokens and cost) are not in the analysis plan. They use the confirmatory methods with a Holm correction over their own family of 342 tests, but they can only suggest hypotheses; the refined hypothesis needs a new pre-registered study.
 - **Reasoning effort is not matched between GPT-6 Luna and GPT-6 Sol.** It was fixed per configuration before the test: GPT-6 Luna ran at its minimum effort (0 reasoning tokens per reply on average with the document only), GPT-6 Sol at its default effort (171 reasoning tokens per reply on average, at most 457). The within-generation comparison is therefore a comparison of two deployments as a company would run them, not of the two models at equal effort.
 - **Synthetic data and a simulated company.** The emails are synthetic helpdesk tickets (Customer Support Tickets, CC BY-NC 4.0) with noisy tags, and the company, its technical document and its structured layer were generated for the study; the results describe this setting and do not establish external validity.
 - **The automated reviewer.** Every reply was judged by claude-sonnet-5-5 with the rubric `reviewer_v1` (reviewer status `pass` in the reliability study on development data). On the test set its self-consistency was a weighted kappa of 0.78 on `overall` and its agreement with the secondary reviewer a weighted kappa of 0.72. No human calibration sample was rated, so agreement with a human reviewer is not measured; the judge-independent score is reported next to every result.
 - **One test run.** Each configuration answered each test email once (261 natural emails of block 1 and 55 stress emails), apart from the consistency study; the test size was the largest block the budget allowed.
 - **Decision D-010-01 (replay_run), taken by the run.** A trial of `run-all --mode replay` in a clean copy stopped at its first Phase 0 step (flex_check): the GPT-4.1 mini Flex check had ended with a provider error, and provider errors are not stored in the response cache, so replay cannot repeat that call. The same holds for every request that failed at the provider (usage-policy refusals in Phases 4 and 7, cancelled batches), and a re-execution writes new run ids and processing modes into the response tables, so a full re-execution cannot reproduce every content hash of the manifests by construction. Choice (d): It keeps what the check is for (a third party verifies every result offline from the package, without keys and without any provider request) and is the verification path the project already uses in every run; it changes no result and no pre-registered element, costs nothing and fits the deadline, while (a) would change the frozen tables of every phase. The README now gives `validate --mode replay` as the verification command; `run-all --mode replay` remains a re-execution, not a verification.
+- **The pre-registered addendum was written after the main test results were known.** The whole-layer comparison of the four models (Phase 11) was pre-registered before any of its new replies was generated, but its design was chosen knowing the Phase 7 results; its tests are confirmatory only within the addendum.
+- **The layer was revised on GPT-6 Luna's errors only.** The revision loop used the errors of A-6L on dev-A, so GPT-4.1 mini, GPT-5.4 mini and GPT-6 Sol receive a layer tuned to another model.
+- **Reasoning effort differs between the low-cost models and GPT-6 Sol** in the four-model comparison as well: F-6S used 273 reasoning tokens per reply on average, the low-cost models none.
 - **The GPT-4.1 shutdown.** GPT-4.1 mini is shut down on 14 January 2027, so its runs can be replayed from the response cache but not re-run live after that date.
 
 ## Conclusions
 
 **Pre-registered result.** Pre-registered verdict: not supported (robust) on the primary endpoint (defect-free replies); H1 is not supported for A-4.1m, A-5.4m, A-6L. The architecture did not let a small model match GPT-6 Sol with the document only on defect-free replies, and none of the confirmatory tests of the architecture's effect (H2, H3, H5, H6) is significant; routing by classification is worse than the whole layer (H4, opposite direction).
 
-**Main message (exploratory).** Model generation matters more than any structure added to the prompt; within the same generation, a lower-cost model with complete structured company guidance gives at least as many usable replies as the stronger model, at a lower total cost.
+**Pre-registered addendum (four models).** Pre-registered addendum (E1): the whole layer gave significantly more acceptable replies for GPT-4.1 mini, GPT-5.4 mini, GPT-6 Luna and GPT-6 Sol (+8.0 pp to +13.4 pp), significantly more defect-free replies for GPT-6 Luna and GPT-6 Sol (+11.5 pp to +14.6 pp) and no significant change in defect-free replies for GPT-4.1 mini and GPT-5.4 mini. Pre-registered addendum (E2): with the whole layer, GPT-6 Luna was not worse than GPT-6 Sol on acceptable replies (−0.8 pp, 95% CI −3.4 pp to +1.9 pp), and non-inferiority was not shown on defect-free replies (−19.9 pp, 95% CI −26.8 pp to −13.0 pp), at the −5 pp margin. The generation cost per reply of F-6S is 27.0 times that of F-6L.
 
-- Exploratory analysis, acceptable (usable) replies: F-6L is better than D-6S (+8.4 pp, 95% CI +4.2 pp to +13.0 pp; Holm-adjusted p = 0.017 for the difference, p = 0.017 for non-inferiority at −5 pp).
-- Exploratory analysis, total cost per email: F-6L has a lower total cost per email than D-6S (CHF −0.287, 95% CI CHF −0.428 to CHF −0.147; Holm-adjusted p = 0.017 for the difference).
-- Exploratory analysis, acceptable (usable) replies: D-6L is better than A-4.1m (v2) (+11.9 pp, 95% CI +5.7 pp to +18.0 pp; Holm-adjusted p = 0.017 for the difference, p = 0.017 for non-inferiority at −5 pp).
+**Main message (exploratory).** Model generation matters more than any structure added to the prompt; within the same generation, a lower-cost model with complete structured company guidance gives at least as many usable replies as the stronger model, at a lower generation cost.
 
-**Refined hypothesis, for confirmation in a new pre-registered study.** "Within the same model generation, a lower-cost model with complete structured company guidance gives at least as many usable replies as the stronger model, at a lower total cost." Status: supported in this study (exploratory).
+- Exploratory analysis, acceptable (usable) replies: F-6L is better than D-6S (+8.4 pp, 95% CI +4.2 pp to +13.0 pp; Holm-adjusted p = 0.023 for the difference, p = 0.023 for non-inferiority at −5 pp).
+- Exploratory analysis, generation cost per reply: F-6L has a lower generation cost per reply than D-6S (USD −0.00730, 95% CI USD −0.00744 to USD −0.00717; Holm-adjusted p = 0.023 for the difference).
+- Exploratory analysis, acceptable (usable) replies: D-6L is better than A-4.1m (v2) (+11.9 pp, 95% CI +5.7 pp to +18.0 pp; Holm-adjusted p = 0.023 for the difference, p = 0.023 for non-inferiority at −5 pp).
+
+**Refined hypothesis, for confirmation in a new pre-registered study.** "Within the same model generation, a lower-cost model with complete structured company guidance gives at least as many usable replies as the stronger model, at a lower generation cost." Status: supported in this study (exploratory).
 
 
 # Appendix A. Appendices
@@ -2089,7 +2227,7 @@ The main views are also drawn as PNG figures with matplotlib for the memoria and
 | Setting | Value |
 |---|---|
 | Global seed | 20261123 |
-| OpenAI budget cap (USD) | 20 |
+| OpenAI budget cap (USD) | 30 |
 | Anthropic budget cap (USD per month) | 150 |
 | Maximum seconds per `run` call | 150 |
 | Concurrency of synchronous calls | 4 |
@@ -2121,13 +2259,16 @@ The main views are also drawn as PNG figures with matplotlib for the memoria and
 - `perturb_v1.md`
 - `ping_v1.md`
 - `question_bank_v1.md`
+- `question_bank_v2.md`
 - `report_draft_v1.md`
+- `report_draft_v2.md`
 - `reviewer_correct_v1.md`
 - `reviewer_v1.md`
 - `reviewer_v2.md`
 - `reviser_v1.md`
 - `situation_labels_v1.md`
 - `speaker_notes_v1.md`
+- `speaker_notes_v2.md`
 - `stress_check_v1.md`
 - `stress_check_v2.md`
 - `stress_rewrite_v1.md`
@@ -2158,6 +2299,7 @@ The main views are also drawn as PNG figures with matplotlib for the memoria and
 | 8 | pass |
 | 9 | pass |
 | 10 | pass |
+| 11 | pass |
 
 ## A.4 Model roles and usage
 
@@ -2165,20 +2307,20 @@ The main views are also drawn as PNG figures with matplotlib for the memoria and
 |---|---|---|---|---|---|---|
 | anthropic | bulk_label | claude-haiku-5-5 | 20527 | 16,798,619 | 1,386,785 | 0.5539 |
 | anthropic | reviewer | claude-haiku-5-5 | 620 | 17,527,905 | 1,221,856 | 0.4134 |
-| anthropic | reviewer | claude-sonnet-5-5 | 7468 | 210,497,063 | 11,405,402 | 71.1202 |
-| anthropic | reviewer_secondary | claude-opus-5-5 | 550 | 15,481,493 | 734,233 | 9.4845 |
+| anthropic | reviewer | claude-sonnet-5-5 | 8643 | 243,602,668 | 13,147,327 | 82.0740 |
+| anthropic | reviewer_secondary | claude-opus-5-5 | 700 | 19,705,204 | 911,323 | 11.8728 |
 | anthropic | utility | claude-opus-5-5 | 1 | 284 | 18 | 0.0015 |
-| anthropic | utility | claude-sonnet-5-5 | 3574 | 19,648,639 | 1,920,621 | 21.0451 |
+| anthropic | utility | claude-sonnet-5-5 | 3580 | 19,869,487 | 1,990,651 | 21.6179 |
 | openai | classification | gpt-4.1-mini-2025-04-14 | 1414 | 4,489,118 | 142,898 | 1.0121 |
 | openai | classification | gpt-5.4-mini-2026-03-17 | 1414 | 4,959,515 | 157,733 | 1.4101 |
 | openai | classification | gpt-6-luna | 1414 | 4,959,515 | 171,244 | 0.0745 |
 | openai | classification | gpt-6-sol | 1098 | 3,397,592 | 253,538 | 1.7393 |
 | openai | gen_small_gpt4 | gpt-4.1-mini | 1 | 85 | 10 | 0.0001 |
-| openai | gen_small_gpt4 | gpt-4.1-mini-2025-04-14 | 1391 | 22,680,117 | 374,934 | 4.8534 |
+| openai | gen_small_gpt4 | gpt-4.1-mini-2025-04-14 | 1727 | 30,265,243 | 458,911 | 6.4376 |
 | openai | gen_small_gpt5 | gpt-5.4-mini | 1 | 83 | 16 | 0.0001 |
-| openai | gen_small_gpt5 | gpt-5.4-mini-2026-03-17 | 990 | 16,203,603 | 307,329 | 1.8225 |
+| openai | gen_small_gpt5 | gpt-5.4-mini-2026-03-17 | 1326 | 23,788,057 | 412,734 | 2.4086 |
 | openai | gen_small_gpt6 | gpt-6-luna | 4142 | 68,054,108 | 1,385,492 | 0.8490 |
-| openai | gen_strong | gpt-6-sol | 681 | 10,238,682 | 287,371 | 2.9547 |
+| openai | gen_strong | gpt-6-sol | 1140 | 20,597,817 | 572,585 | 5.7108 |
 
 ## A.5 Glossary
 

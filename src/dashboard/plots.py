@@ -74,7 +74,17 @@ def overview(v: dict, split: str = NAT) -> list:
                              hovertemplate="%{y} - %{x}: %{z:.2f}<extra></extra>"))
     f.update_layout(**LAYOUT, title="Mean score per dimension (1-5)")
     out.append((f"overview-dimensions-{split}", "Scores per dimension", f))
-    if split == NAT:
+    if split == NAT and v.get("generation_cost_only"):
+        f = make_subplots(rows=1, cols=2, subplot_titles=("Generation cost per reply (USD, common price basis)",
+                                                          "Generation cost per acceptable reply (USD)"))
+        f.add_bar(x=labels, y=[r.get("cost_common_per_email") for r in rows], marker_color=[color(r["run_name"]) for r in rows],
+                  showlegend=False, row=1, col=1, hovertemplate="%{x}: %{y:.5f} USD<extra></extra>")
+        f.add_bar(x=labels, y=[r.get("cost_common_per_acceptable") for r in rows], marker_color=[color(r["run_name"]) for r in rows],
+                  showlegend=False, row=1, col=2, hovertemplate="%{x}: %{y:.5f} USD<extra></extra>")
+        f.update_yaxes(type="log")
+        f.update_layout(**LAYOUT, title="Generation cost (log scale)")
+        out.append(("overview-cost", "Generation cost", f))
+    elif split == NAT:
         f = make_subplots(rows=1, cols=2, subplot_titles=("API cost per email (USD, common price basis)",
                                                           "Cost per email under the cost model (CHF)"))
         f.add_bar(x=labels, y=[r.get("cost_common_per_email") for r in rows], marker_color=[color(r["run_name"]) for r in rows],
@@ -174,16 +184,25 @@ def coverage(v: dict) -> list:
 def model_gap(v: dict) -> list:
     out = []
     for key, name in ((v["primary"], v["primary"].replace("_", "-")), ("acceptable", "Acceptable")):
-        f = _fig(f"{name} rate: document only vs architecture, per small model")
+        whole = any("F" in r for r in v["rows"])
+        f = _fig(f"{name} rate: document only vs architecture" + (" and whole layer" if whole else "") + ", per model")
         xs = ["Document only (D)", "Architecture, layer v1", f"Architecture, final layer ({v['final_layer']})"]
+        keys = ("D", "A_v1", "A_final")
+        if whole:
+            xs, keys = xs + [f"Whole layer, final ({v['final_layer']})"], keys + ("F",)
         for r in v["rows"]:
-            ys = [(r.get(s) or {}).get(key) for s in ("D", "A_v1", "A_final")]
+            ys = [(r.get(s) or {}).get(key) for s in keys]
             f.add_scatter(x=xs, y=ys, mode="lines+markers", name=r["label"], hovertemplate="%{x}: %{y:.1%}<extra>" + r["label"] + "</extra>")
-        for ref, lab, dash in ((v.get("strong"), "GPT-6 Sol, document only (D-6S)", "dash"),
-                               (v.get("full_layer"), "GPT-6 Luna, whole layer (F-6L)", "dot"),
-                               (v.get("no_knowledge"), "No company knowledge (D0-6L)", "dashdot")):
+        if whole and v.get("strong_row"):
+            sr = v["strong_row"]
+            f.add_scatter(x=[xs[0], xs[-1]], y=[(sr.get("D") or {}).get(key), (sr.get("F") or {}).get(key)], mode="lines+markers",
+                          name=sr["label"], hovertemplate="%{x}: %{y:.1%}<extra>" + sr["label"] + "</extra>")
+        refs = ((v.get("strong"), "GPT-6 Sol, document only (D-6S)", "dash"),
+                (v.get("full_layer"), "GPT-6 Luna, whole layer (F-6L)", "dot"),
+                (v.get("no_knowledge"), "No company knowledge (D0-6L)", "dashdot"))
+        for ref, lab, dash in refs[2:] if whole else refs:
             if ref:
-                f.add_scatter(x=xs, y=[ref[key]] * 3, mode="lines", name=lab, line=dict(dash=dash, color="#555"))
+                f.add_scatter(x=xs, y=[ref[key]] * len(xs), mode="lines", name=lab, line=dict(dash=dash, color="#555"))
         _pct_axis(f)
         out.append((f"model-gap-{key}", f"Model gap - {name}", f))
     return out
@@ -298,7 +317,8 @@ def cost_quality(v: dict) -> list:
     out = []
     for key, name in ((pe, pe.replace("_", "-")), ("acceptable", "Acceptable")):
         pts = v["points"]
-        f = _fig(f"API cost per email vs {name.lower()} rate (Pareto front)")
+        gen = bool(v.get("generation_cost_only"))
+        f = _fig(f"{'Generation cost per reply' if gen else 'API cost per email'} vs {name.lower()} rate (Pareto front)")
         f.add_scatter(x=[p["api_usd"] for p in pts], y=[p[key] for p in pts], mode="markers+text",
                       text=[p["label"] for p in pts], textposition="top center",
                       marker=dict(size=11, color=[color(p["run_name"]) for p in pts]), showlegend=False,
@@ -306,9 +326,12 @@ def cost_quality(v: dict) -> list:
         front = sorted([p for p in pts if p["run_name"] in v["pareto"][key]], key=lambda p: p["api_usd"])
         f.add_scatter(x=[p["api_usd"] for p in front], y=[p[key] for p in front], mode="lines", name="Pareto front",
                       line=dict(color="#d62728", dash="dash"))
-        f.update_xaxes(type="log", title="API cost per email (USD, common price basis, log scale)")
+        f.update_xaxes(type="log", title=("Generation cost per reply" if gen else "API cost per email")
+                       + " (USD, common price basis, log scale)")
         _pct_axis(f, title=f"{name} rate")
         out.append((f"cost-quality-{key}", f"Cost vs {name}", f))
+    if v.get("generation_cost_only"):
+        return out
     sens = v["sensitivity"]
     scen = [s for s in v["scenarios"] if s != "auto_send_exploratory"]
     f = _fig("Cost per email under the cost model, by scenario (CHF)", barmode="group", height=460)

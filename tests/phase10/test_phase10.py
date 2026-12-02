@@ -55,7 +55,19 @@ def final_parts() -> dict:
 # ------------------------------------------------------------------------------------------
 
 
+def rebuilt_by_phase11() -> bool:
+    """Phase 11 rebuilds the exploratory analysis, the dashboard, the report, the presentation and the package; once it
+    has started, these shared outputs are verified by its own tests against its manifest."""
+    return config.path("results", "state", "phase11.json").exists()
+
+
+def skip_if_rebuilt(what: str) -> None:
+    if rebuilt_by_phase11():
+        pytest.skip(f"{what} is rebuilt and verified by Phase 11")
+
+
 def test_exploratory():
+    skip_if_rebuilt("the exploratory analysis")
     x = X.compute()
     assert canon(x) == canon(J(A / "exploratory.json")), "the exploratory analysis does not recompute"
     tabs = X.tables(x)
@@ -109,6 +121,7 @@ def _units() -> list[tuple[str, str]]:
 
 
 def test_exploratory_labels():
+    skip_if_rebuilt("the exploratory labels")
     f = facts()
     bad = []
     for name, text in _units():
@@ -151,6 +164,7 @@ def exploratory_text() -> dict[str, str]:
 
 
 def test_statement_wording():
+    skip_if_rebuilt("the statement wording")
     f = facts()
     st = list(f["all_statements"].values())
     allowed = [f["values"][k]["display"] for k in ("text.main_message", "text.refined_hypothesis", "text.verdict_line")]
@@ -164,6 +178,7 @@ def test_statement_wording():
 
 
 def test_dashboard_exploratory():
+    skip_if_rebuilt("the dashboard")
     from html.parser import HTMLParser
 
     from src.dashboard import exploratory_view as XV
@@ -227,12 +242,6 @@ def test_dashboard_exploratory():
         con.close()
 
 
-def rebuilt_by_phase11() -> bool:
-    """Phase 11 rebuilds the exploratory analysis, the dashboard, the report, the presentation and the package; once it
-    has started, these shared outputs are verified by its own tests against its manifest."""
-    return config.path("results", "state", "phase11.json").exists()
-
-
 def test_report_sections():
     from src.report import build_report as BR
 
@@ -258,6 +267,7 @@ def test_report_sections():
 
 
 def test_report_numbers():
+    skip_if_rebuilt("the report")
     f = facts()
     vals = all_values(f)
     d = J(R / "drafts_final.json")
@@ -272,6 +282,7 @@ def test_report_numbers():
 
 
 def test_references():
+    skip_if_rebuilt("the report")
     md = config.path("report", "final_report.md").read_text(encoding="utf-8")
     bib = RF.load_bib()
     cited = J(R / "report_parts.json")["cited"]
@@ -290,6 +301,7 @@ def test_references():
 
 
 def test_presentation():
+    skip_if_rebuilt("the presentation")
     from src.phases import phase10 as p10
 
     f = facts()
@@ -341,6 +353,7 @@ def test_presentation():
 
 
 def test_replay_end_to_end():
+    skip_if_rebuilt("the replay check")
     if IN_COPY:
         pytest.skip("inside the replay copy")
     rp = J(R / "replay_check.json")
@@ -350,6 +363,7 @@ def test_replay_end_to_end():
 
 
 def test_package():
+    skip_if_rebuilt("the package")
     if IN_COPY:
         pytest.skip("inside the replay copy")
     from src.gitsync import scan_bytes
@@ -378,6 +392,7 @@ def test_package():
 
 
 def test_deliverables():
+    skip_if_rebuilt("the deliverables")
     if IN_COPY:
         pytest.skip("inside the replay copy")
     missing = [d for d in PK.deliverables() if not d["present"]]

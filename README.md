@@ -50,10 +50,11 @@ Measured on the project's own live run (November–December 2026 prices). Wall-c
 | 7 | 0.17 | 7.68 | 55.49 |
 | 8 | 0.02 | 0.00 | 0.30 |
 | 9 | 0.01 | 0.00 | 0.00 |
-| 10 | 0.02 | 0.00 | 0.82 |
-| all | 0.59 | 14.72 | 102.62 |
+| 10 | 0.03 | 0.00 | 0.82 |
+| 11 | 0.11 | 4.93 | 13.91 |
+| all | 0.71 | 19.64 | 116.53 |
 
-The end-to-end replay check (every phase validated offline in a clean copy of the package, no keys) took about 6 minutes, reproduced 300 of 300 content hashes and made 0 provider requests.
+The end-to-end replay check (every phase validated offline in a clean copy of the package, no keys) took about 7 minutes, reproduced 304 of 304 content hashes and made 0 provider requests.
 
 Verify every phase offline from the response cache (no keys needed; each validation recomputes the phase's outputs and compares them with the content hashes of its manifest):
 
@@ -69,6 +70,7 @@ python3 -B -m src.cli validate 7 --mode replay
 python3 -B -m src.cli validate 8 --mode replay
 python3 -B -m src.cli validate 9 --mode replay
 python3 -B -m src.cli validate 10 --mode replay
+python3 -B -m src.cli validate 11 --mode replay
 ```
 
 Run each phase live with your own keys in `.env` (call until exit code 0; `run-all` runs them in order):
@@ -85,6 +87,7 @@ python3 -B -m src.cli run 7 --max-seconds 150
 python3 -B -m src.cli run 8 --max-seconds 150
 python3 -B -m src.cli run 9 --max-seconds 150
 python3 -B -m src.cli run 10 --max-seconds 150
+python3 -B -m src.cli run 11 --max-seconds 150
 python3 -B -m src.cli run-all --mode live
 ```
 ## Layout

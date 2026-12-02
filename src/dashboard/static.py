@@ -60,6 +60,7 @@ def code(x) -> str:
 
 def t_overview(v: dict) -> str:
     out = []
+    gen = bool(v.get("generation_cost_only"))
     for split, title in ((NAT, "Natural test emails"), (STRESS, "Stress set (aggressive-tone rewrites)")):
         rows = [r for r in v["rows"] if r["split"] == split]
         body = []
@@ -67,18 +68,28 @@ def t_overview(v: dict) -> str:
             row = [code(r["run_name"]), r["n"], pct(r["acceptable"]) + ci(r["acceptable_ci"]),
                    pct(r["defect_free"]) + ci(r["defect_free_ci"]), num(r["qi"]) + ci(r["qi_ci"], lambda x: num(x)),
                    pct(r["jis"]) + ci(r["jis_ci"]), r["system_errors"]]
-            if split == NAT:
+            if split == NAT and gen:
+                row += [num(r["cost_common_per_email"], 5), num(r["cost_common_per_acceptable"], 5)]
+            elif split == NAT:
                 row += [num(r["cost_common_per_email"], 5), num(r["cost_common_per_acceptable"], 5),
                         num(r.get("cost_model_chf"), 3), r.get("cost_model_rank", "")]
             body.append(row)
         head = ["Run", "n", "Acceptable", "Defect-free", "QI", "JIS", "System errors"]
-        if split == NAT:
+        if split == NAT and gen:
+            head += ["Generation cost per reply (USD)", "Generation cost per acceptable reply (USD)"]
+        elif split == NAT:
             head += ["API cost per email (USD)", "API cost per acceptable (USD)", "Cost model per email (CHF)", "Rank"]
         out.append(f"<h3>{esc(title)}</h3>" + table(head, body))
     rows = [r for r in v["rows"] if r["split"] == NAT]
     out.append("<h3>Mean score per dimension (natural test emails)</h3>" + table(
         ["Run"] + [d.replace("_", " ") for d in DIMENSIONS],
         [[code(r["run_name"])] + [num(r.get(f"mean_{d}")) for d in DIMENSIONS] for r in rows]))
+    if gen:
+        out.append(f'<p class="note">Intervals: {esc(v["ci_method"])} (z = {v["z"]}). The cost of a configuration is its '
+                   "generation cost: the API cost of the calls that produce its replies (generation, plus classification for "
+                   "the architecture configurations) at the common price basis (standard list prices with the measured "
+                   "cached share).</p>")
+        return "".join(out)
     out.append(f'<p class="note">Intervals: {esc(v["ci_method"])} (z = {v["z"]}). API cost at the common price basis '
                "(standard list prices with the same cached share for every configuration), classification included for "
                "the architecture configurations.</p>")
@@ -105,6 +116,8 @@ def t_verdicts(v: dict) -> str:
             pv(x.get("p")), pv(x.get("p_holm")), esc(x.get("result", "")), esc(x.get("robustness", ""))] for x in v["family"]]
     out.append(f"<h3>Confirmatory family ({v['n_tests']} tests, {esc(v['correction'])}, α = {v['alpha']})</h3>" +
                table(["Test", "Contrast", "Endpoint", "Method", "p", "Holm p", "Result", "Robustness"], fam))
+    if v.get("cost_model_note"):
+        out.append(f'<p class="note">{esc(v["cost_model_note"])}</p>')
     gap = [[esc(m), pp(g["d_minus_strong"]) + ci(g["ci"], pp), "yes" if g["gap_exists"] else "no",
             num((g.get("closure") or {}).get("estimate")) + ci((g.get("closure") or {}).get("ci"), num)]
            for m, g in v["gap"].items()]
@@ -115,12 +128,15 @@ def t_verdicts(v: dict) -> str:
 
 def t_groups(v: dict) -> str:
     vc = [r for r in v["value_classes"] if r["model"] == "pooled"]
+    gen = bool(v.get("generation_cost_only"))
     rows = [[esc(r["group_kind"].replace("_", " ")), esc(r["group"]) + (" (stress set)" if r["split"] == STRESS else ""),
-             r["n"], pp(r["effect"]), f"[{pp(r['ci_low'])}, {pp(r['ci_high'])}]", num(r["cost_a_chf"], 3),
-             num(r["cost_d_chf"], 3), f'<span class="cls {esc(r["value_class"])}">{esc(r["value_class"].replace("_", " "))}</span>',
-             esc(r["analysis"])] for r in vc]
+             r["n"], pp(r["effect"]), f"[{pp(r['ci_low'])}, {pp(r['ci_high'])}]"]
+            + ([] if gen else [num(r["cost_a_chf"], 3), num(r["cost_d_chf"], 3)])
+            + [f'<span class="cls {esc(r["value_class"])}">{esc(r["value_class"].replace("_", " "))}</span>', esc(r["analysis"])]
+            for r in vc]
     out = ["<h3>Value classes of the architecture effect (pooled over the small models)</h3>" +
-           table(["Kind", "Group", "n", "Effect", "95% CI", "Cost A (CHF)", "Cost D (CHF)", "Class", "Analysis"], rows)]
+           table(["Kind", "Group", "n", "Effect", "95% CI"] + ([] if gen else ["Cost A (CHF)", "Cost D (CHF)"])
+                 + ["Class", "Analysis"], rows)]
     per = [r for r in v["value_classes"] if r["model"] != "pooled"]
     rows = [[esc(r["model"]), esc(r["group_kind"].replace("_", " ")), esc(r["group"]), r["n"], pp(r["effect"]),
              f"[{pp(r['ci_low'])}, {pp(r['ci_high'])}]", esc(r["value_class"].replace("_", " "))] for r in per]
@@ -151,8 +167,20 @@ def t_model_gap(v: dict) -> str:
             x = r.get(key) or {}
             rows.append([esc(r["label"]), esc(lab), code(x.get("run_name", "")), pct(x.get(pe)), pct(x.get("acceptable")),
                          num(x.get("qi")), pct(x.get("jis"))])
-    for key, lab in (("strong", "GPT-6 Sol, document only"), ("full_layer", "GPT-6 Luna, whole layer"),
-                     ("no_knowledge", "GPT-6 Luna, no company knowledge")):
+        if "F" in r:
+            x = r.get("F") or {}
+            rows.append([esc(r["label"]), esc(f"whole layer, final {v['final_layer']}"), code(x.get("run_name", "")),
+                         pct(x.get(pe)), pct(x.get("acceptable")), num(x.get("qi")), pct(x.get("jis"))])
+    if v.get("strong_row"):
+        sr = v["strong_row"]
+        for key, lab in (("D", "document only"), ("F", f"whole layer, final {v['final_layer']}")):
+            x = sr.get(key) or {}
+            rows.append([esc(sr["label"]), esc(lab), code(x.get("run_name", "")), pct(x.get(pe)), pct(x.get("acceptable")),
+                         num(x.get("qi")), pct(x.get("jis"))])
+    refs = (("no_knowledge", "GPT-6 Luna, no company knowledge"),) if v.get("strong_row") else (
+        ("strong", "GPT-6 Sol, document only"), ("full_layer", "GPT-6 Luna, whole layer"),
+        ("no_knowledge", "GPT-6 Luna, no company knowledge"))
+    for key, lab in refs:
         x = v.get(key) or {}
         rows.append(["reference", esc(lab), code(x.get("run_name", "")), pct(x.get(pe)), pct(x.get("acceptable")),
                      num(x.get("qi")), pct(x.get("jis"))])
@@ -232,6 +260,16 @@ def t_classification(v: dict) -> str:
 
 def t_cost_quality(v: dict) -> str:
     pe = v["primary"]
+    if v.get("generation_cost_only"):
+        rows = [[code(p["run_name"]), num(p["api_usd"], 5), num(p["api_per_acceptable_usd"], 5), pct(p[pe]), pct(p["acceptable"]),
+                 "yes" if p["run_name"] in v["pareto"][pe] else "", "yes" if p["run_name"] in v["pareto"]["acceptable"] else ""]
+                for p in v["points"]]
+        return (table(["Run", "Generation cost per reply (USD)", "Generation cost per acceptable reply (USD)",
+                       pe.replace("_", "-"), "Acceptable", f"Pareto ({pe.replace('_', '-')})", "Pareto (acceptable)"], rows) +
+                '<p class="note">The cost of a configuration is its generation cost: the API cost of the calls that produce its '
+                "replies (generation, plus classification for the architecture configurations) at the common price basis. "
+                "Review and correction time are not part of it; the pre-registered cost model of the H1 verdict rule is "
+                "described in the Verdicts view.</p>")
     rows = [[code(p["run_name"]), num(p["api_usd"], 5), num(p["api_per_acceptable_usd"], 5), pct(p[pe]), pct(p["acceptable"]),
              num(p["cost_model_chf"], 3), "yes" if p["run_name"] in v["pareto"][pe] else "",
              "yes" if p["run_name"] in v["pareto"]["acceptable"] else ""] for p in v["points"]]
@@ -397,14 +435,16 @@ EXTRA_JS = r"""
 """
 
 
-def build_html(views: dict, plotly_js: str, extra: dict | None = None) -> str:
+def build_html(views: dict, plotly_js: str, extra: dict | list | None = None) -> str:
+    """The static page: the Phase 9 views, then the extra views (one dict, or a list of them) in order."""
     if "</script" in plotly_js.lower():
         raise ValueError("the Plotly bundle cannot be embedded inline")
+    extras = [] if not extra else (list(extra) if isinstance(extra, list) else [extra])
     specs, ids = figure_specs(views)
     meta = views["meta"]
     nav = "".join(f'<a href="#view-{vid}">{esc(t)}</a>' for vid, t, _p in VIEWS)
-    if extra:
-        nav += f'<a href="#view-{extra["id"]}">{esc(extra["title"])}</a>'
+    for ex in extras:
+        nav += f'<a href="#view-{ex["id"]}">{esc(ex["title"])}</a>'
     secs = []
     for vid, title, purpose in VIEWS:
         figs = "".join(f'<div class="plot" id="{fid}"></div>' for fid in ids[vid])
@@ -412,12 +452,15 @@ def build_html(views: dict, plotly_js: str, extra: dict | None = None) -> str:
                     f'{figs}{TABLES[vid](views[vid])}</section>')
     blobs = "".join(f'<script type="application/json" id="view-data-{vid}">{_blob(views[vid])}</script>' for vid, _t, _p in VIEWS)
     tail = ""
-    if extra:
-        figs = "".join(f'<div class="plot" id="{fid}"></div>' for fid in extra["specs"])
-        secs.append(f'<section class="view" id="view-{extra["id"]}"><h2>{esc(extra["title"])}</h2>'
-                    f'<p class="purpose">{esc(extra["purpose"])}</p>{figs}{extra["tables"]}</section>')
-        blobs += f'<script type="application/json" id="view-data-{extra["id"]}">{_blob(extra["data"])}</script>'
-        tail = (f'<script type="application/json" id="figure-specs-extra">{_blob(extra["specs"])}</script>'
+    xspecs: dict = {}
+    for ex in extras:
+        figs = "".join(f'<div class="plot" id="{fid}"></div>' for fid in ex["specs"])
+        secs.append(f'<section class="view" id="view-{ex["id"]}"><h2>{esc(ex["title"])}</h2>'
+                    f'<p class="purpose">{esc(ex["purpose"])}</p>{figs}{ex["tables"]}</section>')
+        blobs += f'<script type="application/json" id="view-data-{ex["id"]}">{_blob(ex["data"])}</script>'
+        xspecs.update(ex["specs"])
+    if extras:
+        tail = (f'<script type="application/json" id="figure-specs-extra">{_blob(xspecs)}</script>'
                 f'<script>{EXTRA_JS}</script>')
     head = (f'<p>{esc(meta["author"])}</p><p>Data: <code>{esc(meta["source"])}</code> · primary endpoint '
             f'<b>{esc(meta["primary"])}</b> · final layer {esc(meta["final_layer"])} · {meta["emails"][NAT]} natural test emails '

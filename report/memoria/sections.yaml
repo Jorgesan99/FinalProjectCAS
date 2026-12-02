@@ -125,6 +125,7 @@ sections:
     template: 09_final_evaluation.md.j2
     data:
       summary: results/phase07/summary.json
+      p11: results/phase11/memoria_data.json
       stats: results/phase07/stats.json
       tests: results/phase07/tests.json
       plan: configs/analysis_plan.yaml
@@ -165,6 +166,7 @@ sections:
       p5: results/phase05/summary.json
       verdicts: report/analysis/verdicts.json
       decisions: results/logs/decisions.jsonl
+      p11: results/phase11/memoria_data.json
     planned: Limitations of the study and conclusions.
   - id: "A"
     title: Appendices

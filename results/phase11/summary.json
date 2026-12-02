@@ -1,0 +1,486 @@
+{
+  "addendum": [
+    {
+      "ci": [
+        0.07662835249042145,
+        0.19540229885057472
+      ],
+      "contrast": "F-4.1m vs D-4.1m",
+      "endpoint": "acceptable",
+      "estimate": 0.13409961685823754,
+      "id": "E1-4.1m-acceptable",
+      "p_holm": 0.00039476707742469586,
+      "result": "a better",
+      "robustness": "robust"
+    },
+    {
+      "ci": [
+        -0.019157088122605363,
+        0.0
+      ],
+      "contrast": "F-4.1m vs D-4.1m",
+      "endpoint": "defect_free",
+      "estimate": -0.007662835249042145,
+      "id": "E1-4.1m-defect_free",
+      "p_holm": 1.0,
+      "result": "no significant difference",
+      "robustness": "judge-dependent"
+    },
+    {
+      "ci": [
+        0.038314176245210725,
+        0.16091954022988506
+      ],
+      "contrast": "F-5.4m vs D-5.4m",
+      "endpoint": "acceptable",
+      "estimate": 0.09961685823754789,
+      "id": "E1-5.4m-acceptable",
+      "p_holm": 0.012737824491269789,
+      "result": "a better",
+      "robustness": "robust"
+    },
+    {
+      "ci": [
+        0.007662835249042145,
+        0.04980842911877394
+      ],
+      "contrast": "F-5.4m vs D-5.4m",
+      "endpoint": "defect_free",
+      "estimate": 0.02681992337164751,
+      "id": "E1-5.4m-defect_free",
+      "p_holm": 0.15625,
+      "result": "no significant difference",
+      "robustness": "robust"
+    },
+    {
+      "ci": [
+        0.038314176245210725,
+        0.12260536398467432
+      ],
+      "contrast": "F-6L vs D-6L",
+      "endpoint": "acceptable",
+      "estimate": 0.08045977011494253,
+      "id": "E1-6L-acceptable",
+      "p_holm": 0.0022684442810714245,
+      "result": "a better",
+      "robustness": "robust"
+    },
+    {
+      "ci": [
+        0.06513409961685823,
+        0.1685823754789272
+      ],
+      "contrast": "F-6L vs D-6L",
+      "endpoint": "defect_free",
+      "estimate": 0.11494252873563218,
+      "id": "E1-6L-defect_free",
+      "p_holm": 0.00039476707742469586,
+      "result": "a better",
+      "robustness": "robust"
+    },
+    {
+      "ci": [
+        0.04980842911877394,
+        0.13409961685823754
+      ],
+      "contrast": "F-6S vs D-6S",
+      "endpoint": "acceptable",
+      "estimate": 0.09195402298850575,
+      "id": "E1-6S-acceptable",
+      "p_holm": 0.00039476707742469586,
+      "result": "a better",
+      "robustness": "robust"
+    },
+    {
+      "ci": [
+        0.07662835249042145,
+        0.21455938697318008
+      ],
+      "contrast": "F-6S vs D-6S",
+      "endpoint": "defect_free",
+      "estimate": 0.14559386973180077,
+      "id": "E1-6S-defect_free",
+      "p_holm": 0.0008889649616530635,
+      "result": "a better",
+      "robustness": "robust"
+    },
+    {
+      "ci": [
+        -0.034482758620689655,
+        0.019157088122605363
+      ],
+      "contrast": "F-6L vs F-6S",
+      "endpoint": "acceptable",
+      "estimate": -0.007662835249042145,
+      "id": "E2-acceptable",
+      "p_holm": 0.008399160083991601,
+      "result": "non-inferior",
+      "robustness": "judge-dependent"
+    },
+    {
+      "ci": [
+        -0.2681992337164751,
+        -0.13026819923371646
+      ],
+      "contrast": "F-6L vs F-6S",
+      "endpoint": "defect_free",
+      "estimate": -0.19923371647509577,
+      "id": "E2-defect_free",
+      "p_holm": 1.0,
+      "result": "non-inferiority not shown",
+      "robustness": "judge-dependent"
+    },
+    {
+      "ci": [
+        0.15708812260536398,
+        0.26436781609195403
+      ],
+      "contrast": "F-6L vs F-4.1m",
+      "endpoint": "acceptable",
+      "estimate": 0.210727969348659,
+      "id": "E3-4.1m-acceptable",
+      "p_holm": 2.21140120104657e-12,
+      "result": "a better",
+      "robustness": "robust"
+    },
+    {
+      "ci": [
+        0.11877394636015326,
+        0.20689655172413793
+      ],
+      "contrast": "F-6L vs F-4.1m",
+      "endpoint": "defect_free",
+      "estimate": 0.16091954022988506,
+      "id": "E3-4.1m-defect_free",
+      "p_holm": 6.821210263296962e-12,
+      "result": "a better",
+      "robustness": "robust"
+    },
+    {
+      "ci": [
+        0.0842911877394636,
+        0.17624521072796934
+      ],
+      "contrast": "F-6L vs F-5.4m",
+      "endpoint": "acceptable",
+      "estimate": 0.13026819923371646,
+      "id": "E3-5.4m-acceptable",
+      "p_holm": 1.826711240937584e-06,
+      "result": "a better",
+      "robustness": "robust"
+    },
+    {
+      "ci": [
+        0.0842911877394636,
+        0.18007662835249041
+      ],
+      "contrast": "F-6L vs F-5.4m",
+      "endpoint": "defect_free",
+      "estimate": 0.13026819923371646,
+      "id": "E3-5.4m-defect_free",
+      "p_holm": 1.826711240937584e-06,
+      "result": "a better",
+      "robustness": "robust"
+    },
+    {
+      "ci": null,
+      "contrast": "model x layer interaction across the four models",
+      "endpoint": "acceptable",
+      "estimate": null,
+      "id": "E4-acceptable",
+      "p_holm": 0.16089390668911507,
+      "result": "no significant interaction",
+      "robustness": "not applicable (interaction)"
+    },
+    {
+      "ci": null,
+      "contrast": "model x layer interaction across the four models",
+      "endpoint": "defect_free",
+      "estimate": null,
+      "id": "E4-defect_free",
+      "p_holm": 2.418806887546476e-07,
+      "result": "interaction",
+      "robustness": "not applicable (interaction)"
+    }
+  ],
+  "decisions": [],
+  "deliverables": [
+    {
+      "item": "Reproducible prototype",
+      "missing": [],
+      "paths": [
+        "src/cli.py",
+        "src/llm.py",
+        "src/runner.py",
+        "README.md",
+        "requirements.txt"
+      ],
+      "present": true
+    },
+    {
+      "item": "Prepared dataset",
+      "missing": [],
+      "paths": [
+        "data/processed/taxonomy.json",
+        "data/processed/dev.parquet",
+        "data/processed/test_pool.parquet",
+        "data/processed/splits_manifest.json"
+      ],
+      "present": true
+    },
+    {
+      "item": "Documented knowledge base",
+      "missing": [],
+      "paths": [
+        "knowledge/technical_doc.md",
+        "knowledge/technical_facts.json",
+        "knowledge/final.json",
+        "knowledge/CHANGELOG.md"
+      ],
+      "present": true
+    },
+    {
+      "item": "Evaluation dashboard",
+      "missing": [],
+      "paths": [
+        "dashboard/static_dashboard.html",
+        "dashboard/app.py"
+      ],
+      "present": true
+    },
+    {
+      "item": "Report",
+      "missing": [],
+      "paths": [
+        "report/final_report.docx",
+        "report/final_report.pdf",
+        "report/final_report.md",
+        "report/references.bib"
+      ],
+      "present": true
+    },
+    {
+      "item": "Project memoria",
+      "missing": [],
+      "paths": [
+        "report/memoria/built/CAS_project_memoria.docx",
+        "report/memoria/built/CAS_project_memoria.pdf"
+      ],
+      "present": true
+    },
+    {
+      "item": "Presentation",
+      "missing": [],
+      "paths": [
+        "presentation/deck.pptx",
+        "presentation/deck.pdf",
+        "presentation/deck.md",
+        "presentation/speaker_notes.md",
+        "presentation/question_bank.md",
+        "presentation/demo_script.md"
+      ],
+      "present": true
+    },
+    {
+      "item": "Exploratory analysis",
+      "missing": [],
+      "paths": [
+        "report/analysis/exploratory.json",
+        "report/analysis/exploratory_contrasts.csv",
+        "report/analysis/generation_dominance.csv",
+        "report/analysis/tokens_by_config.csv",
+        "report/analysis/exploratory_statements.json",
+        "report/figures/p10_generation.png",
+        "report/figures/p10_within_gpt6.png",
+        "report/figures/p10_tokens.png"
+      ],
+      "present": true
+    },
+    {
+      "item": "Reproducibility package",
+      "missing": [],
+      "paths": [
+        "configs/analysis_plan.yaml",
+        "results/manifests",
+        "results/cache/cache.sqlite",
+        "vcs/repo.bundle",
+        "CAS-final-project.zip"
+      ],
+      "present": true
+    }
+  ],
+  "drafts": {
+    "attempts": {
+      "qbank": 0,
+      "report": [
+        0
+      ]
+    },
+    "fallbacks": [],
+    "model": "claude-sonnet-5-5",
+    "prompts": {
+      "notes": "speaker_notes_v2",
+      "qbank": "question_bank_v2",
+      "report": "report_draft_v2"
+    },
+    "questions": 37
+  },
+  "exploratory": {
+    "alpha": 0.05,
+    "contrasts": 190,
+    "cost_endpoint": "gen_cost",
+    "difference_tests": 190,
+    "dominated": 28,
+    "family_size": 342,
+    "final_layer": "v2",
+    "label": "exploratory",
+    "main_message": "Model generation matters more than any structure added to the prompt; within the same generation, a lower-cost model with complete structured company guidance gives at least as many usable replies as the stronger model, at a lower generation cost.",
+    "margins": {
+      "acceptable": -0.05,
+      "defect_free": -0.05,
+      "jis": -0.05,
+      "qi": -0.15
+    },
+    "new_configs": [
+      "F-4.1m",
+      "F-5.4m",
+      "F-6S"
+    ],
+    "non_inferiority_tests": 152,
+    "p_floor": 0.001,
+    "pairs": 32,
+    "refined_support": "supported in this study (exploratory)",
+    "resamples": 10000,
+    "seed_offset": 10,
+    "split": "test",
+    "verdict_counts": {
+      "better": 150,
+      "not_different": 2,
+      "not_worse": 25,
+      "worse": 13
+    },
+    "verdict_line": "Pre-registered verdict: not supported (robust) on the primary endpoint (defect-free replies); H1 is not supported for A-4.1m, A-5.4m, A-6L."
+  },
+  "presentation": {
+    "demo": [
+      {
+        "f_acceptable": "yes",
+        "f_defect_free": "no",
+        "fs_acceptable": "yes",
+        "fs_defect_free": "no",
+        "key": "T012668",
+        "point": "the layer's guidance on handling (what to ask for, when to escalate) that D-6S misses; one email is an example, not evidence",
+        "query_type": "technical",
+        "rule": "GPT-6 Luna with the whole layer (F-6L) acceptable, GPT-6 Sol with the document only (D-6S) not",
+        "rule_id": "whole_layer_beats_strong",
+        "s_acceptable": "no",
+        "s_defect_free": "no",
+        "situation": "urgent",
+        "situations": [
+          "urgent"
+        ],
+        "split": "test",
+        "subject": "Concerns Regarding the Efficiency of the Data Analysis Software"
+      },
+      {
+        "f_acceptable": "yes",
+        "f_defect_free": "no",
+        "fs_acceptable": "yes",
+        "fs_defect_free": "no",
+        "key": "T018030",
+        "point": "both replies are usable; compare their length and the reviewer's remaining minor findings",
+        "query_type": "procedure_policy",
+        "rule": "F-6L and D-6S both acceptable",
+        "rule_id": "both_acceptable",
+        "s_acceptable": "yes",
+        "s_defect_free": "no",
+        "situation": "none",
+        "situations": [],
+        "split": "test",
+        "subject": "Support for Data Security Solutions in Healthcare"
+      },
+      {
+        "f_acceptable": "yes",
+        "f_defect_free": "no",
+        "fs_acceptable": "yes",
+        "fs_defect_free": "no",
+        "key": "ST017458",
+        "point": "the de-escalation guideline of the layer and the courtesy scores",
+        "query_type": "technical",
+        "rule": "an aggressive customer (rewrite of the test stress set)",
+        "rule_id": "aggressive_tone",
+        "s_acceptable": "yes",
+        "s_defect_free": "no",
+        "situation": "aggressive_tone",
+        "situations": [
+          "aggressive_tone"
+        ],
+        "split": "test_stress",
+        "subject": "Unacceptable Connection Problems with Your SaaS Platform"
+      }
+    ],
+    "exploratory_slides": [
+      7,
+      8,
+      10
+    ],
+    "slides": 10,
+    "verdict_slides": [
+      6,
+      10
+    ]
+  },
+  "references": {
+    "cited": 23,
+    "entries": 26,
+    "skipped": null,
+    "unresolved": []
+  },
+  "replay": {
+    "attempt": "a2",
+    "hashes": 304,
+    "minutes": 7.3,
+    "provider_requests": 0,
+    "reproduced": 304,
+    "share": 1.0
+  },
+  "report": {
+    "cited": [
+      "ouyang2022instructgpt",
+      "brown2020fewshot",
+      "lewis2020rag",
+      "openai2026models",
+      "nosek2018prereg",
+      "holm1979",
+      "bueck2026tickets",
+      "gao2023ragsurvey",
+      "chen2024ragbench",
+      "zheng2023judge",
+      "liu2023geval",
+      "wang2023fair",
+      "panickssery2024selfpref",
+      "cohen1968kappa",
+      "piaggio2012consort",
+      "mcnemar1947",
+      "wilcoxon1945",
+      "efron1979bootstrap",
+      "wilson1927",
+      "liang1986gee",
+      "sechidis2011stratification",
+      "pedregosa2011sklearn",
+      "openai2026deprecations"
+    ],
+    "parts": 46,
+    "words": 55752
+  },
+  "spend_usd": {
+    "phase11": {
+      "anthropic": 13.914844349999989,
+      "openai": 4.92632891
+    },
+    "total": {
+      "anthropic": 116.53345433999982,
+      "openai": 19.64229323000001
+    }
+  }
+}

@@ -2,11 +2,11 @@
 
 *Every result in this part is exploratory.* These comparisons of the test results are not in the analysis plan (`configs/analysis_plan.yaml`): they were defined after the confirmatory analysis, once the test results were known, and they never change a pre-registered verdict. The analysis plan, `report/analysis/verdicts.json` and every output of Phases 7 and 8 are only read (`src/analysis/exploratory.py`, no model calls).
 
-**Method.** Natural test emails (the stress set is reported apart), with the layer versions of the confirmatory analysis (final layer {{ explo.meta.final_layer }}); a system error counts as not acceptable. Differences come from a paired bootstrap by ticket ({{ explo.meta.resamples | num }} resamples, fixed seed per contrast); the difference tests are the exact McNemar test for `acceptable` and `defect_free`, the Wilcoxon signed-rank test for QI and JIS, and a two-sided bootstrap test for the total cost per email under the base cost model of Phase 8 (API cost at the common price basis, review time and the correction of every reply that is not acceptable). Non-inferiority uses the pre-registered margins (−5 pp for the rates and JIS, −0.15 for QI; the cost has no margin). The exploratory family holds {{ explo.meta.family_size }} tests ({{ explo.meta.difference_tests }} difference tests and {{ explo.meta.non_inferiority_tests }} non-inferiority tests over {{ explo.meta.contrasts }} contrasts), with the Holm correction within the family (α = {{ explo.meta.alpha }}); raw and adjusted p-values are in `report/analysis/exploratory_contrasts.csv`. With {{ explo.meta.resamples | num }} resamples the smallest bootstrap p-value is about 1/{{ explo.meta.resamples | num }}, so several adjusted p-values share the same value. Each contrast becomes one sentence by fixed rules: *better* when the difference is significant after Holm in the favourable direction; *worse* when it is significant in the other direction; *not worse than* when non-inferiority holds at its margin without a significant difference; otherwise *not significantly different, non-inferiority not shown*. These sentences (`report/analysis/exploratory_statements.json`) are the only wording of exploratory results in the report, the memoria, the deck, the speaker notes and the question bank.
+**Method.** Natural test emails (the stress set is reported apart), with the layer versions of the confirmatory analysis (final layer {{ explo.meta.final_layer }}){% if explo.meta.new_configs %} and the whole-layer configurations of the pre-registered addendum ({{ explo.meta.new_configs | join(", ") }}), whose replies were generated in Phase 11 on the same emails{% endif %}; a system error counts as not acceptable. Differences come from a paired bootstrap by ticket ({{ explo.meta.resamples | num }} resamples, fixed seed per contrast); the difference tests are the exact McNemar test for `acceptable` and `defect_free`, the Wilcoxon signed-rank test for QI and JIS, and a two-sided bootstrap test for the generation cost per reply (the API cost of the calls that produce the reply, at the common price basis). Non-inferiority uses the pre-registered margins (−5 pp for the rates and JIS, −0.15 for QI; the cost has no margin). The exploratory family holds {{ explo.meta.family_size }} tests ({{ explo.meta.difference_tests }} difference tests and {{ explo.meta.non_inferiority_tests }} non-inferiority tests over {{ explo.meta.contrasts }} contrasts), with the Holm correction within the family (α = {{ explo.meta.alpha }}); raw and adjusted p-values are in `report/analysis/exploratory_contrasts.csv`. With {{ explo.meta.resamples | num }} resamples the smallest bootstrap p-value is about 1/{{ explo.meta.resamples | num }}, so several adjusted p-values share the same value. Each contrast becomes one sentence by fixed rules: *better* when the difference is significant after Holm in the favourable direction; *worse* when it is significant in the other direction; *not worse than* when non-inferiority holds at its margin without a significant difference; otherwise *not significantly different, non-inferiority not shown*. These sentences (`report/analysis/exploratory_statements.json`) are the only wording of exploratory results in the report, the memoria, the deck, the speaker notes and the question bank.
 
 ### Model generation
 
-Every GPT-6 Luna configuration with company knowledge (D-6L, A-6L with layers v1 and {{ explo.meta.final_layer }}, F-6L) was compared with every GPT-4.1 mini and GPT-5.4 mini configuration on acceptable, defect-free, QI, JIS and the total cost per email. An older-generation configuration is *dominated* when it is better on no endpoint and has a significantly higher total cost per email: {{ explo.dominance | selectattr("dominated") | list | length }} of the {{ explo.dominance | length }} pairs are dominated.
+Every GPT-6 Luna configuration with company knowledge (D-6L, A-6L with layers v1 and {{ explo.meta.final_layer }}, F-6L) was compared with every GPT-4.1 mini and GPT-5.4 mini configuration on acceptable, defect-free, QI, JIS and the generation cost per reply. An older-generation configuration is *dominated* when it is better on no endpoint and has a significantly higher generation cost per reply: {{ explo.dominance | selectattr("dominated") | list | length }} of the {{ explo.dominance | length }} pairs are dominated.
 
 | GPT-6 Luna | Older configuration | Older better on | GPT-6 Luna better on | Older costs more | Dominated |
 |---|---|---|---|---|---|
@@ -20,7 +20,7 @@ GPT-6 Luna without the layer against the older models with the architecture and 
 - {{ c.statement }}
 {% endfor %}
 
-![Model generation vs structure: quality against total cost per email (exploratory)](report/figures/p10_generation.png)
+![Model generation vs structure: quality against the generation cost per reply (exploratory)](report/figures/p10_generation.png)
 
 ### Within the GPT-6 generation
 
@@ -50,17 +50,17 @@ Reasoning effort was fixed per configuration before the test: minimum effort for
 
 ![Tokens per reply by configuration, reasoning shown apart (exploratory)](report/figures/p10_tokens.png)
 
-### Cost
+### Generation cost
 
-API cost and total cost per email under the base cost model and over the sensitivity scenarios of Phase 8 (rank among the {{ explo.summary | length }} test configurations):
+The cost of a configuration is its generation cost: the API cost of the calls that produce its replies (generation, plus classification for the A configurations) at the common price basis (standard list prices with the measured cached share), and as actually spent with the processing mode used. Configurations ordered by the generation cost per reply:
 
-| Configuration | API CHF per email | Total CHF per email (base) | Total CHF over the scenarios | Rank (base) | Rank range |
+| Rank | Configuration | Acceptable | USD per reply (common basis) | USD per acceptable reply (common basis) | USD per reply (spent) |
 |---|---|---|---|---|---|
 {% for r in explo.cost.rows %}
-| {{ r.run_name }} | {{ "%.4f" | format(r.api_chf) }} | {{ "%.3f" | format(r.total_chf_base) }} | {{ "%.3f" | format(r.total_chf_min) }}–{{ "%.3f" | format(r.total_chf_max) }} | {{ r.rank_base }} | {{ r.rank_best }}–{{ r.rank_worst }} |
+| {{ r.rank }} | {{ r.run_name }} | {{ r.acceptable | pct }} | {{ r.gen_usd_per_reply | usd(5) }} | {{ r.gen_usd_per_acceptable | usd(5) }} | {{ r.spent_usd_per_reply | usd(5) }} |
 {% endfor %}
 
-The ratio F-6L / D-6S is {{ "%.3f" | format(explo.cost.ratio_api.ratio) }} for the API cost per email (95% CI {{ "%.3f" | format(explo.cost.ratio_api.ci_low) }} to {{ "%.3f" | format(explo.cost.ratio_api.ci_high) }}) and {{ "%.2f" | format(explo.cost.ratio_total.ratio) }} for the total cost per email (95% CI {{ "%.2f" | format(explo.cost.ratio_total.ci_low) }} to {{ "%.2f" | format(explo.cost.ratio_total.ci_high) }}); exploratory.
+The ratio of the generation cost per reply F-6L / D-6S is {{ "%.3f" | format(explo.cost.ratio_api.ratio) }} (95% CI {{ "%.3f" | format(explo.cost.ratio_api.ci_low) }} to {{ "%.3f" | format(explo.cost.ratio_api.ci_high) }}){% if explo.cost.ratio_f6s_f6l %}, F-6S / F-6L {{ "%.1f" | format(explo.cost.ratio_f6s_f6l.ratio) }} (95% CI {{ "%.1f" | format(explo.cost.ratio_f6s_f6l.ci_low) }} to {{ "%.1f" | format(explo.cost.ratio_f6s_f6l.ci_high) }}) and F-6S / D-6S {{ "%.2f" | format(explo.cost.ratio_f6s_d6s.ratio) }} (95% CI {{ "%.2f" | format(explo.cost.ratio_f6s_d6s.ci_low) }} to {{ "%.2f" | format(explo.cost.ratio_f6s_d6s.ci_high) }}){% endif %}; exploratory.
 
 ### Refined hypothesis
 

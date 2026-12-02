@@ -1,0 +1,119 @@
+{
+  "attempt": "a2",
+  "results": [
+    {
+      "exit": 0,
+      "failed": [],
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 0,
+      "seconds": 15.8,
+      "tests": 20
+    },
+    {
+      "exit": 0,
+      "failed": [],
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 1,
+      "seconds": 17.2,
+      "tests": 12
+    },
+    {
+      "exit": 0,
+      "failed": [],
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 2,
+      "seconds": 3.8,
+      "tests": 14
+    },
+    {
+      "exit": 0,
+      "failed": [],
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 3,
+      "seconds": 4.6,
+      "tests": 9
+    },
+    {
+      "exit": 0,
+      "failed": [],
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 4,
+      "seconds": 111.0,
+      "tests": 9
+    },
+    {
+      "exit": 0,
+      "failed": [],
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 5,
+      "seconds": 130.5,
+      "tests": 11
+    },
+    {
+      "exit": 0,
+      "failed": [],
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 6,
+      "seconds": 35.1,
+      "tests": 12
+    },
+    {
+      "exit": 0,
+      "failed": [],
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 7,
+      "seconds": 24.7,
+      "tests": 14
+    },
+    {
+      "exit": 0,
+      "failed": [],
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 8,
+      "seconds": 9.5,
+      "tests": 12
+    },
+    {
+      "exit": 0,
+      "failed": [],
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 9,
+      "seconds": 12.5,
+      "tests": 6
+    },
+    {
+      "exit": 0,
+      "failed": [],
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 10,
+      "seconds": 2.7,
+      "tests": 14
+    },
+    {
+      "exit": 0,
+      "ok": true,
+      "phase": "11a",
+      "seconds": 21.7,
+      "tail": "..............                                                           [100%]\n14 passed, 14 deselected in 20.69s\n"
+    },
+    {
+      "exit": 0,
+      "ok": true,
+      "phase": "11b",
+      "seconds": 48.8,
+      "tail": ".........                                                                [100%]\n9 passed, 19 deselected in 47.83s\n"
+    }
+  ],
+  "seconds": 437.9
+}

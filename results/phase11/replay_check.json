@@ -1,0 +1,104 @@
+{
+  "attempt": "a2",
+  "calls_logged": 0,
+  "hashes": 304,
+  "keys_in_environment": [],
+  "minutes": 7.3,
+  "mismatches": [],
+  "phases": [
+    {
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 0,
+      "seconds": 15.8,
+      "tests": 20
+    },
+    {
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 1,
+      "seconds": 17.2,
+      "tests": 12
+    },
+    {
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 2,
+      "seconds": 3.8,
+      "tests": 14
+    },
+    {
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 3,
+      "seconds": 4.6,
+      "tests": 9
+    },
+    {
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 4,
+      "seconds": 111.0,
+      "tests": 9
+    },
+    {
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 5,
+      "seconds": 130.5,
+      "tests": 11
+    },
+    {
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 6,
+      "seconds": 35.1,
+      "tests": 12
+    },
+    {
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 7,
+      "seconds": 24.7,
+      "tests": 14
+    },
+    {
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 8,
+      "seconds": 9.5,
+      "tests": 12
+    },
+    {
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 9,
+      "seconds": 12.5,
+      "tests": 6
+    },
+    {
+      "manifest_mismatch": [],
+      "ok": true,
+      "phase": 10,
+      "seconds": 2.7,
+      "tests": 14
+    },
+    {
+      "manifest_mismatch": null,
+      "ok": true,
+      "phase": "11a",
+      "seconds": 21.7,
+      "tests": null
+    },
+    {
+      "manifest_mismatch": null,
+      "ok": true,
+      "phase": "11b",
+      "seconds": 48.8,
+      "tests": null
+    }
+  ],
+  "provider_requests": 0,
+  "reproduced": 304,
+  "share": 1.0
+}
