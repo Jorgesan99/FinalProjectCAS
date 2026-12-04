@@ -1473,7 +1473,7 @@ This log records, day by day, the work done, progress made and key points. It is
 
 **Saved**
 - No output or input of the memoria changed, so it was not rebuilt.
-- Git: this run's `git-sync` commits the log entries and the author's live demo files, pushes to the private repository and writes `vcs/repo.bundle`.
+- Git: commit `b498440` (the log entries and the author's live demo files; it also picked up `report/~$nal_report.docx`, the lock file Word creates while the report is open) and a second commit with this entry were written to `vcs/repo.bundle`. The push failed: this session's VM network refuses `github.com` (HTTP 403 from the proxy), so the commits stay in the bundle and a later run pushes them.
 
 **Decisions taken by the run:** none.
 
