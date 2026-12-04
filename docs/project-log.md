@@ -1372,3 +1372,40 @@ This log records, day by day, the work done, progress made and key points. It is
 **Author action:** none required. Optional: bring the four updated slides of `presentation/slides_update.md` into the Claude Slides deck (or allow the publish in a session); empty `_to_delete/` and `_replay/` when convenient; rehearse with `presentation/deck.pptx`, `speaker_notes.md`, `question_bank.md` and `demo_script.md`.
 
 **Next:** the project is complete; later runs only check that nothing changed.
+
+### 2026-12-04 (Fri) — author session, 14:24–14:35 CET
+
+**Done**
+- Updated the Claude Slides deck "Bigger Model or Better Structure? — CAS Final Project" (https://claude.ai/artifact/ERfHztt3MMbWYqXUcVp9aL) with the Phase 11 results. Source: `presentation/slides_update.md` and the facts sheet `report/analysis/report_facts.json`; every number on the changed slides was checked against the facts sheet. The deck keeps its 10 slides; the speaker notes of every changed slide were rewritten.
+  - Slide 2 (the project): 12 setups compared (model × knowledge), 5,233 test replies scored by the reviewer (4,185 in Phase 7 and 1,048 in Phase 11), 304 of 304 outputs reproduced offline.
+  - Slide 5 (method): the whole-layer row is tested for all four models; the GPT-4.1 mini, GPT-5.4 mini and GPT-6 Sol cells are marked "Addendum" (second pre-registered plan, 16 tests).
+  - Slide 7 (finding 1, model generation): a model × setup grid of usable replies (document only, architecture, whole layer), with GPT-6 Luna's document-only cell (88.5%) highlighted as above every older-generation setup; callouts +21.1 pp (F-6L vs F-4.1m, addendum E3; +13.0 pp vs F-5.4m), 28 of 32 dominated pairs, +11.9 pp (D-6L vs A-4.1m, exploratory).
+  - Slide 8 (finding 2), new title "The layer lifts every model; Sol stays more flawless": usable and flawless replies, document → whole layer, for the four models (E1), with the generation cost per reply with the layer; E2 (usable −0.8 pp, not worse; flawless −19.9 pp, non-inferiority not shown) and the generation-cost ratio F-6S / F-6L of 27.0. Costs are generation costs at the common price basis, in place of the as-spent costs of the previous version.
+  - Slide 9 (routing): a speaker-note sentence on why routing was left out of the four-model comparison.
+  - Slide 10 (recommendation): generation first (+21.1 pp with the same layer); all the company knowledge; the low-cost model by default and GPT-6 Sol where a flawless reply matters (36.0% vs 16.1%, at 27.0 times the generation cost); the whole layer and control. The refined hypothesis is unchanged.
+- Slides 1, 3, 4 and 6 are unchanged; the pre-registered verdict on slide 6 stays as it was.
+- `presentation/deck.pptx`, `deck.pdf` and `slides_update.md` on the PC were not changed.
+
+**Author action (optional)**
+- Download the updated deck as .pptx or PDF from the Slides page (Share › Export) and keep a copy in `presentation/`.
+
+### 2026-12-04 (Fri) — scheduled run, 15:10 CET
+
+**Status found at the start**
+- The previous run (14:10 CET) had finished normally, so this run took the lock (`run_id` `20261204T141000Z-51153ea2`).
+- **Environment:** about 0.08 GB free in the VM home and 2.0 GB in `/tmp`. The environment built by an earlier session under `/tmp` was present and ready (environment hash `dafe2271e8d7bd6f`), so this run used it read-only through `CAS_VENV`, with the scratch directory and the git database in this session's directory under `/tmp`.
+- Gates 0–11 `pass` or `degraded` (gates 3 and 4 `degraded`): the project is complete, so this run only checked that nothing changed.
+- **Check:** the git database was restored from `vcs/repo.bundle` (head `fd56246`, equal to `origin/main`); the work tree equals the last commit, apart from the pending author log file `docs/log-pending-2026-12-04-author.md`. The `docs/` copies of the four plan documents match the Project versions (plan dated 2026-12-02).
+- The pending author entry of 14:24–14:35 CET (the Claude Slides deck updated with the Phase 11 results) was added to the log above, and the file was moved to `_to_delete/docs/log-pending-2026-12-04-author.md`.
+
+**Saved**
+- No output or input of the memoria changed, so it was not rebuilt.
+- Git: this run's `git-sync` commits the two log entries, pushes to `Jorgesan99/FinalProjectCAS` and writes `vcs/repo.bundle`.
+
+**Decisions taken by the run:** none.
+
+**Spend so far:** OpenAI USD 19.64 of the USD 30 cap; Anthropic USD 74.36 in December (cap USD 150 per month), USD 116.53 since the start of the project. No model calls in this run.
+
+**Author action:** none required. Optional: download the updated Claude Slides deck as .pptx or PDF and keep a copy in `presentation/` (from the author session); empty `_to_delete/` and `_replay/` when convenient.
+
+**Next:** the project is complete; later runs only check that nothing changed.
