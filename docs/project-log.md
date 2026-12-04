@@ -1409,3 +1409,34 @@ This log records, day by day, the work done, progress made and key points. It is
 **Author action:** none required. Optional: download the updated Claude Slides deck as .pptx or PDF and keep a copy in `presentation/` (from the author session); empty `_to_delete/` and `_replay/` when convenient.
 
 **Next:** the project is complete; later runs only check that nothing changed.
+
+### 2026-12-04 (Fri) — author session, 16:05 CET
+
+**Done**
+- Added slide 10 "1,000 emails a day: $13 a month with Luna, $344 with Sol" to the Claude Slides deck (https://claude.ai/artifact/ERfHztt3MMbWYqXUcVp9aL), before the recommendation slide, which becomes slide 11. The deck now has 11 slides.
+  - It shows the GPT generation cost of D-6L, F-6L, D-6S and F-6S for a company with 10, 100 and 1,000 emails a day, per day and per month (30 days), with each setup's usable and flawless rates on the natural test emails.
+  - Source: the generation cost per reply at the common price basis (standard OpenAI list prices with the cached share measured in Phase 0), from `p11_generation_cost` in `results/results.sqlite`: D-6L USD 0.000317, F-6L 0.000424, D-6S 0.00773, F-6S 0.0115. At 1,000 emails a day: USD 9.52, 13, 232 and 344 a month; F-6S costs USD 331 a month more than F-6L.
+  - Speaker notes: the cost excludes review, evaluation and building the knowledge; without prompt caching (emails too far apart for the cache to stay warm), the cost per reply is about 4.5–6 times higher (standard prices and the mean tokens per reply).
+
+**Author action:** none.
+
+### 2026-12-04 (Fri) — scheduled run, 16:09 CET
+
+**Status found at the start**
+- The previous run (15:10 CET) had finished normally, so this run took the lock (`run_id` `20261204T150953Z-d7b39de6`).
+- **Environment:** about 0.08 GB free in the VM home and 2.0 GB in `/tmp`. The environment built by an earlier session under `/tmp` was present and ready (environment hash `dafe2271e8d7bd6f`), so this run used it read-only through `CAS_VENV`, with the scratch directory and the git database in this session's directory under `/tmp`.
+- Gates 0–11 `pass` or `degraded` (gates 3 and 4 `degraded`): the project is complete, so this run only checked that nothing changed.
+- **Check:** the git database was restored from `vcs/repo.bundle` (head `8a56507`, the commit of the previous run); the work tree equals the last commit, apart from the pending author log file `docs/log-pending-2026-12-04-author-cost.md`. The `docs/` copies of the four plan documents match the Project versions (plan dated 2026-12-02).
+- The pending author entry of 16:05 CET (slide 10 on the monthly generation cost added to the Claude Slides deck) was added to the log above, and the file was moved to `_to_delete/docs/log-pending-2026-12-04-author-cost.md`.
+
+**Saved**
+- No output or input of the memoria changed, so it was not rebuilt.
+- Git: this run's `git-sync` commits the two log entries, pushes to `Jorgesan99/FinalProjectCAS` and writes `vcs/repo.bundle`.
+
+**Decisions taken by the run:** none.
+
+**Spend so far:** OpenAI USD 19.64 of the USD 30 cap; Anthropic USD 74.36 in December (cap USD 150 per month), USD 116.53 since the start of the project. No model calls in this run.
+
+**Author action:** none required. Optional: empty `_to_delete/` and `_replay/` when convenient.
+
+**Next:** the project is complete; later runs only check that nothing changed.
