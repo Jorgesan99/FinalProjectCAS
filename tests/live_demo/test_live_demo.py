@@ -1,37 +1,65 @@
-"""Offline checks of the live demo (`dashboard/live_demo.py`, `src/demo/live.py`); no API call is made.
+"""Offline checks of the live demo page (`dashboard/live_demo.html`, built by `src.demo.build_html`); no API call.
 
-* The demo builds exactly the requests of the test run: its generation requests have the cache keys of the stored
-  first-attempt replies of every configuration it offers, and its review requests those of the stored reviews.
-* The page runs end to end (open an email, Generate answer, Review answer, New email) with the provider adapters
-  replaced by the stored replies of the test run, read from the response cache in read-only mode.
-* The page never shows an API key and writes nothing to the project folder.
+* The demo's Python requests are those of the test run: they have the cache keys of the stored first-attempt
+  replies of every configuration the page offers, and of the stored reviews.
+* The page's own JavaScript, run with Node, builds exactly the pipeline's request bodies (`OpenAIAdapter.body`
+  and `AnthropicAdapter.params`) for every test email and configuration, for a regeneration and for reviews; its
+  technical check, review parsing, endpoints and cost agree with the pipeline's functions.
+* The page has the API KEYS section at the top with placeholders, contains no key, keeps an existing keys
+  section when rebuilt, is listed in `.gitignore`, and the builder writes nothing else.
 
 Run from the project folder in the project's virtual environment:
 `python -B -m pytest tests/live_demo -p no:cacheprovider -q`
 """
 from __future__ import annotations
 
-import html
+import hashlib
 import json
 import random
+import shutil
 import sqlite3
+import subprocess
 import urllib.parse
 
+import jsonschema
 import pytest
 
 from src import config
+from src.demo import build_html as B
 from src.demo import live as L
-from src.llm import AnthropicAdapter, OpenAIAdapter, ProviderReply, StopError, Usage
+from src.evaluate import reviewer as rv
+from src.generate import generator as gen
+from src.llm import AnthropicAdapter, OpenAIAdapter, Usage, compute_cost
 
-FAKE_KEYS = {"OPENAI_API_KEY": "sk-proj-" + "Fake0penAiKey" * 4, "ANTHROPIC_API_KEY": "sk-ant-" + "FakeAnthropicKey" * 4}
 WATCHED = [("results", "cache", "cache.sqlite"), ("results", "logs", "calls.jsonl"), ("results", "results.sqlite")]
-DEMO_KEY = "T012668"
+NODE = shutil.which("node")
+HARNESS = r"""
+const fs = require("fs"), vm = require("vm"), crypto = require("crypto");
+const [page, jobFile, outFile] = process.argv.slice(2);
+const html = fs.readFileSync(page, "utf8");
+const between = (a, b) => { const i = html.indexOf(a) + a.length; return html.slice(i, html.indexOf(b, i)); };
+const D = JSON.parse(between('<script type="application/json" id="demo-data">', "</script>"));
+const ctx = {}; vm.createContext(ctx); vm.runInContext(between('<script id="demo-core">', "</script>"), ctx);
+const C = ctx.DemoCore(D);
+const sha = (t) => crypto.createHash("sha256").update(t, "utf8").digest("hex");
+const E = {}; D.emails.forEach((e) => { E[e.key] = e; });
+const job = JSON.parse(fs.readFileSync(jobFile, "utf8"));
+const out = {gen: [], review: [], check: [], reviews: [], cost: []};
+for (const [cfg, key, attempt, reason] of job.gen) {
+  const b = C.generationBody(cfg, E[key], attempt, reason); b.input[0].content = sha(b.input[0].content); out.gen.push(b);
+}
+for (const [key, resp] of job.review) {
+  const b = C.reviewBody(E[key], resp); b.system[0].text = sha(b.system[0].text); out.review.push(b);
+}
+for (const [cfg, key, text, trunc] of job.check) out.check.push(C.technicalCheck(cfg, text, trunc, E[key]).slice(0, 2));
+for (const t of job.reviews) { const r = C.parseReview(t, null); out.reviews.push([r, C.endpoints(r)]); }
+for (const [model, u] of job.cost) out.cost.push(C.cost(model, u));
+fs.writeFileSync(outFile, JSON.stringify(out));
+"""
 
 
 def _ro(p) -> sqlite3.Connection:
-    """Read-only connection; usable from the thread in which AppTest runs the page."""
-    return sqlite3.connect(f"file:{urllib.parse.quote(p.resolve().as_posix(), safe='/:')}?mode=ro", uri=True,
-                           check_same_thread=False)
+    return sqlite3.connect(f"file:{urllib.parse.quote(p.resolve().as_posix(), safe='/:')}?mode=ro", uri=True)
 
 
 def _stamp() -> dict:
@@ -42,29 +70,8 @@ def _stamp() -> dict:
     return out
 
 
-@pytest.fixture
-def replay(monkeypatch):
-    """Fake keys in the environment (the real .env is not loaded over them) and adapters that answer with the
-    stored reply of the identical request of the test run."""
-    for k, v in FAKE_KEYS.items():
-        monkeypatch.setenv(k, v)
-    con = _ro(config.path("results", "cache", "cache.sqlite"))
-    calls = []
-
-    def call(self, req, processing):
-        assert processing == "standard"
-        row = con.execute("SELECT text, parsed, usage, model_returned FROM responses WHERE key = ?",
-                          (req.cache_key(),)).fetchone()
-        assert row is not None, f"no stored reply for {req.role} {req.prompt_version}"
-        calls.append(req.provider)
-        text, parsed, usage, model_returned = row
-        return ProviderReply(text or "", json.loads(parsed) if parsed else None, Usage(**json.loads(usage or "{}")),
-                             model_returned or req.model, {}, False)
-
-    monkeypatch.setattr(OpenAIAdapter, "call", call)
-    monkeypatch.setattr(AnthropicAdapter, "call", call)
-    yield calls
-    con.close()
+def _sha(t: str) -> str:
+    return hashlib.sha256(t.encode("utf-8")).hexdigest()
 
 
 def _stored(table: str, cfg_id: str, layer: str) -> list[tuple]:
@@ -73,23 +80,43 @@ def _stored(table: str, cfg_id: str, layer: str) -> list[tuple]:
                          "AND sample_index = 0", (cfg_id, layer)).fetchall()
 
 
-def shown(text: str) -> str:
-    """A text as the page's boxes show it."""
-    return html.escape(text.strip("\n")).replace("\n", "<br>")
+def _stored_reviews(n: int) -> list[tuple]:
+    with _ro(config.path("results", "results.sqlite")) as c:
+        rows = c.execute("SELECT r.key, r.review_key, s.response FROM reviews r JOIN responses s ON s.key = r.key AND "
+                         "s.config_id = r.config_id AND s.layer_version = r.layer_version AND s.sample_index = "
+                         "r.sample_index WHERE r.sample_index = 0 AND r.system_error = 0 AND r.config_id IN "
+                         "('D-6S', 'F-6L')").fetchall()
+    return random.Random(7).sample(rows, n)
 
 
-def offered() -> list[str]:
-    return [L.config_id(a, m) for a, _ in L.ARCHITECTURES for m, _ in L.MODELS if L.availability(a, m)[0]]
+@pytest.fixture(scope="module")
+def page(tmp_path_factory):
+    out = tmp_path_factory.mktemp("page") / "live_demo.html"
+    before = _stamp()
+    B.build(out)
+    assert _stamp() == before
+    return out
+
+
+def run_page(page, job: dict, tmp_path) -> dict:
+    if NODE is None:
+        pytest.skip("Node.js is not installed")
+    (tmp_path / "harness.js").write_text(HARNESS, encoding="utf-8")
+    (tmp_path / "job.json").write_text(json.dumps(job), encoding="utf-8")
+    res = subprocess.run([NODE, str(tmp_path / "harness.js"), str(page), str(tmp_path / "job.json"),
+                          str(tmp_path / "out.json")], capture_output=True, text=True, timeout=150)
+    assert res.returncode == 0, res.stderr[-2000:]
+    return json.loads((tmp_path / "out.json").read_text(encoding="utf-8"))
 
 
 def test_offered_configurations():
-    assert offered() == ["D-4.1m", "D-5.4m", "D-6L", "D-6S", "A-4.1m", "A-5.4m", "A-6L",
-                         "F-4.1m", "F-5.4m", "F-6L", "F-6S"]
+    assert L.offered() == ["D-4.1m", "D-5.4m", "D-6L", "D-6S", "A-4.1m", "A-5.4m", "A-6L",
+                           "F-4.1m", "F-5.4m", "F-6L", "F-6S"]
     assert not L.availability("A", "6S")[0]
-    assert {L.layer_version(c) for c in offered() if c.startswith(("A", "F"))} == {L.final_layer()}
+    assert {L.layer_version(c) for c in L.offered() if c.startswith(("A", "F"))} == {L.final_layer()}
 
 
-@pytest.mark.parametrize("cfg_id", offered())
+@pytest.mark.parametrize("cfg_id", L.offered())
 def test_generation_requests_match_test_run(cfg_id):
     table = "p11_responses" if cfg_id in ("F-4.1m", "F-5.4m", "F-6S") else "responses"
     rows = [r for r in _stored(table, cfg_id, L.layer_version(cfg_id)) if r[2] == 1]
@@ -99,78 +126,93 @@ def test_generation_requests_match_test_run(cfg_id):
 
 
 def test_review_requests_match_test_run():
-    with _ro(config.path("results", "results.sqlite")) as c:
-        rows = c.execute("SELECT r.key, r.review_key, s.response FROM reviews r JOIN responses s ON s.key = r.key AND "
-                         "s.config_id = r.config_id AND s.layer_version = r.layer_version AND s.sample_index = "
-                         "r.sample_index WHERE r.sample_index = 0 AND r.system_error = 0 AND r.config_id IN "
-                         "('D-6S', 'F-6L')").fetchall()
-    assert len(rows) > 500
-    for key, review_key, response in random.Random(7).sample(rows, 60):
+    for key, review_key, response in _stored_reviews(60):
         assert L.review_request(L.email(key), response).cache_key() == review_key, key
 
 
-def test_generate_and_review_offline(replay):
-    before = _stamp()
-    row = L.email(DEMO_KEY)
-    g = L.generate("F-6L", row)
-    assert g["ok"] and g["parsed"]["response"] and g["model"] == L.snapshot("F-6L")
-    r = L.review(row, g["parsed"]["response"])
-    assert set(r["review"]["scores"]) == set(L.CRITERIA)
-    assert r["model"] == L.frozen_reviewer()["model"]
-    stored = L.stored_outcome("F-6L", DEMO_KEY)
-    assert stored["response"] == g["parsed"]["response"]
-    assert bool(stored["acceptable"]) == r["endpoints"]["acceptable"]
-    assert replay == ["openai", "anthropic"]
-    assert _stamp() == before
+def test_page_bodies_equal_pipeline(page, tmp_path):
+    keys = list(L.emails())
+    gen_job = [[c, k, 0, ""] for c in L.offered() for k in keys]
+    gen_job += [[c, k, 1, "the response field was empty"] for c in L.offered() for k in keys[:5]]
+    reviews = _stored_reviews(80)
+    out = run_page(page, {"gen": gen_job, "review": [[k, r] for k, _, r in reviews], "check": [], "reviews": [],
+                          "cost": []}, tmp_path)
+    assert len(out["gen"]) == len(gen_job)
+    for (cfg, key, attempt, reason), js in zip(gen_job, out["gen"]):
+        py = OpenAIAdapter.body(L.generation_request(cfg, L.email(key), attempt, reason))
+        py["input"][0]["content"] = _sha(py["input"][0]["content"])
+        assert js == py, (cfg, key, attempt)
+    for (key, _, resp), js in zip(reviews, out["review"]):
+        py = AnthropicAdapter.params(L.review_request(L.email(key), resp))
+        py["system"][0]["text"] = _sha(py["system"][0]["text"])
+        assert js == py, key
 
 
-def test_page_end_to_end_offline(replay):
-    from streamlit.testing.v1 import AppTest
+def test_page_checks_and_scores_match_pipeline(page, tmp_path):
+    key = "T012668"
+    e = L.email(key)
+    ok = json.dumps({"response": "Dear customer, thank you.", "needs_escalation": False, "info_requested": [],
+                     "items_applied": []})
+    cases = [["F-6L", key, ok, False], ["F-6L", key, ok, True], ["F-6L", key, "{not json", False],
+             ["D-6L", key, ok, False],  # items_applied is not part of the D schema
+             ["F-6L", key, json.dumps({"response": "  ", "needs_escalation": False, "info_requested": [],
+                                       "items_applied": []}), False],
+             ["F-6L", key, json.dumps({"response": "Hello [Customer Name], see [NAME] and [TD-05] or [123].",
+                                       "needs_escalation": True, "info_requested": ["x"], "items_applied": ["GL-01"]}),
+              False]]
+    with _ro(config.path("results", "cache", "cache.sqlite")) as cache:
+        texts = [cache.execute("SELECT text FROM responses WHERE key = ?", (rk,)).fetchone()[0]
+                 for _, rk, _ in _stored_reviews(40)]
+    usages = [["gpt-6-luna", {"input": 22591, "cached": 22390, "cache_write": 0, "output": 504, "reasoning": 0}],
+              ["gpt-4.1-mini-2025-04-14", {"input": 15023, "cached": 0, "cache_write": 0, "output": 222, "reasoning": 0}],
+              ["claude-sonnet-5-5", {"input": 28458, "cached": 0, "cache_write": 26900, "output": 1180, "reasoning": 0}]]
+    out = run_page(page, {"gen": [], "review": [], "check": cases, "reviews": texts, "cost": usages}, tmp_path)
 
-    before = _stamp()
-    at = AppTest.from_file(str(config.path("dashboard", "live_demo.py")), default_timeout=90)
-    at.run()
-    assert not at.exception
-    btn = lambda label: next(b for b in at.button if b.label == label)  # noqa: E731
+    exp_gen = L.exp_cfg()["generation"]
+    for (cfg, _k, text, trunc), (cat, reason) in zip(cases, out["check"]):
+        if trunc:
+            assert (cat, reason) == ("truncated", "the output was cut at the output token limit")
+            continue
+        req = L.generation_request(cfg, e)
+        try:
+            parsed = json.loads(text)
+            jsonschema.validate(parsed, req.schema)
+        except (json.JSONDecodeError, jsonschema.ValidationError):
+            assert cat == "schema"
+            continue
+        kind = gen.kind_of(L.configurations()[cfg])
+        assert [cat, reason] == list(gen.check(parsed, kind, f"{e['subject']}\n{e['body']}", exp_gen)), text
+    assert out["check"][-1][0] == "placeholder" and "[Customer Name]" in out["check"][-1][1]
 
-    at.text_input[0].input(DEMO_KEY)
-    btn("Open email").click()
-    at.run()
-    assert not at.exception
-    page = " ".join(m.value for m in at.markdown)
-    assert html.escape(L.email(DEMO_KEY)["subject"]) in page
+    for text, (r, ep) in zip(texts, out["reviews"]):
+        py = rv.normalise(json.loads(text))
+        assert r == py
+        pe = rv.endpoints(py)
+        assert ep["acceptable"] == pe["acceptable"] and ep["defect_free"] == pe["defect_free"]
+        assert ep["qi"] == pytest.approx(pe["qi"]) and ep["critical"] == pe["critical"]
 
-    btn("Generate answer").click()
-    at.run()
-    assert not at.exception and not at.error
-    stored = L.stored_outcome("F-6L", DEMO_KEY)
-    page = " ".join(m.value for m in at.markdown)
-    assert shown(stored["response"]) in page
-
-    btn("Review answer").click()
-    at.run()
-    assert not at.exception and not at.error
-    labels = {m.label: m.value for m in at.metric}
-    assert labels["Acceptable"] == ("yes" if stored["acceptable"] else "no")
-    assert labels["Overall"] == f"{int(stored['scores']['overall'])} / 5"
-    assert replay == ["openai", "anthropic"]
-
-    at.selectbox[0].select("GPT-6 Sol")
-    at.selectbox[1].select("Document + classification and routed structured layer")
-    at.run()
-    assert at.warning and btn("Generate answer").disabled
-
-    btn("New email").click()
-    at.run()
-    assert not at.exception and btn("Review answer").disabled
-
-    text = " ".join(str(x.value) for x in [*at.markdown, *at.caption, *at.code, *at.metric])
-    assert not any(v in text for v in FAKE_KEYS.values())
-    assert _stamp() == before
+    for (model, u), js in zip(usages, out["cost"]):
+        assert js == pytest.approx(compute_cost(L.prices(), model, Usage(**u), "standard"))
 
 
-def test_errors_never_show_keys():
-    exc = StopError("missing_key", "openai", "Incorrect API key provided: " + FAKE_KEYS["OPENAI_API_KEY"])
-    assert "OPENAI_API_KEY" in L.friendly(exc)
-    msg = L.friendly(RuntimeError("bad key " + FAKE_KEYS["ANTHROPIC_API_KEY"]))
-    assert FAKE_KEYS["ANTHROPIC_API_KEY"] not in msg and "[redacted]" in msg
+def test_keys_section(page, tmp_path):
+    html = page.read_text(encoding="utf-8")
+    head = html[:2000]
+    assert B.KEYS_START in head and B.KEYS_END in head
+    assert 'const OPENAI_API_KEY = "PASTE_YOUR_OPENAI_API_KEY_HERE";' in head
+    assert 'const ANTHROPIC_API_KEY = "PASTE_YOUR_ANTHROPIC_API_KEY_HERE";' in head
+    assert not any(p.search(html) for p in config.SECRET_PATTERNS)
+    # a rebuild keeps the keys section of the existing page verbatim
+    mine = tmp_path / "live_demo.html"
+    custom = B.DEFAULT_KEYS.replace("PASTE_YOUR_OPENAI_API_KEY_HERE", "openai-test-value").replace(
+        "PASTE_YOUR_ANTHROPIC_API_KEY_HERE", "anthropic-test-value")
+    mine.write_text(html.replace(B.DEFAULT_KEYS, custom), encoding="utf-8")
+    B.build(mine)
+    rebuilt = mine.read_text(encoding="utf-8")
+    assert custom in rebuilt and rebuilt.count(B.KEYS_START) == 1
+
+
+def test_page_is_gitignored():
+    from src.gitsync import _generated_entries
+
+    assert "dashboard/live_demo.html" in _generated_entries(config.path(".gitignore").read_text(encoding="utf-8"))

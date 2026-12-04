@@ -1482,3 +1482,40 @@ This log records, day by day, the work done, progress made and key points. It is
 **Author action:** none required. Optional: empty `_to_delete/` and `_replay/` when convenient.
 
 **Next:** the project is complete; later runs only check that nothing changed.
+
+### 2026-12-04 (Fri) — author session, 17:24–17:50 CET
+
+**Done**
+- At the author's request, the live demo is now one standalone HTML page, `dashboard/live_demo.html`, in place of the Streamlit page: the Windows launcher failed because the Microsoft Store Python redirects the virtual environment into its sandbox, and the author chose a page that needs no Python. It opens with a double click and calls the OpenAI and Anthropic APIs directly from the browser (synchronous standard requests; the Anthropic call carries the header `anthropic-dangerous-direct-browser-access`).
+  - Same interface: New email (random test email, or one opened by its key), the model and architecture menus, Generate answer, Review answer (seven scores, errors, unsupported claims, acceptable, defect-free, QI, analysis and corrected reply), the outcome of the same email and configuration in the test run, and a table of the replies to the current email.
+  - **API keys:** as the author asked, two constants in a marked section **API KEYS** at the very top of the file, with placeholders; the author pastes the keys there. The page is listed in `.gitignore` (generated section, kept by `git-sync`), and the builder keeps an existing keys section when it rebuilds the page.
+- **Same requests as the test run:** `src/demo/build_html.py` builds the page with the pipeline's own code and embeds the 316 test emails, the request body of every configuration without the messages (`OpenAIAdapter.body`), the system prompt of each architecture, the user templates and layer sections from which the page assembles each email's prompt, the routing of the A configurations, the reviewer's parameters (`AnthropicAdapter.params`) and user template, the canonical placeholders, the standard prices and the stored test-run outcomes (872 KB). The page's HTML, CSS and JavaScript are in `src/demo/live_demo_template.html`.
+- **Checks (offline, no API call):** 17 tests in `tests/live_demo/` pass. They run the page's JavaScript with Node: its request bodies equal the pipeline's for all 316 emails × 11 configurations, 55 regenerations and 80 stored reviews; its technical check, review parsing, endpoints and cost agree with the pipeline's functions. The demo's Python requests have the cache keys of the stored replies and reviews; the page has the keys section with placeholders and no key; a rebuild keeps the keys; the page is in `.gitignore`. The page was also run in Chrome with the API calls answered by the stored replies of `T012668` (F-6L acceptable): every step worked, the headers were right, the keys never appeared on the page and there were no script errors.
+- **Files:** new `src/demo/build_html.py`, `src/demo/live_demo_template.html`, `dashboard/live_demo.html` (ignored by git); updated `src/demo/live.py` (data and requests only), `dashboard/LIVE_DEMO.md`, `tests/live_demo/test_live_demo.py`, `.gitignore` (one line). The Streamlit page, its requirements and the launcher were moved to `_to_delete/live-demo-streamlit/`.
+
+**Author action:** paste the two keys in the API KEYS section at the top of `dashboard/live_demo.html` (with Notepad) and open the page with a double click. Optional: empty `_to_delete/` (`live-demo-streamlit/`, `live-demo-preview.tar.gz`).
+
+### 2026-12-04 (Fri) — author session, live demo simplified
+
+**Done**
+- At the author's request, the live demo page `dashboard/live_demo.html` (template `src/demo/live_demo_template.html`) is simpler for the presentation: no option to open a specific email by its key, no email keys or configuration codes, no help captions or tooltips, no reviewer analysis, improvement note or corrected reply, and no mentions of project phases.
+- The requests to OpenAI and Anthropic, the technical check and the scoring are unchanged (the page's request code is untouched); `dashboard/LIVE_DEMO.md` describes the shorter page. No result, table or report changed.
+
+### 2026-12-04 (Fri) — scheduled run, 18:09 CET
+
+**Done**
+- Run lock taken (`20261204T170920Z-6c0ed46b`). The existing ready virtual environment (hash `dafe2271e8d7bd6f`) was used read-only through `CAS_VENV`, because the VM's disk has little free space.
+- Gates 0–11 `pass` or `degraded` (gates 3 and 4 `degraded`): the project is complete, so this run only checked that nothing changed. The `docs/` copies of the four plan documents match the Project versions.
+- The pending author entries of 17:24–17:50 CET (live demo as a standalone HTML page) and of the simplified live demo were added to the log above, and their files were moved to `_to_delete/docs/`.
+
+**Saved**
+- No output or input of the memoria changed, so it was not rebuilt.
+- Git: this run's `git-sync` commits the log entries and the author's live demo changes (`dashboard/live_demo.html`, which holds the API keys section, is excluded by `.gitignore`) and writes `vcs/repo.bundle`; the push result is recorded in `results/state/git_sync.json`.
+
+**Decisions taken by the run:** none.
+
+**Spend so far:** OpenAI USD 19.64 of the USD 30 cap; Anthropic USD 74.36 in December (cap USD 150 per month), USD 116.53 since the start of the project. No model calls in this run.
+
+**Author action:** none required. Optional: empty `_to_delete/` and `_replay/` when convenient.
+
+**Next:** the project is complete; later runs only check that nothing changed.

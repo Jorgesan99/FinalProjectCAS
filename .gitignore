@@ -27,4 +27,5 @@ results/state/git_sync.json
 
 # ---- files larger than 90 MB (travel in the shareable zip, listed in README) ----
 /CAS-final-project.zip
+/dashboard/live_demo.html
 /results/cache/cache.sqlite

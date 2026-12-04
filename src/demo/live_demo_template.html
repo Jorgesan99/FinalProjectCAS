@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+/*__KEYS__*/
+</script>
+<title>CAS project - live demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  Live demo of the CAS final project: one test email, one GPT reply, one Claude review, with live synchronous
+  API calls from the browser. Built by `python3 -B -m src.demo.build_html` (src/demo/build_html.py) from the
+  project's own code and data; do not edit the generated page except for the API KEYS section at the top.
+-->
+<style>
+  :root { --fg: #1f2328; --muted: #6a737d; --line: #d0d7de; --bg: #ffffff; --soft: #f6f8fa; --accent: #c8363d;
+          --ok: #1a7f37; --bad: #c8363d; --bar: #c8363d; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 32px 28px 64px; }
+  h1 { font-size: 2.1rem; margin: 0 0 6px; }
+  h2 { font-size: 1.45rem; margin: 30px 0 8px; }
+  .caption, .meta { color: var(--muted); font-size: .92rem; }
+  .meta { margin: 2px 0 6px; }
+  .row { display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; }
+  .field { display: flex; flex-direction: column; gap: 4px; font-size: .9rem; }
+  select { font: inherit; font-size: .95rem; padding: 8px 10px; border: 1px solid var(--line);
+          border-radius: 8px; background: var(--soft); min-width: 240px; }
+  select.wide { min-width: 470px; }
+  button { font: inherit; font-size: .95rem; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--accent);
+           background: var(--accent); color: #fff; cursor: pointer; }
+  button.secondary { background: #fff; color: var(--fg); border-color: var(--line); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .box { white-space: pre-wrap; border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; margin: 6px 0 8px; }
+  .warn { border: 1px solid #e3b341; background: #fff8e5; border-radius: 8px; padding: 10px 14px; margin: 8px 0; }
+  .error { border: 1px solid #f1aeb5; background: #fff0f1; border-radius: 8px; padding: 10px 14px; margin: 8px 0; white-space: pre-wrap; }
+  .info { border: 1px solid #b6d4fe; background: #eef5ff; border-radius: 8px; padding: 10px 14px; margin: 8px 0; }
+  .status { color: var(--muted); font-size: .92rem; margin-left: 10px; }
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 10px 0; }
+  .metric .label { color: var(--muted); font-size: .88rem; }
+  .metric .value { font-size: 1.9rem; }
+  .metric .value.yes { color: var(--ok); } .metric .value.no { color: var(--bad); }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: .93rem; }
+  th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--soft); font-weight: 600; }
+  .bar { display: inline-block; width: 160px; height: 8px; background: #eee; border-radius: 4px; vertical-align: middle; margin-right: 8px; }
+  .bar > span { display: block; height: 8px; background: var(--bar); border-radius: 4px; }
+  details { border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; margin: 10px 0; }
+  summary { cursor: pointer; }
+  pre { white-space: pre-wrap; background: var(--soft); border-radius: 6px; padding: 10px 12px; font-size: .8rem; max-height: 420px; overflow: auto; }
+  ul { margin: 4px 0 8px; padding-left: 22px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Live demo: one email, one reply, one review</h1>
+  <div id="keys-warning" class="warn hidden"></div>
+
+  <div class="row">
+    <button id="btn-new">New email</button>
+    <label class="field">Model<select id="sel-model"></select></label>
+    <label class="field">Architecture<select id="sel-arch" class="wide"></select></label>
+  </div>
+  <div id="empty" class="info">Press <b>New email</b> to start.</div>
+
+  <div id="content" class="hidden">
+    <h2>1. Customer email</h2>
+    <div class="meta" id="email-meta"></div>
+    <div class="meta" id="email-topics"></div>
+    <div><b>Subject:</b> <span id="email-subject"></span></div>
+    <div class="box" id="email-body"></div>
+
+    <h2>2. Answer by GPT</h2>
+    <div class="meta" id="cfg-routing"></div>
+    <div id="cfg-warning" class="warn hidden"></div>
+    <div><button id="btn-generate">Generate answer</button><span class="status" id="gen-status"></span></div>
+    <div id="gen-error" class="error hidden"></div>
+    <div id="gen-result" class="hidden">
+      <p><b id="gen-title"></b></p>
+      <div class="box" id="gen-reply"></div>
+      <div class="meta" id="gen-fields"></div>
+      <div class="metrics" id="gen-metrics"></div>
+      <div class="meta" id="gen-note"></div>
+      <details>
+        <summary>What GPT received</summary>
+        <p><b>System prompt</b></p>
+        <pre id="gen-system"></pre>
+        <p><b>User prompt</b></p>
+        <pre id="gen-user"></pre>
+      </details>
+    </div>
+
+    <h2>3. Review by Claude</h2>
+    <div><button id="btn-review">Review answer</button><span class="status" id="rev-status"></span></div>
+    <div id="rev-error" class="error hidden"></div>
+    <div id="rev-result" class="hidden">
+      <div class="metrics" id="rev-metrics"></div>
+      <table id="rev-table"></table>
+      <div id="rev-errors"></div>
+      <div id="rev-claims"></div>
+      <div class="meta" id="rev-usage"></div>
+    </div>
+    <details id="stored-box">
+      <summary id="stored-title"></summary>
+      <div class="meta" id="stored-text"></div>
+    </details>
+
+    <div id="session" class="hidden">
+      <h2>Replies to this email in this session</h2>
+      <table id="session-table"></table>
+    </div>
+  </div>
+  <p class="caption" id="spent"></p>
+</main>
+
+<script type="application/json" id="demo-data">__DATA_JSON__</script>
+
+<script id="demo-core">
+// Pure functions of the demo (no page, no network): request bodies, technical check, review parsing, endpoints and
+// cost. tests/live_demo runs this script with Node and compares its bodies with the pipeline's.
+var DemoCore = function (D) {
+  "use strict";
+  var TOKEN_RE = /\[([^\[\]\n]{1,60})\](?!\()/g;
+  var SCHEMA_REASON = "the output was not valid JSON matching the required schema";
+
+  function render(tpl, vars) {
+    return tpl.replace(/\{\{\s*(\w+)\s*\}\}/g, function (_, k) {
+      if (!Object.prototype.hasOwnProperty.call(vars, k)) throw new Error("template variable missing: " + k);
+      return String(vars[k]);
+    });
+  }
+  function clone(x) { return JSON.parse(JSON.stringify(x)); }
+
+  function emailText(e) { return render(D.templates.email, {subject: e.subject || "", body: e.body || ""}); }
+
+  function routedFor(cfgId, key) {
+    var r = (D.routing[cfgId] || {})[key];
+    return r ? {tags: r[0], situations: r[1]} : null;
+  }
+
+  function userPrompt(cfgId, e) {
+    var c = D.configs[cfgId];
+    var vars = {email: emailText(e)};
+    if (c.kind === "arch") {
+      var r = routedFor(cfgId, e.key);
+      if (!r) throw new Error(cfgId + " has no routing for the email " + e.key);
+      var want = {};
+      r.tags.forEach(function (t) { want["tag:" + t] = true; });
+      r.situations.forEach(function (s) { want["situation:" + s] = true; });
+      var secs = D.section_order.filter(function (k) { return want[k]; });
+      vars.routed_layer = secs.length ? secs.map(function (k) { return D.layer_sections[k]; }).join("\n\n") : D.no_section;
+      vars.topics = r.tags.map(function (t) { return D.tag_prompt_names[t]; }).join(", ") || "none";
+      vars.situations = r.situations.map(function (s) { return D.situation_prompt_names[s]; }).join(", ") || "none";
+    }
+    return render(D.templates.user[c.kind], vars);
+  }
+
+  function generationBody(cfgId, e, attempt, reason) {
+    var c = D.configs[cfgId];
+    var user = userPrompt(cfgId, e);
+    if (attempt) user += render(D.templates.retry_note, {reason: reason});
+    var b = clone(c.body);
+    b.max_output_tokens = c.caps[attempt];
+    b.input = [{role: "system", content: D.systems[c.kind]}, {role: "user", content: user}];
+    return b;
+  }
+
+  function reviewBody(e, response) {
+    var b = clone(D.review.params);
+    b.messages = [{role: "user", content: render(D.templates.review_user, {
+      subject: (e.subject || "").trim() || "(no subject)", body: (e.body || "").trim(),
+      response: (response || "").trim(), company_name: D.company_name})}];
+    return b;
+  }
+
+  // ---- provider replies ----
+  function parseOpenAI(d) {
+    var text = "";
+    (d.output || []).forEach(function (item) {
+      if (item.type === "message") (item.content || []).forEach(function (c) { if (c.type === "output_text") text += c.text || ""; });
+    });
+    var u = d.usage || {};
+    return {text: text, truncated: d.status === "incomplete", model: d.model || "",
+            usage: {input: u.input_tokens || 0, cached: (u.input_tokens_details || {}).cached_tokens || 0, cache_write: 0,
+                    output: u.output_tokens || 0, reasoning: (u.output_tokens_details || {}).reasoning_tokens || 0}};
+  }
+
+  function parseAnthropic(m) {
+    var parsed = null, text = "";
+    (m.content || []).forEach(function (b) {
+      if (b.type === "tool_use") parsed = b.input;
+      else if (b.type === "text") text += b.text || "";
+    });
+    var u = m.usage || {};
+    var read = u.cache_read_input_tokens || 0, write = u.cache_creation_input_tokens || 0;
+    return {text: parsed !== null ? JSON.stringify(parsed) : text, parsed: parsed, truncated: m.stop_reason === "max_tokens",
+            model: m.model || "", usage: {input: (u.input_tokens || 0) + read + write, cached: read, cache_write: write,
+                                          output: u.output_tokens || 0, reasoning: 0}};
+  }
+
+  // ---- JSON schema (the subset used by the reply and review schemas) ----
+  function matches(x, s) {
+    if (s.enum && s.enum.indexOf(x) < 0) return false;
+    if (s.type === "object") {
+      if (x === null || typeof x !== "object" || Array.isArray(x)) return false;
+      var props = s.properties || {};
+      for (var i = 0; i < (s.required || []).length; i++) if (!(s.required[i] in x)) return false;
+      for (var k in x) {
+        if (!(k in props)) { if (s.additionalProperties === false) return false; continue; }
+        if (!matches(x[k], props[k])) return false;
+      }
+      return true;
+    }
+    if (s.type === "array") return Array.isArray(x) && x.every(function (v) { return !s.items || matches(v, s.items); });
+    if (s.type === "string") return typeof x === "string";
+    if (s.type === "boolean") return typeof x === "boolean";
+    if (s.type === "integer") return typeof x === "number" && Math.floor(x) === x;
+    return true;
+  }
+
+  // ---- technical check of a reply (generator.outcome and generator.check of the pipeline) ----
+  function unknownTokens(response, email) {
+    var allowed = {};
+    D.placeholders.forEach(function (p) { allowed[p] = true; });
+    var m;
+    var re = new RegExp(TOKEN_RE.source, "g");
+    while ((m = re.exec(email || "")) !== null) allowed["[" + m[1] + "]"] = true;
+    var out = [];
+    re = new RegExp(TOKEN_RE.source, "g");
+    while ((m = re.exec(response || "")) !== null) {
+      if (!/[A-Za-z]/.test(m[1]) || allowed[m[0]]) continue;
+      out.push(m[0]);
+    }
+    return out;
+  }
+
+  // Returns [category, reason, parsed]; category "" for a valid reply. The pipeline also checks that the reply is in
+  // English with langdetect; the page does not repeat that check.
+  function technicalCheck(cfgId, text, truncated, e) {
+    if (truncated) return ["truncated", "the output was cut at the output token limit", null];
+    var p;
+    try { p = JSON.parse(text); } catch (err) { return ["schema", SCHEMA_REASON, null]; }
+    if (!matches(p, D.configs[cfgId].body.text.format.schema)) return ["schema", SCHEMA_REASON, null];
+    if (typeof p.response !== "string" || !p.response.trim()) return ["empty", "the response field was empty", null];
+    var toks = unknownTokens(p.response, (e.subject || "") + "\n" + (e.body || ""));
+    if (toks.length) return ["placeholder", "the response contained the bracketed token " + toks[0] +
+                             ", which is not a placeholder of the customer's email", null];
+    return ["", "", p];
+  }
+
+  // ---- review (reviewer.normalise and reviewer.endpoints of the pipeline) ----
+  function parseReview(text, parsed) {
+    var r = parsed;
+    if (r === null || r === undefined) {
+      try { r = JSON.parse(text); } catch (err) { throw new Error("The review was not valid JSON."); }
+    }
+    if (!matches(r, D.review.params.output_config.format.schema)) throw new Error("The review did not match the reviewer's schema.");
+    r = clone(r);
+    (r.errors || []).forEach(function (e) { if (D.review.always_critical.indexOf(e.category) >= 0) e.severity = "critical"; });
+    var valid = {};
+    D.review.td_ids.forEach(function (t) { valid[t] = true; });
+    var used = {};
+    (r.td_sections_used || []).forEach(function (t) { if (valid[t]) used[t] = true; });
+    r.td_sections_used = Object.keys(used).sort();
+    var scores = {};
+    D.review.scores.forEach(function (d) { scores[d] = parseInt(r.scores[d], 10); });
+    r.scores = scores;
+    return r;
+  }
+
+  function endpoints(r) {
+    var s = r.scores, errs = r.errors || [];
+    var critical = errs.some(function (e) { return e.severity === "critical"; });
+    var acceptable = s.overall >= 4 && s.factual_accuracy >= 4 && !critical;
+    var qi = D.review.dimensions.reduce(function (a, d) { return a + s[d]; }, 0) / D.review.dimensions.length;
+    return {acceptable: acceptable, defect_free: acceptable && errs.length === 0, qi: qi, critical: critical};
+  }
+
+  // ---- cost at the standard prices of configs/prices.yaml (llm.compute_cost) ----
+  function cost(model, u) {
+    var e = D.prices[model], r = clone(e);
+    if (e.long_context && u.input > (e.long_context.threshold_tokens || 1e12)) {
+      Object.keys(e.long_context).forEach(function (k) { if (k !== "threshold_tokens") r[k] = e.long_context[k]; });
+    }
+    var uncached = Math.max(u.input - u.cached - u.cache_write, 0);
+    var cw = r.cache_write !== undefined ? r.cache_write : r.input;
+    var usd = (uncached * r.input + u.cached * r.cached_input + u.cache_write * cw + u.output * r.output) / 1e6;
+    return Math.round(usd * 1e8) / 1e8;
+  }
+
+  return {render: render, emailText: emailText, routedFor: routedFor, userPrompt: userPrompt,
+          generationBody: generationBody, reviewBody: reviewBody, parseOpenAI: parseOpenAI,
+          parseAnthropic: parseAnthropic, unknownTokens: unknownTokens, technicalCheck: technicalCheck,
+          parseReview: parseReview, endpoints: endpoints, cost: cost, matches: matches};
+};
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("demo-data").textContent);
+  var C = DemoCore(D);
+  var KEYS = {openai: typeof OPENAI_API_KEY === "string" ? OPENAI_API_KEY.trim() : "",
+              anthropic: typeof ANTHROPIC_API_KEY === "string" ? ANTHROPIC_API_KEY.trim() : ""};
+  var EMAILS = {};
+  D.emails.forEach(function (e) { EMAILS[e.key] = e; });
+  var state = {email: null, runs: [], spent: 0, busy: false};
+  var $ = function (id) { return document.getElementById(id); };
+
+  function keyOk(k) { return !!k && k.indexOf("PASTE_") !== 0; }
+  function show(id, on) { $(id).classList.toggle("hidden", !on); }
+  function setText(id, text) { $(id).textContent = text; }
+  function usd(x) { return x === null || x === undefined ? "n/a" : "$" + x.toFixed(4); }
+  function yesNo(x) { return x === null || x === undefined ? "n/a" : (x ? "yes" : "no"); }
+  function num(x) { return (x || 0).toLocaleString("en-US"); }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function el(tag, text, cls) { var x = document.createElement(tag); if (text !== undefined) x.textContent = text; if (cls) x.className = cls; return x; }
+  function redact(text) {
+    var t = String(text || "");
+    [KEYS.openai, KEYS.anthropic].forEach(function (k) { if (keyOk(k)) t = t.split(k).join("[redacted]"); });
+    return t.replace(/sk-[A-Za-z0-9_\-]{8,}/g, "[redacted]");
+  }
+  function modelName(k) { return D.models.filter(function (m) { return m.key === k; })[0].name; }
+  function archName(k) { return D.architectures.filter(function (a) { return a.key === k; })[0].name; }
+  function label(id) { var t = String(id || "").replace(/_/g, " "); return t.charAt(0).toUpperCase() + t.slice(1); }
+  function currentCfg() { return $("sel-arch").value + "-" + $("sel-model").value; }
+
+  // ---- API calls (synchronous standard requests, retried on rate limits and server errors) ----
+  async function postJSON(url, headers, body, label) {
+    var waits = [2000, 5000];
+    for (var attempt = 0; ; attempt++) {
+      var ctrl = new AbortController();
+      var timer = setTimeout(function () { ctrl.abort(); }, 240000);
+      var resp;
+      try {
+        resp = await fetch(url, {method: "POST", headers: headers, body: JSON.stringify(body), signal: ctrl.signal});
+      } catch (err) {
+        clearTimeout(timer);
+        if (err.name === "AbortError") throw new Error(label + " did not answer within 4 minutes.");
+        throw new Error("The browser could not reach " + label + " (" + redact(err.message) + "). Check the internet " +
+                        "connection; a browser extension, proxy or firewall can also block the request.");
+      }
+      clearTimeout(timer);
+      var text = await resp.text();
+      var json = null;
+      try { json = JSON.parse(text); } catch (e) { json = null; }
+      if (resp.ok && json) return json;
+      if ([408, 409, 429, 500, 502, 503, 504, 529].indexOf(resp.status) >= 0 && attempt < waits.length &&
+          !/insufficient_quota/.test(text)) { await sleep(waits[attempt]); continue; }
+      var msg = (json && json.error && (json.error.message || json.error.type)) || text.slice(0, 400);
+      var hint = resp.status === 401 || resp.status === 403 ? " Check the key in the API KEYS section at the top of this file." :
+                 /insufficient_quota|credit balance/i.test(text) ? " The account has no credit left." : "";
+      throw new Error(label + " answered HTTP " + resp.status + ": " + redact(msg) + hint);
+    }
+  }
+
+  function callOpenAI(body) {
+    return postJSON("https://api.openai.com/v1/responses",
+      {"Content-Type": "application/json", "Authorization": "Bearer " + KEYS.openai}, body, "the OpenAI API");
+  }
+
+  function callAnthropic(body) {
+    return postJSON("https://api.anthropic.com/v1/messages",
+      {"content-type": "application/json", "x-api-key": KEYS.anthropic, "anthropic-version": "2023-06-01",
+       "anthropic-dangerous-direct-browser-access": "true"}, body, "the Anthropic API");
+  }
+
+  function ticker(id, label) {
+    var t0 = Date.now();
+    setText(id, label + " 0 s");
+    var h = setInterval(function () { setText(id, label + " " + Math.round((Date.now() - t0) / 1000) + " s"); }, 1000);
+    return function () { clearInterval(h); setText(id, ""); };
+  }
+
+  // ---- actions ----
+  function openEmail(key) {
+    state.email = EMAILS[key];
+    state.runs = [];
+    draw();
+  }
+
+  async function generate() {
+    var cfgId = currentCfg(), e = state.email, c = D.configs[cfgId];
+    show("gen-error", false);
+    if (!keyOk(KEYS.openai)) { setText("gen-error", "OPENAI_API_KEY is missing: paste it in the API KEYS section at the top of this file."); show("gen-error", true); return; }
+    state.busy = true; draw();
+    var stop = ticker("gen-status", "Waiting for " + modelName(c.model_key) + " ...");
+    try {
+      var attempts = [], reason = "", parsed = null, first = null;
+      for (var a = 0; a < D.attempts; a++) {
+        var body = C.generationBody(cfgId, e, a, reason);
+        first = first || body;
+        var t0 = performance.now();
+        var out = C.parseOpenAI(await callOpenAI(body));
+        var chk = C.technicalCheck(cfgId, out.text, out.truncated, e);
+        attempts.push({problem: chk[0], reason: chk[1], latency: performance.now() - t0, usage: out.usage,
+                       cost: C.cost(c.model, out.usage), model: out.model});
+        if (!chk[0]) { parsed = chk[2]; break; }
+        reason = chk[1];
+      }
+      var usage = {input: 0, cached: 0, output: 0, reasoning: 0}, costSum = 0, lat = 0;
+      attempts.forEach(function (x) { Object.keys(usage).forEach(function (k) { usage[k] += x.usage[k]; }); costSum += x.cost; lat += x.latency; });
+      state.runs.push({cfgId: cfgId, parsed: parsed, attempts: attempts, usage: usage, cost: costSum, latency: lat,
+                       system: first.input[0].content, user: first.input[1].content, review: null});
+      state.spent += costSum;
+    } catch (err) {
+      setText("gen-error", redact(err.message)); show("gen-error", true);
+    } finally {
+      stop(); state.busy = false; draw();
+    }
+  }
+
+  async function review() {
+    var run = state.runs[state.runs.length - 1], e = state.email;
+    show("rev-error", false);
+    if (!keyOk(KEYS.anthropic)) { setText("rev-error", "ANTHROPIC_API_KEY is missing: paste it in the API KEYS section at the top of this file."); show("rev-error", true); return; }
+    state.busy = true; draw();
+    var stop = ticker("rev-status", "Waiting for Claude ...");
+    try {
+      var t0 = performance.now();
+      var out = C.parseAnthropic(await callAnthropic(C.reviewBody(e, run.parsed.response)));
+      if (out.truncated) throw new Error("The review was cut at the output token limit; press Review answer again.");
+      var r = C.parseReview(out.text, out.parsed);
+      run.review = {review: r, endpoints: C.endpoints(r), usage: out.usage, cost: C.cost(D.review.model, out.usage),
+                    latency: performance.now() - t0};
+      state.spent += run.review.cost;
+    } catch (err) {
+      setText("rev-error", redact(err.message)); show("rev-error", true);
+    } finally {
+      stop(); state.busy = false; draw();
+    }
+  }
+
+  // ---- drawing ----
+  function metrics(id, items) {
+    var box = $(id); box.textContent = "";
+    items.forEach(function (it) {
+      var m = el("div", undefined, "metric");
+      var l = el("div", it[0], "label");
+      var v = el("div", it[1], "value" + (it[1] === "yes" ? " yes" : it[1] === "no" ? " no" : ""));
+      m.appendChild(l); m.appendChild(v); box.appendChild(m);
+    });
+  }
+
+  function table(id, head, rows) {
+    var t = $(id); t.textContent = "";
+    var tr = el("tr"); head.forEach(function (h) { tr.appendChild(el("th", h)); }); t.appendChild(tr);
+    rows.forEach(function (r) {
+      var row = el("tr");
+      r.forEach(function (c) { var td = el("td"); if (c instanceof Node) td.appendChild(c); else td.textContent = c; row.appendChild(td); });
+      t.appendChild(row);
+    });
+  }
+
+  function list(id, title, items) {
+    var box = $(id); box.textContent = "";
+    if (!items.length) return;
+    box.appendChild(el("p")).appendChild(el("b", title));
+    var ul = el("ul");
+    items.forEach(function (it) {
+      var li = el("li");
+      if (it[0]) li.appendChild(el("b", it[0]));
+      li.appendChild(document.createTextNode(it[1]));
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+  }
+
+  function drawEmail(e) {
+    setText("email-meta", [D.split_names[e.split] || e.split, "queue " + e.queue, "priority " + e.priority,
+                           D.query_types[e.query_type] || e.query_type].join(" · "));
+    setText("email-topics", "Topics: " + (e.tags.map(function (t) { return D.tag_names[t] || t; }).join(", ") || "none") +
+            " · Situations: " + (e.situations.map(function (s) { return D.situation_names[s] || s; }).join(", ") || "none"));
+    setText("email-subject", e.subject || "(no subject)");
+    setText("email-body", (e.body || "").replace(/^\n+|\n+$/g, ""));
+  }
+
+  function drawConfig(e) {
+    var cfgId = currentCfg(), c = D.configs[cfgId];
+    show("cfg-warning", !c);
+    if (!c) {
+      setText("cfg-warning", "This architecture is not available with " + modelName($("sel-model").value) + ".");
+      setText("cfg-routing", "");
+      return false;
+    }
+    var r = C.routedFor(cfgId, e.key);
+    setText("cfg-routing", r ? "Classification of this email: topics " +
+            (r.tags.map(function (t) { return D.tag_names[t] || t; }).join(", ") || "none") + " · situations " +
+            (r.situations.map(function (s) { return D.situation_names[s] || s; }).join(", ") || "none") : "");
+    return true;
+  }
+
+  function drawRun(run) {
+    show("gen-result", !!run);
+    if (!run) return;
+    var c = D.configs[run.cfgId];
+    setText("gen-title", "Reply by " + modelName(c.model_key) + " · " + archName(c.arch));
+    if (run.parsed) {
+      var p = run.parsed;
+      setText("gen-reply", p.response.replace(/^\n+|\n+$/g, ""));
+      var f = ["needs escalation: " + yesNo(p.needs_escalation),
+               "information requested: " + ((p.info_requested || []).join("; ") || "none")];
+      setText("gen-fields", f.join(" · "));
+    } else {
+      setText("gen-reply", "No technically valid reply after " + run.attempts.length + " attempts: " +
+              run.attempts[run.attempts.length - 1].reason + ".");
+      setText("gen-fields", "");
+    }
+    metrics("gen-metrics", [["Time", (run.latency / 1000).toFixed(1) + " s"], ["Input tokens", num(run.usage.input)],
+      ["Output tokens", num(run.usage.output)], ["Generation cost", usd(run.cost)]]);
+    setText("gen-note", run.attempts.length > 1 ? "The first reply failed the technical check and was generated again." : "");
+    setText("gen-system", run.system);
+    setText("gen-user", run.user);
+  }
+
+  function drawReview(run) {
+    var rr = run && run.review;
+    show("rev-result", !!rr);
+    if (!rr) return;
+    var r = rr.review, ep = rr.endpoints;
+    metrics("rev-metrics", [["Acceptable", yesNo(ep.acceptable)], ["Defect-free", yesNo(ep.defect_free)],
+      ["Quality index (QI)", ep.qi.toFixed(2)], ["Overall", r.scores.overall + " / 5"]]);
+    table("rev-table", ["Criterion", "Score (1-5)", "What it measures"], D.criteria.map(function (c) {
+      var s = r.scores[c.id], cell = el("span");
+      var bar = el("span", undefined, "bar"), fill = el("span"); fill.style.width = (s * 20) + "%"; bar.appendChild(fill);
+      cell.appendChild(bar); cell.appendChild(document.createTextNode(String(s)));
+      return [c.name, cell, c.what];
+    }));
+    list("rev-errors", r.errors.length ? "Errors found" : "", r.errors.map(function (x) {
+      return [label(x.category), " (" + x.severity + "): " + x.evidence]; }));
+    if (!r.errors.length) { $("rev-errors").appendChild(el("div", "No errors found.", "meta")); }
+    list("rev-claims", "Claims not supported by the documentation", r.unsupported_claims.map(function (x) {
+      return ["", x.claim + " (" + x.reason + ")"]; }));
+    setText("rev-usage", "Review time " + (rr.latency / 1000).toFixed(1) + " s · review cost " + usd(rr.cost));
+  }
+
+  function drawStored(e, ok) {
+    var cfgId = currentCfg();
+    show("stored-box", ok);
+    if (!ok) return;
+    setText("stored-title", "Result of the same email and set-up in the project's evaluation");
+    var s = (D.stored[cfgId] || {})[e.key];
+    setText("stored-text", !s ? "Not evaluated in the project." : s[4] ? "No valid reply in the project's evaluation." :
+            "Acceptable " + yesNo(s[0]) + " · defect-free " + yesNo(s[1]) + " · QI " + Number(s[2]).toFixed(2) +
+            " · overall " + s[3] + " / 5");
+  }
+
+  function drawSession() {
+    show("session", state.runs.length > 1);
+    if (state.runs.length < 2) return;
+    table("session-table", ["Model", "Architecture", "Acceptable", "Overall", "QI", "Generation cost", "Review cost"],
+      state.runs.map(function (x) {
+        var c = D.configs[x.cfgId], rv = x.review;
+        return [modelName(c.model_key), archName(c.arch), rv ? yesNo(rv.endpoints.acceptable) : "not reviewed",
+                rv ? String(rv.review.scores.overall) : "", rv ? rv.endpoints.qi.toFixed(2) : "", usd(x.cost), rv ? usd(rv.cost) : ""];
+      }));
+  }
+
+  function draw() {
+    var e = state.email;
+    show("empty", !e);
+    show("content", !!e);
+    $("btn-new").disabled = state.busy;
+    setText("spent", "Spent on live API calls in this session: " + usd(state.spent));
+    if (!e) return;
+    drawEmail(e);
+    var ok = drawConfig(e);
+    var run = state.runs[state.runs.length - 1];
+    $("btn-generate").disabled = state.busy || !ok;
+    $("btn-review").disabled = state.busy || !(run && run.parsed);
+    drawRun(run);
+    drawReview(run);
+    drawStored(e, ok);
+    drawSession();
+  }
+
+  // ---- set-up ----
+  D.models.forEach(function (m) { var o = el("option", m.name); o.value = m.key; $("sel-model").appendChild(o); });
+  D.architectures.forEach(function (a) { var o = el("option", a.name); o.value = a.key; $("sel-arch").appendChild(o); });
+  $("sel-model").value = "6L";
+  $("sel-arch").value = "F";
+  var missing = [];
+  if (!keyOk(KEYS.openai)) missing.push("OpenAI");
+  if (!keyOk(KEYS.anthropic)) missing.push("Anthropic");
+  setText("keys-warning", "Missing API key: " + missing.join(" and ") + ". Paste it in the API KEYS section at the top of " +
+          "this file (open it with Notepad), save it and reload the page.");
+  show("keys-warning", missing.length > 0);
+
+  $("btn-new").addEventListener("click", function () {
+    var keys = D.emails.map(function (x) { return x.key; }).filter(function (k) { return !state.email || k !== state.email.key; });
+    openEmail(keys[Math.floor(Math.random() * keys.length)]);
+  });
+  $("sel-model").addEventListener("change", draw);
+  $("sel-arch").addEventListener("change", draw);
+  $("btn-generate").addEventListener("click", generate);
+  $("btn-review").addEventListener("click", review);
+  draw();
+})();
+</script>
+</body>
+</html>
