@@ -1440,3 +1440,45 @@ This log records, day by day, the work done, progress made and key points. It is
 **Author action:** none required. Optional: empty `_to_delete/` and `_replay/` when convenient.
 
 **Next:** the project is complete; later runs only check that nothing changed.
+
+### 2026-12-04 (Fri) — author session, 16:11 CET
+
+**Done**
+- At the author's request, the cost slide (slide 10) now shows 100, 1,000 and 10,000 emails a day in place of 10, 100 and 1,000, so the difference between the setups shows better. New title: "10,000 emails a day: $127 a month with Luna, $3,436 with Sol".
+  - Per month (30 days) at 10,000 emails a day: D-6L USD 95, F-6L 127, D-6S 2,318, F-6S 3,436; F-6S costs USD 3,309 a month more than F-6L.
+  - Same source and basis as the 16:05 entry (generation cost per reply at the common price basis). Speaker notes: without prompt caching, 100 emails a day would cost about USD 7 a month with F-6L and about USD 155 with F-6S.
+
+**Author action:** none.
+
+### 2026-12-04 (Fri) — author session, 16:51–17:15 CET
+
+**Done**
+- At the author's request, a live demo page for the presentation: one email at a time, with live synchronous API calls (no Batch, no Flex, no cache).
+  - **New email** draws a random English test email (261 natural test emails and 55 stress-set emails, from `results/results.sqlite`); an email can also be opened by its key (for example the demo-script emails `T012668`, `T018030`, `ST017458`).
+  - Two drop-down menus: the model (GPT-4.1 mini, GPT-5.4 mini, GPT-6 Luna, GPT-6 Sol) and the architecture (document only D; document + classification and routed layer A; document + whole layer F). 11 configurations are offered: every D and F, and A with the three models that have an A run on the test emails (no A-6S). A and F use the final layer (`v2`).
+  - **Generate answer** sends the configuration's request to OpenAI and shows the reply with its fields, time, tokens and cost, and the prompt GPT received. **Review answer** sends the reply to the frozen reviewer (`claude-sonnet-5-5`, rubric `reviewer_v1`) and shows the seven scores (six dimensions and overall), the errors, the unsupported claims, the endpoints computed in code (acceptable, defect-free, QI), the analysis and the corrected reply. An expander shows the same email and configuration in the test run; a table compares the replies generated for the current email.
+- **Same requests as the test run:** the page uses the pipeline's own code (`generator.request` with the frozen base prompt, the configuration's effort, output cap and schema, the technical check with one regeneration; `reviewer.review_request`, `normalise` and `endpoints`). For A, the routing is the one stored for the email in the test run. Only the processing mode (standard) and the absence of the cache differ.
+- **Checks (offline, no API call):** 16 tests in `tests/live_demo/` pass in the project environment and in a clean environment with only the demo's packages. The demo's generation requests have the cache keys of the stored first-attempt replies for all 11 configurations (40 emails each), its review requests the keys of the stored reviews (60 replies), the page runs end to end with the stored replies in place of the API, no key appears on the page, and the cache, the call log and `results.sqlite` are unchanged. A rendered preview with the stored replies of `T012668` (D-6S not acceptable, F-6L acceptable) looked as intended.
+- **Files (new):** `dashboard/live_demo.py` (page), `src/demo/live.py` (logic), `dashboard/live_demo_requirements.txt`, `run_live_demo.bat` (Windows launcher: own virtual environment in `%LOCALAPPDATA%\cas-live-demo`, page at `http://localhost:8502`), `dashboard/LIVE_DEMO.md` (use, launch, cost per press), `tests/live_demo/test_live_demo.py`. No existing file, result, table or report was changed; `README.md` is unchanged because Phase 11 checks its hash.
+- **Cost per press** (standard prices, no prompt cache): generation about USD 0.002 (GPT-6 Luna) to 0.05 (GPT-6 Sol with the whole layer); review about USD 0.09, or about 0.02 within 5 minutes of the previous review. The demo's spend is outside the project's budget accounting.
+
+**Author action:** run `run_live_demo.bat` once before the presentation (the first run installs the packages; it needs Python 3.10 or newer on Windows). Optional: delete `_to_delete/live-demo-preview.tar.gz` (a copy used to render the preview).
+
+### 2026-12-04 (Fri) — scheduled run, 17:09 CET
+
+**Done**
+- Run lock taken (`20261204T160931Z-fa369168`). The VM's disk was full, so the bootstrap of a new virtual environment failed with "No space left on device"; this run removed its own partial environment (in the VM, outside the project folder) and used the existing ready environment (hash `dafe2271e8d7bd6f`) read-only through `CAS_VENV`.
+- Gates 0–11 `pass` or `degraded` (gates 3 and 4 `degraded`): the project is complete, so this run only checked that nothing changed. The `docs/` copies of the four plan documents match the Project versions.
+- The pending author entries of 16:11 CET (slide 10 at 100, 1,000 and 10,000 emails a day) and 16:51–17:15 CET (live demo page) were added to the log above, and their files were moved to `_to_delete/docs/`.
+
+**Saved**
+- No output or input of the memoria changed, so it was not rebuilt.
+- Git: this run's `git-sync` commits the log entries and the author's live demo files, pushes to the private repository and writes `vcs/repo.bundle`.
+
+**Decisions taken by the run:** none.
+
+**Spend so far:** OpenAI USD 19.64 of the USD 30 cap; Anthropic USD 74.36 in December (cap USD 150 per month), USD 116.53 since the start of the project. No model calls in this run.
+
+**Author action:** none required. Optional: empty `_to_delete/` and `_replay/` when convenient.
+
+**Next:** the project is complete; later runs only check that nothing changed.
